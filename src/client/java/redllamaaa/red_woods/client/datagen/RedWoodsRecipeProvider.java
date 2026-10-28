@@ -120,6 +120,19 @@ public class RedWoodsRecipeProvider extends FabricRecipeProvider {
                             .unlockedBy("has_stripped_" + f.name + "_log", has(f.strippedLog))
                             .save(output);
 
+                    shaped(RecipeCategory.MISC, f.boatItem)
+                            .pattern("# #")
+                            .pattern("###")
+                            .define('#', f.planks)
+                            .unlockedBy("has_" + f.name + "_planks", has(f.planks))
+                            .save(output);
+
+                    shapeless(RecipeCategory.MISC, f.chestBoatItem)
+                            .requires(Items.CHEST)
+                            .requires(f.boatItem)
+                            .unlockedBy("has_" + f.name + "_boat", has(f.boatItem))
+                            .save(output);
+
                 }
             }
         };

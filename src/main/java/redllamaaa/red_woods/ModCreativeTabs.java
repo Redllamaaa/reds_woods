@@ -33,6 +33,8 @@ public final class ModCreativeTabs {
                     output.accept(family.signItem);
                     output.accept(family.hangingSignItem);
                     output.accept(family.shelf);
+                    output.accept(family.boatItem);
+                    output.accept(family.chestBoatItem);
                 }
             })
             .build();

@@ -29,6 +29,11 @@ import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.StandingAndWallBlockItem;
 import net.minecraft.world.item.HangingSignItem;
+import net.minecraft.world.item.BoatItem;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.MobCategory;
+import net.minecraft.world.entity.vehicle.boat.Boat;
+import net.minecraft.world.entity.vehicle.boat.ChestBoat;
 import net.minecraft.core.Registry;
 import net.fabricmc.fabric.api.registry.FlammableBlockRegistry;
 import net.fabricmc.fabric.api.object.builder.v1.block.type.BlockSetTypeBuilder;
@@ -62,6 +67,10 @@ public final class WoodFamily {
     public final Block wallHangingSign;
     public final Item hangingSignItem;
     public final Block shelf;
+    public final EntityType<Boat> boatType;
+    public final Item boatItem;
+    public final EntityType<ChestBoat> chestBoatType;
+    public final Item chestBoatItem;
 
     private WoodFamily(String name) {
         this.name = name;
@@ -96,6 +105,15 @@ public final class WoodFamily {
         this.hangingSignItem = registerItem(name + "_hanging_sign",
                 properties -> new HangingSignItem(ceilingHangingSign, wallHangingSign, properties));
         this.shelf = registerBlock(name + "_shelf", ShelfBlock::new);
+        this.boatType = registerBoatType(name + "_boat",
+                (type, level) -> new Boat(type, level,
+                        () -> BuiltInRegistries.ITEM.getValue(Red_woods.id(name + "_boat"))));
+        this.boatItem = registerItem(name + "_boat", properties -> new BoatItem(boatType, properties));
+        this.chestBoatType = registerChestBoatType(name + "_chest_boat",
+                (type, level) -> new ChestBoat(type, level,
+                        () -> BuiltInRegistries.ITEM.getValue(Red_woods.id(name + "_chest_boat"))));
+        this.chestBoatItem = registerItem(name + "_chest_boat",
+                properties -> new BoatItem(chestBoatType, properties));
         ALL.add(this);
     }
 
@@ -145,5 +163,25 @@ public final class WoodFamily {
         Item item = factory.apply(new Item.Properties().setId(ResourceKey.create(Registries.ITEM, itemId)));
         Registry.register(BuiltInRegistries.ITEM, itemId, item);
         return item;
+    }
+
+    private static EntityType<Boat> registerBoatType(String path, EntityType.EntityFactory<Boat> factory) {
+        Identifier id = Red_woods.id(path);
+        ResourceKey<EntityType<?>> key = ResourceKey.create(Registries.ENTITY_TYPE, id);
+        EntityType<Boat> type = EntityType.Builder.of(factory, MobCategory.MISC)
+                .sized(1.375F, 0.5625F)
+                .clientTrackingRange(10)
+                .build(key);
+        return Registry.register(BuiltInRegistries.ENTITY_TYPE, key, type);
+    }
+
+    private static EntityType<ChestBoat> registerChestBoatType(String path, EntityType.EntityFactory<ChestBoat> factory) {
+        Identifier id = Red_woods.id(path);
+        ResourceKey<EntityType<?>> key = ResourceKey.create(Registries.ENTITY_TYPE, id);
+        EntityType<ChestBoat> type = EntityType.Builder.of(factory, MobCategory.MISC)
+                .sized(1.375F, 0.5625F)
+                .clientTrackingRange(10)
+                .build(key);
+        return Registry.register(BuiltInRegistries.ENTITY_TYPE, key, type);
     }
 }
