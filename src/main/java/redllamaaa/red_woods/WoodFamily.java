@@ -17,13 +17,21 @@ import net.minecraft.world.level.block.RotatedPillarBlock;
 import net.minecraft.world.level.block.SlabBlock;
 import net.minecraft.world.level.block.StairBlock;
 import net.minecraft.world.level.block.TrapDoorBlock;
+import net.minecraft.world.level.block.StandingSignBlock;
+import net.minecraft.world.level.block.WallSignBlock;
+import net.minecraft.world.level.block.CeilingHangingSignBlock;
+import net.minecraft.world.level.block.WallHangingSignBlock;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.properties.BlockSetType;
 import net.minecraft.world.level.block.state.properties.WoodType;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.SignItem;
+import net.minecraft.world.item.HangingSignItem;
 import net.minecraft.core.Registry;
 import net.fabricmc.fabric.api.registry.FlammableBlockRegistry;
+import net.fabricmc.fabric.api.object.builder.v1.block.type.BlockSetTypeBuilder;
+import net.fabricmc.fabric.api.object.builder.v1.block.type.WoodTypeBuilder;
 import java.util.function.Function;
 
 /** Registers the blocks and items that make up one wood type. */
@@ -31,6 +39,8 @@ public final class WoodFamily {
     public static final List<WoodFamily> ALL = new ArrayList<>();
 
     public final String name;
+    public final BlockSetType blockSetType;
+    public final WoodType woodType;
     public final Block log;
     public final Block strippedLog;
     public final Block wood;
@@ -44,9 +54,19 @@ public final class WoodFamily {
     public final Block trapdoor;
     public final Block pressurePlate;
     public final Block button;
+    public final Block standingSign;
+    public final Block wallSign;
+    public final Item signItem;
+    public final Block ceilingHangingSign;
+    public final Block wallHangingSign;
+    public final Item hangingSignItem;
 
     private WoodFamily(String name) {
         this.name = name;
+        this.blockSetType = BlockSetTypeBuilder.copyOf(BlockSetType.OAK)
+                .register(Red_woods.id(name));
+        this.woodType = WoodTypeBuilder.copyOf(WoodType.OAK)
+                .register(Red_woods.id(name), blockSetType);
         this.log = registerBlock(name + "_log", RotatedPillarBlock::new);
         this.strippedLog = registerBlock("stripped_" + name + "_log", RotatedPillarBlock::new);
         this.wood = registerBlock(name + "_wood", RotatedPillarBlock::new);
@@ -55,12 +75,23 @@ public final class WoodFamily {
         this.stairs = registerBlock(name + "_stairs", properties -> new StairBlock(planks.defaultBlockState(), properties));
         this.slab = registerBlock(name + "_slab", SlabBlock::new);
         this.fence = registerBlock(name + "_fence", FenceBlock::new);
-        this.fenceGate = registerBlock(name + "_fence_gate", properties -> new FenceGateBlock(WoodType.OAK, properties));
-        this.door = registerBlock(name + "_door", properties -> new DoorBlock(BlockSetType.OAK, properties));
-        this.trapdoor = registerBlock(name + "_trapdoor", properties -> new TrapDoorBlock(BlockSetType.OAK, properties));
+        this.fenceGate = registerBlock(name + "_fence_gate", properties -> new FenceGateBlock(woodType, properties));
+        this.door = registerBlock(name + "_door", properties -> new DoorBlock(blockSetType, properties));
+        this.trapdoor = registerBlock(name + "_trapdoor", properties -> new TrapDoorBlock(blockSetType, properties));
         this.pressurePlate = registerBlock(name + "_pressure_plate", properties ->
-                new PressurePlateBlock(BlockSetType.OAK, properties));
-        this.button = registerBlock(name + "_button", properties -> new ButtonBlock(BlockSetType.OAK, 30, properties));
+                new PressurePlateBlock(blockSetType, properties));
+        this.button = registerBlock(name + "_button", properties -> new ButtonBlock(blockSetType, 30, properties));
+        this.standingSign = registerBlockOnly(name + "_sign",
+                properties -> new StandingSignBlock(woodType, properties.noCollision()));
+        this.wallSign = registerBlockOnly(name + "_wall_sign",
+                properties -> new WallSignBlock(woodType, properties.noCollision()));
+        this.signItem = registerItem(name + "_sign", properties -> new SignItem(standingSign, wallSign, properties));
+        this.ceilingHangingSign = registerBlockOnly(name + "_hanging_sign",
+                properties -> new CeilingHangingSignBlock(woodType, properties.noCollision()));
+        this.wallHangingSign = registerBlockOnly(name + "_wall_hanging_sign",
+                properties -> new WallHangingSignBlock(woodType, properties.noCollision()));
+        this.hangingSignItem = registerItem(name + "_hanging_sign",
+                properties -> new HangingSignItem(ceilingHangingSign, wallHangingSign, properties));
         ALL.add(this);
     }
 
@@ -83,19 +114,31 @@ public final class WoodFamily {
         registry.add(trapdoor, 5, 20);
         registry.add(pressurePlate, 5, 20);
         registry.add(button, 5, 20);
+        registry.add(standingSign, 5, 20);
+        registry.add(wallSign, 5, 20);
+        registry.add(ceilingHangingSign, 5, 20);
+        registry.add(wallHangingSign, 5, 20);
     }
 
     private static Block registerBlock(String path, Function<BlockBehaviour.Properties, Block> factory) {
+        Block block = registerBlockOnly(path, factory);
+        registerItem(path, properties -> new BlockItem(block, properties));
+        return block;
+    }
+
+    private static Block registerBlockOnly(String path, Function<BlockBehaviour.Properties, Block> factory) {
         Identifier id = Red_woods.id(path);
         ResourceKey<Block> blockKey = ResourceKey.create(Registries.BLOCK, id);
         BlockBehaviour.Properties properties = BlockBehaviour.Properties.of().strength(2.0F).setId(blockKey);
         Block block = factory.apply(properties);
         Registry.register(BuiltInRegistries.BLOCK, id, block);
-
-        Identifier itemId = Red_woods.id(path);
-        Item item = new BlockItem(block, new Item.Properties()
-                .setId(ResourceKey.create(Registries.ITEM, itemId)));
-        Registry.register(BuiltInRegistries.ITEM, itemId, item);
         return block;
+    }
+
+    private static Item registerItem(String path, Function<Item.Properties, Item> factory) {
+        Identifier itemId = Red_woods.id(path);
+        Item item = factory.apply(new Item.Properties().setId(ResourceKey.create(Registries.ITEM, itemId)));
+        Registry.register(BuiltInRegistries.ITEM, itemId, item);
+        return item;
     }
 }

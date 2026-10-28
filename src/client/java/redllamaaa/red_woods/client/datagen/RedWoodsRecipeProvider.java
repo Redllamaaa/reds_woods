@@ -94,6 +94,24 @@ public class RedWoodsRecipeProvider extends FabricRecipeProvider {
                             .unlockedBy("has_" + f.name + "_planks", has(f.planks))
                             .save(output);
 
+                    shaped(RecipeCategory.DECORATIONS, f.signItem, 3)
+                            .pattern("###")
+                            .pattern("###")
+                            .pattern(" S ")
+                            .define('#', f.planks)
+                            .define('S', Items.STICK)
+                            .unlockedBy("has_" + f.name + "_planks", has(f.planks))
+                            .save(output);
+
+                    shaped(RecipeCategory.DECORATIONS, f.hangingSignItem, 6)
+                            .pattern("C C")
+                            .pattern("###")
+                            .pattern("###")
+                            .define('C', Items.CHAIN)
+                            .define('#', f.strippedLog)
+                            .unlockedBy("has_stripped_" + f.name + "_log", has(f.strippedLog))
+                            .save(output);
+
                 }
             }
         };

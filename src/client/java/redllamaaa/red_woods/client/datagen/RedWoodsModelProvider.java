@@ -4,6 +4,8 @@ import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
 import net.fabricmc.fabric.api.client.datagen.v1.provider.FabricModelProvider;
 import net.minecraft.client.data.models.BlockModelGenerators;
 import net.minecraft.client.data.models.ItemModelGenerators;
+import net.minecraft.client.data.models.model.ModelTemplates;
+import redllamaaa.red_woods.Red_woods;
 import redllamaaa.red_woods.WoodFamily;
 
 public class RedWoodsModelProvider extends FabricModelProvider {
@@ -21,7 +23,10 @@ public class RedWoodsModelProvider extends FabricModelProvider {
                     .fence(f.fence)
                     .fenceGate(f.fenceGate)
                     .button(f.button)
-                    .pressurePlate(f.pressurePlate);
+                    .pressurePlate(f.pressurePlate)
+                    .sign(f.standingSign)
+                    .hangingSign(f.ceilingHangingSign, f.strippedLog,
+                            net.minecraft.data.BlockFamily.Variant.WALL);
 
             // Logs: vertical + horizontal variants, and the all-bark "wood" block
             gen.woodProvider(f.log).logWithHorizontal(f.log).wood(f.wood);
@@ -35,7 +40,10 @@ public class RedWoodsModelProvider extends FabricModelProvider {
     @Override
     public void generateItemModels(ItemModelGenerators gen) {
         // Block items are handled by the block helpers above.
-        // If your door item shows a missing model in game, add a flat item model here
-        // (look for generateFlatItem on ItemModelGenerators).
+        for (WoodFamily f : WoodFamily.ALL) {
+            gen.generateFlatItem(f.signItem, Red_woods.id("block/" + f.name + "_sign"), ModelTemplates.FLAT_ITEM);
+            gen.generateFlatItem(f.hangingSignItem,
+                    Red_woods.id("block/" + f.name + "_hanging_sign"), ModelTemplates.FLAT_ITEM);
+        }
     }
 }

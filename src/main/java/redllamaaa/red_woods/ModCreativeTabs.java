@@ -30,6 +30,8 @@ public final class ModCreativeTabs {
                     output.accept(family.trapdoor);
                     output.accept(family.pressurePlate);
                     output.accept(family.button);
+                    output.accept(family.signItem);
+                    output.accept(family.hangingSignItem);
                 }
             })
             .build();
