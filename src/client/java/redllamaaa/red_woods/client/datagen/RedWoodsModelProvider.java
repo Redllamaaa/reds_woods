@@ -25,8 +25,7 @@ public class RedWoodsModelProvider extends FabricModelProvider {
                     .button(f.button)
                     .pressurePlate(f.pressurePlate)
                     .sign(f.standingSign)
-                    .hangingSign(f.ceilingHangingSign, f.strippedLog,
-                            net.minecraft.data.BlockFamily.Variant.WALL);
+                    .hangingSign(f.ceilingHangingSign);
 
             // Logs: vertical + horizontal variants, and the all-bark "wood" block
             gen.woodProvider(f.log).logWithHorizontal(f.log).wood(f.wood);
