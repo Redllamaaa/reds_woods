@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column_horizontal",
+  "textures": {
+    "end": "red_woods:block/stripped_willow_log_top",
+    "side": "red_woods:block/stripped_willow_log"
+  }
+}
