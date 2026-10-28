@@ -6,6 +6,10 @@
 		"ExampleMixin",
 		"BlockEntityTypeAccessor"
 	],
+	"client": [
+		"client.SignEditScreenMixin",
+		"client.HangingSignEditScreenMixin"
+	],
 	"injectors": {
 		"defaultRequire": 1
 	},

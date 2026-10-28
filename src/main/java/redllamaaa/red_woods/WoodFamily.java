@@ -9,7 +9,6 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.ButtonBlock;
-import net.minecraft.world.level.block.DoorBlock;
 import net.minecraft.world.level.block.FenceBlock;
 import net.minecraft.world.level.block.FenceGateBlock;
 import net.minecraft.world.level.block.PressurePlateBlock;
@@ -38,6 +37,7 @@ import net.minecraft.core.Registry;
 import net.fabricmc.fabric.api.registry.FlammableBlockRegistry;
 import net.fabricmc.fabric.api.object.builder.v1.block.type.BlockSetTypeBuilder;
 import net.fabricmc.fabric.api.object.builder.v1.block.type.WoodTypeBuilder;
+import redllamaaa.red_woods.block.RedWoodsDoorBlock;
 import java.util.function.Function;
 
 /** Registers the blocks and items that make up one wood type. */
@@ -87,8 +87,9 @@ public final class WoodFamily {
         this.slab = registerBlock(name + "_slab", SlabBlock::new);
         this.fence = registerBlock(name + "_fence", FenceBlock::new);
         this.fenceGate = registerBlock(name + "_fence_gate", properties -> new FenceGateBlock(woodType, properties));
-        this.door = registerBlock(name + "_door", properties -> new DoorBlock(blockSetType, properties));
-        this.trapdoor = registerBlock(name + "_trapdoor", properties -> new TrapDoorBlock(blockSetType, properties));
+        this.door = registerBlock(name + "_door", properties -> new RedWoodsDoorBlock(blockSetType, properties));
+        this.trapdoor = registerBlock(name + "_trapdoor", properties ->
+                new TrapDoorBlock(blockSetType, properties.noOcclusion()));
         this.pressurePlate = registerBlock(name + "_pressure_plate", properties ->
                 new PressurePlateBlock(blockSetType, properties));
         this.button = registerBlock(name + "_button", properties -> new ButtonBlock(blockSetType, 30, properties));
