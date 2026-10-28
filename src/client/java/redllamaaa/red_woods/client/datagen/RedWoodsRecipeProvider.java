@@ -112,6 +112,14 @@ public class RedWoodsRecipeProvider extends FabricRecipeProvider {
                             .unlockedBy("has_stripped_" + f.name + "_log", has(f.strippedLog))
                             .save(output);
 
+                    shaped(RecipeCategory.DECORATIONS, f.shelf, 6)
+                            .pattern("###")
+                            .pattern("   ")
+                            .pattern("###")
+                            .define('#', f.strippedLog)
+                            .unlockedBy("has_stripped_" + f.name + "_log", has(f.strippedLog))
+                            .save(output);
+
                 }
             }
         };

@@ -21,12 +21,13 @@ import net.minecraft.world.level.block.StandingSignBlock;
 import net.minecraft.world.level.block.WallSignBlock;
 import net.minecraft.world.level.block.CeilingHangingSignBlock;
 import net.minecraft.world.level.block.WallHangingSignBlock;
+import net.minecraft.world.level.block.ShelfBlock;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.properties.BlockSetType;
 import net.minecraft.world.level.block.state.properties.WoodType;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
-import net.minecraft.world.item.SignItem;
+import net.minecraft.world.item.StandingAndWallBlockItem;
 import net.minecraft.world.item.HangingSignItem;
 import net.minecraft.core.Registry;
 import net.fabricmc.fabric.api.registry.FlammableBlockRegistry;
@@ -60,6 +61,7 @@ public final class WoodFamily {
     public final Block ceilingHangingSign;
     public final Block wallHangingSign;
     public final Item hangingSignItem;
+    public final Block shelf;
 
     private WoodFamily(String name) {
         this.name = name;
@@ -85,13 +87,15 @@ public final class WoodFamily {
                 properties -> new StandingSignBlock(woodType, properties.noCollision()));
         this.wallSign = registerBlockOnly(name + "_wall_sign",
                 properties -> new WallSignBlock(woodType, properties.noCollision()));
-        this.signItem = registerItem(name + "_sign", properties -> new SignItem(standingSign, wallSign, properties));
+        this.signItem = registerItem(name + "_sign", properties ->
+                new StandingAndWallBlockItem(standingSign, wallSign, net.minecraft.core.Direction.DOWN, properties));
         this.ceilingHangingSign = registerBlockOnly(name + "_hanging_sign",
                 properties -> new CeilingHangingSignBlock(woodType, properties.noCollision()));
         this.wallHangingSign = registerBlockOnly(name + "_wall_hanging_sign",
                 properties -> new WallHangingSignBlock(woodType, properties.noCollision()));
         this.hangingSignItem = registerItem(name + "_hanging_sign",
                 properties -> new HangingSignItem(ceilingHangingSign, wallHangingSign, properties));
+        this.shelf = registerBlock(name + "_shelf", ShelfBlock::new);
         ALL.add(this);
     }
 
@@ -118,6 +122,7 @@ public final class WoodFamily {
         registry.add(wallSign, 5, 20);
         registry.add(ceilingHangingSign, 5, 20);
         registry.add(wallHangingSign, 5, 20);
+        registry.add(shelf, 5, 20);
     }
 
     private static Block registerBlock(String path, Function<BlockBehaviour.Properties, Block> factory) {
