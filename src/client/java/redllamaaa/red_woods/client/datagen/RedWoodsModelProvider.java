@@ -41,9 +41,9 @@ public class RedWoodsModelProvider extends FabricModelProvider {
     public void generateItemModels(ItemModelGenerators gen) {
         // Block items are handled by the block helpers above.
         for (WoodFamily f : WoodFamily.ALL) {
-            gen.generateFlatItem(f.signItem, Red_woods.id("block/" + f.name + "_sign"), ModelTemplates.FLAT_ITEM);
+            gen.generateFlatItem(f.signItem, Red_woods.id("item/" + f.name + "_sign"), ModelTemplates.FLAT_ITEM);
             gen.generateFlatItem(f.hangingSignItem,
-                    Red_woods.id("block/" + f.name + "_hanging_sign"), ModelTemplates.FLAT_ITEM);
+                    Red_woods.id("item/" + f.name + "_hanging_sign"), ModelTemplates.FLAT_ITEM);
         }
     }
 }
