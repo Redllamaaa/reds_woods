@@ -107,7 +107,7 @@ public class RedWoodsRecipeProvider extends FabricRecipeProvider {
                             .pattern("C C")
                             .pattern("###")
                             .pattern("###")
-                            .define('C', Items.CHAIN)
+                            .define('C', Items.IRON_CHAIN)
                             .define('#', f.strippedLog)
                             .unlockedBy("has_stripped_" + f.name + "_log", has(f.strippedLog))
                             .save(output);
