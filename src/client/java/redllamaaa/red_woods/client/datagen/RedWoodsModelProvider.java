@@ -23,9 +23,7 @@ public class RedWoodsModelProvider extends FabricModelProvider {
                     .fence(f.fence)
                     .fenceGate(f.fenceGate)
                     .button(f.button)
-                    .pressurePlate(f.pressurePlate)
-                    .sign(f.standingSign)
-                    .hangingSign(f.ceilingHangingSign);
+                    .pressurePlate(f.pressurePlate);
 
             // Logs: vertical + horizontal variants, and the all-bark "wood" block
             gen.woodProvider(f.log).logWithHorizontal(f.log).wood(f.wood);
@@ -33,6 +31,7 @@ public class RedWoodsModelProvider extends FabricModelProvider {
 
             gen.createDoor(f.door);
             gen.createTrapdoor(f.trapdoor);
+            gen.createShelf(f.shelf, f.strippedLog);
         }
     }
 
@@ -43,6 +42,10 @@ public class RedWoodsModelProvider extends FabricModelProvider {
             gen.generateFlatItem(f.signItem, Red_woods.id("item/" + f.name + "_sign"), ModelTemplates.FLAT_ITEM);
             gen.generateFlatItem(f.hangingSignItem,
                     Red_woods.id("item/" + f.name + "_hanging_sign"), ModelTemplates.FLAT_ITEM);
+            gen.generateFlatItem(f.boatItem,
+                    Red_woods.id("item/" + f.name + "_boat"), ModelTemplates.FLAT_ITEM);
+            gen.generateFlatItem(f.chestBoatItem,
+                    Red_woods.id("item/" + f.name + "_chest_boat"), ModelTemplates.FLAT_ITEM);
         }
     }
 }

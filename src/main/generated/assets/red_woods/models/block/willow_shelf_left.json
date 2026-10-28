@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/template_shelf_left",
+  "textures": {
+    "all": "red_woods:block/willow_shelf",
+    "particle": "red_woods:block/stripped_willow_log"
+  }
+}
