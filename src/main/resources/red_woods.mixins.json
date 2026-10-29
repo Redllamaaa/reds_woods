@@ -3,12 +3,7 @@
 	"package": "redllamaaa.red_woods.mixin",
 	"compatibilityLevel": "JAVA_25",
 	"mixins": [
-		"BlockEntityTypeAccessor",
 		"CaveVinesSupportMixin"
-	],
-	"client": [
-		"client.SignEditScreenMixin",
-		"client.HangingSignEditScreenMixin"
 	],
 	"injectors": {
 		"defaultRequire": 1
