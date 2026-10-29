@@ -153,6 +153,7 @@ public class RedWoodsRecipeProvider extends FabricRecipeProvider {
                         .requires(ModChests.CHEST_VARIANTS)
                         .unlockedBy("has_chest_variant", has(ModChests.CHEST_VARIANTS))
                         .save(output, ResourceKey.create(Registries.RECIPE, Red_woods.id("chest_variant_to_chest")));
+
                 for (ModBlocks.StairSlabVariant variant : ModBlocks.stairSlabVariants()) {
                     shaped(RecipeCategory.BUILDING_BLOCKS, variant.stairs(), 4)
                             .pattern("#  ")
