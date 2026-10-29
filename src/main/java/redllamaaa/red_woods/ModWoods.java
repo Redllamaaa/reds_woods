@@ -8,15 +8,22 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.LeavesBlock;
 import net.minecraft.world.level.block.ShelfBlock;
+import net.minecraft.world.level.block.sounds.AmbientLeavesBlockSoundPlayer;
+import net.fabricmc.fabric.api.registry.FlammableBlockRegistry;
 
 public final class ModWoods {
     public static final WoodFamily WILLOW = WoodFamily.create("willow");
+    public static final Block WILLOW_LEAVES_SPECKLED = ModBlocks.register(
+            "willow_leaves_speckled", Blocks.OAK_LEAVES,
+            properties -> new LeavesBlock(AmbientLeavesBlockSoundPlayer.noAmbientSound(), properties));
     public static final Block DARK_OAK_PLANK_SHELF = ModBlocks.registerWooden(
             "dark_oak_plank_shelf", Blocks.OAK_SHELF, ShelfBlock::new);
 
     public static void init() {
         ModBlocks.registerBehaviors();
+        FlammableBlockRegistry.getDefaultInstance().add(WILLOW_LEAVES_SPECKLED, 30, 60);
         Set<Block> shelves = new HashSet<>();
         Set<Block> signs = new HashSet<>();
         Set<Block> hangingSigns = new HashSet<>();
