@@ -22,6 +22,25 @@
     "red_woods:bamboo_barrel",
     "red_woods:crimson_barrel",
     "red_woods:warped_barrel",
-    "red_woods:willow_barrel"
+    "red_woods:willow_barrel",
+    "red_woods:willow_log",
+    "red_woods:stripped_willow_log",
+    "red_woods:willow_wood",
+    "red_woods:stripped_willow_wood",
+    "red_woods:willow_planks",
+    "red_woods:willow_stairs",
+    "red_woods:willow_slab",
+    "red_woods:willow_fence",
+    "red_woods:willow_fence_gate",
+    "red_woods:willow_door",
+    "red_woods:willow_trapdoor",
+    "red_woods:willow_pressure_plate",
+    "red_woods:willow_button",
+    "red_woods:willow_sign",
+    "red_woods:willow_wall_sign",
+    "red_woods:willow_hanging_sign",
+    "red_woods:willow_wall_hanging_sign",
+    "red_woods:willow_shelf",
+    "red_woods:dark_oak_plank_shelf"
   ]
 }

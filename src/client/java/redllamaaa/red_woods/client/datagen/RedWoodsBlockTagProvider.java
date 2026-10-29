@@ -54,8 +54,16 @@ public class RedWoodsBlockTagProvider extends FabricTagsProvider.BlockTagsProvid
         }
 
         for (WoodFamily family : WoodFamily.all()) {
+            for (Block block : java.util.List.of(
+                    family.log, family.strippedLog, family.wood, family.strippedWood, family.planks,
+                    family.stairs, family.slab, family.fence, family.fenceGate, family.door, family.trapdoor,
+                    family.pressurePlate, family.button, family.standingSign, family.wallSign,
+                    family.ceilingHangingSign, family.wallHangingSign, family.shelf)) {
+                builder(BlockTags.MINEABLE_WITH_AXE).add(key(block));
+            }
             builder(BlockTags.WOODEN_SHELVES).add(key(family.shelf));
         }
+        builder(BlockTags.MINEABLE_WITH_AXE).add(key(ModWoods.DARK_OAK_PLANK_SHELF));
         builder(BlockTags.WOODEN_SHELVES).add(key(ModWoods.DARK_OAK_PLANK_SHELF));
     }
 
