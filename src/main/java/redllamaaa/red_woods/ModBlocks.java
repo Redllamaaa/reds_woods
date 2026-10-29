@@ -40,6 +40,11 @@ public final class ModBlocks {
 
     private ModBlocks() {}
 
+    /** Registers the built-in terracotta stair and slab pairs during mod initialization. */
+    public static void registerDefaultStairSlabVariants() {
+        registerStairSlabVariants(defaultStairSlabMaterials());
+    }
+
     /** Registers a block and BlockItem, copying physical properties from an existing block. */
     public static <T extends Block> T register(String path, Block copyPropertiesFrom,
                                                 Function<BlockBehaviour.Properties, T> factory) {
