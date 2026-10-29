@@ -18,11 +18,11 @@ import net.minecraft.world.level.levelgen.structure.templatesystem.BlockIgnorePr
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructurePlaceSettings;
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplate;
 
-/** Sapling that grows the Willow structure saved under data/red_woods/structures. */
+/** Sapling that grows the Willow structure saved under data/red_woods/structure. */
 public final class WillowSaplingBlock extends SaplingBlock {
     private static final Identifier TREE_STRUCTURE = Identifier.fromNamespaceAndPath("red_woods", "willow_tree_one");
-    private static final BlockIgnoreProcessor IGNORE_EMPTY_AND_VINES = new BlockIgnoreProcessor(List.of(
-            Blocks.AIR, Blocks.STRUCTURE_BLOCK, Blocks.CAVE_VINES, Blocks.CAVE_VINES_PLANT));
+    private static final BlockIgnoreProcessor IGNORE_EMPTY = new BlockIgnoreProcessor(List.of(
+            Blocks.AIR, Blocks.STRUCTURE_BLOCK));
 
     public WillowSaplingBlock(BlockBehaviour.Properties properties) {
         // SaplingBlock requires a TreeGrower for its bonemeal eligibility check. Growth itself is overridden below.
@@ -56,7 +56,7 @@ public final class WillowSaplingBlock extends SaplingBlock {
 
         StructurePlaceSettings settings = new StructurePlaceSettings()
                 .setIgnoreEntities(true)
-                .addProcessor(IGNORE_EMPTY_AND_VINES);
+                .addProcessor(IGNORE_EMPTY);
         if (!tree.placeInWorld(level, origin, origin, settings, random, 3)) {
             level.setBlock(pos, state, 260);
         }

@@ -4,7 +4,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.world.level.LevelReader;
-import net.minecraft.world.level.block.CaveVinesBlock;
+import net.minecraft.world.level.block.CaveVines;
 import net.minecraft.world.level.block.GrowingPlantBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import org.spongepowered.asm.mixin.Mixin;
@@ -18,7 +18,7 @@ abstract class CaveVinesSupportMixin {
     @Inject(method = "canSurvive", at = @At("HEAD"), cancellable = true)
     private void red_woods$allowCaveVinesOnLeaves(BlockState state, LevelReader level, BlockPos pos,
                                                   CallbackInfoReturnable<Boolean> cir) {
-        if ((Object) this instanceof CaveVinesBlock
+        if ((Object) this instanceof CaveVines
                 && level.getBlockState(pos.relative(Direction.UP)).is(BlockTags.LEAVES)) {
             cir.setReturnValue(true);
         }
