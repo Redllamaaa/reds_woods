@@ -10,8 +10,10 @@ import net.minecraft.client.data.models.ItemModelGenerators;
 import net.minecraft.client.data.models.model.ModelTemplates;
 import net.minecraft.client.data.models.model.TexturedModel;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
 import redllamaaa.red_woods.Red_woods;
 import redllamaaa.red_woods.ModBlocks;
+import redllamaaa.red_woods.ModWoods;
 import redllamaaa.red_woods.WoodFamily;
 
 public class RedWoodsModelProvider extends FabricModelProvider {
@@ -41,6 +43,7 @@ public class RedWoodsModelProvider extends FabricModelProvider {
             gen.createTrapdoor(f.trapdoor);
             gen.createShelf(f.shelf, f.strippedLog);
         }
+        gen.createShelf(ModWoods.DARK_OAK_PLANK_SHELF, Blocks.DARK_OAK_PLANKS);
         for (ModBlocks.StairSlabVariant variant : ModBlocks.stairSlabVariants()) {
             families.computeIfAbsent(variant.material(), gen::family)
                     .stairs(variant.stairs())

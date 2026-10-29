@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/template_shelf_left",
+  "textures": {
+    "all": "red_woods:block/dark_oak_plank_shelf",
+    "particle": "minecraft:block/dark_oak_planks"
+  }
+}
