@@ -5,6 +5,9 @@ import java.util.concurrent.CompletableFuture;
 import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricTagsProvider;
 import net.minecraft.core.HolderLookup;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.world.level.block.Block;
 import redllamaaa.red_woods.ModBlocks;
@@ -20,13 +23,17 @@ public class RedWoodsBlockTagProvider extends FabricTagsProvider.BlockTagsProvid
     @Override
     protected void addTags(HolderLookup.Provider registries) {
         for (ModBlocks.StairSlabVariant variant : ModBlocks.stairSlabVariants()) {
-            builder(BlockTags.STAIRS).add(variant.stairs());
-            builder(BlockTags.SLABS).add(variant.slab());
+            builder(BlockTags.STAIRS).add(key(variant.stairs()));
+            builder(BlockTags.SLABS).add(key(variant.slab()));
         }
 
         for (WoodFamily family : WoodFamily.all()) {
-            builder(BlockTags.WOODEN_SHELVES).add(family.shelf);
+            builder(BlockTags.WOODEN_SHELVES).add(key(family.shelf));
         }
-        builder(BlockTags.WOODEN_SHELVES).add(ModWoods.DARK_OAK_PLANK_SHELF);
+        builder(BlockTags.WOODEN_SHELVES).add(key(ModWoods.DARK_OAK_PLANK_SHELF));
+    }
+
+    private static ResourceKey<Block> key(Block block) {
+        return ResourceKey.create(Registries.BLOCK, BuiltInRegistries.BLOCK.getKey(block));
     }
 }
