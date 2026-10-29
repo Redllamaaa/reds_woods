@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    "red_woods:terracotta_stairs",
+    "minecraft:cyan_dye"
+  ],
+  "result": {
+    "id": "red_woods:cyan_terracotta_stairs"
+  }
+}

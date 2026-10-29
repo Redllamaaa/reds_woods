@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    "red_woods:terracotta_slab",
+    "minecraft:orange_dye"
+  ],
+  "result": {
+    "id": "red_woods:orange_terracotta_slab"
+  }
+}

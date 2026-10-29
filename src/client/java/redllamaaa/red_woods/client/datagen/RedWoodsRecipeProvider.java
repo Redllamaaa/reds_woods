@@ -4,7 +4,13 @@ import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricRecipeProvider;
 import net.minecraft.advancements.Advancement;
 import net.minecraft.core.HolderLookup;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.data.worldgen.BootstrapContext;
+import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.world.item.DyeColor;
+import net.minecraft.world.item.Item;
 import net.minecraft.data.recipes.RecipeCategory;
 import net.minecraft.data.recipes.RecipeProvider;
 import net.minecraft.world.item.Items;
@@ -13,6 +19,7 @@ import net.minecraft.world.item.crafting.Ingredient;
 
 import redllamaaa.red_woods.WoodFamily;
 import redllamaaa.red_woods.ModBlocks;
+import redllamaaa.red_woods.Red_woods;
 import java.util.concurrent.CompletableFuture;
 
 public class RedWoodsRecipeProvider extends FabricRecipeProvider {
@@ -147,6 +154,46 @@ public class RedWoodsRecipeProvider extends FabricRecipeProvider {
                                 .save(output);
                     }
                 }
+
+                addTerracottaDyeRecipes();
+            }
+
+            private void addTerracottaDyeRecipes() {
+                java.util.Map<String, ModBlocks.StairSlabVariant> byName = new java.util.HashMap<>();
+                for (ModBlocks.StairSlabVariant variant : ModBlocks.stairSlabVariants()) {
+                    byName.put(variant.name(), variant);
+                }
+
+                ModBlocks.StairSlabVariant plain = byName.get("terracotta");
+                for (DyeColor color : DyeColor.values()) {
+                    ModBlocks.StairSlabVariant dyed = byName.get(color.getName() + "_terracotta");
+                    if (dyed == null) continue;
+
+                    Item dye = BuiltInRegistries.ITEM.getValue(
+                            Identifier.withDefaultNamespace(color.getName() + "_dye"));
+                    shapeless(RecipeCategory.BUILDING_BLOCKS, dyed.stairs())
+                            .requires(plain.stairs())
+                            .requires(dye)
+                            .unlockedBy("has_terracotta_stairs", has(plain.stairs()))
+                            .unlockedBy("has_" + color.getName() + "_dye", has(dye))
+                            .save(output, dyeingRecipeKey(dyed.name() + "_stairs"));
+
+                    shapeless(RecipeCategory.BUILDING_BLOCKS, dyed.slab())
+                            .requires(plain.slab())
+                            .requires(dye)
+                            .unlockedBy("has_terracotta_slab", has(plain.slab()))
+                            .unlockedBy("has_" + color.getName() + "_dye", has(dye))
+                            .save(output, dyeingRecipeKey(dyed.name() + "_slab"));
+
+                    if (plain.wall() != null && dyed.wall() != null) {
+                        shapeless(RecipeCategory.DECORATIONS, dyed.wall())
+                                .requires(plain.wall())
+                                .requires(dye)
+                                .unlockedBy("has_terracotta_wall", has(plain.wall()))
+                                .unlockedBy("has_" + color.getName() + "_dye", has(dye))
+                                .save(output, dyeingRecipeKey(dyed.name() + "_wall"));
+                    }
+                }
             }
         };
     }
@@ -154,5 +201,9 @@ public class RedWoodsRecipeProvider extends FabricRecipeProvider {
     @Override
     public String getName() {
         return "RedWoodsRecipeProvider";
+    }
+
+    private static ResourceKey<Recipe<?>> dyeingRecipeKey(String path) {
+        return ResourceKey.create(Registries.RECIPE, Red_woods.id("terracotta_dyeing/" + path));
     }
 }

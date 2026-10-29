@@ -1,0 +1,43 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_green_dye": {
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:green_dye"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_terracotta_slab": {
+      "conditions": {
+        "items": [
+          {
+            "items": "red_woods:terracotta_slab"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipes": "red_woods:terracotta_dyeing/green_terracotta_slab"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_terracotta_slab",
+      "has_green_dye"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "red_woods:terracotta_dyeing/green_terracotta_slab"
+    ]
+  }
+}
