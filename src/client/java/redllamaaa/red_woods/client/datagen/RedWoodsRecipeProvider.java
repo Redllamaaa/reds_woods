@@ -27,7 +27,7 @@ public class RedWoodsRecipeProvider extends FabricRecipeProvider {
         return new RecipeProvider(recipeOutput, advancementOutput) {
             @Override
             public void buildRecipes() {
-                for (WoodFamily f : WoodFamily.ALL) {
+                for (WoodFamily f : WoodFamily.all()) {
                     shapeless(RecipeCategory.BUILDING_BLOCKS, f.planks, 4)
                             .requires(f.log)
                             .unlockedBy("has_" + f.name + "_log", has(f.log))

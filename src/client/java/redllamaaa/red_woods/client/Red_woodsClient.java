@@ -15,7 +15,7 @@ import java.util.List;
 public class Red_woodsClient implements ClientModInitializer {
 	@Override
 	public void onInitializeClient() {
-		for (WoodFamily family : WoodFamily.ALL) {
+		for (WoodFamily family : WoodFamily.all()) {
 			BlockColorRegistry.register(List.of(BlockTintSources.foliage()), family.leaves);
 			ModelLayerLocation boatLayer = new ModelLayerLocation(Red_woods.id("boat/" + family.name), "main");
 			ModelLayerLocation chestBoatLayer = new ModelLayerLocation(Red_woods.id("chest_boat/" + family.name), "main");

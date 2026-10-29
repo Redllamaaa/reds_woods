@@ -16,7 +16,7 @@ public class RedWoodsModelProvider extends FabricModelProvider {
 
     @Override
     public void generateBlockStateModels(BlockModelGenerators gen) {
-        for (WoodFamily f : WoodFamily.ALL) {
+        for (WoodFamily f : WoodFamily.all()) {
             // Planks + everything that reuses the planks texture
             gen.family(f.planks)
                     .stairs(f.stairs)
@@ -40,7 +40,7 @@ public class RedWoodsModelProvider extends FabricModelProvider {
     @Override
     public void generateItemModels(ItemModelGenerators gen) {
         // Block items are handled by the block helpers above.
-        for (WoodFamily f : WoodFamily.ALL) {
+        for (WoodFamily f : WoodFamily.all()) {
             gen.generateFlatItem(f.signItem, Red_woods.id("item/" + f.name + "_sign"), ModelTemplates.FLAT_ITEM);
             gen.generateFlatItem(f.hangingSignItem,
                     Red_woods.id("item/" + f.name + "_hanging_sign"), ModelTemplates.FLAT_ITEM);
