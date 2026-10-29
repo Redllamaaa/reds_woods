@@ -1,6 +1,16 @@
 {
   "parent": "minecraft:recipes/root",
   "criteria": {
+    "has_stripped_willow_log": {
+      "conditions": {
+        "items": [
+          {
+            "items": "red_woods:stripped_willow_log"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
     "has_the_recipe": {
       "conditions": {
         "recipes": "red_woods:willow_planks"
@@ -21,7 +31,8 @@
   "requirements": [
     [
       "has_the_recipe",
-      "has_willow_log"
+      "has_willow_log",
+      "has_stripped_willow_log"
     ]
   ],
   "rewards": {
