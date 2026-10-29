@@ -147,5 +147,7 @@
   "block.red_woods.warped_barrel": "Warped Barrel",
   "item.red_woods.warped_barrel": "Warped Barrel",
   "block.red_woods.willow_barrel": "Willow Barrel",
-  "item.red_woods.willow_barrel": "Willow Barrel"
+  "item.red_woods.willow_barrel": "Willow Barrel",
+  "block.red_woods.willow_sapling": "Willow Sapling",
+  "item.red_woods.willow_sapling": "Willow Sapling"
 }

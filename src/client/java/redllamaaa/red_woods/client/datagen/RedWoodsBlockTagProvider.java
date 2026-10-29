@@ -36,6 +36,8 @@ public class RedWoodsBlockTagProvider extends FabricTagsProvider.BlockTagsProvid
             builder(BlockTags.WALLS).add(key(variant.wall()));
             addMiningToolTags(variant.material(), variant.wall());
         }
+        builder(TagKey.create(Registries.BLOCK, Identifier.withDefaultNamespace("saplings")))
+                .add(key(ModWoods.WILLOW_SAPLING));
         for (Block chest : ModChests.blocks()) {
             builder(ModChests.CHEST_BLOCKS).add(key(chest));
             builder(BlockTags.MINEABLE_WITH_AXE).add(key(chest));
@@ -74,4 +76,5 @@ public class RedWoodsBlockTagProvider extends FabricTagsProvider.BlockTagsProvid
         if (materialState.is(BlockTags.MINEABLE_WITH_SHOVEL)) {
             builder(BlockTags.MINEABLE_WITH_SHOVEL).add(key(variant));
         }
+    }
 }

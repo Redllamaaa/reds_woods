@@ -12,9 +12,13 @@ import net.minecraft.world.level.block.LeavesBlock;
 import net.minecraft.world.level.block.ShelfBlock;
 import net.minecraft.world.level.block.sounds.AmbientLeavesBlockSoundPlayer;
 import net.fabricmc.fabric.api.registry.FlammableBlockRegistry;
+import redllamaaa.red_woods.block.WillowSaplingBlock;
 
 public final class ModWoods {
     public static final WoodFamily WILLOW = WoodFamily.create("willow");
+    public static final Block WILLOW_SAPLING = ModBlocks.register(
+            "willow_sapling", Blocks.OAK_SAPLING,
+            WillowSaplingBlock::new);
     public static final Block WILLOW_LEAVES_SPECKLED = ModBlocks.register(
             "willow_leaves_speckled", Blocks.OAK_LEAVES,
             properties -> new LeavesBlock(AmbientLeavesBlockSoundPlayer.noAmbientSound(), properties));
@@ -23,6 +27,7 @@ public final class ModWoods {
 
     public static void init() {
         ModBlocks.registerBehaviors();
+        FlammableBlockRegistry.getDefaultInstance().add(WILLOW_SAPLING, 60, 100);
         FlammableBlockRegistry.getDefaultInstance().add(WILLOW_LEAVES_SPECKLED, 30, 60);
         Set<Block> shelves = new HashSet<>();
         Set<Block> signs = new HashSet<>();
