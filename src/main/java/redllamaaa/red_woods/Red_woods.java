@@ -18,6 +18,7 @@ public class Red_woods implements ModInitializer {
 	@Override
 	public void onInitialize() {
 
+		ModBlocks.registerDefaultStairSlabVariants();
 		ModWoods.init();
 		ModCreativeTabs.init();
 

@@ -17,26 +17,8 @@ public final class ModCreativeTabs {
             .icon(() -> new ItemStack(ModWoods.WILLOW.planks))
             .title(Component.translatable("creativeTab.red_woods.woods"))
             .displayItems((parameters, output) -> {
-                for (WoodFamily family : WoodFamily.ALL) {
-                    output.accept(family.log);
-                    output.accept(family.strippedLog);
-                    output.accept(family.wood);
-                    output.accept(family.strippedWood);
-                    output.accept(family.leaves);
-                    output.accept(family.planks);
-                    output.accept(family.stairs);
-                    output.accept(family.slab);
-                    output.accept(family.fence);
-                    output.accept(family.fenceGate);
-                    output.accept(family.door);
-                    output.accept(family.trapdoor);
-                    output.accept(family.pressurePlate);
-                    output.accept(family.button);
-                    output.accept(family.signItem);
-                    output.accept(family.hangingSignItem);
-                    output.accept(family.shelf);
-                    output.accept(family.boatItem);
-                    output.accept(family.chestBoatItem);
+                for (WoodFamily family : WoodFamily.all()) {
+                    family.creativeTabItems().forEach(output::accept);
                 }
                 for (Block block : ModBlocks.all()) {
                     output.accept(block);
