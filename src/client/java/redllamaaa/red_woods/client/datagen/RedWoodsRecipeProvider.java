@@ -181,7 +181,7 @@ public class RedWoodsRecipeProvider extends FabricRecipeProvider {
                         .pattern("   ")
                         .pattern("###")
                         .unlockedBy("has_dark_oak_planks", has(Items.DARK_OAK_PLANKS))
-                        .save(output, "red_woods:dark_oak_plank_shelf");
+                        .save(output);
 
                 for (ModBlocks.StairSlabVariant variant : ModBlocks.stairSlabVariants()) {
                     shaped(RecipeCategory.BUILDING_BLOCKS, variant.stairs(), 4)
