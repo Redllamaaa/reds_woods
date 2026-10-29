@@ -1,4 +1,5 @@
 // 26.3	-999999999-01-01T00:00:00	Red's Additions/Tags for minecraft:block
 30da6e1134a91336109b581babd016b08c824527 data/minecraft/tags/block/slabs.json
 fb57f0c0f1519bac61862dbf713492e119073be0 data/minecraft/tags/block/stairs.json
+8fc4401366bdfa38038e8d4aeffb28c29a0932e7 data/minecraft/tags/block/walls.json
 62e619362ed5e2e562c73757f35cccd0b9ae8f6f data/minecraft/tags/block/wooden_shelves.json
