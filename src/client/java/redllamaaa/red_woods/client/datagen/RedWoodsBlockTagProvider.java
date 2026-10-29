@@ -29,9 +29,12 @@ public class RedWoodsBlockTagProvider extends FabricTagsProvider.BlockTagsProvid
         for (ModBlocks.StairSlabVariant variant : ModBlocks.stairSlabVariants()) {
             builder(BlockTags.STAIRS).add(key(variant.stairs()));
             builder(BlockTags.SLABS).add(key(variant.slab()));
+            addMiningToolTags(variant.material(), variant.stairs());
+            addMiningToolTags(variant.material(), variant.slab());
         }
         for (ModBlocks.WallVariant variant : ModBlocks.wallVariants()) {
             builder(BlockTags.WALLS).add(key(variant.wall()));
+            addMiningToolTags(variant.material(), variant.wall());
         }
         for (Block chest : ModChests.blocks()) {
             builder(ModChests.CHEST_BLOCKS).add(key(chest));
@@ -56,4 +59,19 @@ public class RedWoodsBlockTagProvider extends FabricTagsProvider.BlockTagsProvid
     private static ResourceKey<Block> key(Block block) {
         return ResourceKey.create(Registries.BLOCK, BuiltInRegistries.BLOCK.getKey(block));
     }
+
+    private void addMiningToolTags(Block material, Block variant) {
+        var materialState = material.defaultBlockState();
+        if (materialState.is(BlockTags.MINEABLE_WITH_AXE)) {
+            builder(BlockTags.MINEABLE_WITH_AXE).add(key(variant));
+        }
+        if (materialState.is(BlockTags.MINEABLE_WITH_HOE)) {
+            builder(BlockTags.MINEABLE_WITH_HOE).add(key(variant));
+        }
+        if (materialState.is(BlockTags.MINEABLE_WITH_PICKAXE)) {
+            builder(BlockTags.MINEABLE_WITH_PICKAXE).add(key(variant));
+        }
+        if (materialState.is(BlockTags.MINEABLE_WITH_SHOVEL)) {
+            builder(BlockTags.MINEABLE_WITH_SHOVEL).add(key(variant));
+        }
 }
