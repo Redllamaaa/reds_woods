@@ -1,7 +1,7 @@
 {
   "type": "minecraft:crafting_shapeless",
   "ingredients": [
-    "red_woods:terracotta_wall",
+    "#red_woods:terracotta_walls",
     "minecraft:lime_dye"
   ],
   "result": {

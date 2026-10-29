@@ -5,7 +5,7 @@
       "conditions": {
         "items": [
           {
-            "items": "red_woods:terracotta_wall"
+            "items": "#red_woods:terracotta_walls"
           }
         ]
       },
