@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "condition": "minecraft:survives_explosion",
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "red_woods:terracotta_wall"
+        }
+      ],
+      "rolls": 1
+    }
+  ],
+  "random_sequence": "red_woods:blocks/terracotta_wall"
+}
