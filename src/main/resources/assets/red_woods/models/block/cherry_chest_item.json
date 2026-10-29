@@ -1,0 +1,6 @@
+{
+  "parent": "red_woods:block/variant_chest_item",
+  "textures": {
+    "chest": "red_woods:block/cherry_chest"
+  }
+}

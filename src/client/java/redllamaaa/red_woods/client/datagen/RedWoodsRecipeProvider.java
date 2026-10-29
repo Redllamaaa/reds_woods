@@ -19,6 +19,7 @@ import net.minecraft.world.item.crafting.Ingredient;
 
 import redllamaaa.red_woods.WoodFamily;
 import redllamaaa.red_woods.ModBlocks;
+import redllamaaa.red_woods.ModChests;
 import redllamaaa.red_woods.Red_woods;
 import java.util.concurrent.CompletableFuture;
 
@@ -37,6 +38,14 @@ public class RedWoodsRecipeProvider extends FabricRecipeProvider {
             @Override
             public void buildRecipes() {
                 for (WoodFamily f : WoodFamily.all()) {
+                    shaped(RecipeCategory.MISC, f.chest)
+                            .pattern("###")
+                            .pattern("# #")
+                            .pattern("###")
+                            .define('#', f.planks)
+                            .unlockedBy("has_" + f.name + "_planks", has(f.planks))
+                            .save(output);
+
                     shapeless(RecipeCategory.BUILDING_BLOCKS, f.planks, 4)
                             .requires(Ingredient.of(f.log, f.strippedLog))
                             .unlockedBy("has_" + f.name + "_log", has(f.log))
@@ -124,11 +133,21 @@ public class RedWoodsRecipeProvider extends FabricRecipeProvider {
                             .save(output);
 
                     shapeless(RecipeCategory.MISC, f.chestBoatItem)
-                            .requires(Items.CHEST)
+                            .requires(ModChests.CHEST_ITEMS)
                             .requires(f.boatItem)
+                            .unlockedBy("has_chest", has(ModChests.CHEST_ITEMS))
                             .unlockedBy("has_" + f.name + "_boat", has(f.boatItem))
                             .save(output);
 
+                }
+                for (ModChests.ChestVariant chest : ModChests.standalone()) {
+                    shaped(RecipeCategory.MISC, chest.block())
+                            .pattern("###")
+                            .pattern("# #")
+                            .pattern("###")
+                            .define('#', chest.material())
+                            .unlockedBy("has_" + chest.name() + "_planks", has(chest.material()))
+                            .save(output);
                 }
                 for (ModBlocks.StairSlabVariant variant : ModBlocks.stairSlabVariants()) {
                     shaped(RecipeCategory.BUILDING_BLOCKS, variant.stairs(), 4)

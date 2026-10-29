@@ -8,9 +8,12 @@ import net.minecraft.core.HolderLookup;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
+import net.minecraft.resources.Identifier;
 import net.minecraft.tags.BlockTags;
+import net.minecraft.tags.TagKey;
 import net.minecraft.world.level.block.Block;
 import redllamaaa.red_woods.ModBlocks;
+import redllamaaa.red_woods.ModChests;
 import redllamaaa.red_woods.ModWoods;
 import redllamaaa.red_woods.WoodFamily;
 
@@ -28,6 +31,13 @@ public class RedWoodsBlockTagProvider extends FabricTagsProvider.BlockTagsProvid
         }
         for (ModBlocks.WallVariant variant : ModBlocks.wallVariants()) {
             builder(BlockTags.WALLS).add(key(variant.wall()));
+        }
+        for (Block chest : ModChests.blocks()) {
+            builder(ModChests.CHEST_BLOCKS).add(key(chest));
+            builder(BlockTags.MINEABLE_WITH_AXE).add(key(chest));
+            builder(BlockTags.GUARDED_BY_PIGLINS).add(key(chest));
+            builder(TagKey.create(Registries.BLOCK, Identifier.fromNamespaceAndPath("c", "chests"))).add(key(chest));
+            builder(TagKey.create(Registries.BLOCK, Identifier.fromNamespaceAndPath("c", "wooden_chests"))).add(key(chest));
         }
 
         for (WoodFamily family : WoodFamily.all()) {

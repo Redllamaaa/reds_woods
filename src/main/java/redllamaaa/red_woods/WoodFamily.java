@@ -10,6 +10,9 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.level.block.*;
 import net.minecraft.world.level.block.sounds.AmbientLeavesBlockSoundPlayer;
+import net.minecraft.world.level.block.entity.BlockEntityType;
+import redllamaaa.red_woods.block.VariantChestBlock;
+import redllamaaa.red_woods.block.VariantChestBlockEntity;
 import net.minecraft.world.level.block.state.properties.BlockSetType;
 import net.minecraft.world.level.block.state.properties.WoodType;
 import net.minecraft.world.item.Item;
@@ -58,6 +61,8 @@ public final class WoodFamily {
     public final Item boatItem;
     public final EntityType<ChestBoat> chestBoatType;
     public final Item chestBoatItem;
+    public final VariantChestBlock chest;
+    public final BlockEntityType<VariantChestBlockEntity> chestBlockEntityType;
 
     private WoodFamily(String name) {
         this.name = name;
@@ -107,6 +112,9 @@ public final class WoodFamily {
                         () -> BuiltInRegistries.ITEM.getValue(Red_woods.id(name + "_chest_boat"))));
         this.chestBoatItem = ModBlocks.registerItem(name + "_chest_boat",
                 properties -> new BoatItem(chestBoatType, properties));
+        ModChests.ChestVariant chestVariant = ModChests.registerFamilyChest(name, planks);
+        this.chest = chestVariant.block();
+        this.chestBlockEntityType = chestVariant.blockEntityType();
         FAMILIES.add(this);
     }
 
@@ -118,7 +126,7 @@ public final class WoodFamily {
         return List.of(
                 log, strippedLog, wood, strippedWood, leaves, planks,
                 stairs, slab, fence, fenceGate, door, trapdoor, pressurePlate, button,
-                signItem, hangingSignItem, shelf, boatItem, chestBoatItem);
+                signItem, hangingSignItem, shelf, boatItem, chestBoatItem, chest);
     }
 
     public static WoodFamily create(String name) {
@@ -146,6 +154,7 @@ public final class WoodFamily {
         registry.add(ceilingHangingSign, 5, 20);
         registry.add(wallHangingSign, 5, 20);
         registry.add(shelf, 5, 20);
+        registry.add(chest, 5, 20);
     }
 
     private static EntityType<Boat> registerBoatType(String path, EntityType.EntityFactory<Boat> factory) {

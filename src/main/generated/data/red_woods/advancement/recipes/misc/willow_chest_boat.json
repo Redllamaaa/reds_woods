@@ -1,6 +1,16 @@
 {
   "parent": "minecraft:recipes/root",
   "criteria": {
+    "has_chest": {
+      "conditions": {
+        "items": [
+          {
+            "items": "#red_woods:chests"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
     "has_the_recipe": {
       "conditions": {
         "recipes": "red_woods:willow_chest_boat"
@@ -21,6 +31,7 @@
   "requirements": [
     [
       "has_the_recipe",
+      "has_chest",
       "has_willow_boat"
     ]
   ],

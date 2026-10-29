@@ -13,6 +13,7 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import redllamaaa.red_woods.Red_woods;
 import redllamaaa.red_woods.ModBlocks;
+import redllamaaa.red_woods.ModChests;
 import redllamaaa.red_woods.ModWoods;
 import redllamaaa.red_woods.WoodFamily;
 
@@ -53,6 +54,9 @@ public class RedWoodsModelProvider extends FabricModelProvider {
         }
         for (ModBlocks.WallVariant variant : ModBlocks.wallVariants()) {
             families.computeIfAbsent(variant.material(), gen::family).wall(variant.wall());
+        }
+        for (ModChests.ChestVariant chest : ModChests.all()) {
+            gen.createParticleOnlyBlock(chest.block(), chest.material());
         }
     }
 
