@@ -25,6 +25,7 @@ import redllamaaa.red_woods.block.VariantChestBlockEntity;
 public final class ModChests {
     public static final TagKey<Block> CHEST_BLOCKS = TagKey.create(Registries.BLOCK, Red_woods.id("chests"));
     public static final TagKey<Item> CHEST_ITEMS = TagKey.create(Registries.ITEM, Red_woods.id("chests"));
+    public static final TagKey<Item> CHEST_VARIANTS = TagKey.create(Registries.ITEM, Red_woods.id("chest_variants"));
     private static final Map<String, ChestVariant> CHESTS = new LinkedHashMap<>();
     private static final List<ChestVariant> STANDALONE_CHESTS = new ArrayList<>();
 

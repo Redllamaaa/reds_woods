@@ -22,11 +22,11 @@ public final class RedWoodsItemTagProvider extends FabricTagsProvider.ItemTagsPr
 
     @Override
     protected void addTags(HolderLookup.Provider registries) {
-        var chests = builder(ModChests.CHEST_ITEMS);
-        chests.add(key(Items.CHEST));
+        var variants = builder(ModChests.CHEST_VARIANTS);
         for (ModChests.ChestVariant variant : ModChests.all()) {
-            chests.add(key(variant.block().asItem()));
+            variants.add(key(variant.block().asItem()));
         }
+        builder(ModChests.CHEST_ITEMS).add(key(Items.CHEST)).addTag(ModChests.CHEST_VARIANTS);
         builder(TagKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath("c", "chests")))
                 .addTag(ModChests.CHEST_ITEMS);
         builder(TagKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath("c", "wooden_chests")))
