@@ -7,6 +7,8 @@ import net.minecraft.core.Vec3i;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.RandomSource;
+import net.minecraft.world.level.LevelReader;
+import net.minecraft.world.level.block.BonemealSource;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.SaplingBlock;
 import net.minecraft.world.level.block.grower.TreeGrower;
@@ -25,6 +27,13 @@ public final class WillowSaplingBlock extends SaplingBlock {
     public WillowSaplingBlock(BlockBehaviour.Properties properties) {
         // SaplingBlock requires a TreeGrower for its bonemeal eligibility check. Growth itself is overridden below.
         super(TreeGrower.OAK, properties);
+    }
+
+    @Override
+    public boolean isValidBonemealTarget(LevelReader level, BlockPos pos, BlockState state, BonemealSource source) {
+        // SaplingBlock delegates this check to its vanilla TreeGrower. That checks whether an oak tree
+        // can grow here, which can reject this sapling even though its own structure is valid.
+        return level instanceof ServerLevel && level.isInsideBuildHeight(pos.above(9));
     }
 
     @Override
