@@ -17,11 +17,8 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.world.item.crafting.Ingredient;
 
-import redllamaaa.red_woods.WoodFamily;
-import redllamaaa.red_woods.ModBlocks;
-import redllamaaa.red_woods.ModChests;
-import redllamaaa.red_woods.ModBarrels;
-import redllamaaa.red_woods.Red_woods;
+import redllamaaa.red_woods.*;
+
 import java.util.concurrent.CompletableFuture;
 
 public class RedWoodsRecipeProvider extends FabricRecipeProvider {
@@ -178,6 +175,13 @@ public class RedWoodsRecipeProvider extends FabricRecipeProvider {
                         .requires(ModChests.CHEST_VARIANTS)
                         .unlockedBy("has_chest_variant", has(ModChests.CHEST_VARIANTS))
                         .save(output, ResourceKey.create(Registries.RECIPE, Red_woods.id("chest_variant_to_chest")));
+                shaped(RecipeCategory.DECORATIONS, ModWoods.DARK_OAK_PLANK_SHELF, 1)
+                        .define('#', Items.DARK_OAK_PLANKS)
+                        .pattern("###")
+                        .pattern("   ")
+                        .pattern("###")
+                        .unlockedBy("has_dark_oak_planks", has(Items.DARK_OAK_PLANKS))
+                        .save(output, "red_woods:dark_oak_plank_shelf");
 
                 for (ModBlocks.StairSlabVariant variant : ModBlocks.stairSlabVariants()) {
                     shaped(RecipeCategory.BUILDING_BLOCKS, variant.stairs(), 4)
