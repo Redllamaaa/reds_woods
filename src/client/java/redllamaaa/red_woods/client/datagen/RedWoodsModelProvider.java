@@ -1,11 +1,15 @@
 package redllamaaa.red_woods.client.datagen;
 
+import java.util.HashMap;
+import java.util.Map;
+
 import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
 import net.fabricmc.fabric.api.client.datagen.v1.provider.FabricModelProvider;
 import net.minecraft.client.data.models.BlockModelGenerators;
 import net.minecraft.client.data.models.ItemModelGenerators;
 import net.minecraft.client.data.models.model.ModelTemplates;
 import net.minecraft.client.data.models.model.TexturedModel;
+import net.minecraft.world.level.block.Block;
 import redllamaaa.red_woods.Red_woods;
 import redllamaaa.red_woods.ModBlocks;
 import redllamaaa.red_woods.WoodFamily;
@@ -17,9 +21,12 @@ public class RedWoodsModelProvider extends FabricModelProvider {
 
     @Override
     public void generateBlockStateModels(BlockModelGenerators gen) {
+        Map<Block, BlockModelGenerators.BlockFamilyProvider> families = new HashMap<>();
         for (WoodFamily f : WoodFamily.all()) {
             // Planks + everything that reuses the planks texture
-            gen.family(f.planks)
+            BlockModelGenerators.BlockFamilyProvider family = gen.family(f.planks);
+            families.put(f.planks, family);
+            family
                     .fence(f.fence)
                     .fenceGate(f.fenceGate)
                     .button(f.button)
@@ -35,7 +42,7 @@ public class RedWoodsModelProvider extends FabricModelProvider {
             gen.createShelf(f.shelf, f.strippedLog);
         }
         for (ModBlocks.StairSlabVariant variant : ModBlocks.stairSlabVariants()) {
-            gen.family(variant.material())
+            families.computeIfAbsent(variant.material(), gen::family)
                     .stairs(variant.stairs())
                     .slab(variant.slab());
         }
