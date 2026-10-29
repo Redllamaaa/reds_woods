@@ -25,6 +25,9 @@ public class RedWoodsBlockTagProvider extends FabricTagsProvider.BlockTagsProvid
         for (ModBlocks.StairSlabVariant variant : ModBlocks.stairSlabVariants()) {
             builder(BlockTags.STAIRS).add(key(variant.stairs()));
             builder(BlockTags.SLABS).add(key(variant.slab()));
+            if (variant.wall() != null) {
+                builder(BlockTags.WALLS).add(key(variant.wall()));
+            }
         }
 
         for (WoodFamily family : WoodFamily.all()) {

@@ -137,6 +137,15 @@ public class RedWoodsRecipeProvider extends FabricRecipeProvider {
                             .define('#', variant.material())
                             .unlockedBy("has_" + variant.unlockName(), has(variant.material()))
                             .save(output);
+
+                    if (variant.wall() != null) {
+                        shaped(RecipeCategory.DECORATIONS, variant.wall(), 6)
+                                .pattern("###")
+                                .pattern("###")
+                                .define('#', variant.material())
+                                .unlockedBy("has_" + variant.unlockName(), has(variant.material()))
+                                .save(output);
+                    }
                 }
             }
         };

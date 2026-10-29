@@ -18,6 +18,7 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.SlabBlock;
 import net.minecraft.world.level.block.StairBlock;
+import net.minecraft.world.level.block.WallBlock;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 
 /** Registers standalone blocks and their matching items.*/
@@ -36,11 +37,11 @@ public final class ModBlocks {
     }
 
     public record StairSlabMaterial(String name, Block material) {}
-    public record StairSlabVariant(String name, String unlockName, Block material, Block stairs, Block slab) {}
+    public record StairSlabVariant(String name, String unlockName, Block material, Block stairs, Block slab, Block wall) {}
 
     private ModBlocks() {}
 
-    /** Registers the built-in terracotta stair and slab pairs during mod initialization. */
+    /** Registers the built-in terracotta stairs, slabs, and walls during mod initialization. */
     public static void registerDefaultStairSlabVariants() {
         registerStairSlabVariants(defaultStairSlabMaterials());
     }
@@ -114,7 +115,7 @@ public final class ModBlocks {
         return block;
     }
 
-    /** Registers stair and slab pairs for any named material blocks. */
+    /** Registers stairs, slabs, and walls for any named material blocks. */
     public static List<StairSlabVariant> registerStairSlabVariants(StairSlabMaterial... materials) {
         Set<String> names = new HashSet<>();
         for (StairSlabMaterial material : materials) {
@@ -134,7 +135,7 @@ public final class ModBlocks {
         return List.copyOf(registered);
     }
 
-    /** Registers a standalone stair and slab pair using an existing block as its material; models and recipes are generated for it. */
+    /** Registers a standalone stair, slab, and wall using an existing block as their material. */
     public static StairSlabVariant registerStairSlabVariant(String name, Block material) {
         if (material == null) {
             throw new IllegalArgumentException("Stair/slab material block must not be null");
@@ -144,8 +145,9 @@ public final class ModBlocks {
         Block stairs = register(name + "_stairs", material,
                 properties -> new StairBlock(material.defaultBlockState(), properties));
         Block slab = register(name + "_slab", material, SlabBlock::new);
+        Block wall = register(name + "_wall", material, WallBlock::new);
         StairSlabVariant variant = new StairSlabVariant(name,
-                BuiltInRegistries.BLOCK.getKey(material).getPath(), material, stairs, slab);
+                BuiltInRegistries.BLOCK.getKey(material).getPath(), material, stairs, slab, wall);
         STAIR_SLAB_VARIANTS.add(variant);
         return variant;
     }
@@ -154,7 +156,7 @@ public final class ModBlocks {
     public static void trackStairSlabVariant(String name, Block material, Block stairs, Block slab) {
         ensureVariantNameAvailable(name);
         STAIR_SLAB_VARIANTS.add(new StairSlabVariant(name,
-                BuiltInRegistries.BLOCK.getKey(material).getPath(), material, stairs, slab));
+                BuiltInRegistries.BLOCK.getKey(material).getPath(), material, stairs, slab, null));
     }
 
     private static void validateStairSlabName(String name) {
@@ -163,7 +165,7 @@ public final class ModBlocks {
             throw new IllegalArgumentException("Stair/slab variant name must not be blank");
         }
 
-        for (String suffix : List.of("_stairs", "_slab")) {
+        for (String suffix : List.of("_stairs", "_slab", "_wall")) {
             Identifier id = Red_woods.id(name + suffix);
             if (BuiltInRegistries.BLOCK.containsKey(id) || BuiltInRegistries.ITEM.containsKey(id)) {
                 throw new IllegalArgumentException("Cannot register stair/slab variant '" + name

@@ -46,9 +46,13 @@ public class RedWoodsModelProvider extends FabricModelProvider {
         gen.createTrivialBlock(ModWoods.WILLOW_LEAVES_SPECKLED, TexturedModel.LEAVES);
         gen.createShelf(ModWoods.DARK_OAK_PLANK_SHELF, Blocks.DARK_OAK_PLANKS);
         for (ModBlocks.StairSlabVariant variant : ModBlocks.stairSlabVariants()) {
-            families.computeIfAbsent(variant.material(), gen::family)
+            BlockModelGenerators.BlockFamilyProvider family = families.computeIfAbsent(variant.material(), gen::family);
+            family
                     .stairs(variant.stairs())
                     .slab(variant.slab());
+            if (variant.wall() != null) {
+                family.wall(variant.wall());
+            }
         }
     }
 
