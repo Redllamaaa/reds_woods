@@ -16,7 +16,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 @Mixin(GrowingPlantBlock.class)
 abstract class CaveVinesSupportMixin {
     @Inject(method = "canSurvive", at = @At("HEAD"), cancellable = true)
-    private void red_nature$allowCaveVinesOnLeaves(BlockState state, LevelReader level, BlockPos pos,
+    private void red_woods$allowCaveVinesOnLeaves(BlockState state, LevelReader level, BlockPos pos,
                                                   CallbackInfoReturnable<Boolean> cir) {
         if ((Object) this instanceof CaveVinesBlock
                 && level.getBlockState(pos.relative(Direction.UP)).is(BlockTags.LEAVES)) {
