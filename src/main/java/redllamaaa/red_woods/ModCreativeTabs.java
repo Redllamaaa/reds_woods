@@ -7,6 +7,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.block.Block;
 
 public final class ModCreativeTabs {
     private static final ResourceKey<CreativeModeTab> RED_WOODS_KEY = ResourceKey.create(
@@ -36,6 +37,9 @@ public final class ModCreativeTabs {
                     output.accept(family.shelf);
                     output.accept(family.boatItem);
                     output.accept(family.chestBoatItem);
+                }
+                for (Block block : ModBlocks.all()) {
+                    output.accept(block);
                 }
             })
             .build();

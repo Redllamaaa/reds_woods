@@ -6,12 +6,15 @@ import java.util.Set;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.ShelfBlock;
 import redllamaaa.red_woods.mixin.BlockEntityTypeAccessor;
 
 public final class ModWoods {
     public static final WoodFamily WILLOW = WoodFamily.create("willow");
 
     public static void init() {
+        ModBlocks.registerBehaviors();
         Set<Block> shelves = new HashSet<>();
         Set<Block> signs = new HashSet<>();
         Set<Block> hangingSigns = new HashSet<>();
