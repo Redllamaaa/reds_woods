@@ -8,7 +8,6 @@ import net.minecraft.client.color.block.BlockTintSources;
 import net.minecraft.client.model.geom.ModelLayerLocation;
 import net.minecraft.client.model.object.boat.BoatModel;
 import net.minecraft.client.renderer.entity.BoatRenderer;
-import redllamaaa.red_woods.ModWoods;
 import redllamaaa.red_woods.Red_woods;
 import redllamaaa.red_woods.WoodFamily;
 import java.util.List;
@@ -16,7 +15,6 @@ import java.util.List;
 public class Red_woodsClient implements ClientModInitializer {
 	@Override
 	public void onInitializeClient() {
-		BlockColorRegistry.register(List.of(BlockTintSources.foliage()), ModWoods.WILLOW_LEAVES_SPECKLED);
 		for (WoodFamily family : WoodFamily.all()) {
 			BlockColorRegistry.register(List.of(BlockTintSources.foliage()), family.leaves);
 			ModelLayerLocation boatLayer = new ModelLayerLocation(Red_woods.id("boat/" + family.name), "main");

@@ -43,7 +43,7 @@ public class RedWoodsModelProvider extends FabricModelProvider {
             gen.createTrapdoor(f.trapdoor);
             gen.createShelf(f.shelf, f.strippedLog);
         }
-        gen.createTintedLeaves(ModWoods.WILLOW_LEAVES_SPECKLED, TexturedModel.LEAVES, -12012264);
+        gen.createTrivialBlock(ModWoods.WILLOW_LEAVES_SPECKLED, TexturedModel.LEAVES);
         gen.createShelf(ModWoods.DARK_OAK_PLANK_SHELF, Blocks.DARK_OAK_PLANKS);
         for (ModBlocks.StairSlabVariant variant : ModBlocks.stairSlabVariants()) {
             families.computeIfAbsent(variant.material(), gen::family)
