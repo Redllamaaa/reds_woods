@@ -9,8 +9,10 @@ import net.minecraft.data.recipes.RecipeCategory;
 import net.minecraft.data.recipes.RecipeProvider;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.Recipe;
+import net.minecraft.world.item.crafting.Ingredient;
 
 import redllamaaa.red_woods.WoodFamily;
+import redllamaaa.red_woods.ModBlocks;
 import java.util.concurrent.CompletableFuture;
 
 public class RedWoodsRecipeProvider extends FabricRecipeProvider {
@@ -29,22 +31,9 @@ public class RedWoodsRecipeProvider extends FabricRecipeProvider {
             public void buildRecipes() {
                 for (WoodFamily f : WoodFamily.all()) {
                     shapeless(RecipeCategory.BUILDING_BLOCKS, f.planks, 4)
-                            .requires(f.log)
+                            .requires(Ingredient.of(f.log, f.strippedLog))
                             .unlockedBy("has_" + f.name + "_log", has(f.log))
-                            .save(output);
-
-                    shaped(RecipeCategory.BUILDING_BLOCKS, f.stairs, 4)
-                            .pattern("#  ")
-                            .pattern("## ")
-                            .pattern("###")
-                            .define('#', f.planks)
-                            .unlockedBy("has_" + f.name + "_planks", has(f.planks))
-                            .save(output);
-
-                    shaped(RecipeCategory.BUILDING_BLOCKS, f.slab, 6)
-                            .pattern("###")
-                            .define('#', f.planks)
-                            .unlockedBy("has_" + f.name + "_planks", has(f.planks))
+                            .unlockedBy("has_stripped_" + f.name + "_log", has(f.strippedLog))
                             .save(output);
 
                     shaped(RecipeCategory.BUILDING_BLOCKS, f.wood, 3)
@@ -133,6 +122,21 @@ public class RedWoodsRecipeProvider extends FabricRecipeProvider {
                             .unlockedBy("has_" + f.name + "_boat", has(f.boatItem))
                             .save(output);
 
+                }
+                for (ModBlocks.StairSlabVariant variant : ModBlocks.stairSlabVariants()) {
+                    shaped(RecipeCategory.BUILDING_BLOCKS, variant.stairs(), 4)
+                            .pattern("#  ")
+                            .pattern("## ")
+                            .pattern("###")
+                            .define('#', variant.material())
+                            .unlockedBy("has_" + variant.unlockName(), has(variant.material()))
+                            .save(output);
+
+                    shaped(RecipeCategory.BUILDING_BLOCKS, variant.slab(), 6)
+                            .pattern("###")
+                            .define('#', variant.material())
+                            .unlockedBy("has_" + variant.unlockName(), has(variant.material()))
+                            .save(output);
                 }
             }
         };

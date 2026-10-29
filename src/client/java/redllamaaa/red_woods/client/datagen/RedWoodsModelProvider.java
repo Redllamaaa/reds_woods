@@ -7,6 +7,7 @@ import net.minecraft.client.data.models.ItemModelGenerators;
 import net.minecraft.client.data.models.model.ModelTemplates;
 import net.minecraft.client.data.models.model.TexturedModel;
 import redllamaaa.red_woods.Red_woods;
+import redllamaaa.red_woods.ModBlocks;
 import redllamaaa.red_woods.WoodFamily;
 
 public class RedWoodsModelProvider extends FabricModelProvider {
@@ -19,8 +20,6 @@ public class RedWoodsModelProvider extends FabricModelProvider {
         for (WoodFamily f : WoodFamily.all()) {
             // Planks + everything that reuses the planks texture
             gen.family(f.planks)
-                    .stairs(f.stairs)
-                    .slab(f.slab)
                     .fence(f.fence)
                     .fenceGate(f.fenceGate)
                     .button(f.button)
@@ -34,6 +33,11 @@ public class RedWoodsModelProvider extends FabricModelProvider {
             gen.createDoor(f.door);
             gen.createTrapdoor(f.trapdoor);
             gen.createShelf(f.shelf, f.strippedLog);
+        }
+        for (ModBlocks.StairSlabVariant variant : ModBlocks.stairSlabVariants()) {
+            gen.family(variant.material())
+                    .stairs(variant.stairs())
+                    .slab(variant.slab());
         }
     }
 
