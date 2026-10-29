@@ -213,7 +213,6 @@ public class RedWoodsRecipeProvider extends FabricRecipeProvider {
                     byName.put(variant.name(), variant);
                 }
 
-                ModBlocks.StairSlabVariant plain = byName.get("terracotta");
                 for (DyeColor color : DyeColor.values()) {
                     ModBlocks.StairSlabVariant dyed = byName.get(color.getName() + "_terracotta");
                     if (dyed == null) continue;
@@ -221,16 +220,16 @@ public class RedWoodsRecipeProvider extends FabricRecipeProvider {
                     Item dye = BuiltInRegistries.ITEM.getValue(
                             Identifier.withDefaultNamespace(color.getName() + "_dye"));
                     shapeless(RecipeCategory.BUILDING_BLOCKS, dyed.stairs())
-                            .requires(plain.stairs())
+                            .requires(ModBlocks.TERRACOTTA_STAIRS)
                             .requires(dye)
-                            .unlockedBy("has_terracotta_stairs", has(plain.stairs()))
+                            .unlockedBy("has_terracotta_stairs", has(ModBlocks.TERRACOTTA_STAIRS))
                             .unlockedBy("has_" + color.getName() + "_dye", has(dye))
                             .save(output, dyeingRecipeKey(dyed.name() + "_stairs"));
 
                     shapeless(RecipeCategory.BUILDING_BLOCKS, dyed.slab())
-                            .requires(plain.slab())
+                            .requires(ModBlocks.TERRACOTTA_SLABS)
                             .requires(dye)
-                            .unlockedBy("has_terracotta_slab", has(plain.slab()))
+                            .unlockedBy("has_terracotta_slab", has(ModBlocks.TERRACOTTA_SLABS))
                             .unlockedBy("has_" + color.getName() + "_dye", has(dye))
                             .save(output, dyeingRecipeKey(dyed.name() + "_slab"));
 
@@ -240,16 +239,15 @@ public class RedWoodsRecipeProvider extends FabricRecipeProvider {
                 for (ModBlocks.WallVariant variant : ModBlocks.wallVariants()) {
                     wallsByName.put(variant.name(), variant);
                 }
-                ModBlocks.WallVariant plainWall = wallsByName.get("terracotta");
                 for (DyeColor color : DyeColor.values()) {
                     ModBlocks.WallVariant dyedWall = wallsByName.get(color.getName() + "_terracotta");
                     if (dyedWall == null) continue;
                     Item dye = BuiltInRegistries.ITEM.getValue(
                             Identifier.withDefaultNamespace(color.getName() + "_dye"));
                     shapeless(RecipeCategory.DECORATIONS, dyedWall.wall())
-                            .requires(plainWall.wall())
+                            .requires(ModBlocks.TERRACOTTA_WALLS)
                             .requires(dye)
-                            .unlockedBy("has_terracotta_wall", has(plainWall.wall()))
+                            .unlockedBy("has_terracotta_wall", has(ModBlocks.TERRACOTTA_WALLS))
                             .unlockedBy("has_" + color.getName() + "_dye", has(dye))
                             .save(output, dyeingRecipeKey(dyedWall.name() + "_wall"));
                 }

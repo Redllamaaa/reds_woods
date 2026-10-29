@@ -13,8 +13,10 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
+import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.SlabBlock;
@@ -24,6 +26,9 @@ import net.minecraft.world.level.block.state.BlockBehaviour;
 
 /** Registers standalone blocks and their matching items.*/
 public final class ModBlocks {
+    public static final TagKey<Item> TERRACOTTA_STAIRS = TagKey.create(Registries.ITEM, Red_woods.id("terracotta_stairs"));
+    public static final TagKey<Item> TERRACOTTA_SLABS = TagKey.create(Registries.ITEM, Red_woods.id("terracotta_slabs"));
+    public static final TagKey<Item> TERRACOTTA_WALLS = TagKey.create(Registries.ITEM, Red_woods.id("terracotta_walls"));
     private static final List<Block> BLOCKS = new ArrayList<>();
     private static final List<Block> FLAMMABLE_BLOCKS = new ArrayList<>();
     private static final List<StairSlabVariant> STAIR_SLAB_VARIANTS = new ArrayList<>();

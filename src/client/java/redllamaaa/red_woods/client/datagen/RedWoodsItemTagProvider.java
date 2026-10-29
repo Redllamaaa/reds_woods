@@ -12,8 +12,10 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.level.block.Blocks;
 import redllamaaa.red_woods.ModChests;
 import redllamaaa.red_woods.ModBarrels;
+import redllamaaa.red_woods.ModBlocks;
 
 public final class RedWoodsItemTagProvider extends FabricTagsProvider.ItemTagsProvider {
     public RedWoodsItemTagProvider(FabricPackOutput output,
@@ -41,6 +43,25 @@ public final class RedWoodsItemTagProvider extends FabricTagsProvider.ItemTagsPr
                 .addTag(ModBarrels.BARRELS);
         builder(TagKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath("c", "wooden_barrels")))
                 .addTag(ModBarrels.BARRELS);
+
+        var terracottaStairs = builder(ModBlocks.TERRACOTTA_STAIRS);
+        var terracottaSlabs = builder(ModBlocks.TERRACOTTA_SLABS);
+        var terracottaWalls = builder(ModBlocks.TERRACOTTA_WALLS);
+        for (ModBlocks.StairSlabVariant variant : ModBlocks.stairSlabVariants()) {
+            if (isTerracotta(variant.material())) {
+                terracottaStairs.add(key(variant.stairs().asItem()));
+                terracottaSlabs.add(key(variant.slab().asItem()));
+            }
+        }
+        for (ModBlocks.WallVariant variant : ModBlocks.wallVariants()) {
+            if (isTerracotta(variant.material())) {
+                terracottaWalls.add(key(variant.wall().asItem()));
+            }
+        }
+    }
+
+    private static boolean isTerracotta(net.minecraft.world.level.block.Block material) {
+        return material == Blocks.TERRACOTTA || Blocks.DYED_TERRACOTTA.asList().contains(material);
     }
 
     private static ResourceKey<Item> key(Item item) {
