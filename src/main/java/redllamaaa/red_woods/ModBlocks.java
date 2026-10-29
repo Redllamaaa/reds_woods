@@ -1,6 +1,7 @@
 package redllamaaa.red_woods;
 
 import java.util.ArrayList;
+import java.util.Collection;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
@@ -26,24 +27,31 @@ public final class ModBlocks {
     private static final List<Block> BLOCKS = new ArrayList<>();
     private static final List<Block> FLAMMABLE_BLOCKS = new ArrayList<>();
     private static final List<StairSlabVariant> STAIR_SLAB_VARIANTS = new ArrayList<>();
+    private static final List<WallVariant> WALL_VARIANTS = new ArrayList<>();
 
-    private static StairSlabMaterial[] defaultStairSlabMaterials() {
-        List<StairSlabMaterial> materials = new ArrayList<>();
-        materials.add(new StairSlabMaterial("terracotta", Blocks.TERRACOTTA));
+    private static BlockMaterial[] defaultTerracottaMaterials() {
+        List<BlockMaterial> materials = new ArrayList<>();
+        materials.add(new BlockMaterial("terracotta", Blocks.TERRACOTTA));
         for (Block material : Blocks.DYED_TERRACOTTA.asList()) {
-            materials.add(new StairSlabMaterial(BuiltInRegistries.BLOCK.getKey(material).getPath(), material));
+            materials.add(new BlockMaterial(BuiltInRegistries.BLOCK.getKey(material).getPath(), material));
         }
-        return materials.toArray(StairSlabMaterial[]::new);
+        return materials.toArray(BlockMaterial[]::new);
     }
 
-    public record StairSlabMaterial(String name, Block material) {}
-    public record StairSlabVariant(String name, String unlockName, Block material, Block stairs, Block slab, Block wall) {}
+    public record BlockMaterial(String name, Block material) {}
+    public record StairSlabVariant(String name, String unlockName, Block material, Block stairs, Block slab) {}
+    public record WallVariant(String name, String unlockName, Block material, Block wall) {}
 
     private ModBlocks() {}
 
-    /** Registers the built-in terracotta stairs, slabs, and walls during mod initialization. */
+    /** Registers the built-in terracotta stairs and slabs during mod initialization. */
     public static void registerDefaultStairSlabVariants() {
-        registerStairSlabVariants(defaultStairSlabMaterials());
+        registerStairSlabVariants(defaultTerracottaMaterials());
+    }
+
+    /** Registers the built-in terracotta walls during mod initialization. */
+    public static void registerDefaultWallVariants() {
+        registerWallVariants(defaultTerracottaMaterials());
     }
 
     /** Registers a block and BlockItem, copying physical properties from an existing block. */
@@ -115,12 +123,12 @@ public final class ModBlocks {
         return block;
     }
 
-    /** Registers stairs, slabs, and walls for any named material blocks. */
-    public static List<StairSlabVariant> registerStairSlabVariants(StairSlabMaterial... materials) {
+    /** Registers stair and slab pairs for any named material blocks. */
+    public static List<StairSlabVariant> registerStairSlabVariants(BlockMaterial... materials) {
         Set<String> names = new HashSet<>();
-        for (StairSlabMaterial material : materials) {
+        for (BlockMaterial material : materials) {
             if (material == null || material.material() == null) {
-                throw new IllegalArgumentException("Stair/slab materials and blocks must not be null");
+                throw new IllegalArgumentException("Materials and blocks must not be null");
             }
             validateStairSlabName(material.name());
             if (!names.add(material.name())) {
@@ -129,13 +137,58 @@ public final class ModBlocks {
         }
 
         List<StairSlabVariant> registered = new ArrayList<>();
-        for (StairSlabMaterial material : materials) {
+        for (BlockMaterial material : materials) {
             registered.add(registerStairSlabVariant(material.name(), material.material()));
         }
         return List.copyOf(registered);
     }
 
-    /** Registers a standalone stair, slab, and wall using an existing block as their material. */
+    /** Registers walls for a collection of material blocks, deriving each wall name from its block ID. */
+    public static List<WallVariant> registerWallVariants(Collection<? extends Block> materials) {
+        List<BlockMaterial> namedMaterials = new ArrayList<>();
+        for (Block material : materials) {
+            if (material == null) {
+                throw new IllegalArgumentException("Wall material blocks must not be null");
+            }
+            namedMaterials.add(new BlockMaterial(BuiltInRegistries.BLOCK.getKey(material).getPath(), material));
+        }
+        return registerWallVariants(namedMaterials.toArray(BlockMaterial[]::new));
+    }
+
+    /** Registers walls for explicitly named material blocks. */
+    public static List<WallVariant> registerWallVariants(BlockMaterial... materials) {
+        Set<String> names = new HashSet<>();
+        for (BlockMaterial material : materials) {
+            if (material == null || material.material() == null) {
+                throw new IllegalArgumentException("Materials and blocks must not be null");
+            }
+            validateWallName(material.name());
+            if (!names.add(material.name())) {
+                throw new IllegalArgumentException("Duplicate wall variant name in batch: " + material.name());
+            }
+        }
+
+        List<WallVariant> registered = new ArrayList<>();
+        for (BlockMaterial material : materials) {
+            registered.add(registerWallVariant(material.name(), material.material()));
+        }
+        return List.copyOf(registered);
+    }
+
+    /** Registers one wall using an existing block as its material. */
+    public static WallVariant registerWallVariant(String name, Block material) {
+        if (material == null) {
+            throw new IllegalArgumentException("Wall material block must not be null");
+        }
+        validateWallName(name);
+        Block wall = register(name + "_wall", material, WallBlock::new);
+        WallVariant variant = new WallVariant(name,
+                BuiltInRegistries.BLOCK.getKey(material).getPath(), material, wall);
+        WALL_VARIANTS.add(variant);
+        return variant;
+    }
+
+    /** Registers a standalone stair and slab pair using an existing block as their material. */
     public static StairSlabVariant registerStairSlabVariant(String name, Block material) {
         if (material == null) {
             throw new IllegalArgumentException("Stair/slab material block must not be null");
@@ -145,9 +198,8 @@ public final class ModBlocks {
         Block stairs = register(name + "_stairs", material,
                 properties -> new StairBlock(material.defaultBlockState(), properties));
         Block slab = register(name + "_slab", material, SlabBlock::new);
-        Block wall = register(name + "_wall", material, WallBlock::new);
         StairSlabVariant variant = new StairSlabVariant(name,
-                BuiltInRegistries.BLOCK.getKey(material).getPath(), material, stairs, slab, wall);
+                BuiltInRegistries.BLOCK.getKey(material).getPath(), material, stairs, slab);
         STAIR_SLAB_VARIANTS.add(variant);
         return variant;
     }
@@ -156,7 +208,7 @@ public final class ModBlocks {
     public static void trackStairSlabVariant(String name, Block material, Block stairs, Block slab) {
         ensureVariantNameAvailable(name);
         STAIR_SLAB_VARIANTS.add(new StairSlabVariant(name,
-                BuiltInRegistries.BLOCK.getKey(material).getPath(), material, stairs, slab, null));
+                BuiltInRegistries.BLOCK.getKey(material).getPath(), material, stairs, slab));
     }
 
     private static void validateStairSlabName(String name) {
@@ -165,7 +217,7 @@ public final class ModBlocks {
             throw new IllegalArgumentException("Stair/slab variant name must not be blank");
         }
 
-        for (String suffix : List.of("_stairs", "_slab", "_wall")) {
+        for (String suffix : List.of("_stairs", "_slab")) {
             Identifier id = Red_woods.id(name + suffix);
             if (BuiltInRegistries.BLOCK.containsKey(id) || BuiltInRegistries.ITEM.containsKey(id)) {
                 throw new IllegalArgumentException("Cannot register stair/slab variant '" + name
@@ -180,8 +232,26 @@ public final class ModBlocks {
         }
     }
 
+    private static void validateWallName(String name) {
+        if (name == null || name.isBlank()) {
+            throw new IllegalArgumentException("Wall variant name must not be blank");
+        }
+        if (WALL_VARIANTS.stream().anyMatch(variant -> variant.name().equals(name))) {
+            throw new IllegalArgumentException("Wall variant name is already registered: " + name);
+        }
+        Identifier id = Red_woods.id(name + "_wall");
+        if (BuiltInRegistries.BLOCK.containsKey(id) || BuiltInRegistries.ITEM.containsKey(id)) {
+            throw new IllegalArgumentException("Cannot register wall variant '" + name
+                    + "': block or item ID already exists: " + id);
+        }
+    }
+
     public static List<StairSlabVariant> stairSlabVariants() {
         return List.copyOf(STAIR_SLAB_VARIANTS);
+    }
+
+    public static List<WallVariant> wallVariants() {
+        return List.copyOf(WALL_VARIANTS);
     }
 
     public static List<Block> all() {

@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "red_woods:white_wool_wall",
+    "minecraft:light_gray_dye"
+  ],
+  "result": {
+    "id": "red_woods:light_gray_wool_wall"
+  }
+}

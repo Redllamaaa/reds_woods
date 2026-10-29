@@ -50,9 +50,9 @@ public class RedWoodsModelProvider extends FabricModelProvider {
             family
                     .stairs(variant.stairs())
                     .slab(variant.slab());
-            if (variant.wall() != null) {
-                family.wall(variant.wall());
-            }
+        }
+        for (ModBlocks.WallVariant variant : ModBlocks.wallVariants()) {
+            families.computeIfAbsent(variant.material(), gen::family).wall(variant.wall());
         }
     }
 

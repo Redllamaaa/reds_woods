@@ -145,14 +145,14 @@ public class RedWoodsRecipeProvider extends FabricRecipeProvider {
                             .unlockedBy("has_" + variant.unlockName(), has(variant.material()))
                             .save(output);
 
-                    if (variant.wall() != null) {
-                        shaped(RecipeCategory.DECORATIONS, variant.wall(), 6)
-                                .pattern("###")
-                                .pattern("###")
-                                .define('#', variant.material())
-                                .unlockedBy("has_" + variant.unlockName(), has(variant.material()))
-                                .save(output);
-                    }
+                }
+                for (ModBlocks.WallVariant variant : ModBlocks.wallVariants()) {
+                    shaped(RecipeCategory.DECORATIONS, variant.wall(), 6)
+                            .pattern("###")
+                            .pattern("###")
+                            .define('#', variant.material())
+                            .unlockedBy("has_" + variant.unlockName(), has(variant.material()))
+                            .save(output);
                 }
 
                 addTerracottaDyeRecipes();
@@ -185,14 +185,38 @@ public class RedWoodsRecipeProvider extends FabricRecipeProvider {
                             .unlockedBy("has_" + color.getName() + "_dye", has(dye))
                             .save(output, dyeingRecipeKey(dyed.name() + "_slab"));
 
-                    if (plain.wall() != null && dyed.wall() != null) {
-                        shapeless(RecipeCategory.DECORATIONS, dyed.wall())
-                                .requires(plain.wall())
-                                .requires(dye)
-                                .unlockedBy("has_terracotta_wall", has(plain.wall()))
-                                .unlockedBy("has_" + color.getName() + "_dye", has(dye))
-                                .save(output, dyeingRecipeKey(dyed.name() + "_wall"));
-                    }
+                }
+
+                java.util.Map<String, ModBlocks.WallVariant> wallsByName = new java.util.HashMap<>();
+                for (ModBlocks.WallVariant variant : ModBlocks.wallVariants()) {
+                    wallsByName.put(variant.name(), variant);
+                }
+                ModBlocks.WallVariant plainWall = wallsByName.get("terracotta");
+                for (DyeColor color : DyeColor.values()) {
+                    ModBlocks.WallVariant dyedWall = wallsByName.get(color.getName() + "_terracotta");
+                    if (dyedWall == null) continue;
+                    Item dye = BuiltInRegistries.ITEM.getValue(
+                            Identifier.withDefaultNamespace(color.getName() + "_dye"));
+                    shapeless(RecipeCategory.DECORATIONS, dyedWall.wall())
+                            .requires(plainWall.wall())
+                            .requires(dye)
+                            .unlockedBy("has_terracotta_wall", has(plainWall.wall()))
+                            .unlockedBy("has_" + color.getName() + "_dye", has(dye))
+                            .save(output, dyeingRecipeKey(dyedWall.name() + "_wall"));
+                }
+
+                ModBlocks.WallVariant whiteWoolWall = wallsByName.get("white_wool");
+                for (DyeColor color : DyeColor.values()) {
+                    ModBlocks.WallVariant dyedWoolWall = wallsByName.get(color.getName() + "_wool");
+                    if (dyedWoolWall == null) continue;
+                    Item dye = BuiltInRegistries.ITEM.getValue(
+                            Identifier.withDefaultNamespace(color.getName() + "_dye"));
+                    shapeless(RecipeCategory.DECORATIONS, dyedWoolWall.wall())
+                            .requires(whiteWoolWall.wall())
+                            .requires(dye)
+                            .unlockedBy("has_white_wool_wall", has(whiteWoolWall.wall()))
+                            .unlockedBy("has_" + color.getName() + "_dye", has(dye))
+                            .save(output, woolWallDyeingRecipeKey(dyedWoolWall.name() + "_wall"));
                 }
             }
         };
@@ -205,5 +229,9 @@ public class RedWoodsRecipeProvider extends FabricRecipeProvider {
 
     private static ResourceKey<Recipe<?>> dyeingRecipeKey(String path) {
         return ResourceKey.create(Registries.RECIPE, Red_woods.id("terracotta_dyeing/" + path));
+    }
+
+    private static ResourceKey<Recipe<?>> woolWallDyeingRecipeKey(String path) {
+        return ResourceKey.create(Registries.RECIPE, Red_woods.id("wool_wall_dyeing/" + path));
     }
 }

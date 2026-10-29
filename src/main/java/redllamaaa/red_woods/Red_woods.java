@@ -3,6 +3,7 @@ package redllamaaa.red_woods;
 import net.fabricmc.api.ModInitializer;
 
 import net.minecraft.resources.Identifier;
+import net.minecraft.world.level.block.Blocks;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -19,6 +20,7 @@ public class Red_woods implements ModInitializer {
 	public void onInitialize() {
 
 		ModBlocks.registerDefaultStairSlabVariants();
+		ModBlocks.registerDefaultWallVariants();
 		ModWoods.init();
 		ModCreativeTabs.init();
 
