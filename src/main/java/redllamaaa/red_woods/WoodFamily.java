@@ -78,10 +78,12 @@ public final class WoodFamily {
                 .register(Red_woods.id(name));
         this.woodType = WoodTypeBuilder.copyOf(WoodType.OAK)
                 .register(Red_woods.id(name), blockSetType);
-        this.log = registerBlock(name + "_log", RotatedPillarBlock::new);
         this.strippedLog = registerBlock("stripped_" + name + "_log", RotatedPillarBlock::new);
-        this.wood = registerBlock(name + "_wood", RotatedPillarBlock::new);
+        this.log = registerBlock(name + "_log", properties ->
+                new StrippableLogBlock((RotatedPillarBlock) strippedLog, properties));
         this.strippedWood = registerBlock("stripped_" + name + "_wood", RotatedPillarBlock::new);
+        this.wood = registerBlock(name + "_wood", properties ->
+                new StrippableLogBlock((RotatedPillarBlock) strippedWood, properties));
         this.planks = registerBlock(name + "_planks", properties -> new Block(properties));
         this.stairs = registerBlock(name + "_stairs", properties -> new StairBlock(planks.defaultBlockState(), properties));
         this.slab = registerBlock(name + "_slab", SlabBlock::new);
