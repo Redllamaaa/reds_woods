@@ -7,20 +7,7 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
-import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.ButtonBlock;
-import net.minecraft.world.level.block.FenceBlock;
-import net.minecraft.world.level.block.FenceGateBlock;
-import net.minecraft.world.level.block.PressurePlateBlock;
-import net.minecraft.world.level.block.RotatedPillarBlock;
-import net.minecraft.world.level.block.SlabBlock;
-import net.minecraft.world.level.block.StairBlock;
-import net.minecraft.world.level.block.TrapDoorBlock;
-import net.minecraft.world.level.block.StandingSignBlock;
-import net.minecraft.world.level.block.WallSignBlock;
-import net.minecraft.world.level.block.CeilingHangingSignBlock;
-import net.minecraft.world.level.block.WallHangingSignBlock;
-import net.minecraft.world.level.block.ShelfBlock;
+import net.minecraft.world.level.block.*;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.properties.BlockSetType;
 import net.minecraft.world.level.block.state.properties.WoodType;
@@ -38,6 +25,7 @@ import net.fabricmc.fabric.api.registry.FlammableBlockRegistry;
 import net.fabricmc.fabric.api.object.builder.v1.block.type.BlockSetTypeBuilder;
 import net.fabricmc.fabric.api.object.builder.v1.block.type.WoodTypeBuilder;
 import redllamaaa.red_woods.block.RedWoodsDoorBlock;
+import redllamaaa.red_woods.block.StrippableLogBlock;
 import java.util.function.Function;
 
 /** Registers the blocks and items that make up one wood type. */
@@ -155,7 +143,7 @@ public final class WoodFamily {
     private static Block registerBlockOnly(String path, Function<BlockBehaviour.Properties, Block> factory) {
         Identifier id = Red_woods.id(path);
         ResourceKey<Block> blockKey = ResourceKey.create(Registries.BLOCK, id);
-        BlockBehaviour.Properties properties = BlockBehaviour.Properties.of().strength(2.0F).setId(blockKey);
+        BlockBehaviour.Properties properties = BlockBehaviour.Properties.of().strength(2.0F).sound(SoundType.WOOD).setId(blockKey);
         Block block = factory.apply(properties);
         Registry.register(BuiltInRegistries.BLOCK, id, block);
         return block;
