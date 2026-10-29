@@ -63,7 +63,7 @@ public final class WoodFamily {
     public final Item chestBoatItem;
     public final VariantChestBlock chest;
     public final BlockEntityType<VariantChestBlockEntity> chestBlockEntityType;
-    public final VariantBarrelBlock barrel;
+    public final BarrelBlock barrel;
 
     private WoodFamily(String name) {
         this.name = name;
