@@ -7,11 +7,12 @@ import net.fabricmc.fabric.api.datagen.v1.provider.FabricTagsProvider;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
-import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
 import redllamaaa.red_woods.ModBlocks;
 import redllamaaa.red_woods.ModChests;
 import redllamaaa.red_woods.ModBarrels;
@@ -75,6 +76,14 @@ public class RedWoodsBlockTagProvider extends FabricTagsProvider.BlockTagsProvid
         }
         if (materialState.is(BlockTags.MINEABLE_WITH_SHOVEL)) {
             builder(BlockTags.MINEABLE_WITH_SHOVEL).add(key(variant));
+        }
+
+        // Vanilla tags are not attached to blocks while datagen providers are being evaluated,
+        // so testing the material state above does not reliably identify terracotta here.
+        // Terracotta stairs, slabs, and walls must be pickaxe-mineable for normal speed and drops.
+        String materialPath = BuiltInRegistries.BLOCK.getKey(material).getPath();
+        if (material == Blocks.TERRACOTTA || materialPath.endsWith("_terracotta")) {
+            builder(BlockTags.MINEABLE_WITH_PICKAXE).add(key(variant));
         }
     }
 }
