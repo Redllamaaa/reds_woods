@@ -1,11 +1,11 @@
 {
   "parent": "minecraft:recipes/root",
   "criteria": {
-    "has_white_wool_wall": {
+    "has_red_dye": {
       "conditions": {
         "items": [
           {
-            "items": "red_woods:white_wool_wall"
+            "items": "minecraft:red_dye"
           }
         ]
       },
@@ -17,11 +17,11 @@
       },
       "trigger": "minecraft:recipe_unlocked"
     },
-    "has_red_dye": {
+    "has_white_wool_wall": {
       "conditions": {
         "items": [
           {
-            "items": "minecraft:red_dye"
+            "items": "red_woods:white_wool_wall"
           }
         ]
       },
