@@ -3,9 +3,9 @@
 	"id": "red_woods",
 	"version": "${version}",
 	"name": "red_woods",
-	"description": "This is an example description! Tell everyone what your mod is about!",
+	"description": "Red's Mod about adding Additonal Wood Variants, Textures by AmazeAmaze (Eam)",
 	"authors": [
-		"Me!"
+		"Redllamaaa, AmazeAmaze"
 	],
 	"contact": {
 		"homepage": "https://fabricmc.net/",
