@@ -38,7 +38,7 @@ public class RedWoodsModelProvider extends FabricModelProvider {
             // Logs: vertical + horizontal variants, and the all-bark "wood" block
             gen.woodProvider(f.log).logWithHorizontal(f.log).wood(f.wood);
             gen.woodProvider(f.strippedLog).logWithHorizontal(f.strippedLog).wood(f.strippedWood);
-            gen.createTintedLeaves(f.leaves, TexturedModel.LEAVES, -12012264);
+            gen.createTrivialBlock(f.leaves, TexturedModel.LEAVES);
 
             gen.createDoor(f.door);
             gen.createTrapdoor(f.trapdoor);
