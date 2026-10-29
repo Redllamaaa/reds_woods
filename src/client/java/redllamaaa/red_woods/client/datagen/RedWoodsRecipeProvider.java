@@ -20,6 +20,7 @@ import net.minecraft.world.item.crafting.Ingredient;
 import redllamaaa.red_woods.WoodFamily;
 import redllamaaa.red_woods.ModBlocks;
 import redllamaaa.red_woods.ModChests;
+import redllamaaa.red_woods.ModBarrels;
 import redllamaaa.red_woods.Red_woods;
 import java.util.concurrent.CompletableFuture;
 
@@ -43,6 +44,15 @@ public class RedWoodsRecipeProvider extends FabricRecipeProvider {
                             .pattern("# #")
                             .pattern("###")
                             .define('#', f.planks)
+                            .unlockedBy("has_" + f.name + "_planks", has(f.planks))
+                            .save(output);
+
+                    shaped(RecipeCategory.MISC, f.barrel)
+                            .pattern("#S#")
+                            .pattern("# #")
+                            .pattern("#S#")
+                            .define('#', f.planks)
+                            .define('S', f.slab)
                             .unlockedBy("has_" + f.name + "_planks", has(f.planks))
                             .save(output);
 
@@ -149,6 +159,21 @@ public class RedWoodsRecipeProvider extends FabricRecipeProvider {
                             .unlockedBy("has_" + chest.name() + "_planks", has(chest.material()))
                             .save(output);
                 }
+                for (ModBarrels.BarrelVariant barrel : ModBarrels.standalone()) {
+                    shaped(RecipeCategory.MISC, barrel.block())
+                            .pattern("#S#")
+                            .pattern("# #")
+                            .pattern("#S#")
+                            .define('#', barrel.material())
+                            .define('S', BuiltInRegistries.BLOCK.getValue(
+                                    Identifier.withDefaultNamespace(barrel.name() + "_slab")))
+                            .unlockedBy("has_" + barrel.name() + "_planks", has(barrel.material()))
+                            .save(output);
+                }
+                shapeless(RecipeCategory.MISC, Items.BARREL)
+                        .requires(ModBarrels.BARREL_VARIANTS)
+                        .unlockedBy("has_barrel_variant", has(ModBarrels.BARREL_VARIANTS))
+                        .save(output, ResourceKey.create(Registries.RECIPE, Red_woods.id("barrel_variant_to_barrel")));
                 shapeless(RecipeCategory.MISC, Items.CHEST)
                         .requires(ModChests.CHEST_VARIANTS)
                         .unlockedBy("has_chest_variant", has(ModChests.CHEST_VARIANTS))

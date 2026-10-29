@@ -13,6 +13,7 @@ import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
 import redllamaaa.red_woods.ModChests;
+import redllamaaa.red_woods.ModBarrels;
 
 public final class RedWoodsItemTagProvider extends FabricTagsProvider.ItemTagsProvider {
     public RedWoodsItemTagProvider(FabricPackOutput output,
@@ -31,6 +32,15 @@ public final class RedWoodsItemTagProvider extends FabricTagsProvider.ItemTagsPr
                 .addTag(ModChests.CHEST_ITEMS);
         builder(TagKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath("c", "wooden_chests")))
                 .addTag(ModChests.CHEST_ITEMS);
+        var barrelVariants = builder(ModBarrels.BARREL_VARIANTS);
+        for (ModBarrels.BarrelVariant variant : ModBarrels.all()) {
+            barrelVariants.add(key(variant.block().asItem()));
+        }
+        builder(ModBarrels.BARRELS).add(key(net.minecraft.world.item.Items.BARREL)).addTag(ModBarrels.BARREL_VARIANTS);
+        builder(TagKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath("c", "barrels")))
+                .addTag(ModBarrels.BARRELS);
+        builder(TagKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath("c", "wooden_barrels")))
+                .addTag(ModBarrels.BARRELS);
     }
 
     private static ResourceKey<Item> key(Item item) {

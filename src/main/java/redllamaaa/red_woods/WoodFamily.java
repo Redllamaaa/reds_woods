@@ -63,6 +63,7 @@ public final class WoodFamily {
     public final Item chestBoatItem;
     public final VariantChestBlock chest;
     public final BlockEntityType<VariantChestBlockEntity> chestBlockEntityType;
+    public final VariantBarrelBlock barrel;
 
     private WoodFamily(String name) {
         this.name = name;
@@ -115,6 +116,8 @@ public final class WoodFamily {
         ModChests.ChestVariant chestVariant = ModChests.registerFamilyChest(name, planks);
         this.chest = chestVariant.block();
         this.chestBlockEntityType = chestVariant.blockEntityType();
+        ModBarrels.BarrelVariant barrelVariant = ModBarrels.registerFamilyBarrel(name, planks);
+        this.barrel = barrelVariant.block();
         FAMILIES.add(this);
     }
 
@@ -126,7 +129,7 @@ public final class WoodFamily {
         return List.of(
                 log, strippedLog, wood, strippedWood, leaves, planks,
                 stairs, slab, fence, fenceGate, door, trapdoor, pressurePlate, button,
-                signItem, hangingSignItem, shelf, boatItem, chestBoatItem, chest);
+                signItem, hangingSignItem, shelf, boatItem, chestBoatItem, chest, barrel);
     }
 
     public static WoodFamily create(String name) {
@@ -155,6 +158,7 @@ public final class WoodFamily {
         registry.add(wallHangingSign, 5, 20);
         registry.add(shelf, 5, 20);
         registry.add(chest, 5, 20);
+        registry.add(barrel, 5, 20);
     }
 
     private static EntityType<Boat> registerBoatType(String path, EntityType.EntityFactory<Boat> factory) {

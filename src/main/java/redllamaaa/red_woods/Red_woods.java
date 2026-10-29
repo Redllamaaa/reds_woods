@@ -23,6 +23,7 @@ public class Red_woods implements ModInitializer {
 		ModBlocks.registerDefaultWallVariants();
 		ModBlocks.registerWallVariants(Blocks.WOOL.asList());
 		ModChests.registerVanillaVariants();
+		ModBarrels.registerVanillaVariants();
 		ModWoods.init();
 		ModCreativeTabs.init();
 

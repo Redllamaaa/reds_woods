@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "#red_woods:barrel_variants"
+  ],
+  "result": {
+    "id": "minecraft:barrel"
+  }
+}

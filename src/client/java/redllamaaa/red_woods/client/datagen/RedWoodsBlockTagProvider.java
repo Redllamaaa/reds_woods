@@ -14,6 +14,7 @@ import net.minecraft.tags.TagKey;
 import net.minecraft.world.level.block.Block;
 import redllamaaa.red_woods.ModBlocks;
 import redllamaaa.red_woods.ModChests;
+import redllamaaa.red_woods.ModBarrels;
 import redllamaaa.red_woods.ModWoods;
 import redllamaaa.red_woods.WoodFamily;
 
@@ -38,6 +39,12 @@ public class RedWoodsBlockTagProvider extends FabricTagsProvider.BlockTagsProvid
             builder(BlockTags.GUARDED_BY_PIGLINS).add(key(chest));
             builder(TagKey.create(Registries.BLOCK, Identifier.fromNamespaceAndPath("c", "chests"))).add(key(chest));
             builder(TagKey.create(Registries.BLOCK, Identifier.fromNamespaceAndPath("c", "wooden_chests"))).add(key(chest));
+        }
+        for (Block barrel : ModBarrels.blocks()) {
+            builder(BlockTags.MINEABLE_WITH_AXE).add(key(barrel));
+            builder(BlockTags.GUARDED_BY_PIGLINS).add(key(barrel));
+            builder(TagKey.create(Registries.BLOCK, Identifier.fromNamespaceAndPath("c", "barrels"))).add(key(barrel));
+            builder(TagKey.create(Registries.BLOCK, Identifier.fromNamespaceAndPath("c", "wooden_barrels"))).add(key(barrel));
         }
 
         for (WoodFamily family : WoodFamily.all()) {

@@ -41,6 +41,7 @@ public final class ModWoods {
         addValidBlocks("shelf", shelves);
         addValidBlocks("sign", signs);
         addValidBlocks("hanging_sign", hangingSigns);
+        addValidBlocks("barrel", Set.copyOf(ModBarrels.blocks()));
     }
 
     private static void addValidBlocks(String typeId, Set<Block> addedBlocks) {
