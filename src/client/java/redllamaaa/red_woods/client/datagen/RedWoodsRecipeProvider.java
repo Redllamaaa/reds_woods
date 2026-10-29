@@ -9,6 +9,7 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.data.worldgen.BootstrapContext;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
+import net.minecraft.tags.ItemTags;
 import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.Item;
 import net.minecraft.data.recipes.RecipeCategory;
@@ -181,6 +182,15 @@ public class RedWoodsRecipeProvider extends FabricRecipeProvider {
                         .pattern("   ")
                         .pattern("###")
                         .unlockedBy("has_dark_oak_planks", has(Items.DARK_OAK_PLANKS))
+                        .save(output);
+
+                shapeless(RecipeCategory.MISC, ModWoods.WILLOW_SAPLING)
+                        .requires(ItemTags.SAPLINGS)
+                        .requires(Items.GREEN_DYE)
+                        .requires(Items.GLOW_BERRIES)
+                        .unlockedBy("has_sapling", has(ItemTags.SAPLINGS))
+                        .unlockedBy("has_green_dye", has(Items.GREEN_DYE))
+                        .unlockedBy("has_glow_berries", has(Items.GLOW_BERRIES))
                         .save(output);
 
                 for (ModBlocks.StairSlabVariant variant : ModBlocks.stairSlabVariants()) {
