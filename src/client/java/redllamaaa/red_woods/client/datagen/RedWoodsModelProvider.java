@@ -5,6 +5,7 @@ import net.fabricmc.fabric.api.client.datagen.v1.provider.FabricModelProvider;
 import net.minecraft.client.data.models.BlockModelGenerators;
 import net.minecraft.client.data.models.ItemModelGenerators;
 import net.minecraft.client.data.models.model.ModelTemplates;
+import net.minecraft.client.data.models.model.TexturedModel;
 import redllamaaa.red_woods.Red_woods;
 import redllamaaa.red_woods.WoodFamily;
 
@@ -28,6 +29,7 @@ public class RedWoodsModelProvider extends FabricModelProvider {
             // Logs: vertical + horizontal variants, and the all-bark "wood" block
             gen.woodProvider(f.log).logWithHorizontal(f.log).wood(f.wood);
             gen.woodProvider(f.strippedLog).logWithHorizontal(f.strippedLog).wood(f.strippedWood);
+            gen.createTintedLeaves(f.leaves, TexturedModel.LEAVES, -12012264);
 
             gen.createDoor(f.door);
             gen.createTrapdoor(f.trapdoor);

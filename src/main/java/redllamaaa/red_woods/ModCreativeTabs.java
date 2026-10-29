@@ -21,6 +21,7 @@ public final class ModCreativeTabs {
                     output.accept(family.strippedLog);
                     output.accept(family.wood);
                     output.accept(family.strippedWood);
+                    output.accept(family.leaves);
                     output.accept(family.planks);
                     output.accept(family.stairs);
                     output.accept(family.slab);

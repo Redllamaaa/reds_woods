@@ -8,6 +8,7 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.level.block.*;
+import net.minecraft.world.level.block.sounds.AmbientLeavesBlockSoundPlayer;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.properties.BlockSetType;
 import net.minecraft.world.level.block.state.properties.WoodType;
@@ -38,6 +39,7 @@ public final class WoodFamily {
     public final Block strippedLog;
     public final Block wood;
     public final Block strippedWood;
+    public final Block leaves;
     public final Block planks;
     public final Block stairs;
     public final Block slab;
@@ -71,6 +73,8 @@ public final class WoodFamily {
         this.strippedWood = registerBlock("stripped_" + name + "_wood", RotatedPillarBlock::new);
         this.wood = registerBlock(name + "_wood", properties ->
                 new StrippableLogBlock((RotatedPillarBlock) strippedWood, properties));
+        this.leaves = registerBlock(name + "_leaves", Blocks.OAK_LEAVES, properties ->
+                new LeavesBlock(AmbientLeavesBlockSoundPlayer.noAmbientSound(), properties));
         this.planks = registerBlock(name + "_planks", properties -> new Block(properties));
         this.stairs = registerBlock(name + "_stairs", properties -> new StairBlock(planks.defaultBlockState(), properties));
         this.slab = registerBlock(name + "_slab", SlabBlock::new);
@@ -117,6 +121,7 @@ public final class WoodFamily {
         registry.add(strippedLog, 5, 5);
         registry.add(wood, 5, 5);
         registry.add(strippedWood, 5, 5);
+        registry.add(leaves, 30, 60);
         registry.add(planks, 5, 20);
         registry.add(stairs, 5, 20);
         registry.add(slab, 5, 20);
@@ -136,6 +141,18 @@ public final class WoodFamily {
     private static Block registerBlock(String path, Function<BlockBehaviour.Properties, Block> factory) {
         Block block = registerBlockOnly(path, factory);
         registerItem(path, properties -> new BlockItem(block, properties));
+        return block;
+    }
+
+    private static Block registerBlock(String path, BlockBehaviour copyPropertiesFrom,
+                                       Function<BlockBehaviour.Properties, Block> factory) {
+        Identifier id = Red_woods.id(path);
+        ResourceKey<Block> blockKey = ResourceKey.create(Registries.BLOCK, id);
+        BlockBehaviour.Properties properties = BlockBehaviour.Properties.ofFullCopy(copyPropertiesFrom)
+                .setId(blockKey);
+        Block block = factory.apply(properties);
+        Registry.register(BuiltInRegistries.BLOCK, id, block);
+        registerItem(path, itemProperties -> new BlockItem(block, itemProperties));
         return block;
     }
 
