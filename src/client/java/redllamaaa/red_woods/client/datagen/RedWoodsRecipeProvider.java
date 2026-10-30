@@ -17,6 +17,7 @@ import net.minecraft.data.recipes.RecipeProvider;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.world.item.crafting.Ingredient;
+import net.minecraft.world.level.block.Blocks;
 
 import redllamaaa.red_woods.*;
 
@@ -188,6 +189,22 @@ public class RedWoodsRecipeProvider extends FabricRecipeProvider {
                         .unlockedBy("has_crafting_table_variant", has(ModCraftingTables.TABLE_ITEMS))
                         .save(output, ResourceKey.create(Registries.RECIPE,
                                 Red_woods.id("crafting_table_variant_to_crafting_table")));
+                shaped(RecipeCategory.MISC, Items.BARREL)
+                        .pattern("#S#")
+                        .pattern("# #")
+                        .pattern("#S#")
+                        .define('#', Blocks.SPRUCE_PLANKS)
+                        .define('S', Blocks.SPRUCE_SLAB)
+                        .unlockedBy("has_spruce_planks", has(Blocks.SPRUCE_PLANKS))
+                        .save(output, ResourceKey.create(Registries.RECIPE,
+                                Identifier.withDefaultNamespace("barrel")));
+                shaped(RecipeCategory.BUILDING_BLOCKS, Items.CRAFTING_TABLE)
+                        .pattern("##")
+                        .pattern("##")
+                        .define('#', Blocks.OAK_PLANKS)
+                        .unlockedBy("has_oak_planks", has(Blocks.OAK_PLANKS))
+                        .save(output, ResourceKey.create(Registries.RECIPE,
+                                Identifier.withDefaultNamespace("crafting_table")));
                 shaped(RecipeCategory.DECORATIONS, ModWoods.DARK_OAK_PLANK_SHELF, 1)
                         .define('#', Items.DARK_OAK_PLANKS)
                         .pattern("###")
