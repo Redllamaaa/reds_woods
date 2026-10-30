@@ -47,6 +47,8 @@ public final class ModWoods {
         addValidBlocks("sign", signs);
         addValidBlocks("hanging_sign", hangingSigns);
         addValidBlocks("barrel", Set.copyOf(ModBarrels.blocks()));
+        addValidBlocks("banner", ModBanners.all().stream().flatMap(b -> java.util.stream.Stream.of(b.standing(), b.wall()))
+                .collect(java.util.stream.Collectors.toUnmodifiableSet()));
     }
 
     private static void addValidBlocks(String typeId, Set<Block> addedBlocks) {

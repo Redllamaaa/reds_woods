@@ -1,0 +1,7 @@
+{
+  "sources": [
+    { "type": "minecraft:directory", "prefix": "entity/banner/", "source": "entity/banner" },
+    { "type": "minecraft:single", "resource": "red_woods:entity/banner/gay_pride_banner" },
+    { "type": "minecraft:single", "resource": "red_woods:entity/banner/pan_pride_banner" }
+  ]
+}

@@ -23,6 +23,9 @@ public final class ModCreativeTabs {
                 for (Block block : ModBlocks.all()) {
                     output.accept(block);
                 }
+                for (ModBanners.Banner banner : ModBanners.all()) {
+                    output.accept(ModBanners.bannerStack(banner));
+                }
             })
             .build();
 

@@ -25,6 +25,7 @@ public class Red_woods implements ModInitializer {
 		ModChests.registerVanillaVariants();
 		ModBarrels.registerVanillaVariants();
 		ModCraftingTables.registerVanillaVariants();
+		ModBanners.register();
 		ModWoods.init();
 		ModCreativeTabs.init();
 
