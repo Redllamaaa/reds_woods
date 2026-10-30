@@ -64,14 +64,7 @@ public final class ModBlocks {
     public static <T extends Block> T register(String path, Block copyPropertiesFrom,
                                                 Function<BlockBehaviour.Properties, T> factory) {
         T block = registerBlock(path,
-                key -> BlockBehaviour.Properties.ofFullCopy(copyPropertiesFrom).setId(key), factory, true);
-        registerBlockItem(path, block);
-        return block;
-    }
-
-    public static <T extends Block> T registerWithLootTable(String path, Block copyPropertiesFrom,
-                                                             Function<BlockBehaviour.Properties, T> factory) {
-        T block = registerBlock(path, key -> copiedPropertiesWithLootTable(path, copyPropertiesFrom, key), factory, true);
+                key -> copiedPropertiesWithLootTable(path, copyPropertiesFrom, key), factory, true);
         registerBlockItem(path, block);
         return block;
     }
@@ -90,14 +83,7 @@ public final class ModBlocks {
     static <T extends Block> T registerFamilyBlock(String path, Block copyPropertiesFrom,
                                                     Function<BlockBehaviour.Properties, T> factory) {
         T block = registerBlock(path,
-                key -> BlockBehaviour.Properties.ofFullCopy(copyPropertiesFrom).setId(key), factory, false);
-        registerBlockItem(path, block);
-        return block;
-    }
-
-    static <T extends Block> T registerFamilyBlockWithLootTable(String path, Block copyPropertiesFrom,
-                                                                 Function<BlockBehaviour.Properties, T> factory) {
-        T block = registerBlock(path, key -> copiedPropertiesWithLootTable(path, copyPropertiesFrom, key), factory, false);
+                key -> copiedPropertiesWithLootTable(path, copyPropertiesFrom, key), factory, false);
         registerBlockItem(path, block);
         return block;
     }

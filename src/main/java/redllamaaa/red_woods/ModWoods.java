@@ -19,7 +19,7 @@ public final class ModWoods {
     public static final Block WILLOW_SAPLING = ModBlocks.register(
             "willow_sapling", Blocks.OAK_SAPLING,
             WillowSaplingBlock::new);
-    public static final Block WILLOW_LEAVES_SPECKLED = ModBlocks.registerWithLootTable(
+    public static final Block WILLOW_LEAVES_SPECKLED = ModBlocks.register(
             "willow_leaves_speckled", Blocks.OAK_LEAVES,
             properties -> new LeavesBlock(AmbientLeavesBlockSoundPlayer.noAmbientSound(), properties));
     public static final Block DARK_OAK_PLANK_SHELF = ModBlocks.registerWooden(

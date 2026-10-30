@@ -16,6 +16,7 @@ import net.minecraft.world.level.block.Blocks;
 import redllamaaa.red_woods.ModChests;
 import redllamaaa.red_woods.ModBarrels;
 import redllamaaa.red_woods.ModBlocks;
+import redllamaaa.red_woods.WoodFamily;
 
 public final class RedWoodsItemTagProvider extends FabricTagsProvider.ItemTagsProvider {
     public RedWoodsItemTagProvider(FabricPackOutput output,
@@ -57,6 +58,27 @@ public final class RedWoodsItemTagProvider extends FabricTagsProvider.ItemTagsPr
             if (isTerracotta(variant.material())) {
                 terracottaWalls.add(key(variant.wall().asItem()));
             }
+            if (Blocks.WOOL.asList().contains(variant.material())) {
+                builder(itemTag("wool")).add(key(variant.wall().asItem()));
+            }
+        }
+
+        for (WoodFamily family : WoodFamily.all()) {
+            builder(itemTag("logs")).add(key(family.log.asItem()), key(family.strippedLog.asItem()),
+                    key(family.wood.asItem()), key(family.strippedWood.asItem()));
+            builder(itemTag("logs_that_burn")).add(key(family.log.asItem()), key(family.strippedLog.asItem()),
+                    key(family.wood.asItem()), key(family.strippedWood.asItem()));
+            builder(itemTag("planks")).add(key(family.planks.asItem()));
+            builder(itemTag("wooden_stairs")).add(key(family.stairs.asItem()));
+            builder(itemTag("wooden_slabs")).add(key(family.slab.asItem()));
+            builder(itemTag("wooden_fences")).add(key(family.fence.asItem()));
+            builder(itemTag("fence_gates")).add(key(family.fenceGate.asItem()));
+            builder(itemTag("wooden_doors")).add(key(family.door.asItem()));
+            builder(itemTag("wooden_trapdoors")).add(key(family.trapdoor.asItem()));
+            builder(itemTag("wooden_pressure_plates")).add(key(family.pressurePlate.asItem()));
+            builder(itemTag("wooden_buttons")).add(key(family.button.asItem()));
+            builder(itemTag("signs")).add(key(family.signItem));
+            builder(itemTag("hanging_signs")).add(key(family.hangingSignItem));
         }
     }
 
@@ -66,5 +88,9 @@ public final class RedWoodsItemTagProvider extends FabricTagsProvider.ItemTagsPr
 
     private static ResourceKey<Item> key(Item item) {
         return ResourceKey.create(Registries.ITEM, BuiltInRegistries.ITEM.getKey(item));
+    }
+
+    private static TagKey<Item> itemTag(String path) {
+        return TagKey.create(Registries.ITEM, Identifier.withDefaultNamespace(path));
     }
 }

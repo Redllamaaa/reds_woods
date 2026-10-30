@@ -39,6 +39,7 @@ public class RedWoodsBlockTagProvider extends FabricTagsProvider.BlockTagsProvid
         }
         builder(TagKey.create(Registries.BLOCK, Identifier.withDefaultNamespace("saplings")))
                 .add(key(ModWoods.WILLOW_SAPLING));
+        builder(blockTag("leaves")).add(key(ModWoods.WILLOW.leaves), key(ModWoods.WILLOW_LEAVES_SPECKLED));
         for (Block chest : ModChests.blocks()) {
             builder(ModChests.CHEST_BLOCKS).add(key(chest));
             builder(BlockTags.MINEABLE_WITH_AXE).add(key(chest));
@@ -61,6 +62,32 @@ public class RedWoodsBlockTagProvider extends FabricTagsProvider.BlockTagsProvid
                     family.ceilingHangingSign, family.wallHangingSign, family.shelf)) {
                 builder(BlockTags.MINEABLE_WITH_AXE).add(key(block));
             }
+            builder(BlockTags.MINEABLE_WITH_HOE).add(key(family.leaves));
+            builder(blockTag("logs")).add(key(family.log), key(family.strippedLog), key(family.wood), key(family.strippedWood));
+            builder(blockTag("logs_that_burn")).add(key(family.log), key(family.strippedLog), key(family.wood), key(family.strippedWood));
+            builder(blockTag("planks")).add(key(family.planks));
+            builder(blockTag("stairs")).add(key(family.stairs));
+            builder(blockTag("slabs")).add(key(family.slab));
+            builder(blockTag("fences")).add(key(family.fence));
+            builder(blockTag("wooden_fences")).add(key(family.fence));
+            builder(blockTag("fence_gates")).add(key(family.fenceGate));
+            builder(blockTag("doors")).add(key(family.door));
+            builder(blockTag("trapdoors")).add(key(family.trapdoor));
+            builder(blockTag("pressure_plates")).add(key(family.pressurePlate));
+            builder(blockTag("buttons")).add(key(family.button));
+            builder(blockTag("wooden_stairs")).add(key(family.stairs));
+            builder(blockTag("wooden_slabs")).add(key(family.slab));
+            builder(blockTag("wooden_doors")).add(key(family.door));
+            builder(blockTag("wooden_trapdoors")).add(key(family.trapdoor));
+            builder(blockTag("wooden_pressure_plates")).add(key(family.pressurePlate));
+            builder(blockTag("wooden_buttons")).add(key(family.button));
+            builder(blockTag("standing_signs")).add(key(family.standingSign));
+            builder(blockTag("wall_signs")).add(key(family.wallSign));
+            builder(blockTag("signs")).add(key(family.standingSign), key(family.wallSign));
+            builder(blockTag("all_signs")).add(key(family.standingSign), key(family.wallSign));
+            builder(blockTag("ceiling_hanging_signs")).add(key(family.ceilingHangingSign));
+            builder(blockTag("wall_hanging_signs")).add(key(family.wallHangingSign));
+            builder(blockTag("all_hanging_signs")).add(key(family.ceilingHangingSign), key(family.wallHangingSign));
             builder(BlockTags.WOODEN_SHELVES).add(key(family.shelf));
         }
         builder(BlockTags.MINEABLE_WITH_AXE).add(key(ModWoods.DARK_OAK_PLANK_SHELF));
@@ -69,6 +96,10 @@ public class RedWoodsBlockTagProvider extends FabricTagsProvider.BlockTagsProvid
 
     private static ResourceKey<Block> key(Block block) {
         return ResourceKey.create(Registries.BLOCK, BuiltInRegistries.BLOCK.getKey(block));
+    }
+
+    private static TagKey<Block> blockTag(String path) {
+        return TagKey.create(Registries.BLOCK, Identifier.withDefaultNamespace(path));
     }
 
     private void addMiningToolTags(Block material, Block variant) {
@@ -92,6 +123,9 @@ public class RedWoodsBlockTagProvider extends FabricTagsProvider.BlockTagsProvid
         String materialPath = BuiltInRegistries.BLOCK.getKey(material).getPath();
         if (material == Blocks.TERRACOTTA || materialPath.endsWith("_terracotta")) {
             builder(BlockTags.MINEABLE_WITH_PICKAXE).add(key(variant));
+        }
+        if (Blocks.WOOL.asList().contains(material)) {
+            builder(blockTag("sword_efficient")).add(key(variant));
         }
     }
 }

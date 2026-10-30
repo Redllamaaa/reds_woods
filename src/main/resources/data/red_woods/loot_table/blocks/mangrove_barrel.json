@@ -9,10 +9,10 @@
         {
           "type": "minecraft:item",
           "name": "red_woods:mangrove_barrel",
-          "functions": [
+          "modifier": [
             {
-              "function": "minecraft:copy_name",
-              "source": "block_entity"
+              "source": "block_entity",
+              "type": "minecraft:copy_name"
             }
           ]
         }
