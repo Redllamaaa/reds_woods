@@ -38,12 +38,12 @@ public final class ModBanners {
         ResourceKey<Block> standingKey = ResourceKey.create(Registries.BLOCK, Red_woods.id(path));
         ResourceKey<Block> wallKey = ResourceKey.create(Registries.BLOCK, Red_woods.id("wall_" + path));
         Block standing = Registry.register(BuiltInRegistries.BLOCK, Red_woods.id(path),
-                new BannerBlock(DyeColor.WHITE, BlockBehaviour.Properties.of()
+                new BannerBlock(DyeColor.WHITE, BlockBehaviour.Properties.of().noCollision()
                         .setId(standingKey)
                         .overrideLootTable(java.util.Optional.of(ResourceKey.create(Registries.LOOT_TABLE,
                                 Red_woods.id("blocks/" + path))))));
         Block wall = Registry.register(BuiltInRegistries.BLOCK, Red_woods.id("wall_" + path),
-                new WallBannerBlock(DyeColor.WHITE, BlockBehaviour.Properties.of()
+                new WallBannerBlock(DyeColor.WHITE, BlockBehaviour.Properties.of().noCollision()
                         .setId(wallKey)
                         .overrideLootTable(java.util.Optional.of(ResourceKey.create(Registries.LOOT_TABLE,
                                 Red_woods.id("blocks/" + path))))));
