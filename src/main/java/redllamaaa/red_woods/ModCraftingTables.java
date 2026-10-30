@@ -17,7 +17,6 @@ import net.minecraft.world.level.block.CraftingTableBlock;
 
 /** Registers crafting-table variants and their shared variant metadata. */
 public final class ModCraftingTables {
-    public static final String TITLE_PREFIX = "container.red_woods.crafting_table.";
     public static final TagKey<Block> TABLE_BLOCKS = TagKey.create(Registries.BLOCK, Red_woods.id("crafting_tables"));
     public static final TagKey<Item> TABLE_ITEMS = TagKey.create(Registries.ITEM, Red_woods.id("crafting_tables"));
 
@@ -37,6 +36,7 @@ public final class ModCraftingTables {
         registerStandalone("jungle", Blocks.JUNGLE_PLANKS);
         registerStandalone("acacia", Blocks.ACACIA_PLANKS);
         registerStandalone("dark_oak", Blocks.DARK_OAK_PLANKS);
+        registerStandalone("poplar", Blocks.POPLAR_PLANKS);
         registerStandalone("pale_oak", Blocks.PALE_OAK_PLANKS);
         registerStandalone("mangrove", Blocks.MANGROVE_PLANKS);
         registerStandalone("cherry", Blocks.CHERRY_PLANKS);
@@ -88,7 +88,4 @@ public final class ModCraftingTables {
         return NAMES_BY_BLOCK.containsKey(block);
     }
 
-    public static Identifier guiTexture(String name) {
-        return Red_woods.id("textures/gui/crafting_tables/" + name + ".png");
-    }
 }
