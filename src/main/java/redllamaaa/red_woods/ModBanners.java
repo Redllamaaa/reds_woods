@@ -13,10 +13,9 @@ import net.minecraft.world.item.BannerItem;
 import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.component.DataComponents;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.world.level.block.BannerBlock;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.WallBannerBlock;
 import net.minecraft.world.level.block.entity.BannerPattern;
 import net.minecraft.world.level.block.entity.BannerPatternLayers;
@@ -39,12 +38,12 @@ public final class ModBanners {
         ResourceKey<Block> standingKey = ResourceKey.create(Registries.BLOCK, Red_woods.id(path));
         ResourceKey<Block> wallKey = ResourceKey.create(Registries.BLOCK, Red_woods.id("wall_" + path));
         Block standing = Registry.register(BuiltInRegistries.BLOCK, Red_woods.id(path),
-                new BannerBlock(DyeColor.WHITE, BlockBehaviour.Properties.ofFullCopy(Blocks.WHITE_BANNER)
+                new BannerBlock(DyeColor.WHITE, BlockBehaviour.Properties.of()
                         .setId(standingKey)
                         .overrideLootTable(java.util.Optional.of(ResourceKey.create(Registries.LOOT_TABLE,
                                 Red_woods.id("blocks/" + path))))));
         Block wall = Registry.register(BuiltInRegistries.BLOCK, Red_woods.id("wall_" + path),
-                new WallBannerBlock(DyeColor.WHITE, BlockBehaviour.Properties.ofFullCopy(Blocks.WHITE_WALL_BANNER)
+                new WallBannerBlock(DyeColor.WHITE, BlockBehaviour.Properties.of()
                         .setId(wallKey)
                         .overrideLootTable(java.util.Optional.of(ResourceKey.create(Registries.LOOT_TABLE,
                                 Red_woods.id("blocks/" + path))))));
