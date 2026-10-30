@@ -30,7 +30,6 @@ public final class ModCraftingTables {
 
     /** Registers variants for vanilla wood types; Willow is registered with its wood family. */
     public static void registerVanillaVariants() {
-        registerStandalone("oak", Blocks.OAK_PLANKS);
         registerStandalone("spruce", Blocks.SPRUCE_PLANKS);
         registerStandalone("birch", Blocks.BIRCH_PLANKS);
         registerStandalone("jungle", Blocks.JUNGLE_PLANKS);
