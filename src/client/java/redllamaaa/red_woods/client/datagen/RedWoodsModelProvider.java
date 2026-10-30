@@ -60,6 +60,8 @@ public class RedWoodsModelProvider extends FabricModelProvider {
         }
         for (ModChests.ChestVariant chest : ModChests.all()) {
             gen.createParticleOnlyBlock(chest.block(), chest.material());
+            gen.registerSimpleItemModel(chest.block(),
+                    Red_woods.id("block/" + chest.name() + "_chest_item"));
         }
         for (ModCraftingTables.CraftingTableVariant table : ModCraftingTables.all()) {
             gen.createCraftingTableLike(table.block(), table.material(), TextureMapping::craftingTable);

@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "red_woods:block/pale_oak_chest"
+    "model": "red_woods:block/pale_oak_chest_item"
   }
 }

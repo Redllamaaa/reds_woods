@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "red_woods:block/poplar_chest"
+    "model": "red_woods:block/poplar_chest_item"
   }
 }
