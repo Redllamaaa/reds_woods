@@ -1,11 +1,14 @@
 package redllamaaa.red_woods.block;
 
+import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Vec3i;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.tags.BlockTags;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.block.BonemealSource;
@@ -21,6 +24,9 @@ import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemp
 /** Sapling that grows the Willow structure saved under data/red_woods/structure. */
 public final class WillowSaplingBlock extends SaplingBlock {
     private static final Identifier TREE_STRUCTURE = Identifier.fromNamespaceAndPath("red_woods", "willow_tree_one");
+    // Matches the 9x10x9 size saved in willow_tree_one.nbt. Bonemeal checks also run
+    // on the client, where the server's structure template manager is unavailable.
+    private static final Vec3i TREE_SIZE = new Vec3i(9, 10, 9);
     private static final BlockIgnoreProcessor IGNORE_EMPTY = new BlockIgnoreProcessor(List.of(
             Blocks.AIR, Blocks.STRUCTURE_BLOCK));
 
@@ -33,7 +39,7 @@ public final class WillowSaplingBlock extends SaplingBlock {
     public boolean isValidBonemealTarget(LevelReader level, BlockPos pos, BlockState state, BonemealSource source) {
         // SaplingBlock delegates this check to its vanilla TreeGrower. That checks whether an oak tree
         // can grow here, which can reject this sapling even though its own structure is valid.
-        return level instanceof ServerLevel && level.isInsideBuildHeight(pos.above(9));
+        return level.isInsideBuildHeight(pos.above(TREE_SIZE.getY() - 1));
     }
 
     @Override
@@ -48,17 +54,57 @@ public final class WillowSaplingBlock extends SaplingBlock {
         if (size.getX() == 0 || size.getY() == 0 || size.getZ() == 0) {
             return;
         }
+        if (!size.equals(TREE_SIZE)) {
+            return;
+        }
 
         // The saved Willow trunk is at the center of the 9x9 footprint and at the bottom layer.
         BlockPos origin = pos.offset(-size.getX() / 2, 0, -size.getZ() / 2);
-        BlockState empty = level.getFluidState(pos).createLegacyBlock();
-        level.setBlock(pos, empty, 818);
-
         StructurePlaceSettings settings = new StructurePlaceSettings()
                 .setIgnoreEntities(true)
                 .addProcessor(IGNORE_EMPTY);
+        if (!hasRoomForTree(level, tree, size, origin)) {
+            return;
+        }
+
+        BlockState empty = level.getFluidState(pos).createLegacyBlock();
+        level.setBlock(pos, empty, 818);
+
         if (!tree.placeInWorld(level, origin, origin, settings, random, 3)) {
             level.setBlock(pos, state, 260);
         }
+    }
+
+    private boolean hasRoomForTree(ServerLevel level, StructureTemplate tree, Vec3i size, BlockPos origin) {
+        BlockPos top = origin.offset(size.getX() - 1, size.getY() - 1, size.getZ() - 1);
+        if (!level.isInsideBuildHeight(top)) {
+            return false;
+        }
+
+        // This template stores every position in its 9x10x9 volume, including air.
+        Set<BlockPos> templateAir = new HashSet<>();
+        for (var block : tree.filterBlocks(BlockPos.ZERO, new StructurePlaceSettings(), Blocks.AIR)) {
+            templateAir.add(block.pos());
+        }
+
+        for (int x = 0; x < size.getX(); x++) {
+            for (int y = 0; y < size.getY(); y++) {
+                for (int z = 0; z < size.getZ(); z++) {
+                    BlockPos relativePos = new BlockPos(x, y, z);
+                    if (templateAir.contains(relativePos)) {
+                        continue;
+                    }
+
+                    BlockState existing = level.getBlockState(origin.offset(x, y, z));
+                    if ((existing.is(this) || existing.is(BlockTags.LEAVES) || existing.canBeReplaced())
+                            && existing.getFluidState().isEmpty()) {
+                        continue;
+                    }
+                    return false;
+                }
+            }
+        }
+
+        return true;
     }
 }
