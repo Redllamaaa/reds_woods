@@ -3,7 +3,11 @@
 	"package": "redllamaaa.red_woods.mixin",
 	"compatibilityLevel": "JAVA_25",
 	"mixins": [
-		"CaveVinesSupportMixin"
+		"CaveVinesSupportMixin",
+		"CraftingTableMenuProviderMixin"
+	],
+	"client": [
+		"CraftingTableScreenMixin"
 	],
 	"injectors": {
 		"defaultRequire": 1

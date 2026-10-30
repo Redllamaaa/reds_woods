@@ -15,6 +15,7 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Blocks;
 import redllamaaa.red_woods.ModChests;
 import redllamaaa.red_woods.ModBarrels;
+import redllamaaa.red_woods.ModCraftingTables;
 import redllamaaa.red_woods.ModBlocks;
 import redllamaaa.red_woods.WoodFamily;
 
@@ -44,6 +45,12 @@ public final class RedWoodsItemTagProvider extends FabricTagsProvider.ItemTagsPr
                 .addTag(ModBarrels.BARRELS);
         builder(TagKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath("c", "wooden_barrels")))
                 .addTag(ModBarrels.BARRELS);
+        var craftingTables = builder(ModCraftingTables.TABLE_ITEMS);
+        for (var table : ModCraftingTables.all()) {
+            craftingTables.add(key(table.block().asItem()));
+        }
+        builder(TagKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath("c", "crafting_tables")))
+                .add(key(Items.CRAFTING_TABLE)).addTag(ModCraftingTables.TABLE_ITEMS);
 
         var terracottaStairs = builder(ModBlocks.TERRACOTTA_STAIRS);
         var terracottaSlabs = builder(ModBlocks.TERRACOTTA_SLABS);

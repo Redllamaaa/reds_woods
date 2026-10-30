@@ -176,6 +176,18 @@ public class RedWoodsRecipeProvider extends FabricRecipeProvider {
                         .requires(ModChests.CHEST_VARIANTS)
                         .unlockedBy("has_chest_variant", has(ModChests.CHEST_VARIANTS))
                         .save(output, ResourceKey.create(Registries.RECIPE, Red_woods.id("chest_variant_to_chest")));
+                for (ModCraftingTables.CraftingTableVariant table : ModCraftingTables.all()) {
+                    shaped(RecipeCategory.BUILDING_BLOCKS, table.block())
+                            .pattern("##").pattern("##")
+                            .define('#', table.material())
+                            .unlockedBy("has_" + table.name() + "_planks", has(table.material()))
+                            .save(output);
+                }
+                shapeless(RecipeCategory.MISC, Items.CRAFTING_TABLE)
+                        .requires(ModCraftingTables.TABLE_ITEMS)
+                        .unlockedBy("has_crafting_table_variant", has(ModCraftingTables.TABLE_ITEMS))
+                        .save(output, ResourceKey.create(Registries.RECIPE,
+                                Red_woods.id("crafting_table_variant_to_crafting_table")));
                 shaped(RecipeCategory.DECORATIONS, ModWoods.DARK_OAK_PLANK_SHELF, 1)
                         .define('#', Items.DARK_OAK_PLANKS)
                         .pattern("###")

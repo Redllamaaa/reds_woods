@@ -9,11 +9,14 @@ import net.minecraft.client.data.models.BlockModelGenerators;
 import net.minecraft.client.data.models.ItemModelGenerators;
 import net.minecraft.client.data.models.model.ModelTemplates;
 import net.minecraft.client.data.models.model.TexturedModel;
+import net.minecraft.client.data.models.model.TextureMapping;
+import net.minecraft.client.resources.model.ModelLocationUtils;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import redllamaaa.red_woods.Red_woods;
 import redllamaaa.red_woods.ModBlocks;
 import redllamaaa.red_woods.ModChests;
+import redllamaaa.red_woods.ModCraftingTables;
 import redllamaaa.red_woods.ModWoods;
 import redllamaaa.red_woods.WoodFamily;
 
@@ -57,6 +60,10 @@ public class RedWoodsModelProvider extends FabricModelProvider {
         }
         for (ModChests.ChestVariant chest : ModChests.all()) {
             gen.createParticleOnlyBlock(chest.block(), chest.material());
+        }
+        for (ModCraftingTables.CraftingTableVariant table : ModCraftingTables.all()) {
+            gen.createCraftingTableLike(table.block(), table.material(), TextureMapping::craftingTable);
+            gen.registerSimpleItemModel(table.block(), ModelLocationUtils.getModelLocation(table.block()));
         }
     }
 
