@@ -4,6 +4,7 @@ import java.util.ArrayList;
 import java.util.Collection;
 import java.util.HashSet;
 import java.util.List;
+import java.util.Optional;
 import java.util.Set;
 import java.util.function.Function;
 
@@ -68,6 +69,13 @@ public final class ModBlocks {
         return block;
     }
 
+    public static <T extends Block> T registerWithLootTable(String path, Block copyPropertiesFrom,
+                                                             Function<BlockBehaviour.Properties, T> factory) {
+        T block = registerBlock(path, key -> copiedPropertiesWithLootTable(path, copyPropertiesFrom, key), factory, true);
+        registerBlockItem(path, block);
+        return block;
+    }
+
     /** Registers a wood-family block with standard wood properties and a matching BlockItem. */
     static <T extends Block> T registerFamilyBlock(String path,
                                                     Function<BlockBehaviour.Properties, T> factory) {
@@ -85,6 +93,20 @@ public final class ModBlocks {
                 key -> BlockBehaviour.Properties.ofFullCopy(copyPropertiesFrom).setId(key), factory, false);
         registerBlockItem(path, block);
         return block;
+    }
+
+    static <T extends Block> T registerFamilyBlockWithLootTable(String path, Block copyPropertiesFrom,
+                                                                 Function<BlockBehaviour.Properties, T> factory) {
+        T block = registerBlock(path, key -> copiedPropertiesWithLootTable(path, copyPropertiesFrom, key), factory, false);
+        registerBlockItem(path, block);
+        return block;
+    }
+
+    private static BlockBehaviour.Properties copiedPropertiesWithLootTable(String path, Block copyPropertiesFrom,
+                                                                             ResourceKey<Block> blockKey) {
+        return BlockBehaviour.Properties.ofFullCopy(copyPropertiesFrom)
+                .setId(blockKey)
+                .overrideLootTable(Optional.of(ResourceKey.create(Registries.LOOT_TABLE, Red_woods.id("blocks/" + path))));
     }
 
     /** Registers a wood-family block without a BlockItem, using standard wood properties. */

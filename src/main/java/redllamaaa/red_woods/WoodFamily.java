@@ -77,7 +77,7 @@ public final class WoodFamily {
         this.strippedWood = ModBlocks.registerFamilyBlock("stripped_" + name + "_wood", RotatedPillarBlock::new);
         this.wood = ModBlocks.registerFamilyBlock(name + "_wood", properties ->
                 new StrippableLogBlock((RotatedPillarBlock) strippedWood, properties));
-        this.leaves = ModBlocks.registerFamilyBlock(name + "_leaves", Blocks.OAK_LEAVES, properties ->
+        this.leaves = ModBlocks.registerFamilyBlockWithLootTable(name + "_leaves", Blocks.OAK_LEAVES, properties ->
                 new LeavesBlock(AmbientLeavesBlockSoundPlayer.noAmbientSound(), properties));
         this.planks = ModBlocks.registerFamilyBlock(name + "_planks", properties -> new Block(properties));
         this.stairs = ModBlocks.registerFamilyBlock(name + "_stairs", properties -> new StairBlock(planks.defaultBlockState(), properties));
