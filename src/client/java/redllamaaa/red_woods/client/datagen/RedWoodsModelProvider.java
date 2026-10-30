@@ -10,7 +10,7 @@ import net.minecraft.client.data.models.ItemModelGenerators;
 import net.minecraft.client.data.models.model.ModelTemplates;
 import net.minecraft.client.data.models.model.TexturedModel;
 import net.minecraft.client.data.models.model.TextureMapping;
-import net.minecraft.client.resources.model.ModelLocationUtils;
+import net.minecraft.client.data.models.model.ModelLocationUtils;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import redllamaaa.red_woods.Red_woods;

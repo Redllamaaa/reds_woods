@@ -42,6 +42,8 @@ public final class ModChests {
         registerStandalone("jungle", Blocks.JUNGLE_PLANKS);
         registerStandalone("acacia", Blocks.ACACIA_PLANKS);
         registerStandalone("dark_oak", Blocks.DARK_OAK_PLANKS);
+        registerStandalone("pale_oak", Blocks.PALE_OAK_PLANKS);
+        registerStandalone("poplar", Blocks.POPLAR_PLANKS);
         registerStandalone("mangrove", Blocks.MANGROVE_PLANKS);
         registerStandalone("cherry", Blocks.CHERRY_PLANKS);
         registerStandalone("bamboo", Blocks.BAMBOO_PLANKS);

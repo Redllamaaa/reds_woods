@@ -108,6 +108,9 @@
   "block.red_woods.dark_oak_chest": "Dark Oak Chest",
   "item.red_woods.dark_oak_chest": "Dark Oak Chest",
   "container.red_woods.dark_oak_chest": "Dark Oak Chest",
+  "block.red_woods.pale_oak_chest": "Pale Oak Chest",
+  "item.red_woods.pale_oak_chest": "Pale Oak Chest",
+  "container.red_woods.pale_oak_chest": "Pale Oak Chest",
   "block.red_woods.mangrove_chest": "Mangrove Chest",
   "item.red_woods.mangrove_chest": "Mangrove Chest",
   "container.red_woods.mangrove_chest": "Mangrove Chest",
@@ -126,6 +129,9 @@
   "block.red_woods.willow_chest": "Willow Chest",
   "item.red_woods.willow_chest": "Willow Chest",
   "container.red_woods.willow_chest": "Willow Chest",
+  "block.red_woods.poplar_chest": "Poplar Chest",
+  "item.red_woods.poplar_chest": "Poplar Chest",
+  "container.red_woods.poplar_chest": "Poplar Chest",
   "block.red_woods.oak_barrel": "Oak Barrel",
   "item.red_woods.oak_barrel": "Oak Barrel",
   "block.red_woods.birch_barrel": "Birch Barrel",
@@ -188,5 +194,8 @@
   "container.red_woods.crafting_table.willow": "Crafting",
   "block.red_woods.pale_oak_crafting_table": "Pale Oak Crafting Table",
   "item.red_woods.pale_oak_crafting_table": "Pale Oak Crafting Table",
-  "container.red_woods.crafting_table.pale_oak": "Crafting"
+  "container.red_woods.crafting_table.pale_oak": "Crafting",
+  "block.red_woods.poplar_crafting_table": "Poplar Crafting Table",
+  "item.red_woods.poplar_crafting_table": "Poplar Crafting Table",
+  "container.red_woods.crafting_table.poplar": "Crafting"
 }

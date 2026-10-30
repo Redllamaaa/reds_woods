@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "#red_woods:crafting_tables"
+  ],
+  "result": {
+    "id": "minecraft:crafting_table"
+  }
+}

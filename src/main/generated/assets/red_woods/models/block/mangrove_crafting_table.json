@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/cube",
+  "textures": {
+    "down": "minecraft:block/mangrove_planks",
+    "east": "red_woods:block/mangrove_crafting_table_side",
+    "north": "red_woods:block/mangrove_crafting_table_front",
+    "particle": "red_woods:block/mangrove_crafting_table_front",
+    "south": "red_woods:block/mangrove_crafting_table_side",
+    "up": "red_woods:block/mangrove_crafting_table_top",
+    "west": "red_woods:block/mangrove_crafting_table_front"
+  }
+}
