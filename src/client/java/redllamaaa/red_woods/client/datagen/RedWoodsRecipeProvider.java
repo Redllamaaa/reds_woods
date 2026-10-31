@@ -125,14 +125,6 @@ public class RedWoodsRecipeProvider extends FabricRecipeProvider {
                             .unlockedBy("has_stripped_" + f.name + "_log", has(f.strippedLog))
                             .save(output);
 
-                    shaped(RecipeCategory.DECORATIONS, f.shelf, 6)
-                            .pattern("###")
-                            .pattern("   ")
-                            .pattern("###")
-                            .define('#', f.strippedLog)
-                            .unlockedBy("has_stripped_" + f.name + "_log", has(f.strippedLog))
-                            .save(output);
-
                     shaped(RecipeCategory.MISC, f.boatItem)
                             .pattern("# #")
                             .pattern("###")
@@ -148,6 +140,20 @@ public class RedWoodsRecipeProvider extends FabricRecipeProvider {
                             .save(output);
 
                 }
+                for (ModBookshelves.Variant bookshelf : ModBookshelves.all()) {
+                    shaped(RecipeCategory.DECORATIONS, bookshelf.block(), 1)
+                            .pattern("###").pattern("BBB").pattern("###")
+                            .define('#', bookshelf.planks())
+                            .define('B', Items.BOOK)
+                            .unlockedBy("has_book", has(Items.BOOK))
+                            .unlockedBy("has_" + bookshelf.name() + "_planks", has(bookshelf.planks()))
+                            .save(output);
+                }
+                shaped(RecipeCategory.DECORATIONS, ModWoods.WILLOW_SHELF, 6)
+                        .pattern("###").pattern("   ").pattern("###")
+                        .define('#', ModWoods.WILLOW.strippedLog)
+                        .unlockedBy("has_stripped_willow_log", has(ModWoods.WILLOW.strippedLog))
+                        .save(output);
                 for (ModChests.ChestVariant chest : ModChests.standalone()) {
                     shaped(RecipeCategory.MISC, chest.block())
                             .pattern("###")

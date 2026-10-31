@@ -10,6 +10,7 @@ import net.minecraft.client.data.models.ItemModelGenerators;
 import net.minecraft.client.data.models.model.ModelTemplates;
 import net.minecraft.client.data.models.model.TexturedModel;
 import net.minecraft.client.data.models.model.TextureMapping;
+import net.minecraft.client.data.models.model.TextureSlot;
 import net.minecraft.client.data.models.model.ModelLocationUtils;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
@@ -18,6 +19,7 @@ import redllamaaa.red_woods.ModBlocks;
 import redllamaaa.red_woods.ModChests;
 import redllamaaa.red_woods.ModCraftingTables;
 import redllamaaa.red_woods.ModWoods;
+import redllamaaa.red_woods.ModBookshelves;
 import redllamaaa.red_woods.WoodFamily;
 
 public class RedWoodsModelProvider extends FabricModelProvider {
@@ -45,9 +47,17 @@ public class RedWoodsModelProvider extends FabricModelProvider {
 
             gen.createDoor(f.door);
             gen.createTrapdoor(f.trapdoor);
-            gen.createShelf(f.shelf, f.strippedLog);
+        }
+        for (ModBookshelves.Variant bookshelf : ModBookshelves.all()) {
+            var bookshelfModel = TexturedModel.CUBE_BOTTOM_TOP.updateTexture(textures -> {
+                textures.put(TextureSlot.SIDE, TextureMapping.getBlockTexture(bookshelf.block()));
+                textures.put(TextureSlot.create("top"), TextureMapping.getBlockTexture(bookshelf.planks()));
+                textures.put(TextureSlot.BOTTOM, TextureMapping.getBlockTexture(bookshelf.planks()));
+            });
+            gen.createTrivialBlock(bookshelf.block(), bookshelfModel);
         }
         gen.createTrivialBlock(ModWoods.WILLOW_LEAVES_SPECKLED, TexturedModel.LEAVES);
+        gen.createShelf(ModWoods.WILLOW_SHELF, ModWoods.WILLOW.strippedLog);
         gen.createShelf(ModWoods.DARK_OAK_PLANK_SHELF, Blocks.DARK_OAK_PLANKS);
         for (ModBlocks.StairSlabVariant variant : ModBlocks.stairSlabVariants()) {
             BlockModelGenerators.BlockFamilyProvider family = families.computeIfAbsent(variant.material(), gen::family);

@@ -24,8 +24,10 @@ public final class ModWoods {
             properties -> new LeavesBlock(AmbientLeavesBlockSoundPlayer.noAmbientSound(), properties));
     public static final Block DARK_OAK_PLANK_SHELF = ModBlocks.registerWooden(
             "dark_oak_plank_shelf", Blocks.OAK_SHELF, ShelfBlock::new);
-
+    public static final Block WILLOW_SHELF = ModBlocks.registerWooden(
+            "willow_shelf", Blocks.OAK_SHELF, ShelfBlock::new);
     public static void init() {
+        ModBookshelves.registerVanillaVariants();
         ModBlocks.registerBehaviors();
         FlammableBlockRegistry.getDefaultInstance().add(WILLOW_SAPLING, 60, 100);
         FlammableBlockRegistry.getDefaultInstance().add(WILLOW_LEAVES_SPECKLED, 30, 60);
@@ -33,9 +35,9 @@ public final class ModWoods {
         Set<Block> signs = new HashSet<>();
         Set<Block> hangingSigns = new HashSet<>();
         shelves.add(DARK_OAK_PLANK_SHELF);
+        shelves.add(WILLOW_SHELF);
         for (WoodFamily family : WoodFamily.all()) {
             family.registerBehaviors();
-            shelves.add(family.shelf);
             signs.add(family.standingSign);
             signs.add(family.wallSign);
             hangingSigns.add(family.ceilingHangingSign);

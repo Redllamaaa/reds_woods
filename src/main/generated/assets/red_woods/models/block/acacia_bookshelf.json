@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "bottom": "minecraft:block/acacia_planks",
+    "side": "red_woods:block/acacia_bookshelf",
+    "top": "red_woods:block/acacia_bookshelf_top"
+  }
+}

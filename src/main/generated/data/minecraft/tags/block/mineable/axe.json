@@ -1,5 +1,18 @@
 {
   "values": [
+    "red_woods:willow_bookshelf",
+    "red_woods:spruce_bookshelf",
+    "red_woods:birch_bookshelf",
+    "red_woods:jungle_bookshelf",
+    "red_woods:acacia_bookshelf",
+    "red_woods:dark_oak_bookshelf",
+    "red_woods:mangrove_bookshelf",
+    "red_woods:cherry_bookshelf",
+    "red_woods:bamboo_bookshelf",
+    "red_woods:crimson_bookshelf",
+    "red_woods:warped_bookshelf",
+    "red_woods:pale_oak_bookshelf",
+    "red_woods:poplar_bookshelf",
     "red_woods:oak_chest",
     "red_woods:spruce_chest",
     "red_woods:birch_chest",
@@ -56,7 +69,7 @@
     "red_woods:willow_wall_sign",
     "red_woods:willow_hanging_sign",
     "red_woods:willow_wall_hanging_sign",
-    "red_woods:willow_shelf",
-    "red_woods:dark_oak_plank_shelf"
+    "red_woods:dark_oak_plank_shelf",
+    "red_woods:willow_shelf"
   ]
 }

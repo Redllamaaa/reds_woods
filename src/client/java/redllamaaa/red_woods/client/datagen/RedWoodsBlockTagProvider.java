@@ -18,6 +18,7 @@ import redllamaaa.red_woods.ModChests;
 import redllamaaa.red_woods.ModBarrels;
 import redllamaaa.red_woods.ModCraftingTables;
 import redllamaaa.red_woods.ModWoods;
+import redllamaaa.red_woods.ModBookshelves;
 import redllamaaa.red_woods.WoodFamily;
 
 public class RedWoodsBlockTagProvider extends FabricTagsProvider.BlockTagsProvider {
@@ -41,6 +42,11 @@ public class RedWoodsBlockTagProvider extends FabricTagsProvider.BlockTagsProvid
         builder(TagKey.create(Registries.BLOCK, Identifier.withDefaultNamespace("saplings")))
                 .add(key(ModWoods.WILLOW_SAPLING));
         builder(blockTag("leaves")).add(key(ModWoods.WILLOW.leaves), key(ModWoods.WILLOW_LEAVES_SPECKLED));
+        for (ModBookshelves.Variant bookshelf : ModBookshelves.all()) {
+            builder(BlockTags.MINEABLE_WITH_AXE).add(key(bookshelf.block()));
+            builder(BlockTags.ENCHANTMENT_POWER_PROVIDER).add(key(bookshelf.block()));
+            builder(blockTag("wooden_bookshelves")).add(key(bookshelf.block()));
+        }
         for (Block chest : ModChests.blocks()) {
             builder(ModChests.CHEST_BLOCKS).add(key(chest));
             builder(BlockTags.MINEABLE_WITH_AXE).add(key(chest));
@@ -65,7 +71,7 @@ public class RedWoodsBlockTagProvider extends FabricTagsProvider.BlockTagsProvid
                     family.log, family.strippedLog, family.wood, family.strippedWood, family.planks,
                     family.stairs, family.slab, family.fence, family.fenceGate, family.door, family.trapdoor,
                     family.pressurePlate, family.button, family.standingSign, family.wallSign,
-                    family.ceilingHangingSign, family.wallHangingSign, family.shelf)) {
+                    family.ceilingHangingSign, family.wallHangingSign)) {
                 builder(BlockTags.MINEABLE_WITH_AXE).add(key(block));
             }
             builder(BlockTags.MINEABLE_WITH_HOE).add(key(family.leaves));
@@ -94,10 +100,11 @@ public class RedWoodsBlockTagProvider extends FabricTagsProvider.BlockTagsProvid
             builder(blockTag("ceiling_hanging_signs")).add(key(family.ceilingHangingSign));
             builder(blockTag("wall_hanging_signs")).add(key(family.wallHangingSign));
             builder(blockTag("all_hanging_signs")).add(key(family.ceilingHangingSign), key(family.wallHangingSign));
-            builder(BlockTags.WOODEN_SHELVES).add(key(family.shelf));
         }
         builder(BlockTags.MINEABLE_WITH_AXE).add(key(ModWoods.DARK_OAK_PLANK_SHELF));
         builder(BlockTags.WOODEN_SHELVES).add(key(ModWoods.DARK_OAK_PLANK_SHELF));
+        builder(BlockTags.MINEABLE_WITH_AXE).add(key(ModWoods.WILLOW_SHELF));
+        builder(BlockTags.WOODEN_SHELVES).add(key(ModWoods.WILLOW_SHELF));
     }
 
     private static ResourceKey<Block> key(Block block) {
