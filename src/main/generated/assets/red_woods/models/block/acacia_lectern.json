@@ -1,0 +1,11 @@
+{
+  "parent": "minecraft:block/lectern",
+  "textures": {
+    "base": "minecraft:block/acacia_planks",
+    "bottom": "minecraft:block/acacia_planks",
+    "front": "minecraft:block/acacia_planks",
+    "particle": "minecraft:block/acacia_planks",
+    "sides": "minecraft:block/acacia_planks",
+    "top": "minecraft:block/acacia_planks"
+  }
+}

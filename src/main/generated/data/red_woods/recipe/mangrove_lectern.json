@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "key": {
+    "B": "red_woods:mangrove_bookshelf",
+    "S": "minecraft:mangrove_slab"
+  },
+  "pattern": [
+    "SSS",
+    " B ",
+    " S "
+  ],
+  "result": {
+    "id": "red_woods:mangrove_lectern"
+  }
+}

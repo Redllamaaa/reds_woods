@@ -1,0 +1,11 @@
+{
+  "parent": "minecraft:block/lectern",
+  "textures": {
+    "base": "minecraft:block/jungle_planks",
+    "bottom": "minecraft:block/jungle_planks",
+    "front": "minecraft:block/jungle_planks",
+    "particle": "minecraft:block/jungle_planks",
+    "sides": "minecraft:block/jungle_planks",
+    "top": "minecraft:block/jungle_planks"
+  }
+}

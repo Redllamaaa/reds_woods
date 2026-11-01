@@ -28,6 +28,7 @@ public final class ModWoods {
             "willow_shelf", Blocks.OAK_SHELF, ShelfBlock::new);
     public static void init() {
         ModBookshelves.registerVanillaVariants();
+        ModLecterns.registerVanillaVariants();
         ModBlocks.registerBehaviors();
         FlammableBlockRegistry.getDefaultInstance().add(WILLOW_SAPLING, 60, 100);
         FlammableBlockRegistry.getDefaultInstance().add(WILLOW_LEAVES_SPECKLED, 30, 60);
@@ -48,6 +49,8 @@ public final class ModWoods {
 
         // These vanilla blocks create vanilla block entities which validate their block types.
         addValidBlocks("shelf", shelves);
+        addValidBlocks("lectern", ModLecterns.all().stream().map(variant -> (Block) variant.block())
+                .collect(java.util.stream.Collectors.toUnmodifiableSet()));
         for (ModBookshelves.Variant variant : ModBookshelves.all()) {
             chiseledBookshelves.add(variant.chiseledBlock());
         }

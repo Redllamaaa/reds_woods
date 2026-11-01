@@ -1,0 +1,43 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_bamboo_bookshelf": {
+      "conditions": {
+        "items": [
+          {
+            "items": "red_woods:bamboo_bookshelf"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_bamboo_slab": {
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:bamboo_slab"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipes": "red_woods:bamboo_lectern"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_bamboo_bookshelf",
+      "has_bamboo_slab"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "red_woods:bamboo_lectern"
+    ]
+  }
+}

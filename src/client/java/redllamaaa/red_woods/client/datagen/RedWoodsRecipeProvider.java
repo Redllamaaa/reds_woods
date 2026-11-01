@@ -156,6 +156,15 @@ public class RedWoodsRecipeProvider extends FabricRecipeProvider {
                             .unlockedBy("has_" + bookshelf.name() + "_slab", has(bookshelf.slab()))
                             .save(output);
                 }
+                for (ModLecterns.Variant lectern : ModLecterns.all()) {
+                    shaped(RecipeCategory.REDSTONE, lectern.block())
+                            .pattern("SSS").pattern(" B ").pattern(" S ")
+                            .define('S', lectern.slab())
+                            .define('B', lectern.bookshelf())
+                            .unlockedBy("has_" + lectern.name() + "_bookshelf", has(lectern.bookshelf()))
+                            .unlockedBy("has_" + lectern.name() + "_slab", has(lectern.slab()))
+                            .save(output);
+                }
                 shaped(RecipeCategory.DECORATIONS, ModWoods.WILLOW_SHELF, 6)
                         .pattern("###").pattern("   ").pattern("###")
                         .define('#', ModWoods.WILLOW.strippedLog)
@@ -199,6 +208,11 @@ public class RedWoodsRecipeProvider extends FabricRecipeProvider {
                         .unlockedBy("has_chiseled_bookshelf_variant", has(ModBookshelves.CHISELED_BOOKSHELF_VARIANTS))
                         .save(output, ResourceKey.create(Registries.RECIPE,
                                 Red_woods.id("chiseled_bookshelf_variant_to_chiseled_bookshelf")));
+                shapeless(RecipeCategory.REDSTONE, Items.LECTERN)
+                        .requires(ModLecterns.LECTERN_VARIANTS)
+                        .unlockedBy("has_lectern_variant", has(ModLecterns.LECTERN_VARIANTS))
+                        .save(output, ResourceKey.create(Registries.RECIPE,
+                                Red_woods.id("lectern_variant_to_lectern")));
                 for (ModCraftingTables.CraftingTableVariant table : ModCraftingTables.all()) {
                     shaped(RecipeCategory.BUILDING_BLOCKS, table.block())
                             .pattern("##").pattern("##")

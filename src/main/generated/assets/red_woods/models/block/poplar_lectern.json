@@ -1,0 +1,11 @@
+{
+  "parent": "minecraft:block/lectern",
+  "textures": {
+    "base": "minecraft:block/poplar_planks",
+    "bottom": "minecraft:block/poplar_planks",
+    "front": "minecraft:block/poplar_planks",
+    "particle": "minecraft:block/poplar_planks",
+    "sides": "minecraft:block/poplar_planks",
+    "top": "minecraft:block/poplar_planks"
+  }
+}

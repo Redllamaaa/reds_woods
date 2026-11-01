@@ -1,0 +1,11 @@
+{
+  "parent": "minecraft:block/lectern",
+  "textures": {
+    "base": "minecraft:block/mangrove_planks",
+    "bottom": "minecraft:block/mangrove_planks",
+    "front": "minecraft:block/mangrove_planks",
+    "particle": "minecraft:block/mangrove_planks",
+    "sides": "minecraft:block/mangrove_planks",
+    "top": "minecraft:block/mangrove_planks"
+  }
+}

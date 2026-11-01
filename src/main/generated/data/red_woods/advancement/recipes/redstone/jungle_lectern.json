@@ -1,0 +1,43 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_jungle_bookshelf": {
+      "conditions": {
+        "items": [
+          {
+            "items": "red_woods:jungle_bookshelf"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_jungle_slab": {
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:jungle_slab"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipes": "red_woods:jungle_lectern"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_jungle_bookshelf",
+      "has_jungle_slab"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "red_woods:jungle_lectern"
+    ]
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=east": {
+      "model": "red_woods:block/willow_lectern",
+      "y": 90
+    },
+    "facing=north": {
+      "model": "red_woods:block/willow_lectern"
+    },
+    "facing=south": {
+      "model": "red_woods:block/willow_lectern",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "red_woods:block/willow_lectern",
+      "y": 270
+    }
+  }
+}

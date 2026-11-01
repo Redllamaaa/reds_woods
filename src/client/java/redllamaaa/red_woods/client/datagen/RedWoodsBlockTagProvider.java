@@ -19,6 +19,7 @@ import redllamaaa.red_woods.ModBarrels;
 import redllamaaa.red_woods.ModCraftingTables;
 import redllamaaa.red_woods.ModWoods;
 import redllamaaa.red_woods.ModBookshelves;
+import redllamaaa.red_woods.ModLecterns;
 import redllamaaa.red_woods.WoodFamily;
 
 public class RedWoodsBlockTagProvider extends FabricTagsProvider.BlockTagsProvider {
@@ -65,6 +66,9 @@ public class RedWoodsBlockTagProvider extends FabricTagsProvider.BlockTagsProvid
             builder(ModCraftingTables.TABLE_BLOCKS).add(key(table));
             builder(BlockTags.MINEABLE_WITH_AXE).add(key(table));
             builder(TagKey.create(Registries.BLOCK, Identifier.fromNamespaceAndPath("c", "crafting_tables"))).add(key(table));
+        }
+        for (ModLecterns.Variant lectern : ModLecterns.all()) {
+            builder(BlockTags.MINEABLE_WITH_AXE).add(key(lectern.block()));
         }
 
         for (WoodFamily family : WoodFamily.all()) {
