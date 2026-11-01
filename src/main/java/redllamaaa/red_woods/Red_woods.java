@@ -20,6 +20,11 @@ public class Red_woods implements ModInitializer {
 	public void onInitialize() {
 
 		ModBlocks.registerDefaultStairSlabVariants();
+		ModBlocks.registerStairSlabVariants(
+				new ModBlocks.BlockMaterial("red_mushroom", Blocks.RED_MUSHROOM_BLOCK),
+				new ModBlocks.BlockMaterial("brown_mushroom", Blocks.BROWN_MUSHROOM_BLOCK),
+				new ModBlocks.BlockMaterial("mushroom_stem", Blocks.MUSHROOM_STEM)
+		);
 		ModBlocks.registerDefaultWallVariants();
 		ModBlocks.registerWallVariants(Blocks.WOOL.asList());
 		ModChests.registerVanillaVariants();
