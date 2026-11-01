@@ -1,10 +1,10 @@
 {
   "parent": "minecraft:block/lectern",
   "textures": {
-    "particle": "red_woods:block/willow_lectern_sides",
-    "bottom": "red_woods:block/willow_planks",
     "base": "red_woods:block/willow_lectern_base",
+    "bottom": "red_woods:block/willow_planks",
     "front": "red_woods:block/willow_lectern_front",
+    "particle": "red_woods:block/willow_lectern_sides",
     "sides": "red_woods:block/willow_lectern_sides",
     "top": "red_woods:block/willow_lectern_top"
   }
