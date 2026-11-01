@@ -3,6 +3,6 @@
   "textures": {
     "bottom": "minecraft:block/jungle_planks",
     "side": "red_woods:block/jungle_bookshelf",
-    "top": "red_woods:block/jungle_bookshelf_top"
+    "top": "minecraft:block/jungle_planks"
   }
 }

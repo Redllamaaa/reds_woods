@@ -3,6 +3,6 @@
   "textures": {
     "bottom": "minecraft:block/birch_planks",
     "side": "red_woods:block/birch_bookshelf",
-    "top": "red_woods:block/birch_bookshelf_top"
+    "top": "minecraft:block/birch_planks"
   }
 }

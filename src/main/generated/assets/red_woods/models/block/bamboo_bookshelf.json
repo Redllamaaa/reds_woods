@@ -3,6 +3,6 @@
   "textures": {
     "bottom": "minecraft:block/bamboo_planks",
     "side": "red_woods:block/bamboo_bookshelf",
-    "top": "red_woods:block/bamboo_bookshelf_top"
+    "top": "minecraft:block/bamboo_planks"
   }
 }

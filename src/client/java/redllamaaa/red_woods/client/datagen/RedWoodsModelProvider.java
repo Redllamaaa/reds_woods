@@ -49,11 +49,10 @@ public class RedWoodsModelProvider extends FabricModelProvider {
             gen.createTrapdoor(f.trapdoor);
         }
         for (ModBookshelves.Variant bookshelf : ModBookshelves.all()) {
-            var bookshelfModel = TexturedModel.CUBE_BOTTOM_TOP.updateTexture(textures -> {
-                textures.put(TextureSlot.SIDE, TextureMapping.getBlockTexture(bookshelf.block()));
-                textures.put(TextureSlot.create("top"), TextureMapping.getBlockTexture(bookshelf.planks()));
-                textures.put(TextureSlot.BOTTOM, TextureMapping.getBlockTexture(bookshelf.planks()));
-            });
+            var bookshelfModel = TexturedModel.createDefault(
+                    ignored -> TextureMapping.cubeBottomTop(bookshelf.planks()), ModelTemplates.CUBE_BOTTOM_TOP)
+                    .updateTexture(textures ->
+                            textures.put(TextureSlot.SIDE, TextureMapping.getBlockTexture(bookshelf.block())));
             gen.createTrivialBlock(bookshelf.block(), bookshelfModel);
             gen.registerSimpleItemModel(bookshelf.chiseledBlock(),
                     Red_woods.id("block/" + bookshelf.name() + "_chiseled_bookshelf_inventory"));

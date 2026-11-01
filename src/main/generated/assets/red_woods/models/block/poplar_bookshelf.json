@@ -3,6 +3,6 @@
   "textures": {
     "bottom": "minecraft:block/poplar_planks",
     "side": "red_woods:block/poplar_bookshelf",
-    "top": "red_woods:block/poplar_bookshelf_top"
+    "top": "minecraft:block/poplar_planks"
   }
 }

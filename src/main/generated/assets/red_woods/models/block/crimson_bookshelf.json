@@ -3,6 +3,6 @@
   "textures": {
     "bottom": "minecraft:block/crimson_planks",
     "side": "red_woods:block/crimson_bookshelf",
-    "top": "red_woods:block/crimson_bookshelf_top"
+    "top": "minecraft:block/crimson_planks"
   }
 }

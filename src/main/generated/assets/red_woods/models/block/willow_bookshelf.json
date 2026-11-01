@@ -3,6 +3,6 @@
   "textures": {
     "bottom": "red_woods:block/willow_planks",
     "side": "red_woods:block/willow_bookshelf",
-    "top": "red_woods:block/willow_bookshelf_top"
+    "top": "red_woods:block/willow_planks"
   }
 }

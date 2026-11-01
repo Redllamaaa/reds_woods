@@ -3,6 +3,6 @@
   "textures": {
     "bottom": "minecraft:block/cherry_planks",
     "side": "red_woods:block/cherry_bookshelf",
-    "top": "red_woods:block/cherry_bookshelf_top"
+    "top": "minecraft:block/cherry_planks"
   }
 }

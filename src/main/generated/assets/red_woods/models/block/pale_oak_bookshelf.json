@@ -3,6 +3,6 @@
   "textures": {
     "bottom": "minecraft:block/pale_oak_planks",
     "side": "red_woods:block/pale_oak_bookshelf",
-    "top": "red_woods:block/pale_oak_bookshelf_top"
+    "top": "minecraft:block/pale_oak_planks"
   }
 }
