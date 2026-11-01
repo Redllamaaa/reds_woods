@@ -1,11 +1,11 @@
 {
   "parent": "minecraft:block/lectern",
   "textures": {
-    "base": "minecraft:block/birch_planks",
+    "particle": "red_woods:block/birch_lectern_sides",
     "bottom": "minecraft:block/birch_planks",
-    "front": "minecraft:block/birch_planks",
-    "particle": "minecraft:block/birch_planks",
-    "sides": "minecraft:block/birch_planks",
-    "top": "minecraft:block/birch_planks"
+    "base": "red_woods:block/birch_lectern_base",
+    "front": "red_woods:block/birch_lectern_front",
+    "sides": "red_woods:block/birch_lectern_sides",
+    "top": "red_woods:block/birch_lectern_top"
   }
 }

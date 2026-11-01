@@ -1,11 +1,11 @@
 {
   "parent": "minecraft:block/lectern",
   "textures": {
-    "base": "minecraft:block/acacia_planks",
+    "particle": "red_woods:block/acacia_lectern_sides",
     "bottom": "minecraft:block/acacia_planks",
-    "front": "minecraft:block/acacia_planks",
-    "particle": "minecraft:block/acacia_planks",
-    "sides": "minecraft:block/acacia_planks",
-    "top": "minecraft:block/acacia_planks"
+    "base": "red_woods:block/acacia_lectern_base",
+    "front": "red_woods:block/acacia_lectern_front",
+    "sides": "red_woods:block/acacia_lectern_sides",
+    "top": "red_woods:block/acacia_lectern_top"
   }
 }

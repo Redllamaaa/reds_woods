@@ -56,13 +56,14 @@ public final class RedWoodsLecternProvider implements DataProvider {
     private static JsonObject model(ModLecterns.Variant variant) {
         var planksKey = BuiltInRegistries.BLOCK.getKey(variant.planks());
         String planks = planksKey.getNamespace() + ":block/" + planksKey.getPath();
+        String lectern = "red_woods:block/" + variant.name() + "_lectern_";
         JsonObject textures = new JsonObject();
-        textures.addProperty("particle", planks);
+        textures.addProperty("particle", lectern + "sides");
         textures.addProperty("bottom", planks);
-        textures.addProperty("base", planks);
-        textures.addProperty("front", planks);
-        textures.addProperty("sides", planks);
-        textures.addProperty("top", planks);
+        textures.addProperty("base", lectern + "base");
+        textures.addProperty("front", lectern + "front");
+        textures.addProperty("sides", lectern + "sides");
+        textures.addProperty("top", lectern + "top");
         JsonObject root = new JsonObject();
         root.addProperty("parent", "minecraft:block/lectern");
         root.add("textures", textures);

@@ -1,11 +1,11 @@
 {
   "parent": "minecraft:block/lectern",
   "textures": {
-    "base": "minecraft:block/warped_planks",
+    "particle": "red_woods:block/warped_lectern_sides",
     "bottom": "minecraft:block/warped_planks",
-    "front": "minecraft:block/warped_planks",
-    "particle": "minecraft:block/warped_planks",
-    "sides": "minecraft:block/warped_planks",
-    "top": "minecraft:block/warped_planks"
+    "base": "red_woods:block/warped_lectern_base",
+    "front": "red_woods:block/warped_lectern_front",
+    "sides": "red_woods:block/warped_lectern_sides",
+    "top": "red_woods:block/warped_lectern_top"
   }
 }

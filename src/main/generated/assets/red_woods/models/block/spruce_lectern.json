@@ -1,11 +1,11 @@
 {
   "parent": "minecraft:block/lectern",
   "textures": {
-    "base": "minecraft:block/spruce_planks",
+    "particle": "red_woods:block/spruce_lectern_sides",
     "bottom": "minecraft:block/spruce_planks",
-    "front": "minecraft:block/spruce_planks",
-    "particle": "minecraft:block/spruce_planks",
-    "sides": "minecraft:block/spruce_planks",
-    "top": "minecraft:block/spruce_planks"
+    "base": "red_woods:block/spruce_lectern_base",
+    "front": "red_woods:block/spruce_lectern_front",
+    "sides": "red_woods:block/spruce_lectern_sides",
+    "top": "red_woods:block/spruce_lectern_top"
   }
 }

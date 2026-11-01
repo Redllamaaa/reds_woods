@@ -1,11 +1,11 @@
 {
   "parent": "minecraft:block/lectern",
   "textures": {
-    "base": "minecraft:block/mangrove_planks",
+    "particle": "red_woods:block/mangrove_lectern_sides",
     "bottom": "minecraft:block/mangrove_planks",
-    "front": "minecraft:block/mangrove_planks",
-    "particle": "minecraft:block/mangrove_planks",
-    "sides": "minecraft:block/mangrove_planks",
-    "top": "minecraft:block/mangrove_planks"
+    "base": "red_woods:block/mangrove_lectern_base",
+    "front": "red_woods:block/mangrove_lectern_front",
+    "sides": "red_woods:block/mangrove_lectern_sides",
+    "top": "red_woods:block/mangrove_lectern_top"
   }
 }

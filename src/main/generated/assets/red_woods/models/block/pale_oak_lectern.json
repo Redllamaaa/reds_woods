@@ -1,11 +1,11 @@
 {
   "parent": "minecraft:block/lectern",
   "textures": {
-    "base": "minecraft:block/pale_oak_planks",
+    "particle": "red_woods:block/pale_oak_lectern_sides",
     "bottom": "minecraft:block/pale_oak_planks",
-    "front": "minecraft:block/pale_oak_planks",
-    "particle": "minecraft:block/pale_oak_planks",
-    "sides": "minecraft:block/pale_oak_planks",
-    "top": "minecraft:block/pale_oak_planks"
+    "base": "red_woods:block/pale_oak_lectern_base",
+    "front": "red_woods:block/pale_oak_lectern_front",
+    "sides": "red_woods:block/pale_oak_lectern_sides",
+    "top": "red_woods:block/pale_oak_lectern_top"
   }
 }
