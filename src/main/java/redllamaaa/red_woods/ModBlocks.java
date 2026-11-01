@@ -32,6 +32,7 @@ public final class ModBlocks {
     public static final TagKey<Item> TERRACOTTA_SLABS = TagKey.create(Registries.ITEM, Red_woods.id("terracotta_slabs"));
     public static final TagKey<Item> TERRACOTTA_WALLS = TagKey.create(Registries.ITEM, Red_woods.id("terracotta_walls"));
     private static final List<Block> BLOCKS = new ArrayList<>();
+    private static final List<Block> LOOT_TABLE_BLOCKS = new ArrayList<>();
     private static final List<FlammableBlock> FLAMMABLE_BLOCKS = new ArrayList<>();
     private static final List<StairSlabVariant> STAIR_SLAB_VARIANTS = new ArrayList<>();
     private static final List<WallVariant> WALL_VARIANTS = new ArrayList<>();
@@ -74,6 +75,7 @@ public final class ModBlocks {
                                                 Consumer<Item.Properties> configureItem) {
         T block = registerBlock(path,
                 key -> copiedPropertiesWithLootTable(path, copyPropertiesFrom, key), factory, true);
+        LOOT_TABLE_BLOCKS.add(block);
         registerBlockItem(path, block, configureItem);
         return block;
     }
@@ -100,6 +102,7 @@ public final class ModBlocks {
                                                     Consumer<Item.Properties> configureItem) {
         T block = registerBlock(path,
                 key -> copiedPropertiesWithLootTable(path, copyPropertiesFrom, key), factory, false);
+        LOOT_TABLE_BLOCKS.add(block);
         registerBlockItem(path, block, configureItem);
         return block;
     }
@@ -109,6 +112,10 @@ public final class ModBlocks {
         return BlockBehaviour.Properties.ofFullCopy(copyPropertiesFrom)
                 .setId(blockKey)
                 .overrideLootTable(Optional.of(ResourceKey.create(Registries.LOOT_TABLE, Red_woods.id("blocks/" + path))));
+    }
+
+    static void trackLootTableBlock(Block block) {
+        LOOT_TABLE_BLOCKS.add(block);
     }
 
     /** Registers a wood-family block without a BlockItem, using standard wood properties. */
@@ -315,6 +322,10 @@ public final class ModBlocks {
 
     public static List<Block> all() {
         return List.copyOf(BLOCKS);
+    }
+
+    public static List<Block> lootTableBlocks() {
+        return List.copyOf(LOOT_TABLE_BLOCKS);
     }
 
     static void registerBehaviors() {

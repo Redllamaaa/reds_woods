@@ -42,11 +42,13 @@ public final class ModBanners {
                         .setId(standingKey)
                         .overrideLootTable(java.util.Optional.of(ResourceKey.create(Registries.LOOT_TABLE,
                                 Red_woods.id("blocks/" + path))))));
+        ModBlocks.trackLootTableBlock(standing);
         Block wall = Registry.register(BuiltInRegistries.BLOCK, Red_woods.id("wall_" + path),
                 new WallBannerBlock(DyeColor.WHITE, BlockBehaviour.Properties.of().noCollision()
                         .setId(wallKey)
                         .overrideLootTable(java.util.Optional.of(ResourceKey.create(Registries.LOOT_TABLE,
-                                Red_woods.id("blocks/" + path))))));
+                                Red_woods.id("blocks/wall_" + path))))));
+        ModBlocks.trackLootTableBlock(wall);
 
         ResourceKey<Item> itemKey = ResourceKey.create(Registries.ITEM, Red_woods.id(path));
         BannerPattern pattern = new BannerPattern(Red_woods.id(path), "block.red_woods." + path);
