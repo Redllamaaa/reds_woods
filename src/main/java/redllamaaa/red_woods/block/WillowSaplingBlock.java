@@ -44,8 +44,9 @@ public final class WillowSaplingBlock extends SaplingBlock {
             return false;
         }
 
-        // The client cannot access the server's structure template manager. The server repeats this
-        // check authoritatively before bonemeal is consumed.
+        // The client cannot access the server's structure template manager, so check the full
+        // template bounds as a conservative approximation. The server checks the actual occupied
+        // template positions authoritatively before bonemeal is consumed.
         if (level instanceof ServerLevel serverLevel) {
             StructureTemplate tree = serverLevel.getServer().getStructureTemplateManager()
                     .getOrCreate(TREE_STRUCTURE);
@@ -57,7 +58,8 @@ public final class WillowSaplingBlock extends SaplingBlock {
             return hasRoomForTree(serverLevel, tree, size, origin);
         }
 
-        return true;
+        BlockPos origin = pos.offset(-TREE_SIZE.getX() / 2, 0, -TREE_SIZE.getZ() / 2);
+        return hasRoomForTreeBounds(level, TREE_SIZE, origin);
     }
 
     @Override
@@ -116,6 +118,27 @@ public final class WillowSaplingBlock extends SaplingBlock {
                         continue;
                     }
                     return false;
+                }
+            }
+        }
+
+        return true;
+    }
+
+    private boolean hasRoomForTreeBounds(LevelReader level, Vec3i size, BlockPos origin) {
+        BlockPos top = origin.offset(size.getX() - 1, size.getY() - 1, size.getZ() - 1);
+        if (!level.isInsideBuildHeight(top)) {
+            return false;
+        }
+
+        for (int x = 0; x < size.getX(); x++) {
+            for (int y = 0; y < size.getY(); y++) {
+                for (int z = 0; z < size.getZ(); z++) {
+                    BlockState existing = level.getBlockState(origin.offset(x, y, z));
+                    if (!(existing.is(this) || existing.is(BlockTags.LEAVES) || existing.canBeReplaced())
+                            || !existing.getFluidState().isEmpty()) {
+                        return false;
+                    }
                 }
             }
         }
