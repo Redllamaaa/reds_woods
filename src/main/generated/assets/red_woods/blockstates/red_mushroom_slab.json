@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "red_woods:block/red_mushroom_slab"
+    },
+    "type=double": {
+      "model": "minecraft:block/red_mushroom_block"
+    },
+    "type=top": {
+      "model": "red_woods:block/red_mushroom_slab_top"
+    }
+  }
+}

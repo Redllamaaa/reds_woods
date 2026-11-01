@@ -152,6 +152,10 @@ public class RedWoodsBlockTagProvider extends FabricTagsProvider.BlockTagsProvid
         if (material == Blocks.TERRACOTTA || materialPath.endsWith("_terracotta")) {
             builder(BlockTags.MINEABLE_WITH_PICKAXE).add(key(variant));
         }
+        if (material == Blocks.RED_MUSHROOM_BLOCK || material == Blocks.BROWN_MUSHROOM_BLOCK
+                || material == Blocks.MUSHROOM_STEM) {
+            builder(BlockTags.MINEABLE_WITH_AXE).add(key(variant));
+        }
         if (Blocks.WOOL.asList().contains(material)) {
             builder(blockTag("sword_efficient")).add(key(variant));
         }
