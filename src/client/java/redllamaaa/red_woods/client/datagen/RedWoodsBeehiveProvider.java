@@ -10,7 +10,6 @@ import com.google.gson.JsonObject;
 import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
 import net.minecraft.data.CachedOutput;
 import net.minecraft.data.DataProvider;
-import net.minecraft.data.PackOutput;
 import redllamaaa.red_woods.ModBeehives;
 import redllamaaa.red_woods.Red_woods;
 
@@ -24,8 +23,8 @@ public final class RedWoodsBeehiveProvider implements DataProvider {
 
     @Override
     public CompletableFuture<?> run(CachedOutput cache) {
-        Path assets = output.getOutputFolder(PackOutput.Target.RESOURCE_PACK).resolve("red_woods");
-        Path lootTables = output.getOutputFolder(PackOutput.Target.DATA_PACK).resolve("red_woods/loot_table/blocks");
+        Path assets = RedWoodsDataGen.modAssets(output);
+        Path lootTables = RedWoodsDataGen.blockLootTables(output);
         List<CompletableFuture<?>> writes = new ArrayList<>();
         for (ModBeehives.Variant variant : ModBeehives.all()) {
             String name = variant.name();

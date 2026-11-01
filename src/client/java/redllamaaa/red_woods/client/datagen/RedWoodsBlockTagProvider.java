@@ -6,8 +6,6 @@ import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricTagsProvider;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.core.registries.Registries;
-import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.tags.TagKey;
@@ -41,7 +39,7 @@ public class RedWoodsBlockTagProvider extends FabricTagsProvider.BlockTagsProvid
             builder(BlockTags.WALLS).add(key(variant.wall()));
             addMiningToolTags(variant.material(), variant.wall());
         }
-        builder(TagKey.create(Registries.BLOCK, Identifier.withDefaultNamespace("saplings")))
+        builder(RedWoodsDataGen.blockTag("saplings"))
                 .add(key(ModWoods.WILLOW_SAPLING));
         builder(blockTag("leaves")).add(key(ModWoods.WILLOW.leaves), key(ModWoods.WILLOW_LEAVES_SPECKLED));
         for (ModBookshelves.Variant bookshelf : ModBookshelves.all()) {
@@ -54,19 +52,19 @@ public class RedWoodsBlockTagProvider extends FabricTagsProvider.BlockTagsProvid
             builder(ModChests.CHEST_BLOCKS).add(key(chest));
             builder(BlockTags.MINEABLE_WITH_AXE).add(key(chest));
             builder(BlockTags.GUARDED_BY_PIGLINS).add(key(chest));
-            builder(TagKey.create(Registries.BLOCK, Identifier.fromNamespaceAndPath("c", "chests"))).add(key(chest));
-            builder(TagKey.create(Registries.BLOCK, Identifier.fromNamespaceAndPath("c", "wooden_chests"))).add(key(chest));
+            builder(commonBlockTag("chests")).add(key(chest));
+            builder(commonBlockTag("wooden_chests")).add(key(chest));
         }
         for (Block barrel : ModBarrels.blocks()) {
             builder(BlockTags.MINEABLE_WITH_AXE).add(key(barrel));
             builder(BlockTags.GUARDED_BY_PIGLINS).add(key(barrel));
-            builder(TagKey.create(Registries.BLOCK, Identifier.fromNamespaceAndPath("c", "barrels"))).add(key(barrel));
-            builder(TagKey.create(Registries.BLOCK, Identifier.fromNamespaceAndPath("c", "wooden_barrels"))).add(key(barrel));
+            builder(commonBlockTag("barrels")).add(key(barrel));
+            builder(commonBlockTag("wooden_barrels")).add(key(barrel));
         }
         for (Block table : ModCraftingTables.blocks()) {
             builder(ModCraftingTables.TABLE_BLOCKS).add(key(table));
             builder(BlockTags.MINEABLE_WITH_AXE).add(key(table));
-            builder(TagKey.create(Registries.BLOCK, Identifier.fromNamespaceAndPath("c", "crafting_tables"))).add(key(table));
+            builder(commonBlockTag("crafting_tables")).add(key(table));
         }
         for (ModLecterns.Variant lectern : ModLecterns.all()) {
             builder(BlockTags.MINEABLE_WITH_AXE).add(key(lectern.block()));
@@ -121,11 +119,15 @@ public class RedWoodsBlockTagProvider extends FabricTagsProvider.BlockTagsProvid
     }
 
     private static ResourceKey<Block> key(Block block) {
-        return ResourceKey.create(Registries.BLOCK, BuiltInRegistries.BLOCK.getKey(block));
+        return RedWoodsDataGen.blockKey(block);
     }
 
     private static TagKey<Block> blockTag(String path) {
-        return TagKey.create(Registries.BLOCK, Identifier.withDefaultNamespace(path));
+        return RedWoodsDataGen.blockTag(path);
+    }
+
+    private static TagKey<Block> commonBlockTag(String path) {
+        return RedWoodsDataGen.blockTag("c", path);
     }
 
     private void addMiningToolTags(Block material, Block variant) {

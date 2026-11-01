@@ -9,7 +9,6 @@ import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
 import net.minecraft.data.CachedOutput;
 import net.minecraft.data.DataProvider;
-import net.minecraft.data.PackOutput;
 import redllamaaa.red_woods.ModBarrels;
 import redllamaaa.red_woods.Red_woods;
 import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
@@ -24,8 +23,8 @@ public final class RedWoodsBarrelProvider implements DataProvider {
 
     @Override
     public CompletableFuture<?> run(CachedOutput cache) {
-        Path assets = output.getOutputFolder(PackOutput.Target.RESOURCE_PACK).resolve("red_woods");
-        Path data = output.getOutputFolder(PackOutput.Target.DATA_PACK).resolve("red_woods/loot_table/blocks");
+        Path assets = RedWoodsDataGen.modAssets(output);
+        Path data = RedWoodsDataGen.blockLootTables(output);
         List<CompletableFuture<?>> writes = new ArrayList<>();
         for (ModBarrels.BarrelVariant variant : ModBarrels.all()) {
             String name = variant.name();
@@ -70,41 +69,17 @@ public final class RedWoodsBarrelProvider implements DataProvider {
     }
 
     private static JsonObject itemModel(String name) {
-        JsonObject model = new JsonObject();
-        model.addProperty("type", "minecraft:model");
-        model.addProperty("model", "red_woods:block/" + name + "_barrel");
-        JsonObject root = new JsonObject();
-        root.add("model", model);
-        return root;
+        return RedWoodsDataGen.simpleItemModel("red_woods:block/" + name + "_barrel");
     }
 
     private static JsonObject lootTable(String name) {
-        JsonObject item = new JsonObject();
-        item.addProperty("type", "minecraft:item");
-        item.addProperty("name", "red_woods:" + name + "_barrel");
         JsonArray modifiers = new JsonArray();
         JsonObject copyName = new JsonObject();
         copyName.addProperty("source", "block_entity");
         copyName.addProperty("type", "minecraft:copy_name");
         modifiers.add(copyName);
-        item.add("modifier", modifiers);
-
-        JsonArray entries = new JsonArray();
-        entries.add(item);
-        JsonObject pool = new JsonObject();
-        JsonObject survivesExplosion = new JsonObject();
-        survivesExplosion.addProperty("type", "minecraft:survives_explosion");
-        pool.add("condition", survivesExplosion);
-        pool.add("entries", entries);
-        pool.addProperty("rolls", 1);
-
-        JsonArray pools = new JsonArray();
-        pools.add(pool);
-        JsonObject root = new JsonObject();
-        root.addProperty("type", "minecraft:block");
-        root.add("pools", pools);
-        root.addProperty("random_sequence", "red_woods:blocks/" + name + "_barrel");
-        return root;
+        return RedWoodsDataGen.simpleBlockLootTable("red_woods:" + name + "_barrel",
+                "red_woods:blocks/" + name + "_barrel", modifiers);
     }
 
     @Override

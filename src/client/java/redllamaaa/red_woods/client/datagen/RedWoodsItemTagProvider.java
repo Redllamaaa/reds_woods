@@ -5,9 +5,6 @@ import java.util.concurrent.CompletableFuture;
 import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricTagsProvider;
 import net.minecraft.core.HolderLookup;
-import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.core.registries.Registries;
-import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.Item;
@@ -35,24 +32,24 @@ public final class RedWoodsItemTagProvider extends FabricTagsProvider.ItemTagsPr
             variants.add(key(variant.block().asItem()));
         }
         builder(ModChests.CHEST_ITEMS).add(key(Items.CHEST)).addTag(ModChests.CHEST_VARIANTS);
-        builder(TagKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath("c", "chests")))
+        builder(commonItemTag("chests"))
                 .addTag(ModChests.CHEST_ITEMS);
-        builder(TagKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath("c", "wooden_chests")))
+        builder(commonItemTag("wooden_chests"))
                 .addTag(ModChests.CHEST_ITEMS);
         var barrelVariants = builder(ModBarrels.BARREL_VARIANTS);
         for (ModBarrels.BarrelVariant variant : ModBarrels.all()) {
             barrelVariants.add(key(variant.block().asItem()));
         }
         builder(ModBarrels.BARRELS).add(key(net.minecraft.world.item.Items.BARREL)).addTag(ModBarrels.BARREL_VARIANTS);
-        builder(TagKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath("c", "barrels")))
+        builder(commonItemTag("barrels"))
                 .addTag(ModBarrels.BARRELS);
-        builder(TagKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath("c", "wooden_barrels")))
+        builder(commonItemTag("wooden_barrels"))
                 .addTag(ModBarrels.BARRELS);
         var craftingTables = builder(ModCraftingTables.TABLE_ITEMS);
         for (var table : ModCraftingTables.all()) {
             craftingTables.add(key(table.block().asItem()));
         }
-        builder(TagKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath("c", "crafting_tables")))
+        builder(commonItemTag("crafting_tables"))
                 .add(key(Items.CRAFTING_TABLE)).addTag(ModCraftingTables.TABLE_ITEMS);
 
         var bookshelfVariants = builder(ModBookshelves.BOOKSHELF_VARIANTS);
@@ -112,10 +109,14 @@ public final class RedWoodsItemTagProvider extends FabricTagsProvider.ItemTagsPr
     }
 
     private static ResourceKey<Item> key(Item item) {
-        return ResourceKey.create(Registries.ITEM, BuiltInRegistries.ITEM.getKey(item));
+        return RedWoodsDataGen.itemKey(item);
     }
 
     private static TagKey<Item> itemTag(String path) {
-        return TagKey.create(Registries.ITEM, Identifier.withDefaultNamespace(path));
+        return RedWoodsDataGen.itemTag(path);
+    }
+
+    private static TagKey<Item> commonItemTag(String path) {
+        return RedWoodsDataGen.itemTag("c", path);
     }
 }
