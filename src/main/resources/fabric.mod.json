@@ -3,13 +3,13 @@
 	"id": "red_woods",
 	"version": "${version}",
 	"name": "Red's Additions",
-	"description": "Red's Additons, adds features for our world. Textures by AmazeAmaze (Eam)",
+	"description": "Red's Additions adds features for our world. Textures by AmazeAmaze (Eam)",
 	"authors": [
 		"Redllamaaa, AmazeAmaze"
 	],
 	"contact": {
-		"homepage": "https://fabricmc.net/",
-		"sources": "https://github.com/FabricMC/fabric-example-mod"
+		"homepage": "https://github.com/Redllamaaa/reds_woods",
+		"sources": "https://github.com/Redllamaaa/reds_woods"
 	},
 	"license": "CC0-1.0",
 	"icon": "assets/red_woods/icon.png",
