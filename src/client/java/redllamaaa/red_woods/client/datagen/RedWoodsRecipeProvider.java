@@ -189,6 +189,16 @@ public class RedWoodsRecipeProvider extends FabricRecipeProvider {
                         .requires(ModChests.CHEST_VARIANTS)
                         .unlockedBy("has_chest_variant", has(ModChests.CHEST_VARIANTS))
                         .save(output, ResourceKey.create(Registries.RECIPE, Red_woods.id("chest_variant_to_chest")));
+                shapeless(RecipeCategory.DECORATIONS, Items.BOOKSHELF)
+                        .requires(ModBookshelves.BOOKSHELF_VARIANTS)
+                        .unlockedBy("has_bookshelf_variant", has(ModBookshelves.BOOKSHELF_VARIANTS))
+                        .save(output, ResourceKey.create(Registries.RECIPE,
+                                Red_woods.id("bookshelf_variant_to_bookshelf")));
+                shapeless(RecipeCategory.DECORATIONS, Items.CHISELED_BOOKSHELF)
+                        .requires(ModBookshelves.CHISELED_BOOKSHELF_VARIANTS)
+                        .unlockedBy("has_chiseled_bookshelf_variant", has(ModBookshelves.CHISELED_BOOKSHELF_VARIANTS))
+                        .save(output, ResourceKey.create(Registries.RECIPE,
+                                Red_woods.id("chiseled_bookshelf_variant_to_chiseled_bookshelf")));
                 for (ModCraftingTables.CraftingTableVariant table : ModCraftingTables.all()) {
                     shaped(RecipeCategory.BUILDING_BLOCKS, table.block())
                             .pattern("##").pattern("##")

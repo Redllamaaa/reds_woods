@@ -7,9 +7,17 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.ChiseledBookShelfBlock;
 import net.minecraft.world.level.block.Blocks;
 import net.fabricmc.fabric.api.registry.FlammableBlockRegistry;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.tags.TagKey;
+import net.minecraft.world.item.Item;
 
 /** Bookshelves with the appearance of every non-oak wood. */
 public final class ModBookshelves {
+    public static final TagKey<Item> BOOKSHELF_VARIANTS =
+            TagKey.create(Registries.ITEM, Red_woods.id("bookshelf_variants"));
+    public static final TagKey<Item> CHISELED_BOOKSHELF_VARIANTS =
+            TagKey.create(Registries.ITEM, Red_woods.id("chiseled_bookshelf_variants"));
+
     public record Variant(String name, Block block, Block chiseledBlock, Block planks, Block slab) {}
 
     private static final List<Variant> VARIANTS = new ArrayList<>();

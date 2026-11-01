@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "#red_woods:chiseled_bookshelf_variants"
+  ],
+  "result": {
+    "id": "minecraft:chiseled_bookshelf"
+  }
+}

@@ -16,6 +16,7 @@ import net.minecraft.world.level.block.Blocks;
 import redllamaaa.red_woods.ModChests;
 import redllamaaa.red_woods.ModBarrels;
 import redllamaaa.red_woods.ModCraftingTables;
+import redllamaaa.red_woods.ModBookshelves;
 import redllamaaa.red_woods.ModBlocks;
 import redllamaaa.red_woods.WoodFamily;
 
@@ -51,6 +52,13 @@ public final class RedWoodsItemTagProvider extends FabricTagsProvider.ItemTagsPr
         }
         builder(TagKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath("c", "crafting_tables")))
                 .add(key(Items.CRAFTING_TABLE)).addTag(ModCraftingTables.TABLE_ITEMS);
+
+        var bookshelfVariants = builder(ModBookshelves.BOOKSHELF_VARIANTS);
+        var chiseledBookshelfVariants = builder(ModBookshelves.CHISELED_BOOKSHELF_VARIANTS);
+        for (ModBookshelves.Variant variant : ModBookshelves.all()) {
+            bookshelfVariants.add(key(variant.block().asItem()));
+            chiseledBookshelfVariants.add(key(variant.chiseledBlock().asItem()));
+        }
 
         var terracottaStairs = builder(ModBlocks.TERRACOTTA_STAIRS);
         var terracottaSlabs = builder(ModBlocks.TERRACOTTA_SLABS);
