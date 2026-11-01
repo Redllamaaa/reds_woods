@@ -1,10 +1,10 @@
 {
   "parent": "minecraft:block/orientable_with_bottom",
   "textures": {
-    "bottom": "minecraft:block/beehive_end",
-    "top": "minecraft:block/beehive_end",
-    "side": "minecraft:block/beehive_side",
-    "particle": "minecraft:block/beehive_side",
-    "front": "minecraft:block/beehive_front_honey"
+    "bottom": "red_woods:block/willow_beehive_end",
+    "front": "red_woods:block/willow_beehive_front_honey",
+    "particle": "red_woods:block/willow_beehive_side",
+    "side": "red_woods:block/willow_beehive_side",
+    "top": "red_woods:block/willow_beehive_end"
   }
 }

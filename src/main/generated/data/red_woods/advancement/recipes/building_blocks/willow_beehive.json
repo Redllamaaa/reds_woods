@@ -1,16 +1,6 @@
 {
   "parent": "minecraft:recipes/root",
   "criteria": {
-    "has_willow_planks": {
-      "conditions": {
-        "items": [
-          {
-            "items": "red_woods:willow_planks"
-          }
-        ]
-      },
-      "trigger": "minecraft:inventory_changed"
-    },
     "has_honeycomb": {
       "conditions": {
         "items": [
@@ -26,6 +16,16 @@
         "recipes": "red_woods:willow_beehive"
       },
       "trigger": "minecraft:recipe_unlocked"
+    },
+    "has_willow_planks": {
+      "conditions": {
+        "items": [
+          {
+            "items": "red_woods:willow_planks"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
     }
   },
   "requirements": [

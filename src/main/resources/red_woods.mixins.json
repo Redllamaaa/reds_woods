@@ -5,7 +5,8 @@
 	"mixins": [
 		"CaveVinesSupportMixin",
 		"CraftingMenuMixin",
-		"LoomMenuMixin"
+		"LoomMenuMixin",
+		"PoiTypesInvoker"
 	],
 	"injectors": {
 		"defaultRequire": 1

@@ -2,8 +2,8 @@
   "type": "minecraft:crafting_shaped",
   "category": "building",
   "key": {
-    "P": "minecraft:pale_oak_planks",
-    "H": "minecraft:honeycomb"
+    "H": "minecraft:honeycomb",
+    "P": "minecraft:pale_oak_planks"
   },
   "pattern": [
     "PPP",

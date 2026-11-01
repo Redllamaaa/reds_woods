@@ -30,6 +30,7 @@ public final class ModWoods {
         ModBookshelves.registerVanillaVariants();
         ModLecterns.registerVanillaVariants();
         ModBeehives.registerVanillaVariants();
+        ModBeehives.registerBeeHomeStates();
         ModBlocks.registerBehaviors();
         FlammableBlockRegistry.getDefaultInstance().add(WILLOW_SAPLING, 60, 100);
         FlammableBlockRegistry.getDefaultInstance().add(WILLOW_LEAVES_SPECKLED, 30, 60);

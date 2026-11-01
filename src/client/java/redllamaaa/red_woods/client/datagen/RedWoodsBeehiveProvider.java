@@ -69,8 +69,7 @@ public final class RedWoodsBeehiveProvider implements DataProvider {
     }
 
     private static String texture(String wood, String part) {
-        boolean useVanilla = wood.equals("willow") || (wood.equals("acacia") && !part.equals("side"));
-        return useVanilla ? "minecraft:block/beehive_" + part : "red_woods:block/" + wood + "_beehive_" + part;
+        return "red_woods:block/" + wood + "_beehive_" + part;
     }
 
     private static JsonObject itemModel(String name) {

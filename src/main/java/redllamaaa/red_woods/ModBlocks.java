@@ -6,6 +6,7 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Optional;
 import java.util.Set;
+import java.util.function.Consumer;
 import java.util.function.Function;
 
 import net.fabricmc.fabric.api.registry.FlammableBlockRegistry;
@@ -63,9 +64,16 @@ public final class ModBlocks {
     /** Registers a block and BlockItem, copying physical properties from an existing block. */
     public static <T extends Block> T register(String path, Block copyPropertiesFrom,
                                                 Function<BlockBehaviour.Properties, T> factory) {
+        return register(path, copyPropertiesFrom, factory, properties -> {});
+    }
+
+    /** Registers a block and configures additional defaults for its matching BlockItem. */
+    public static <T extends Block> T register(String path, Block copyPropertiesFrom,
+                                                Function<BlockBehaviour.Properties, T> factory,
+                                                Consumer<Item.Properties> configureItem) {
         T block = registerBlock(path,
                 key -> copiedPropertiesWithLootTable(path, copyPropertiesFrom, key), factory, true);
-        registerBlockItem(path, block);
+        registerBlockItem(path, block, configureItem);
         return block;
     }
 
@@ -82,9 +90,16 @@ public final class ModBlocks {
     /** Registers a wood-family block using copied properties and a matching BlockItem. */
     static <T extends Block> T registerFamilyBlock(String path, Block copyPropertiesFrom,
                                                     Function<BlockBehaviour.Properties, T> factory) {
+        return registerFamilyBlock(path, copyPropertiesFrom, factory, properties -> {});
+    }
+
+    /** Registers a wood-family block and configures additional defaults for its matching BlockItem. */
+    static <T extends Block> T registerFamilyBlock(String path, Block copyPropertiesFrom,
+                                                    Function<BlockBehaviour.Properties, T> factory,
+                                                    Consumer<Item.Properties> configureItem) {
         T block = registerBlock(path,
                 key -> copiedPropertiesWithLootTable(path, copyPropertiesFrom, key), factory, false);
-        registerBlockItem(path, block);
+        registerBlockItem(path, block, configureItem);
         return block;
     }
 
@@ -125,13 +140,29 @@ public final class ModBlocks {
     }
 
     private static void registerBlockItem(String path, Block block) {
-        registerItem(path, properties -> new BlockItem(block, properties));
+        registerBlockItem(path, block, properties -> {});
+    }
+
+    private static void registerBlockItem(String path, Block block, Consumer<Item.Properties> configureItem) {
+        registerItem(path, properties -> {
+            configureItem.accept(properties);
+            return new BlockItem(block, properties);
+        });
     }
 
     /** Registers a wooden one-off block with standard wood flammability. */
     public static <T extends Block> T registerWooden(String path, Block copyPropertiesFrom,
                                                       Function<BlockBehaviour.Properties, T> factory) {
         T block = register(path, copyPropertiesFrom, factory);
+        FLAMMABLE_BLOCKS.add(block);
+        return block;
+    }
+
+    /** Registers a wooden block with custom defaults on its matching BlockItem. */
+    public static <T extends Block> T registerWooden(String path, Block copyPropertiesFrom,
+                                                      Function<BlockBehaviour.Properties, T> factory,
+                                                      Consumer<Item.Properties> configureItem) {
+        T block = register(path, copyPropertiesFrom, factory, configureItem);
         FLAMMABLE_BLOCKS.add(block);
         return block;
     }

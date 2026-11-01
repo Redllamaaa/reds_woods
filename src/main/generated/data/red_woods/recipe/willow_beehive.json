@@ -2,8 +2,8 @@
   "type": "minecraft:crafting_shaped",
   "category": "building",
   "key": {
-    "P": "red_woods:willow_planks",
-    "H": "minecraft:honeycomb"
+    "H": "minecraft:honeycomb",
+    "P": "red_woods:willow_planks"
   },
   "pattern": [
     "PPP",

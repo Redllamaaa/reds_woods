@@ -1,5 +1,6 @@
 {
   "values": [
+    "red_woods:willow_lectern",
     "red_woods:spruce_lectern",
     "red_woods:birch_lectern",
     "red_woods:jungle_lectern",
@@ -12,7 +13,7 @@
     "red_woods:warped_lectern",
     "red_woods:pale_oak_lectern",
     "red_woods:poplar_lectern",
-    "red_woods:willow_lectern",
+    "red_woods:willow_beehive",
     "red_woods:spruce_beehive",
     "red_woods:birch_beehive",
     "red_woods:jungle_beehive",
@@ -24,7 +25,6 @@
     "red_woods:crimson_beehive",
     "red_woods:warped_beehive",
     "red_woods:pale_oak_beehive",
-    "red_woods:poplar_beehive",
-    "red_woods:willow_beehive"
+    "red_woods:poplar_beehive"
   ]
 }
