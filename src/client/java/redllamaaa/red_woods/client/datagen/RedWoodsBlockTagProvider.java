@@ -46,6 +46,7 @@ public class RedWoodsBlockTagProvider extends FabricTagsProvider.BlockTagsProvid
             builder(BlockTags.MINEABLE_WITH_AXE).add(key(bookshelf.block()));
             builder(BlockTags.ENCHANTMENT_POWER_PROVIDER).add(key(bookshelf.block()));
             builder(blockTag("wooden_bookshelves")).add(key(bookshelf.block()));
+            builder(BlockTags.MINEABLE_WITH_AXE).add(key(bookshelf.chiseledBlock()));
         }
         for (Block chest : ModChests.blocks()) {
             builder(ModChests.CHEST_BLOCKS).add(key(chest));

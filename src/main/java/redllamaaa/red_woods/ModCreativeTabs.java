@@ -20,6 +20,9 @@ public final class ModCreativeTabs {
                 for (WoodFamily family : WoodFamily.all()) {
                     family.creativeTabItems().forEach(output::accept);
                 }
+                for (ModBookshelves.Variant bookshelf : ModBookshelves.all()) {
+                    output.accept(bookshelf.chiseledBlock());
+                }
                 for (Block block : ModBlocks.all()) {
                     output.accept(block);
                 }

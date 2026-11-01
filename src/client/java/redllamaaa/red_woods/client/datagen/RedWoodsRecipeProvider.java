@@ -148,6 +148,13 @@ public class RedWoodsRecipeProvider extends FabricRecipeProvider {
                             .unlockedBy("has_book", has(Items.BOOK))
                             .unlockedBy("has_" + bookshelf.name() + "_planks", has(bookshelf.planks()))
                             .save(output);
+                    shaped(RecipeCategory.DECORATIONS, bookshelf.chiseledBlock(), 1)
+                            .pattern("###").pattern("SSS").pattern("###")
+                            .define('#', bookshelf.planks())
+                            .define('S', bookshelf.slab())
+                            .unlockedBy("has_" + bookshelf.name() + "_planks", has(bookshelf.planks()))
+                            .unlockedBy("has_" + bookshelf.name() + "_slab", has(bookshelf.slab()))
+                            .save(output);
                 }
                 shaped(RecipeCategory.DECORATIONS, ModWoods.WILLOW_SHELF, 6)
                         .pattern("###").pattern("   ").pattern("###")

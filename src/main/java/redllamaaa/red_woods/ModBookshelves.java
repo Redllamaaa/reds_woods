@@ -4,37 +4,43 @@ import java.util.ArrayList;
 import java.util.List;
 
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.ChiseledBookShelfBlock;
+import net.minecraft.world.level.block.Blocks;
 import net.fabricmc.fabric.api.registry.FlammableBlockRegistry;
 
 /** Bookshelves with the appearance of every non-oak wood. */
 public final class ModBookshelves {
-    public record Variant(String name, Block block, Block planks) {}
+    public record Variant(String name, Block block, Block chiseledBlock, Block planks, Block slab) {}
 
     private static final List<Variant> VARIANTS = new ArrayList<>();
 
     private ModBookshelves() {}
 
-    static Block registerWoodFamily(String name, Block planks) {
+    static Variant registerWoodFamily(String name, Block planks, Block slab) {
         Block bookshelf = ModBlocks.registerWooden(name + "_bookshelf", planks, Block::new);
         FlammableBlockRegistry.getDefaultInstance().add(bookshelf, 5, 20);
-        VARIANTS.add(new Variant(name, bookshelf, planks));
-        return bookshelf;
+        Block chiseled = ModBlocks.registerFamilyBlock(name + "_chiseled_bookshelf", properties ->
+                new ChiseledBookShelfBlock(properties));
+        FlammableBlockRegistry.getDefaultInstance().add(chiseled, 5, 20);
+        Variant variant = new Variant(name, bookshelf, chiseled, planks, slab);
+        VARIANTS.add(variant);
+        return variant;
     }
 
     /** Registers vanilla wood variants; custom wood families register from their constructor. */
     public static void registerVanillaVariants() {
-        registerWoodFamily("spruce", net.minecraft.world.level.block.Blocks.SPRUCE_PLANKS);
-        registerWoodFamily("birch", net.minecraft.world.level.block.Blocks.BIRCH_PLANKS);
-        registerWoodFamily("jungle", net.minecraft.world.level.block.Blocks.JUNGLE_PLANKS);
-        registerWoodFamily("acacia", net.minecraft.world.level.block.Blocks.ACACIA_PLANKS);
-        registerWoodFamily("dark_oak", net.minecraft.world.level.block.Blocks.DARK_OAK_PLANKS);
-        registerWoodFamily("mangrove", net.minecraft.world.level.block.Blocks.MANGROVE_PLANKS);
-        registerWoodFamily("cherry", net.minecraft.world.level.block.Blocks.CHERRY_PLANKS);
-        registerWoodFamily("bamboo", net.minecraft.world.level.block.Blocks.BAMBOO_PLANKS);
-        registerWoodFamily("crimson", net.minecraft.world.level.block.Blocks.CRIMSON_PLANKS);
-        registerWoodFamily("warped", net.minecraft.world.level.block.Blocks.WARPED_PLANKS);
-        registerWoodFamily("pale_oak", net.minecraft.world.level.block.Blocks.PALE_OAK_PLANKS);
-        registerWoodFamily("poplar", net.minecraft.world.level.block.Blocks.POPLAR_PLANKS);
+        registerWoodFamily("spruce", Blocks.SPRUCE_PLANKS, Blocks.SPRUCE_SLAB);
+        registerWoodFamily("birch", Blocks.BIRCH_PLANKS, Blocks.BIRCH_SLAB);
+        registerWoodFamily("jungle", Blocks.JUNGLE_PLANKS, Blocks.JUNGLE_SLAB);
+        registerWoodFamily("acacia", Blocks.ACACIA_PLANKS, Blocks.ACACIA_SLAB);
+        registerWoodFamily("dark_oak", Blocks.DARK_OAK_PLANKS, Blocks.DARK_OAK_SLAB);
+        registerWoodFamily("mangrove", Blocks.MANGROVE_PLANKS, Blocks.MANGROVE_SLAB);
+        registerWoodFamily("cherry", Blocks.CHERRY_PLANKS, Blocks.CHERRY_SLAB);
+        registerWoodFamily("bamboo", Blocks.BAMBOO_PLANKS, Blocks.BAMBOO_SLAB);
+        registerWoodFamily("crimson", Blocks.CRIMSON_PLANKS, Blocks.CRIMSON_SLAB);
+        registerWoodFamily("warped", Blocks.WARPED_PLANKS, Blocks.WARPED_SLAB);
+        registerWoodFamily("pale_oak", Blocks.PALE_OAK_PLANKS, Blocks.PALE_OAK_SLAB);
+        registerWoodFamily("poplar", Blocks.POPLAR_PLANKS, Blocks.POPLAR_SLAB);
     }
 
     public static List<Variant> all() {

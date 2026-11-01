@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "#": "minecraft:acacia_planks",
+    "S": "minecraft:acacia_slab"
+  },
+  "pattern": [
+    "###",
+    "SSS",
+    "###"
+  ],
+  "result": {
+    "id": "red_woods:acacia_chiseled_bookshelf"
+  }
+}

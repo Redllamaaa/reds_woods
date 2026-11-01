@@ -57,6 +57,7 @@ public final class WoodFamily {
     public final Block wallHangingSign;
     public final Item hangingSignItem;
     public final Block bookshelf;
+    public final Block chiseledBookshelf;
     public final EntityType<Boat> boatType;
     public final Item boatItem;
     public final EntityType<ChestBoat> chestBoatType;
@@ -104,7 +105,9 @@ public final class WoodFamily {
                 properties -> new WallHangingSignBlock(woodType, properties.noCollision()));
         this.hangingSignItem = ModBlocks.registerItem(name + "_hanging_sign",
                 properties -> new HangingSignItem(ceilingHangingSign, wallHangingSign, properties));
-        this.bookshelf = ModBookshelves.registerWoodFamily(name, planks);
+        ModBookshelves.Variant bookshelfVariant = ModBookshelves.registerWoodFamily(name, planks, slab);
+        this.bookshelf = bookshelfVariant.block();
+        this.chiseledBookshelf = bookshelfVariant.chiseledBlock();
         this.boatType = registerBoatType(name + "_boat",
                 (type, level) -> new Boat(type, level,
                         () -> BuiltInRegistries.ITEM.getValue(Red_woods.id(name + "_boat"))));
@@ -131,7 +134,7 @@ public final class WoodFamily {
         return List.of(
                 log, strippedLog, wood, strippedWood, leaves, planks,
                 stairs, slab, fence, fenceGate, door, trapdoor, pressurePlate, button,
-                signItem, hangingSignItem, bookshelf, boatItem, chestBoatItem, chest, barrel, craftingTable);
+                signItem, hangingSignItem, boatItem, chestBoatItem, chest, barrel, craftingTable);
     }
 
     public static WoodFamily create(String name) {
@@ -159,6 +162,7 @@ public final class WoodFamily {
         registry.add(ceilingHangingSign, 5, 20);
         registry.add(wallHangingSign, 5, 20);
         registry.add(bookshelf, 5, 20);
+        registry.add(chiseledBookshelf, 5, 20);
         registry.add(chest, 5, 20);
         registry.add(barrel, 5, 20);
         registry.add(craftingTable, 5, 20);

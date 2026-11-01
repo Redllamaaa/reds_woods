@@ -36,8 +36,10 @@ public final class ModWoods {
         Set<Block> hangingSigns = new HashSet<>();
         shelves.add(DARK_OAK_PLANK_SHELF);
         shelves.add(WILLOW_SHELF);
+        Set<Block> chiseledBookshelves = new HashSet<>();
         for (WoodFamily family : WoodFamily.all()) {
             family.registerBehaviors();
+            chiseledBookshelves.add(family.chiseledBookshelf);
             signs.add(family.standingSign);
             signs.add(family.wallSign);
             hangingSigns.add(family.ceilingHangingSign);
@@ -46,6 +48,10 @@ public final class ModWoods {
 
         // These vanilla blocks create vanilla block entities which validate their block types.
         addValidBlocks("shelf", shelves);
+        for (ModBookshelves.Variant variant : ModBookshelves.all()) {
+            chiseledBookshelves.add(variant.chiseledBlock());
+        }
+        addValidBlocks("chiseled_bookshelf", chiseledBookshelves);
         addValidBlocks("sign", signs);
         addValidBlocks("hanging_sign", hangingSigns);
         addValidBlocks("barrel", Set.copyOf(ModBarrels.blocks()));

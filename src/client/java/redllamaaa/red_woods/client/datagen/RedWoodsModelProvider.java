@@ -55,6 +55,8 @@ public class RedWoodsModelProvider extends FabricModelProvider {
                 textures.put(TextureSlot.BOTTOM, TextureMapping.getBlockTexture(bookshelf.planks()));
             });
             gen.createTrivialBlock(bookshelf.block(), bookshelfModel);
+            gen.registerSimpleItemModel(bookshelf.chiseledBlock(),
+                    Red_woods.id("block/" + bookshelf.name() + "_chiseled_bookshelf_inventory"));
         }
         gen.createTrivialBlock(ModWoods.WILLOW_LEAVES_SPECKLED, TexturedModel.LEAVES);
         gen.createShelf(ModWoods.WILLOW_SHELF, ModWoods.WILLOW.strippedLog);
