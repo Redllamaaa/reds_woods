@@ -1,8 +1,7 @@
 {
-  "parent": "minecraft:block/cube_bottom_top",
+  "parent": "minecraft:block/cube_column",
   "textures": {
-    "bottom": "minecraft:block/bamboo_planks_bottom",
-    "side": "red_woods:block/bamboo_bookshelf",
-    "top": "minecraft:block/bamboo_planks_top"
+    "end": "minecraft:block/bamboo_planks",
+    "side": "red_woods:block/bamboo_bookshelf"
   }
 }

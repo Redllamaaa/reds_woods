@@ -10,7 +10,6 @@ import net.minecraft.client.data.models.ItemModelGenerators;
 import net.minecraft.client.data.models.model.ModelTemplates;
 import net.minecraft.client.data.models.model.TexturedModel;
 import net.minecraft.client.data.models.model.TextureMapping;
-import net.minecraft.client.data.models.model.TextureSlot;
 import net.minecraft.client.data.models.model.ModelLocationUtils;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
@@ -49,10 +48,9 @@ public class RedWoodsModelProvider extends FabricModelProvider {
             gen.createTrapdoor(f.trapdoor);
         }
         for (ModBookshelves.Variant bookshelf : ModBookshelves.all()) {
-            var bookshelfModel = TexturedModel.createDefault(
-                    ignored -> TextureMapping.cubeBottomTop(bookshelf.planks()), ModelTemplates.CUBE_BOTTOM_TOP)
-                    .updateTexture(textures ->
-                            textures.put(TextureSlot.SIDE, TextureMapping.getBlockTexture(bookshelf.block())));
+            var bookshelfModel = TexturedModel.createDefault(ignored -> TextureMapping.column(
+                    TextureMapping.getBlockTexture(bookshelf.block()),
+                    TextureMapping.getBlockTexture(bookshelf.planks())), ModelTemplates.CUBE_COLUMN);
             gen.createTrivialBlock(bookshelf.block(), bookshelfModel);
             gen.registerSimpleItemModel(bookshelf.chiseledBlock(),
                     Red_woods.id("block/" + bookshelf.name() + "_chiseled_bookshelf_inventory"));
