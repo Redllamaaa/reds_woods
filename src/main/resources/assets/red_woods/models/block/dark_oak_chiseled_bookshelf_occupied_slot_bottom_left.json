@@ -1,5 +1,5 @@
 {
-  "parent": "minecraft:minecraft:block/template_chiseled_bookshelf_slot_bottom_left",
+  "parent": "minecraft:block/template_chiseled_bookshelf_slot_bottom_left",
   "textures": {
     "texture": "red_woods:block/dark_oak_chiseled_bookshelf_occupied"
   }
