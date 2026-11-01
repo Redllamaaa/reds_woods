@@ -35,6 +35,7 @@ public final class ModBarrels {
         registerStandalone("bamboo", Blocks.BAMBOO_PLANKS);
         registerStandalone("crimson", Blocks.CRIMSON_PLANKS);
         registerStandalone("warped", Blocks.WARPED_PLANKS);
+        registerStandalone("pale_oak", Blocks.PALE_OAK_PLANKS);
     }
 
     static BarrelVariant registerFamilyBarrel(String name, Block material) {
