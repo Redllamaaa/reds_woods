@@ -36,13 +36,13 @@ public final class ModBlocks {
     private static final List<StairSlabVariant> STAIR_SLAB_VARIANTS = new ArrayList<>();
     private static final List<WallVariant> WALL_VARIANTS = new ArrayList<>();
 
-    private static BlockMaterial[] defaultTerracottaMaterials() {
+    private static List<BlockMaterial> defaultTerracottaMaterials() {
         List<BlockMaterial> materials = new ArrayList<>();
         materials.add(new BlockMaterial("terracotta", Blocks.TERRACOTTA));
         for (Block material : Blocks.DYED_TERRACOTTA.asList()) {
             materials.add(new BlockMaterial(BuiltInRegistries.BLOCK.getKey(material).getPath(), material));
         }
-        return materials.toArray(BlockMaterial[]::new);
+        return materials;
     }
 
     public record BlockMaterial(String name, Block material) {}
@@ -59,7 +59,7 @@ public final class ModBlocks {
 
     /** Registers the built-in terracotta walls during mod initialization. */
     public static void registerDefaultWallVariants() {
-        registerWallVariants(defaultTerracottaMaterials());
+        registerWallVariantsFromMaterials(defaultTerracottaMaterials());
     }
 
     /** Registers a block and BlockItem, copying physical properties from an existing block. */
@@ -174,6 +174,11 @@ public final class ModBlocks {
 
     /** Registers stair and slab pairs for any named material blocks. */
     public static List<StairSlabVariant> registerStairSlabVariants(BlockMaterial... materials) {
+        return registerStairSlabVariants(java.util.Arrays.asList(materials));
+    }
+
+    /** Registers stair and slab pairs for a collection of named material blocks. */
+    public static List<StairSlabVariant> registerStairSlabVariants(Collection<BlockMaterial> materials) {
         Set<String> names = new HashSet<>();
         for (BlockMaterial material : materials) {
             if (material == null || material.material() == null) {
@@ -201,11 +206,16 @@ public final class ModBlocks {
             }
             namedMaterials.add(new BlockMaterial(BuiltInRegistries.BLOCK.getKey(material).getPath(), material));
         }
-        return registerWallVariants(namedMaterials.toArray(BlockMaterial[]::new));
+        return registerWallVariantsFromMaterials(namedMaterials);
     }
 
     /** Registers walls for explicitly named material blocks. */
     public static List<WallVariant> registerWallVariants(BlockMaterial... materials) {
+        return registerWallVariantsFromMaterials(java.util.Arrays.asList(materials));
+    }
+
+    /** Registers walls for a collection of explicitly named material blocks. */
+    public static List<WallVariant> registerWallVariantsFromMaterials(Collection<BlockMaterial> materials) {
         Set<String> names = new HashSet<>();
         for (BlockMaterial material : materials) {
             if (material == null || material.material() == null) {
