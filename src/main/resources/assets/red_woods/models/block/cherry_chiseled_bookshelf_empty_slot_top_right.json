@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:minecraft:block/template_chiseled_bookshelf_slot_top_right",
+  "textures": {
+    "texture": "red_woods:block/cherry_chiseled_bookshelf_empty"
+  }
+}
