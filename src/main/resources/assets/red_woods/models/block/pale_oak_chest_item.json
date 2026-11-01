@@ -1,6 +1,6 @@
 {
   "parent": "red_woods:block/variant_chest_item",
   "textures": {
-    "chest": "red_woods:block/pale_oak_chest"
+    "chest": "red_woods:entity/chest/pale_oak_chest"
   }
 }
