@@ -27,6 +27,7 @@ public final class WillowSaplingBlock extends SaplingBlock {
     // Matches the 9x10x9 size saved in willow_tree_one.nbt. Bonemeal checks also run
     // on the client, where the server's structure template manager is unavailable.
     private static final Vec3i TREE_SIZE = new Vec3i(9, 10, 9);
+    private static volatile Set<Vec3i> TEMPLATE_AIR_POSITIONS;
     private static final BlockIgnoreProcessor IGNORE_EMPTY = new BlockIgnoreProcessor(List.of(
             Blocks.AIR, Blocks.STRUCTURE_BLOCK));
 
@@ -82,10 +83,7 @@ public final class WillowSaplingBlock extends SaplingBlock {
         }
 
         // This template stores every position in its 9x10x9 volume, including air.
-        Set<BlockPos> templateAir = new HashSet<>();
-        for (var block : tree.filterBlocks(BlockPos.ZERO, new StructurePlaceSettings(), Blocks.AIR)) {
-            templateAir.add(block.pos());
-        }
+        Set<Vec3i> templateAir = templateAirPositions(tree);
 
         for (int x = 0; x < size.getX(); x++) {
             for (int y = 0; y < size.getY(); y++) {
@@ -106,5 +104,24 @@ public final class WillowSaplingBlock extends SaplingBlock {
         }
 
         return true;
+    }
+
+    private static Set<Vec3i> templateAirPositions(StructureTemplate tree) {
+        Set<Vec3i> positions = TEMPLATE_AIR_POSITIONS;
+        if (positions == null) {
+            synchronized (WillowSaplingBlock.class) {
+                positions = TEMPLATE_AIR_POSITIONS;
+                if (positions == null) {
+                    Set<Vec3i> airPositions = new HashSet<>();
+                    for (var block : tree.filterBlocks(BlockPos.ZERO, new StructurePlaceSettings(), Blocks.AIR)) {
+                        BlockPos pos = block.pos();
+                        airPositions.add(new Vec3i(pos.getX(), pos.getY(), pos.getZ()));
+                    }
+                    positions = Set.copyOf(airPositions);
+                    TEMPLATE_AIR_POSITIONS = positions;
+                }
+            }
+        }
+        return positions;
     }
 }
