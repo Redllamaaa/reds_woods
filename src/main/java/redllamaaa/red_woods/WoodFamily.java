@@ -24,7 +24,6 @@ import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MobCategory;
 import net.minecraft.world.entity.vehicle.boat.Boat;
 import net.minecraft.world.entity.vehicle.boat.ChestBoat;
-import net.fabricmc.fabric.api.registry.FlammableBlockRegistry;
 import net.fabricmc.fabric.api.object.builder.v1.block.type.BlockSetTypeBuilder;
 import net.fabricmc.fabric.api.object.builder.v1.block.type.WoodTypeBuilder;
 import redllamaaa.red_woods.block.StrippableLogBlock;
@@ -146,32 +145,16 @@ public final class WoodFamily {
     }
 
     public void registerBehaviors() {
-        FlammableBlockRegistry registry = FlammableBlockRegistry.getDefaultInstance();
-        registry.add(log, 5, 5);
-        registry.add(strippedLog, 5, 5);
-        registry.add(wood, 5, 5);
-        registry.add(strippedWood, 5, 5);
-        registry.add(leaves, 30, 60);
-        registry.add(planks, 5, 20);
-        registry.add(stairs, 5, 20);
-        registry.add(slab, 5, 20);
-        registry.add(fence, 5, 20);
-        registry.add(fenceGate, 5, 20);
-        registry.add(door, 5, 20);
-        registry.add(trapdoor, 5, 20);
-        registry.add(pressurePlate, 5, 20);
-        registry.add(button, 5, 20);
-        registry.add(standingSign, 5, 20);
-        registry.add(wallSign, 5, 20);
-        registry.add(ceilingHangingSign, 5, 20);
-        registry.add(wallHangingSign, 5, 20);
-        registry.add(bookshelf, 5, 20);
-        registry.add(chiseledBookshelf, 5, 20);
-        registry.add(lectern, 5, 20);
-        registry.add(beehive, 5, 20);
-        registry.add(chest, 5, 20);
-        registry.add(barrel, 5, 20);
-        registry.add(craftingTable, 5, 20);
+        ModBlocks.registerFlammable(log, 5, 5);
+        ModBlocks.registerFlammable(strippedLog, 5, 5);
+        ModBlocks.registerFlammable(wood, 5, 5);
+        ModBlocks.registerFlammable(strippedWood, 5, 5);
+        ModBlocks.registerFlammable(leaves, 30, 60);
+        for (Block block : List.of(planks, stairs, slab, fence, fenceGate, door, trapdoor,
+                pressurePlate, button, standingSign, wallSign, ceilingHangingSign, wallHangingSign,
+                beehive, chest, barrel, craftingTable)) {
+            ModBlocks.registerFlammable(block, 5, 20);
+        }
     }
 
     private static EntityType<Boat> registerBoatType(String path, EntityType.EntityFactory<Boat> factory) {

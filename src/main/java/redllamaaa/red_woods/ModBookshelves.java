@@ -6,7 +6,6 @@ import java.util.List;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.ChiseledBookShelfBlock;
 import net.minecraft.world.level.block.Blocks;
-import net.fabricmc.fabric.api.registry.FlammableBlockRegistry;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.Item;
@@ -26,10 +25,9 @@ public final class ModBookshelves {
 
     static Variant registerWoodFamily(String name, Block planks, Block slab) {
         Block bookshelf = ModBlocks.registerWooden(name + "_bookshelf", planks, Block::new);
-        FlammableBlockRegistry.getDefaultInstance().add(bookshelf, 5, 20);
         Block chiseled = ModBlocks.registerFamilyBlock(name + "_chiseled_bookshelf", properties ->
                 new ChiseledBookShelfBlock(properties));
-        FlammableBlockRegistry.getDefaultInstance().add(chiseled, 5, 20);
+        ModBlocks.registerFlammable(chiseled, 5, 20);
         Variant variant = new Variant(name, bookshelf, chiseled, planks, slab);
         VARIANTS.add(variant);
         return variant;

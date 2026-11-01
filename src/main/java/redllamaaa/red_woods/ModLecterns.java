@@ -3,7 +3,6 @@ package redllamaaa.red_woods;
 import java.util.ArrayList;
 import java.util.List;
 
-import net.fabricmc.fabric.api.registry.FlammableBlockRegistry;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.Item;
@@ -24,7 +23,7 @@ public final class ModLecterns {
 
     static Variant registerWoodFamily(String name, Block planks, Block slab, Block bookshelf) {
         LecternBlock block = ModBlocks.registerFamilyBlock(name + "_lectern", Blocks.LECTERN, LecternBlock::new);
-        FlammableBlockRegistry.getDefaultInstance().add(block, 5, 20);
+        ModBlocks.registerFlammable(block, 5, 20);
         Variant variant = new Variant(name, block, planks, slab, bookshelf);
         VARIANTS.add(variant);
         return variant;

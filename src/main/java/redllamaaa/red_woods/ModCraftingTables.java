@@ -60,7 +60,7 @@ public final class ModCraftingTables {
         String path = name + "_crafting_table";
         Block block = familyBlock
                 ? ModBlocks.registerFamilyBlock(path, Blocks.CRAFTING_TABLE, CraftingTableBlock::new)
-                : ModBlocks.register(path, Blocks.CRAFTING_TABLE, CraftingTableBlock::new);
+                : ModBlocks.registerWooden(path, Blocks.CRAFTING_TABLE, CraftingTableBlock::new);
         CraftingTableVariant variant = new CraftingTableVariant(name, material, block);
         TABLES.put(name, variant);
         NAMES_BY_BLOCK.put(block, name);

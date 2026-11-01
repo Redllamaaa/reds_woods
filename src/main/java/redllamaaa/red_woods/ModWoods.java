@@ -11,7 +11,6 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.LeavesBlock;
 import net.minecraft.world.level.block.ShelfBlock;
 import net.minecraft.world.level.block.sounds.AmbientLeavesBlockSoundPlayer;
-import net.fabricmc.fabric.api.registry.FlammableBlockRegistry;
 import redllamaaa.red_woods.block.WillowSaplingBlock;
 
 public final class ModWoods {
@@ -31,9 +30,8 @@ public final class ModWoods {
         ModLecterns.registerVanillaVariants();
         ModBeehives.registerVanillaVariants();
         ModBeehives.registerBeeHomeStates();
-        ModBlocks.registerBehaviors();
-        FlammableBlockRegistry.getDefaultInstance().add(WILLOW_SAPLING, 60, 100);
-        FlammableBlockRegistry.getDefaultInstance().add(WILLOW_LEAVES_SPECKLED, 30, 60);
+        ModBlocks.registerFlammable(WILLOW_SAPLING, 60, 100);
+        ModBlocks.registerFlammable(WILLOW_LEAVES_SPECKLED, 30, 60);
         Set<Block> shelves = new HashSet<>();
         Set<Block> signs = new HashSet<>();
         Set<Block> hangingSigns = new HashSet<>();
@@ -48,6 +46,7 @@ public final class ModWoods {
             hangingSigns.add(family.ceilingHangingSign);
             hangingSigns.add(family.wallHangingSign);
         }
+        ModBlocks.registerBehaviors();
 
         // These vanilla blocks create vanilla block entities which validate their block types.
         addValidBlocks("shelf", shelves);

@@ -4,7 +4,6 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 
-import net.fabricmc.fabric.api.registry.FlammableBlockRegistry;
 import net.minecraft.core.Holder;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.Registries;
@@ -34,7 +33,6 @@ public final class ModBeehives {
     static Variant registerWoodFamily(String name, Block planks) {
         BeehiveBlock block = ModBlocks.registerFamilyBlock(name + "_beehive", Blocks.BEEHIVE,
                 BeehiveBlock::new, ModBeehives::setDefaultItemComponents);
-        FlammableBlockRegistry.getDefaultInstance().add(block, 5, 20);
         Variant variant = new Variant(name, block, planks);
         VARIANTS.add(variant);
         return variant;

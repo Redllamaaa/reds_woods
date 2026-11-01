@@ -32,7 +32,7 @@ public final class ModBlocks {
     public static final TagKey<Item> TERRACOTTA_SLABS = TagKey.create(Registries.ITEM, Red_woods.id("terracotta_slabs"));
     public static final TagKey<Item> TERRACOTTA_WALLS = TagKey.create(Registries.ITEM, Red_woods.id("terracotta_walls"));
     private static final List<Block> BLOCKS = new ArrayList<>();
-    private static final List<Block> FLAMMABLE_BLOCKS = new ArrayList<>();
+    private static final List<FlammableBlock> FLAMMABLE_BLOCKS = new ArrayList<>();
     private static final List<StairSlabVariant> STAIR_SLAB_VARIANTS = new ArrayList<>();
     private static final List<WallVariant> WALL_VARIANTS = new ArrayList<>();
 
@@ -46,6 +46,7 @@ public final class ModBlocks {
     }
 
     public record BlockMaterial(String name, Block material) {}
+    private record FlammableBlock(Block block, int flammability, int spreadChance) {}
     public record StairSlabVariant(String name, String unlockName, Block material, Block stairs, Block slab) {}
     public record WallVariant(String name, String unlockName, Block material, Block wall) {}
 
@@ -154,7 +155,7 @@ public final class ModBlocks {
     public static <T extends Block> T registerWooden(String path, Block copyPropertiesFrom,
                                                       Function<BlockBehaviour.Properties, T> factory) {
         T block = register(path, copyPropertiesFrom, factory);
-        FLAMMABLE_BLOCKS.add(block);
+        registerFlammable(block, 5, 20);
         return block;
     }
 
@@ -163,8 +164,12 @@ public final class ModBlocks {
                                                       Function<BlockBehaviour.Properties, T> factory,
                                                       Consumer<Item.Properties> configureItem) {
         T block = register(path, copyPropertiesFrom, factory, configureItem);
-        FLAMMABLE_BLOCKS.add(block);
+        registerFlammable(block, 5, 20);
         return block;
+    }
+
+    static void registerFlammable(Block block, int flammability, int spreadChance) {
+        FLAMMABLE_BLOCKS.add(new FlammableBlock(block, flammability, spreadChance));
     }
 
     /** Registers stair and slab pairs for any named material blocks. */
@@ -304,8 +309,8 @@ public final class ModBlocks {
 
     static void registerBehaviors() {
         FlammableBlockRegistry flammables = FlammableBlockRegistry.getDefaultInstance();
-        for (Block block : FLAMMABLE_BLOCKS) {
-            flammables.add(block, 5, 20);
+        for (FlammableBlock entry : FLAMMABLE_BLOCKS) {
+            flammables.add(entry.block(), entry.flammability(), entry.spreadChance());
         }
     }
 }
