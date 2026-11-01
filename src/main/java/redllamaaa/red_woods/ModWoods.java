@@ -14,18 +14,33 @@ import net.minecraft.world.level.block.sounds.AmbientLeavesBlockSoundPlayer;
 import redllamaaa.red_woods.block.WillowSaplingBlock;
 
 public final class ModWoods {
-    public static final WoodFamily WILLOW = WoodFamily.create("willow");
-    public static final Block WILLOW_SAPLING = ModBlocks.register(
-            "willow_sapling", Blocks.OAK_SAPLING,
-            WillowSaplingBlock::new);
-    public static final Block WILLOW_LEAVES_SPECKLED = ModBlocks.register(
-            "willow_leaves_speckled", Blocks.OAK_LEAVES,
-            properties -> new LeavesBlock(AmbientLeavesBlockSoundPlayer.noAmbientSound(), properties));
-    public static final Block DARK_OAK_PLANK_SHELF = ModBlocks.registerWooden(
-            "dark_oak_plank_shelf", Blocks.OAK_SHELF, ShelfBlock::new);
-    public static final Block WILLOW_SHELF = ModBlocks.registerWooden(
-            "willow_shelf", Blocks.OAK_SHELF, ShelfBlock::new);
+    public static WoodFamily WILLOW;
+    public static Block WILLOW_SAPLING;
+    public static Block WILLOW_LEAVES_SPECKLED;
+    public static Block DARK_OAK_PLANK_SHELF;
+    public static Block WILLOW_SHELF;
+
+    private static boolean initialized;
+
     public static void init() {
+        if (initialized) {
+            return;
+        }
+
+        // Register the custom wood and one-off blocks explicitly before their dependent
+        // variants, behaviors, and block entity compatibility are configured below.
+        WILLOW = WoodFamily.create("willow");
+        WILLOW_SAPLING = ModBlocks.register(
+                "willow_sapling", Blocks.OAK_SAPLING,
+                WillowSaplingBlock::new);
+        WILLOW_LEAVES_SPECKLED = ModBlocks.register(
+                "willow_leaves_speckled", Blocks.OAK_LEAVES,
+                properties -> new LeavesBlock(AmbientLeavesBlockSoundPlayer.noAmbientSound(), properties));
+        DARK_OAK_PLANK_SHELF = ModBlocks.registerWooden(
+                "dark_oak_plank_shelf", Blocks.OAK_SHELF, ShelfBlock::new);
+        WILLOW_SHELF = ModBlocks.registerWooden(
+                "willow_shelf", Blocks.OAK_SHELF, ShelfBlock::new);
+
         ModBookshelves.registerVanillaVariants();
         ModLecterns.registerVanillaVariants();
         ModBeehives.registerVanillaVariants();
@@ -63,6 +78,7 @@ public final class ModWoods {
         addValidBlocks("barrel", Set.copyOf(ModBarrels.blocks()));
         addValidBlocks("banner", ModBanners.all().stream().flatMap(b -> java.util.stream.Stream.of(b.standing(), b.wall()))
                 .collect(java.util.stream.Collectors.toUnmodifiableSet()));
+        initialized = true;
     }
 
     private static void addValidBlocks(String typeId, Set<Block> addedBlocks) {
