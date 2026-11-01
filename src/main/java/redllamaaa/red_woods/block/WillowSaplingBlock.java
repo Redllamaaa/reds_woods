@@ -40,7 +40,24 @@ public final class WillowSaplingBlock extends SaplingBlock {
     public boolean isValidBonemealTarget(LevelReader level, BlockPos pos, BlockState state, BonemealSource source) {
         // SaplingBlock delegates this check to its vanilla TreeGrower. That checks whether an oak tree
         // can grow here, which can reject this sapling even though its own structure is valid.
-        return level.isInsideBuildHeight(pos.above(TREE_SIZE.getY() - 1));
+        if (!level.isInsideBuildHeight(pos.above(TREE_SIZE.getY() - 1))) {
+            return false;
+        }
+
+        // The client cannot access the server's structure template manager. The server repeats this
+        // check authoritatively before bonemeal is consumed.
+        if (level instanceof ServerLevel serverLevel) {
+            StructureTemplate tree = serverLevel.getServer().getStructureTemplateManager()
+                    .getOrCreate(TREE_STRUCTURE);
+            Vec3i size = tree.getSize();
+            if (!size.equals(TREE_SIZE)) {
+                return false;
+            }
+            BlockPos origin = pos.offset(-size.getX() / 2, 0, -size.getZ() / 2);
+            return hasRoomForTree(serverLevel, tree, size, origin);
+        }
+
+        return true;
     }
 
     @Override
@@ -76,7 +93,7 @@ public final class WillowSaplingBlock extends SaplingBlock {
         }
     }
 
-    private boolean hasRoomForTree(ServerLevel level, StructureTemplate tree, Vec3i size, BlockPos origin) {
+    private boolean hasRoomForTree(LevelReader level, StructureTemplate tree, Vec3i size, BlockPos origin) {
         BlockPos top = origin.offset(size.getX() - 1, size.getY() - 1, size.getZ() - 1);
         if (!level.isInsideBuildHeight(top)) {
             return false;
