@@ -1,0 +1,41 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "entries": [
+        {
+          "type": "minecraft:alternatives",
+          "children": [
+            {
+              "type": "minecraft:item",
+              "condition": "minecraft:tool/can_silk_touch",
+              "modifier": [
+                {
+                  "type": "minecraft:copy_components",
+                  "include": [
+                    "minecraft:bees"
+                  ],
+                  "source": "block_entity"
+                },
+                {
+                  "type": "minecraft:copy_state",
+                  "block": "red_woods:pale_oak_beehive",
+                  "properties": [
+                    "honey_level"
+                  ]
+                }
+              ],
+              "name": "red_woods:pale_oak_beehive"
+            },
+            {
+              "type": "minecraft:item",
+              "name": "red_woods:pale_oak_beehive"
+            }
+          ]
+        }
+      ],
+      "rolls": 1
+    }
+  ],
+  "random_sequence": "red_woods:blocks/pale_oak_beehive"
+}

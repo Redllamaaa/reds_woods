@@ -97,6 +97,19 @@
     "red_woods:willow_hanging_sign",
     "red_woods:willow_wall_hanging_sign",
     "red_woods:dark_oak_plank_shelf",
-    "red_woods:willow_shelf"
+    "red_woods:willow_shelf",
+    "red_woods:spruce_beehive",
+    "red_woods:birch_beehive",
+    "red_woods:jungle_beehive",
+    "red_woods:acacia_beehive",
+    "red_woods:dark_oak_beehive",
+    "red_woods:mangrove_beehive",
+    "red_woods:cherry_beehive",
+    "red_woods:bamboo_beehive",
+    "red_woods:crimson_beehive",
+    "red_woods:warped_beehive",
+    "red_woods:pale_oak_beehive",
+    "red_woods:poplar_beehive",
+    "red_woods:willow_beehive"
   ]
 }

@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_beehive_variant": {
+      "conditions": {
+        "items": [
+          {
+            "items": "#red_woods:beehive_variants"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipes": "red_woods:beehive_variant_to_beehive"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_beehive_variant"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "red_woods:beehive_variant_to_beehive"
+    ]
+  }
+}

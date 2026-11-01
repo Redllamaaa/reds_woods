@@ -165,6 +165,15 @@ public class RedWoodsRecipeProvider extends FabricRecipeProvider {
                             .unlockedBy("has_" + lectern.name() + "_slab", has(lectern.slab()))
                             .save(output);
                 }
+                for (ModBeehives.Variant beehive : ModBeehives.all()) {
+                    shaped(RecipeCategory.BUILDING_BLOCKS, beehive.block())
+                            .pattern("PPP").pattern("HHH").pattern("PPP")
+                            .define('P', beehive.planks())
+                            .define('H', Items.HONEYCOMB)
+                            .unlockedBy("has_" + beehive.name() + "_planks", has(beehive.planks()))
+                            .unlockedBy("has_honeycomb", has(Items.HONEYCOMB))
+                            .save(output);
+                }
                 shaped(RecipeCategory.DECORATIONS, ModWoods.WILLOW_SHELF, 6)
                         .pattern("###").pattern("   ").pattern("###")
                         .define('#', ModWoods.WILLOW.strippedLog)
@@ -213,6 +222,11 @@ public class RedWoodsRecipeProvider extends FabricRecipeProvider {
                         .unlockedBy("has_lectern_variant", has(ModLecterns.LECTERN_VARIANTS))
                         .save(output, ResourceKey.create(Registries.RECIPE,
                                 Red_woods.id("lectern_variant_to_lectern")));
+                shapeless(RecipeCategory.BUILDING_BLOCKS, Items.BEEHIVE)
+                        .requires(ModBeehives.BEEHIVE_VARIANTS)
+                        .unlockedBy("has_beehive_variant", has(ModBeehives.BEEHIVE_VARIANTS))
+                        .save(output, ResourceKey.create(Registries.RECIPE,
+                                Red_woods.id("beehive_variant_to_beehive")));
                 for (ModCraftingTables.CraftingTableVariant table : ModCraftingTables.all()) {
                     shaped(RecipeCategory.BUILDING_BLOCKS, table.block())
                             .pattern("##").pattern("##")

@@ -4,6 +4,7 @@ import net.fabricmc.fabric.api.datagen.v1.DataGeneratorEntrypoint;
 import net.fabricmc.fabric.api.datagen.v1.FabricDataGenerator;
 import redllamaaa.red_woods.client.datagen.RedWoodsBarrelProvider;
 import redllamaaa.red_woods.client.datagen.RedWoodsLecternProvider;
+import redllamaaa.red_woods.client.datagen.RedWoodsBeehiveProvider;
 import redllamaaa.red_woods.client.datagen.RedWoodsBlockTagProvider;
 import redllamaaa.red_woods.client.datagen.RedWoodsModelProvider;
 import redllamaaa.red_woods.client.datagen.RedWoodsRecipeProvider;
@@ -18,6 +19,7 @@ public class Red_woodsDataGenerator implements DataGeneratorEntrypoint {
 		pack.addProvider(RedWoodsModelProvider::new);
 		pack.addProvider(RedWoodsBarrelProvider::new);
 		pack.addProvider(RedWoodsLecternProvider::new);
+		pack.addProvider(RedWoodsBeehiveProvider::new);
 		pack.addProvider(RedWoodsBlockTagProvider::new);
 		pack.addProvider(RedWoodsItemTagProvider::new);
 	}

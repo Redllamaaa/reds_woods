@@ -20,6 +20,7 @@ import redllamaaa.red_woods.ModCraftingTables;
 import redllamaaa.red_woods.ModWoods;
 import redllamaaa.red_woods.ModBookshelves;
 import redllamaaa.red_woods.ModLecterns;
+import redllamaaa.red_woods.ModBeehives;
 import redllamaaa.red_woods.WoodFamily;
 
 public class RedWoodsBlockTagProvider extends FabricTagsProvider.BlockTagsProvider {
@@ -69,6 +70,13 @@ public class RedWoodsBlockTagProvider extends FabricTagsProvider.BlockTagsProvid
         }
         for (ModLecterns.Variant lectern : ModLecterns.all()) {
             builder(BlockTags.MINEABLE_WITH_AXE).add(key(lectern.block()));
+            builder(BlockTags.BLOCKS_MOTION_NO_LEAVES).add(key(lectern.block()));
+        }
+        for (ModBeehives.Variant beehive : ModBeehives.all()) {
+            builder(BlockTags.MINEABLE_WITH_AXE).add(key(beehive.block()));
+            builder(BlockTags.BEEHIVES).add(key(beehive.block()));
+            builder(BlockTags.BLOCKS_MOTION_NO_LEAVES).add(key(beehive.block()));
+            builder(BlockTags.DOES_NOT_BLOCK_HOPPERS).add(key(beehive.block()));
         }
 
         for (WoodFamily family : WoodFamily.all()) {

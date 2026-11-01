@@ -18,6 +18,7 @@ import redllamaaa.red_woods.ModBarrels;
 import redllamaaa.red_woods.ModCraftingTables;
 import redllamaaa.red_woods.ModBookshelves;
 import redllamaaa.red_woods.ModLecterns;
+import redllamaaa.red_woods.ModBeehives;
 import redllamaaa.red_woods.ModBlocks;
 import redllamaaa.red_woods.WoodFamily;
 
@@ -63,6 +64,10 @@ public final class RedWoodsItemTagProvider extends FabricTagsProvider.ItemTagsPr
         var lecternVariants = builder(ModLecterns.LECTERN_VARIANTS);
         for (ModLecterns.Variant variant : ModLecterns.all()) {
             lecternVariants.add(key(variant.block().asItem()));
+        }
+        var beehiveVariants = builder(ModBeehives.BEEHIVE_VARIANTS);
+        for (ModBeehives.Variant variant : ModBeehives.all()) {
+            beehiveVariants.add(key(variant.block().asItem()));
         }
 
         var terracottaStairs = builder(ModBlocks.TERRACOTTA_STAIRS);
