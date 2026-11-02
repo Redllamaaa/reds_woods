@@ -147,9 +147,10 @@ public class RedWoodsBlockTagProvider extends FabricTagsProvider.BlockTagsProvid
 
         // Vanilla tags are not attached to blocks while datagen providers are being evaluated,
         // so testing the material state above does not reliably identify terracotta here.
-        // Terracotta stairs, slabs, and walls must be pickaxe-mineable for normal speed and drops.
+        // Terracotta and concrete variants must be pickaxe-mineable for normal speed and drops.
         String materialPath = BuiltInRegistries.BLOCK.getKey(material).getPath();
-        if (material == Blocks.TERRACOTTA || materialPath.endsWith("_terracotta")) {
+        if (material == Blocks.TERRACOTTA || materialPath.endsWith("_terracotta")
+                || Blocks.CONCRETE.asList().contains(material)) {
             builder(BlockTags.MINEABLE_WITH_PICKAXE).add(key(variant));
         }
         if (material == Blocks.RED_MUSHROOM_BLOCK || material == Blocks.BROWN_MUSHROOM_BLOCK

@@ -70,6 +70,7 @@ public final class RedWoodsItemTagProvider extends FabricTagsProvider.ItemTagsPr
         var terracottaStairs = builder(ModBlocks.TERRACOTTA_STAIRS);
         var terracottaSlabs = builder(ModBlocks.TERRACOTTA_SLABS);
         var terracottaWalls = builder(ModBlocks.TERRACOTTA_WALLS);
+        var concreteWalls = builder(ModBlocks.CONCRETE_WALLS);
         for (ModBlocks.StairSlabVariant variant : ModBlocks.stairSlabVariants()) {
             if (isTerracotta(variant.material())) {
                 terracottaStairs.add(key(variant.stairs().asItem()));
@@ -79,6 +80,9 @@ public final class RedWoodsItemTagProvider extends FabricTagsProvider.ItemTagsPr
         for (ModBlocks.WallVariant variant : ModBlocks.wallVariants()) {
             if (isTerracotta(variant.material())) {
                 terracottaWalls.add(key(variant.wall().asItem()));
+            }
+            if (isConcrete(variant.material())) {
+                concreteWalls.add(key(variant.wall().asItem()));
             }
             if (Blocks.WOOL.asList().contains(variant.material())) {
                 builder(itemTag("wool")).add(key(variant.wall().asItem()));
@@ -106,6 +110,10 @@ public final class RedWoodsItemTagProvider extends FabricTagsProvider.ItemTagsPr
 
     private static boolean isTerracotta(net.minecraft.world.level.block.Block material) {
         return material == Blocks.TERRACOTTA || Blocks.DYED_TERRACOTTA.asList().contains(material);
+    }
+
+    private static boolean isConcrete(net.minecraft.world.level.block.Block material) {
+        return Blocks.CONCRETE.asList().contains(material);
     }
 
     private static ResourceKey<Item> key(Item item) {

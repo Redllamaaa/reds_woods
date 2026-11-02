@@ -17,6 +17,7 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.BlockItem;
+import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Block;
@@ -31,6 +32,7 @@ public final class ModBlocks {
     public static final TagKey<Item> TERRACOTTA_STAIRS = TagKey.create(Registries.ITEM, Red_woods.id("terracotta_stairs"));
     public static final TagKey<Item> TERRACOTTA_SLABS = TagKey.create(Registries.ITEM, Red_woods.id("terracotta_slabs"));
     public static final TagKey<Item> TERRACOTTA_WALLS = TagKey.create(Registries.ITEM, Red_woods.id("terracotta_walls"));
+    public static final TagKey<Item> CONCRETE_WALLS = TagKey.create(Registries.ITEM, Red_woods.id("concrete_walls"));
     private static final List<Block> BLOCKS = new ArrayList<>();
     private static final List<Block> LOOT_TABLE_BLOCKS = new ArrayList<>();
     private static final List<FlammableBlock> FLAMMABLE_BLOCKS = new ArrayList<>();
@@ -42,6 +44,16 @@ public final class ModBlocks {
         materials.add(new BlockMaterial("terracotta", Blocks.TERRACOTTA));
         for (Block material : Blocks.DYED_TERRACOTTA.asList()) {
             materials.add(new BlockMaterial(BuiltInRegistries.BLOCK.getKey(material).getPath(), material));
+        }
+        return materials;
+    }
+
+    private static List<BlockMaterial> defaultConcreteMaterials() {
+        List<BlockMaterial> materials = new ArrayList<>();
+        for (DyeColor color : DyeColor.values()) {
+            String name = color.getName() + "_concrete";
+            Block block = BuiltInRegistries.BLOCK.getValue(Identifier.withDefaultNamespace(name));
+            materials.add(new BlockMaterial(name, block));
         }
         return materials;
     }
@@ -61,18 +73,19 @@ public final class ModBlocks {
     /** Registers the built-in terracotta walls during mod initialization. */
     public static void registerDefaultWallVariants() {
         registerWallVariantsFromMaterials(defaultTerracottaMaterials());
+        registerWallVariantsFromMaterials(defaultConcreteMaterials());
     }
 
     /** Registers a block and BlockItem, copying physical properties from an existing block. */
     public static <T extends Block> T register(String path, Block copyPropertiesFrom,
-                                                Function<BlockBehaviour.Properties, T> factory) {
+                                               Function<BlockBehaviour.Properties, T> factory) {
         return register(path, copyPropertiesFrom, factory, properties -> {});
     }
 
     /** Registers a block and configures additional defaults for its matching BlockItem. */
     public static <T extends Block> T register(String path, Block copyPropertiesFrom,
-                                                Function<BlockBehaviour.Properties, T> factory,
-                                                Consumer<Item.Properties> configureItem) {
+                                               Function<BlockBehaviour.Properties, T> factory,
+                                               Consumer<Item.Properties> configureItem) {
         T block = registerBlock(path,
                 key -> copiedPropertiesWithLootTable(path, copyPropertiesFrom, key), factory, true);
         LOOT_TABLE_BLOCKS.add(block);
@@ -82,7 +95,7 @@ public final class ModBlocks {
 
     /** Registers a wood-family block with standard wood properties and a matching BlockItem. */
     static <T extends Block> T registerFamilyBlock(String path,
-                                                    Function<BlockBehaviour.Properties, T> factory) {
+                                                   Function<BlockBehaviour.Properties, T> factory) {
         T block = registerBlock(path,
                 key -> BlockBehaviour.Properties.of().strength(2.0F).sound(net.minecraft.world.level.block.SoundType.WOOD)
                         .setId(key), factory, false);
@@ -92,14 +105,14 @@ public final class ModBlocks {
 
     /** Registers a wood-family block using copied properties and a matching BlockItem. */
     static <T extends Block> T registerFamilyBlock(String path, Block copyPropertiesFrom,
-                                                    Function<BlockBehaviour.Properties, T> factory) {
+                                                   Function<BlockBehaviour.Properties, T> factory) {
         return registerFamilyBlock(path, copyPropertiesFrom, factory, properties -> {});
     }
 
     /** Registers a wood-family block and configures additional defaults for its matching BlockItem. */
     static <T extends Block> T registerFamilyBlock(String path, Block copyPropertiesFrom,
-                                                    Function<BlockBehaviour.Properties, T> factory,
-                                                    Consumer<Item.Properties> configureItem) {
+                                                   Function<BlockBehaviour.Properties, T> factory,
+                                                   Consumer<Item.Properties> configureItem) {
         T block = registerBlock(path,
                 key -> copiedPropertiesWithLootTable(path, copyPropertiesFrom, key), factory, false);
         LOOT_TABLE_BLOCKS.add(block);
@@ -108,7 +121,7 @@ public final class ModBlocks {
     }
 
     private static BlockBehaviour.Properties copiedPropertiesWithLootTable(String path, Block copyPropertiesFrom,
-                                                                             ResourceKey<Block> blockKey) {
+                                                                           ResourceKey<Block> blockKey) {
         return BlockBehaviour.Properties.ofFullCopy(copyPropertiesFrom)
                 .setId(blockKey)
                 .overrideLootTable(Optional.of(ResourceKey.create(Registries.LOOT_TABLE, Red_woods.id("blocks/" + path))));
@@ -120,7 +133,7 @@ public final class ModBlocks {
 
     /** Registers a wood-family block without a BlockItem, using standard wood properties. */
     static <T extends Block> T registerFamilyBlockOnly(String path,
-                                                        Function<BlockBehaviour.Properties, T> factory) {
+                                                       Function<BlockBehaviour.Properties, T> factory) {
         return registerBlock(path,
                 key -> BlockBehaviour.Properties.of().strength(2.0F).sound(net.minecraft.world.level.block.SoundType.WOOD)
                         .setId(key), factory, false);
@@ -135,8 +148,8 @@ public final class ModBlocks {
     }
 
     private static <T extends Block> T registerBlock(String path,
-            Function<ResourceKey<Block>, BlockBehaviour.Properties> propertiesFactory,
-            Function<BlockBehaviour.Properties, T> blockFactory, boolean standalone) {
+                                                     Function<ResourceKey<Block>, BlockBehaviour.Properties> propertiesFactory,
+                                                     Function<BlockBehaviour.Properties, T> blockFactory, boolean standalone) {
         Identifier id = Red_woods.id(path);
         ResourceKey<Block> blockKey = ResourceKey.create(Registries.BLOCK, id);
         T block = blockFactory.apply(propertiesFactory.apply(blockKey));
@@ -160,7 +173,7 @@ public final class ModBlocks {
 
     /** Registers a wooden one-off block with standard wood flammability. */
     public static <T extends Block> T registerWooden(String path, Block copyPropertiesFrom,
-                                                      Function<BlockBehaviour.Properties, T> factory) {
+                                                     Function<BlockBehaviour.Properties, T> factory) {
         T block = register(path, copyPropertiesFrom, factory);
         registerFlammable(block, 5, 20);
         return block;
@@ -168,8 +181,8 @@ public final class ModBlocks {
 
     /** Registers a wooden block with custom defaults on its matching BlockItem. */
     public static <T extends Block> T registerWooden(String path, Block copyPropertiesFrom,
-                                                      Function<BlockBehaviour.Properties, T> factory,
-                                                      Consumer<Item.Properties> configureItem) {
+                                                     Function<BlockBehaviour.Properties, T> factory,
+                                                     Consumer<Item.Properties> configureItem) {
         T block = register(path, copyPropertiesFrom, factory, configureItem);
         registerFlammable(block, 5, 20);
         return block;
