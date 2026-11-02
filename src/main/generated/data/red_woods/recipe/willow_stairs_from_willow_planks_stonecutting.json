@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "red_woods:willow_planks",
+  "result": {
+    "id": "red_woods:willow_stairs"
+  }
+}

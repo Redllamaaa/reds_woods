@@ -14,9 +14,11 @@ import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.Item;
 import net.minecraft.data.recipes.RecipeCategory;
 import net.minecraft.data.recipes.RecipeProvider;
+import net.minecraft.data.recipes.SingleItemRecipeBuilder;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.world.item.crafting.Ingredient;
+import net.minecraft.world.level.ItemLike;
 
 import redllamaaa.red_woods.*;
 
@@ -273,6 +275,10 @@ public class RedWoodsRecipeProvider extends FabricRecipeProvider {
                             .unlockedBy("has_" + variant.unlockName(), has(variant.material()))
                             .save(output);
 
+                    if (isStonecuttable(variant.name())) {
+                        stonecut(RecipeCategory.BUILDING_BLOCKS, variant.stairs(), variant.material(), 1);
+                        stonecut(RecipeCategory.BUILDING_BLOCKS, variant.slab(), variant.material(), 2);
+                    }
                 }
                 for (ModBlocks.WallVariant variant : ModBlocks.wallVariants()) {
                     shaped(RecipeCategory.DECORATIONS, variant.wall(), 6)
@@ -281,9 +287,28 @@ public class RedWoodsRecipeProvider extends FabricRecipeProvider {
                             .define('#', variant.material())
                             .unlockedBy("has_" + variant.unlockName(), has(variant.material()))
                             .save(output);
+
+                    if (isStonecuttable(variant.name())) {
+                        stonecut(RecipeCategory.DECORATIONS, variant.wall(), variant.material(), 1);
+                    }
                 }
 
                 addTerracottaDyeRecipes();
+            }
+
+            /** Non-stone variants that should never appear in the stonecutter. Terracotta is allowed. */
+            private boolean isStonecuttable(String variantName) {
+                return !variantName.contains("mushroom") && !variantName.contains("wool");
+            }
+
+            private void stonecut(RecipeCategory category, ItemLike result, ItemLike material, int count) {
+                String resultPath = BuiltInRegistries.ITEM.getKey(result.asItem()).getPath();
+                String materialPath = BuiltInRegistries.ITEM.getKey(material.asItem()).getPath();
+
+                SingleItemRecipeBuilder.stonecutting(Ingredient.of(material), category, result, count)
+                        .unlockedBy("has_" + materialPath, has(material))
+                        .save(output, ResourceKey.create(Registries.RECIPE,
+                                Red_woods.id(resultPath + "_from_" + materialPath + "_stonecutting")));
             }
 
             private void addTerracottaDyeRecipes() {
