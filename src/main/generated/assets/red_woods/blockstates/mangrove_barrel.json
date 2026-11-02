@@ -2,11 +2,11 @@
   "variants": {
     "facing=down,open=false": {
       "model": "red_woods:block/mangrove_barrel",
-      "x": 270
+      "x": 180
     },
     "facing=down,open=true": {
       "model": "red_woods:block/mangrove_barrel_open",
-      "x": 270
+      "x": 180
     },
     "facing=east,open=false": {
       "model": "red_woods:block/mangrove_barrel",
@@ -31,12 +31,10 @@
       "y": 180
     },
     "facing=up,open=false": {
-      "model": "red_woods:block/mangrove_barrel",
-      "x": 90
+      "model": "red_woods:block/mangrove_barrel"
     },
     "facing=up,open=true": {
-      "model": "red_woods:block/mangrove_barrel_open",
-      "x": 90
+      "model": "red_woods:block/mangrove_barrel_open"
     },
     "facing=west,open=false": {
       "model": "red_woods:block/mangrove_barrel",

@@ -47,8 +47,7 @@ public final class RedWoodsBarrelProvider implements DataProvider {
                 if (facing.equals("east")) model.addProperty("y", 90);
                 if (facing.equals("south")) model.addProperty("y", 180);
                 if (facing.equals("west")) model.addProperty("y", 270);
-                if (facing.equals("up")) model.addProperty("x", 90);
-                if (facing.equals("down")) model.addProperty("x", 270);
+                if (facing.equals("down")) model.addProperty("x", 180);
                 variants.add("facing=" + facing + ",open=" + open, model);
             }
         }
