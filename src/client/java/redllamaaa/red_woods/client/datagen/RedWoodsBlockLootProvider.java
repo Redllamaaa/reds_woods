@@ -13,6 +13,7 @@ import net.minecraft.data.CachedOutput;
 import net.minecraft.data.DataProvider;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.ChestBlock;
+import net.minecraft.world.level.block.LeavesBlock;
 import redllamaaa.red_woods.ModBlocks;
 
 /** Generates drop tables for blocks whose properties explicitly override their loot table. */
@@ -30,7 +31,9 @@ public final class RedWoodsBlockLootProvider implements DataProvider {
         for (Block block : ModBlocks.lootTableBlocks()) {
             String path = BuiltInRegistries.BLOCK.getKey(block).getPath();
             // These providers also generate the block's special inventory or component-preserving table.
-            if (path.endsWith("_barrel") || path.endsWith("_beehive") || path.endsWith("_lectern")) {
+            // Leaves have hand-authored Silk Touch, Fortune, sapling, and stick drops.
+            if (block instanceof LeavesBlock || path.endsWith("_barrel") || path.endsWith("_beehive")
+                    || path.endsWith("_lectern")) {
                 continue;
             }
             String itemPath = path.startsWith("wall_") ? path.substring("wall_".length()) : path;
