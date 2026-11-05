@@ -336,5 +336,11 @@
   "block.red_woods.poplar_beehive": "Poplar Beehive",
   "item.red_woods.poplar_beehive": "Poplar Beehive",
   "block.red_woods.willow_beehive": "Willow Beehive",
-  "item.red_woods.willow_beehive": "Willow Beehive"
+  "item.red_woods.willow_beehive": "Willow Beehive",
+  "block.red_woods.blue_hydrangea": "Blue Hydrangea",
+  "block.red_woods.green_hydrangea": "Green Hydrangea",
+  "block.red_woods.pink_hydrangea": "Pink Hydrangea",
+  "block.red_woods.red_hydrangea": "Red Hydrangea",
+  "block.red_woods.violet_hydrangea": "Violet Hydrangea",
+  "block.red_woods.white_hydrangea": "White Hydrangea"
 }

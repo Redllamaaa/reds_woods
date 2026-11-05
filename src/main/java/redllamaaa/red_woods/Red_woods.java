@@ -19,6 +19,7 @@ public class Red_woods implements ModInitializer {
 	@Override
 	public void onInitialize() {
 
+		ModHydrangeas.init();
 		ModBlocks.registerDefaultStairSlabVariants();
 		ModBlocks.registerStairSlabVariants(
 				new ModBlocks.BlockMaterial("red_mushroom", Blocks.RED_MUSHROOM_BLOCK),

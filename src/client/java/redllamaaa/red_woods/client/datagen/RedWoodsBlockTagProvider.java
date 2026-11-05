@@ -19,6 +19,7 @@ import redllamaaa.red_woods.ModWoods;
 import redllamaaa.red_woods.ModBookshelves;
 import redllamaaa.red_woods.ModLecterns;
 import redllamaaa.red_woods.ModBeehives;
+import redllamaaa.red_woods.ModHydrangeas;
 import redllamaaa.red_woods.WoodFamily;
 
 public class RedWoodsBlockTagProvider extends FabricTagsProvider.BlockTagsProvider {
@@ -75,6 +76,10 @@ public class RedWoodsBlockTagProvider extends FabricTagsProvider.BlockTagsProvid
             builder(BlockTags.BEEHIVES).add(key(beehive.block()));
             builder(BlockTags.BLOCKS_MOTION_NO_LEAVES).add(key(beehive.block()));
             builder(BlockTags.DOES_NOT_BLOCK_HOPPERS).add(key(beehive.block()));
+        }
+        for (Block flower : ModHydrangeas.all()) {
+            builder(BlockTags.FLOWERS).add(key(flower));
+            builder(BlockTags.SMALL_FLOWERS).add(key(flower));
         }
 
         for (WoodFamily family : WoodFamily.all()) {
