@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    "minecraft:crafting_table",
+    "minecraft:cherry_planks"
+  ],
+  "result": {
+    "id": "red_woods:cherry_crafting_table"
+  }
+}

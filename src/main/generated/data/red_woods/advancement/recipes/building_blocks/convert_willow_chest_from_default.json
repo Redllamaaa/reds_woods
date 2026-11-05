@@ -1,0 +1,43 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_the_recipe": {
+      "conditions": {
+        "recipes": "red_woods:convert_willow_chest_from_default"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    },
+    "has_variant_planks": {
+      "conditions": {
+        "items": [
+          {
+            "items": "red_woods:willow_planks"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_willow_chest": {
+      "conditions": {
+        "items": [
+          {
+            "items": "red_woods:willow_chest"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_willow_chest",
+      "has_variant_planks"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "red_woods:convert_willow_chest_from_default"
+    ]
+  }
+}

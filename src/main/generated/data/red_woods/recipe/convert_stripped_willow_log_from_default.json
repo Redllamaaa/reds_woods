@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    "minecraft:stripped_oak_log",
+    "red_woods:willow_planks"
+  ],
+  "result": {
+    "id": "red_woods:stripped_willow_log"
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    "minecraft:oak_hanging_sign",
+    "red_woods:willow_planks"
+  ],
+  "result": {
+    "id": "red_woods:willow_hanging_sign"
+  }
+}

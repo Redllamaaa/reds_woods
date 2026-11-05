@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    "minecraft:chiseled_bookshelf",
+    "minecraft:cherry_planks"
+  ],
+  "result": {
+    "id": "red_woods:cherry_chiseled_bookshelf"
+  }
+}

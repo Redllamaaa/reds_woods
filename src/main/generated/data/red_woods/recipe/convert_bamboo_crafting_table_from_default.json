@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    "minecraft:crafting_table",
+    "minecraft:bamboo_planks"
+  ],
+  "result": {
+    "id": "red_woods:bamboo_crafting_table"
+  }
+}

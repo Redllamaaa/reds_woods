@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    "minecraft:beehive",
+    "minecraft:warped_planks"
+  ],
+  "result": {
+    "id": "red_woods:warped_beehive"
+  }
+}

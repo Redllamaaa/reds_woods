@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    "minecraft:chest",
+    "minecraft:dark_oak_planks"
+  ],
+  "result": {
+    "id": "red_woods:dark_oak_chest"
+  }
+}

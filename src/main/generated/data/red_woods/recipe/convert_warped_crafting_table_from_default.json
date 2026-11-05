@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    "minecraft:crafting_table",
+    "minecraft:warped_planks"
+  ],
+  "result": {
+    "id": "red_woods:warped_crafting_table"
+  }
+}

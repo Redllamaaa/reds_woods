@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    "minecraft:beehive",
+    "red_woods:willow_planks"
+  ],
+  "result": {
+    "id": "red_woods:willow_beehive"
+  }
+}

@@ -38,6 +38,7 @@ public class RedWoodsRecipeProvider extends FabricRecipeProvider {
         return new RecipeProvider(recipeOutput, advancementOutput) {
             @Override
             public void buildRecipes() {
+                addVariantRecipes();
                 for (WoodFamily f : WoodFamily.all()) {
                     shaped(RecipeCategory.MISC, f.chest)
                             .pattern("###")
@@ -369,6 +370,51 @@ public class RedWoodsRecipeProvider extends FabricRecipeProvider {
                             .unlockedBy("has_" + color.getName() + "_dye", has(dye))
                             .save(output, woolWallDyeingRecipeKey(dyedWoolWall.name() + "_wall"));
                 }
+            }
+
+            private void addVariantRecipes() {
+                for (WoodFamily f : WoodFamily.all()) {
+                    variantRecipe(Items.OAK_LOG, f.log, f.planks);
+                    variantRecipe(Items.STRIPPED_OAK_LOG, f.strippedLog, f.planks);
+                    variantRecipe(Items.OAK_WOOD, f.wood, f.planks);
+                    variantRecipe(Items.STRIPPED_OAK_WOOD, f.strippedWood, f.planks);
+                    variantRecipe(Items.OAK_PLANKS, f.planks, f.planks);
+                    variantRecipe(Items.OAK_STAIRS, f.stairs, f.planks);
+                    variantRecipe(Items.OAK_SLAB, f.slab, f.planks);
+                    variantRecipe(Items.OAK_FENCE, f.fence, f.planks);
+                    variantRecipe(Items.OAK_FENCE_GATE, f.fenceGate, f.planks);
+                    variantRecipe(Items.OAK_DOOR, f.door, f.planks);
+                    variantRecipe(Items.OAK_TRAPDOOR, f.trapdoor, f.planks);
+                    variantRecipe(Items.OAK_PRESSURE_PLATE, f.pressurePlate, f.planks);
+                    variantRecipe(Items.OAK_BUTTON, f.button, f.planks);
+                    variantRecipe(Items.OAK_SIGN, f.signItem, f.planks);
+                    variantRecipe(Items.OAK_HANGING_SIGN, f.hangingSignItem, f.planks);
+                }
+                for (ModChests.ChestVariant v : ModChests.all())
+                    variantRecipe(Items.CHEST, v.block(), v.material());
+                for (ModBarrels.BarrelVariant v : ModBarrels.all())
+                    variantRecipe(Items.BARREL, v.block(), v.material());
+                for (ModBookshelves.Variant v : ModBookshelves.all()) {
+                    variantRecipe(Items.BOOKSHELF, v.block(), v.planks());
+                    variantRecipe(Items.CHISELED_BOOKSHELF, v.chiseledBlock(), v.planks());
+                }
+                for (ModLecterns.Variant v : ModLecterns.all())
+                    variantRecipe(Items.LECTERN, v.block(), v.planks());
+                for (ModBeehives.Variant v : ModBeehives.all())
+                    variantRecipe(Items.BEEHIVE, v.block(), v.planks());
+                for (ModCraftingTables.CraftingTableVariant v : ModCraftingTables.all())
+                    variantRecipe(Items.CRAFTING_TABLE, v.block(), v.material());
+            }
+
+            private void variantRecipe(ItemLike defaultBlock, ItemLike variantBlock, ItemLike planks) {
+                String variantId = BuiltInRegistries.ITEM.getKey(variantBlock.asItem()).getPath();
+                shapeless(RecipeCategory.BUILDING_BLOCKS, variantBlock)
+                        .requires(defaultBlock)
+                        .requires(planks)
+                        .unlockedBy("has_" + variantId, has(variantBlock))
+                        .unlockedBy("has_variant_planks", has(planks))
+                        .save(output, ResourceKey.create(Registries.RECIPE,
+                                Red_woods.id("convert_" + variantId + "_from_default")));
             }
         };
     }

@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    "minecraft:crafting_table",
+    "minecraft:pale_oak_planks"
+  ],
+  "result": {
+    "id": "red_woods:pale_oak_crafting_table"
+  }
+}
