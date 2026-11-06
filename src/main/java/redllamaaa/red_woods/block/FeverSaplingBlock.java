@@ -22,10 +22,10 @@ import java.util.Set;
 
 /** Sapling that grows the Fever structure saved under data/red_woods/structure. */
 public final class FeverSaplingBlock extends SaplingBlock {
-    private static final Identifier TREE_STRUCTURE = Identifier.fromNamespaceAndPath("red_woods", "fever_tree_one");
-    // Matches the 9x10x9 size expected for fever_tree_one.nbt. Bonemeal checks also run
+    private static final Identifier TREE_STRUCTURE = Identifier.fromNamespaceAndPath("red_woods", "yellow_fever_tree_one");
+    // Matches the saved template size. Bonemeal checks also run
     // on the client, where the server's structure template manager is unavailable.
-    private static final Vec3i TREE_SIZE = new Vec3i(9, 10, 9);
+    private static final Vec3i TREE_SIZE = new Vec3i(12, 10, 12);
     private static volatile Set<Vec3i> TEMPLATE_AIR_POSITIONS;
     private static final BlockIgnoreProcessor IGNORE_EMPTY = new BlockIgnoreProcessor(List.of(
             Blocks.AIR, Blocks.STRUCTURE_BLOCK));
@@ -77,7 +77,7 @@ public final class FeverSaplingBlock extends SaplingBlock {
             return;
         }
 
-        // The saved Fever trunk is at the center of the 9x9 footprint and at the bottom layer.
+        // The saved Fever trunk is near the center of the footprint and at the bottom layer.
         BlockPos origin = pos.offset(-size.getX() / 2, 0, -size.getZ() / 2);
         StructurePlaceSettings settings = new StructurePlaceSettings()
                 .setIgnoreEntities(true)
