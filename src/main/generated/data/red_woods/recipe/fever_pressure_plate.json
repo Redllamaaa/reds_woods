@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "key": {
+    "#": "red_woods:fever_planks"
+  },
+  "pattern": [
+    "##"
+  ],
+  "result": {
+    "id": "red_woods:fever_pressure_plate"
+  }
+}

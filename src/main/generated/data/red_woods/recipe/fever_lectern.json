@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "key": {
+    "B": "red_woods:fever_bookshelf",
+    "S": "red_woods:fever_slab"
+  },
+  "pattern": [
+    "SSS",
+    " B ",
+    " S "
+  ],
+  "result": {
+    "id": "red_woods:fever_lectern"
+  }
+}

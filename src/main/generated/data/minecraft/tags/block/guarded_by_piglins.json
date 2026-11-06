@@ -14,6 +14,7 @@
     "red_woods:crimson_chest",
     "red_woods:warped_chest",
     "red_woods:willow_chest",
+    "red_woods:fever_chest",
     "red_woods:oak_barrel",
     "red_woods:birch_barrel",
     "red_woods:jungle_barrel",
@@ -26,6 +27,7 @@
     "red_woods:crimson_barrel",
     "red_woods:warped_barrel",
     "red_woods:pale_oak_barrel",
-    "red_woods:willow_barrel"
+    "red_woods:willow_barrel",
+    "red_woods:fever_barrel"
   ]
 }

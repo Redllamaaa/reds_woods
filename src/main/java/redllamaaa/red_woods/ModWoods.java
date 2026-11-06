@@ -12,6 +12,7 @@ import net.minecraft.world.level.block.LeavesBlock;
 import net.minecraft.world.level.block.ShelfBlock;
 import net.minecraft.world.level.block.sounds.AmbientLeavesBlockSoundPlayer;
 import redllamaaa.red_woods.block.WillowSaplingBlock;
+import redllamaaa.red_woods.block.FeverSaplingBlock;
 
 public final class ModWoods {
     public static WoodFamily WILLOW;
@@ -19,6 +20,10 @@ public final class ModWoods {
     public static Block WILLOW_LEAVES_SPECKLED;
     public static Block DARK_OAK_PLANK_SHELF;
     public static Block WILLOW_SHELF;
+
+    public static WoodFamily FEVER;
+    public static Block FEVER_SAPLING;
+    public static Block FEVER_SHELF;
 
     private static boolean initialized;
 
@@ -41,17 +46,27 @@ public final class ModWoods {
         WILLOW_SHELF = ModBlocks.registerWooden(
                 "willow_shelf", Blocks.OAK_SHELF, ShelfBlock::new);
 
+        FEVER = WoodFamily.create("fever");
+        FEVER_SAPLING = ModBlocks.register(
+                "fever_sapling", Blocks.OAK_SAPLING,
+                FeverSaplingBlock::new);
+        FEVER_SHELF = ModBlocks.registerWooden(
+                "fever_shelf", Blocks.OAK_SHELF, ShelfBlock::new);
+
+
         ModBookshelves.registerVanillaVariants();
         ModLecterns.registerVanillaVariants();
         ModBeehives.registerVanillaVariants();
         ModBeehives.registerBeeHomeStates();
         ModBlocks.registerFlammable(WILLOW_SAPLING, 60, 100);
+        ModBlocks.registerFlammable(FEVER_SAPLING, 60, 100);
         ModBlocks.registerFlammable(WILLOW_LEAVES_SPECKLED, 30, 60);
         Set<Block> shelves = new HashSet<>();
         Set<Block> signs = new HashSet<>();
         Set<Block> hangingSigns = new HashSet<>();
         shelves.add(DARK_OAK_PLANK_SHELF);
         shelves.add(WILLOW_SHELF);
+        shelves.add(FEVER_SHELF);
         Set<Block> chiseledBookshelves = new HashSet<>();
         for (WoodFamily family : WoodFamily.all()) {
             family.registerBehaviors();

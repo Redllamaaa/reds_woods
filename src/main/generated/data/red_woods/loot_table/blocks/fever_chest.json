@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "condition": {
+        "type": "minecraft:survives_explosion"
+      },
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "modifier": [
+            {
+              "type": "minecraft:copy_name",
+              "source": "block_entity"
+            }
+          ],
+          "name": "red_woods:fever_chest"
+        }
+      ],
+      "rolls": 1
+    }
+  ],
+  "random_sequence": "red_woods:blocks/fever_chest"
+}

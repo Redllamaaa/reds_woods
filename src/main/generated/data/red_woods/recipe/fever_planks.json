@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    [
+      "red_woods:fever_log",
+      "red_woods:stripped_fever_log"
+    ]
+  ],
+  "result": {
+    "count": 4,
+    "id": "red_woods:fever_planks"
+  }
+}

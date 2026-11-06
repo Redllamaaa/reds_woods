@@ -1,0 +1,48 @@
+{
+  "variants": {
+    "facing=down,open=false": {
+      "model": "red_woods:block/fever_barrel",
+      "x": 180
+    },
+    "facing=down,open=true": {
+      "model": "red_woods:block/fever_barrel_open",
+      "x": 180
+    },
+    "facing=east,open=false": {
+      "model": "red_woods:block/fever_barrel",
+      "y": 90
+    },
+    "facing=east,open=true": {
+      "model": "red_woods:block/fever_barrel_open",
+      "y": 90
+    },
+    "facing=north,open=false": {
+      "model": "red_woods:block/fever_barrel"
+    },
+    "facing=north,open=true": {
+      "model": "red_woods:block/fever_barrel_open"
+    },
+    "facing=south,open=false": {
+      "model": "red_woods:block/fever_barrel",
+      "y": 180
+    },
+    "facing=south,open=true": {
+      "model": "red_woods:block/fever_barrel_open",
+      "y": 180
+    },
+    "facing=up,open=false": {
+      "model": "red_woods:block/fever_barrel"
+    },
+    "facing=up,open=true": {
+      "model": "red_woods:block/fever_barrel_open"
+    },
+    "facing=west,open=false": {
+      "model": "red_woods:block/fever_barrel",
+      "y": 270
+    },
+    "facing=west,open=true": {
+      "model": "red_woods:block/fever_barrel_open",
+      "y": 270
+    }
+  }
+}

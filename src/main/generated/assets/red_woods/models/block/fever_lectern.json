@@ -1,0 +1,11 @@
+{
+  "parent": "minecraft:block/lectern",
+  "textures": {
+    "base": "red_woods:block/fever_lectern_base",
+    "bottom": "red_woods:block/fever_planks",
+    "front": "red_woods:block/fever_lectern_front",
+    "particle": "red_woods:block/fever_lectern_sides",
+    "sides": "red_woods:block/fever_lectern_sides",
+    "top": "red_woods:block/fever_lectern_top"
+  }
+}

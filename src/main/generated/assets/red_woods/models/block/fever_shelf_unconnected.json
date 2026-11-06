@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/template_shelf_unconnected",
+  "textures": {
+    "all": "red_woods:block/fever_shelf",
+    "particle": "red_woods:block/stripped_fever_log"
+  }
+}

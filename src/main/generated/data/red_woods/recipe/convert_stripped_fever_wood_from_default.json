@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    "minecraft:stripped_oak_wood",
+    "red_woods:fever_planks"
+  ],
+  "result": {
+    "id": "red_woods:stripped_fever_wood"
+  }
+}

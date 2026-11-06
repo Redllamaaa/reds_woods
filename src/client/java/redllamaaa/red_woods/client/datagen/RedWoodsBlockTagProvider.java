@@ -41,8 +41,9 @@ public class RedWoodsBlockTagProvider extends FabricTagsProvider.BlockTagsProvid
             addMiningToolTags(variant.material(), variant.wall());
         }
         builder(RedWoodsDataGen.blockTag("saplings"))
-                .add(key(ModWoods.WILLOW_SAPLING));
-        builder(blockTag("leaves")).add(key(ModWoods.WILLOW.leaves), key(ModWoods.WILLOW_LEAVES_SPECKLED));
+                .add(key(ModWoods.WILLOW_SAPLING), key(ModWoods.FEVER_SAPLING));
+        builder(blockTag("leaves")).add(key(ModWoods.WILLOW.leaves), key(ModWoods.WILLOW_LEAVES_SPECKLED),
+                key(ModWoods.FEVER.leaves));
         for (ModBookshelves.Variant bookshelf : ModBookshelves.all()) {
             builder(BlockTags.MINEABLE_WITH_AXE).add(key(bookshelf.block()));
             builder(BlockTags.ENCHANTMENT_POWER_PROVIDER).add(key(bookshelf.block()));
@@ -121,6 +122,8 @@ public class RedWoodsBlockTagProvider extends FabricTagsProvider.BlockTagsProvid
         builder(BlockTags.WOODEN_SHELVES).add(key(ModWoods.DARK_OAK_PLANK_SHELF));
         builder(BlockTags.MINEABLE_WITH_AXE).add(key(ModWoods.WILLOW_SHELF));
         builder(BlockTags.WOODEN_SHELVES).add(key(ModWoods.WILLOW_SHELF));
+        builder(BlockTags.MINEABLE_WITH_AXE).add(key(ModWoods.FEVER_SHELF));
+        builder(BlockTags.WOODEN_SHELVES).add(key(ModWoods.FEVER_SHELF));
     }
 
     private static ResourceKey<Block> key(Block block) {

@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    "minecraft:bookshelf",
+    "red_woods:fever_planks"
+  ],
+  "result": {
+    "id": "red_woods:fever_bookshelf"
+  }
+}

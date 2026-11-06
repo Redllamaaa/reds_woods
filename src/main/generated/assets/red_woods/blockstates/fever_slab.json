@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "red_woods:block/fever_slab"
+    },
+    "type=double": {
+      "model": "red_woods:block/fever_planks"
+    },
+    "type=top": {
+      "model": "red_woods:block/fever_slab_top"
+    }
+  }
+}

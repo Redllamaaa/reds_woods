@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "red_woods:fever_planks",
+  "result": {
+    "id": "red_woods:fever_stairs"
+  }
+}

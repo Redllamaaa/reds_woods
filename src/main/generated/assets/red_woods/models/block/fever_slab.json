@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/slab",
+  "textures": {
+    "bottom": "red_woods:block/fever_planks",
+    "side": "red_woods:block/fever_planks",
+    "top": "red_woods:block/fever_planks"
+  }
+}
