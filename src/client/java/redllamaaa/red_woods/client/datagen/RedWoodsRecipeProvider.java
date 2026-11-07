@@ -260,6 +260,19 @@ public class RedWoodsRecipeProvider extends FabricRecipeProvider {
                         .unlockedBy("has_green_dye", has(greenDye))
                         .unlockedBy("has_glow_berries", has(Items.GLOW_BERRIES))
                         .save(output);
+                Item yellowDye = BuiltInRegistries.ITEM.getValue(
+                        Identifier.withDefaultNamespace("yellow_dye"));
+                Item lightblueDye = BuiltInRegistries.ITEM.getValue(
+                        Identifier.withDefaultNamespace("light_blue_dye"));
+                shapeless(RecipeCategory.MISC, ModWoods.FEVER_SAPLING)
+                        .requires(ItemTags.SAPLINGS)
+                        .requires(yellowDye)
+                        .requires(lightblueDye)
+                        .unlockedBy("has_sapling", has(ItemTags.SAPLINGS))
+                        .unlockedBy("has_yellow_dye", has(yellowDye))
+                        .unlockedBy("has_lightblue_dye", has(lightblueDye))
+                        .save(output);
+
 
                 for (ModBlocks.StairSlabVariant variant : ModBlocks.stairSlabVariants()) {
                     shaped(RecipeCategory.BUILDING_BLOCKS, variant.stairs(), 4)
