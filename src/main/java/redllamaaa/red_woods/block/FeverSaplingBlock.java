@@ -26,6 +26,8 @@ public final class FeverSaplingBlock extends SaplingBlock {
     // Matches the saved template size. Bonemeal checks also run
     // on the client, where the server's structure template manager is unavailable.
     private static final Vec3i TREE_SIZE = new Vec3i(12, 10, 12);
+    // The template's stump is at this relative position, so align it with the sapling.
+    private static final Vec3i TREE_STUMP = new Vec3i(5, 0, 4);
     private static volatile Set<Vec3i> TEMPLATE_AIR_POSITIONS;
     private static final BlockIgnoreProcessor IGNORE_EMPTY = new BlockIgnoreProcessor(List.of(
             Blocks.AIR, Blocks.STRUCTURE_BLOCK));
@@ -53,11 +55,11 @@ public final class FeverSaplingBlock extends SaplingBlock {
             if (!size.equals(TREE_SIZE)) {
                 return false;
             }
-            BlockPos origin = pos.offset(-size.getX() / 2, 0, -size.getZ() / 2);
+            BlockPos origin = templateOrigin(pos);
             return hasRoomForTree(serverLevel, tree, size, origin);
         }
 
-        BlockPos origin = pos.offset(-TREE_SIZE.getX() / 2, 0, -TREE_SIZE.getZ() / 2);
+        BlockPos origin = templateOrigin(pos);
         return hasRoomForTreeBounds(level, TREE_SIZE, origin);
     }
 
@@ -77,8 +79,8 @@ public final class FeverSaplingBlock extends SaplingBlock {
             return;
         }
 
-        // The saved Fever trunk is near the center of the footprint and at the bottom layer.
-        BlockPos origin = pos.offset(-size.getX() / 2, 0, -size.getZ() / 2);
+        // Align the template's saved Fever stump with the sapling position.
+        BlockPos origin = templateOrigin(pos);
         StructurePlaceSettings settings = new StructurePlaceSettings()
                 .setIgnoreEntities(true)
                 .addProcessor(IGNORE_EMPTY);
@@ -100,7 +102,7 @@ public final class FeverSaplingBlock extends SaplingBlock {
             return false;
         }
 
-        // This template stores every position in its 9x10x9 volume, including air.
+        // This template stores every position in its 12x10x12 volume, including air.
         Set<Vec3i> templateAir = templateAirPositions(tree);
 
         for (int x = 0; x < size.getX(); x++) {
@@ -143,6 +145,10 @@ public final class FeverSaplingBlock extends SaplingBlock {
         }
 
         return true;
+    }
+
+    private static BlockPos templateOrigin(BlockPos saplingPos) {
+        return saplingPos.offset(-TREE_STUMP.getX(), -TREE_STUMP.getY(), -TREE_STUMP.getZ());
     }
 
     private static Set<Vec3i> templateAirPositions(StructureTemplate tree) {
