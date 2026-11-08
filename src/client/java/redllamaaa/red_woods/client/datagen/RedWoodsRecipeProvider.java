@@ -40,6 +40,7 @@ public class RedWoodsRecipeProvider extends FabricRecipeProvider {
             public void buildRecipes() {
                 addVariantRecipes();
                 addHydrangeaDyeRecipes();
+                addChestVariantVanillaRecipes();
                 for (WoodFamily f : WoodFamily.all()) {
                     shaped(RecipeCategory.MISC, f.chest)
                             .pattern("###")
@@ -137,9 +138,9 @@ public class RedWoodsRecipeProvider extends FabricRecipeProvider {
                             .save(output);
 
                     shapeless(RecipeCategory.MISC, f.chestBoatItem)
-                            .requires(ModChests.CHEST_ITEMS)
+                            .requires(ModChests.CHEST_VARIANTS)
                             .requires(f.boatItem)
-                            .unlockedBy("has_chest", has(ModChests.CHEST_ITEMS))
+                            .unlockedBy("has_chest_variant", has(ModChests.CHEST_VARIANTS))
                             .unlockedBy("has_" + f.name + "_boat", has(f.boatItem))
                             .save(output);
 
@@ -309,6 +310,28 @@ public class RedWoodsRecipeProvider extends FabricRecipeProvider {
                 }
 
                 addTerracottaDyeRecipes();
+            }
+
+            private void addChestVariantVanillaRecipes() {
+                shapeless(RecipeCategory.MISC, Items.CHEST)
+                        .requires(ModChests.CHEST_VARIANTS)
+                        .unlockedBy("has_chest_variant", has(ModChests.CHEST_VARIANTS))
+                        .save(output, ResourceKey.create(Registries.RECIPE,
+                                Identifier.withDefaultNamespace("chest")));
+                shapeless(RecipeCategory.MISC, Items.SHULKER_BOX)
+                        .requires(Items.SHULKER_SHELL).requires(ModChests.CHEST_VARIANTS)
+                        .requires(Items.SHULKER_SHELL)
+                        .unlockedBy("has_chest_variant", has(ModChests.CHEST_VARIANTS))
+                        .unlockedBy("has_shulker_shell", has(Items.SHULKER_SHELL))
+                        .save(output, ResourceKey.create(Registries.RECIPE,
+                                Identifier.withDefaultNamespace("shulker_box")));
+                shaped(RecipeCategory.REDSTONE, Items.HOPPER)
+                        .pattern("I I").pattern("ICI").pattern(" I ")
+                        .define('I', Items.IRON_INGOT).define('C', ModChests.CHEST_VARIANTS)
+                        .unlockedBy("has_chest_variant", has(ModChests.CHEST_VARIANTS))
+                        .unlockedBy("has_iron_ingot", has(Items.IRON_INGOT))
+                        .save(output, ResourceKey.create(Registries.RECIPE,
+                                Identifier.withDefaultNamespace("hopper")));
             }
 
             private void addHydrangeaDyeRecipes() {

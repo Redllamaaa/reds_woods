@@ -36,6 +36,8 @@ public final class RedWoodsItemTagProvider extends FabricTagsProvider.ItemTagsPr
                 .addTag(ModChests.CHEST_ITEMS);
         builder(commonItemTag("wooden_chests"))
                 .addTag(ModChests.CHEST_ITEMS);
+        builder(commonItemTag("chests/wooden"))
+                .addTag(ModChests.CHEST_ITEMS);
         var barrelVariants = builder(ModBarrels.BARREL_VARIANTS);
         for (ModBarrels.BarrelVariant variant : ModBarrels.all()) {
             barrelVariants.add(key(variant.block().asItem()));
