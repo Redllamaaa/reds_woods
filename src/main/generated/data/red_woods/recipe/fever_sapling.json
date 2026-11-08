@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "#minecraft:saplings",
+    "minecraft:yellow_dye",
+    "minecraft:light_blue_dye"
+  ],
+  "result": {
+    "id": "red_woods:fever_sapling"
+  }
+}

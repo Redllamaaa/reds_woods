@@ -39,6 +39,7 @@ public class RedWoodsRecipeProvider extends FabricRecipeProvider {
             @Override
             public void buildRecipes() {
                 addVariantRecipes();
+                addHydrangeaDyeRecipes();
                 for (WoodFamily f : WoodFamily.all()) {
                     shaped(RecipeCategory.MISC, f.chest)
                             .pattern("###")
@@ -308,6 +309,24 @@ public class RedWoodsRecipeProvider extends FabricRecipeProvider {
                 }
 
                 addTerracottaDyeRecipes();
+            }
+
+            private void addHydrangeaDyeRecipes() {
+                hydrangeaDyeRecipe("blue", ModHydrangeas.BLUE, "blue_dye");
+                hydrangeaDyeRecipe("green", ModHydrangeas.GREEN, "green_dye");
+                hydrangeaDyeRecipe("pink", ModHydrangeas.PINK, "pink_dye");
+                hydrangeaDyeRecipe("red", ModHydrangeas.RED, "red_dye");
+                hydrangeaDyeRecipe("violet", ModHydrangeas.VIOLET, "purple_dye");
+                hydrangeaDyeRecipe("white", ModHydrangeas.WHITE, "white_dye");
+            }
+
+            private void hydrangeaDyeRecipe(String color, ItemLike flower, String dyePath) {
+                Item dye = BuiltInRegistries.ITEM.getValue(Identifier.withDefaultNamespace(dyePath));
+                shapeless(RecipeCategory.MISC, dye, 2)
+                        .requires(flower)
+                        .unlockedBy("has_" + color + "_hydrangea", has(flower))
+                        .save(output, ResourceKey.create(Registries.RECIPE,
+                                Red_woods.id(color + "_hydrangea_to_dye")));
             }
 
             /** Non-stone variants that should never appear in the stonecutter. Terracotta is allowed. */
