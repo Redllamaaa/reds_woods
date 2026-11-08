@@ -381,5 +381,11 @@
   "block.red_woods.pink_hydrangea": "Pink Hydrangea",
   "block.red_woods.red_hydrangea": "Red Hydrangea",
   "block.red_woods.violet_hydrangea": "Violet Hydrangea",
-  "block.red_woods.white_hydrangea": "White Hydrangea"
+  "block.red_woods.white_hydrangea": "White Hydrangea",
+  "item.red_woods.blue_hydrangea": "Blue Hydrangea",
+  "item.red_woods.green_hydrangea": "Green Hydrangea",
+  "item.red_woods.pink_hydrangea": "Pink Hydrangea",
+  "item.red_woods.red_hydrangea": "Red Hydrangea",
+  "item.red_woods.violet_hydrangea": "Violet Hydrangea",
+  "item.red_woods.white_hydrangea": "White Hydrangea"
 }
