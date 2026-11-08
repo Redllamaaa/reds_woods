@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:shulker_shell",
+    "#red_woods:chest_variants",
+    "minecraft:shulker_shell"
+  ],
+  "result": {
+    "id": "minecraft:shulker_box"
+  }
+}

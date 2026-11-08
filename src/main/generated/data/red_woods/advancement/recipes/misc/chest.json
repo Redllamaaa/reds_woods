@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_chest_variant": {
+      "conditions": {
+        "items": [
+          {
+            "items": "#red_woods:chest_variants"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipes": "red_woods:chest"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_chest_variant"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "red_woods:chest"
+    ]
+  }
+}

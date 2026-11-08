@@ -1,11 +1,11 @@
 {
   "parent": "minecraft:recipes/root",
   "criteria": {
-    "has_chest": {
+    "has_chest_variant": {
       "conditions": {
         "items": [
           {
-            "items": "#red_woods:chests"
+            "items": "#red_woods:chest_variants"
           }
         ]
       },
@@ -31,7 +31,7 @@
   "requirements": [
     [
       "has_the_recipe",
-      "has_chest",
+      "has_chest_variant",
       "has_fever_boat"
     ]
   ],

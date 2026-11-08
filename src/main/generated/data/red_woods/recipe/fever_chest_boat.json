@@ -1,7 +1,7 @@
 {
   "type": "minecraft:crafting_shapeless",
   "ingredients": [
-    "#red_woods:chests",
+    "#red_woods:chest_variants",
     "red_woods:fever_boat"
   ],
   "result": {

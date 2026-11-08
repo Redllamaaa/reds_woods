@@ -332,6 +332,14 @@ public class RedWoodsRecipeProvider extends FabricRecipeProvider {
                         .unlockedBy("has_iron_ingot", has(Items.IRON_INGOT))
                         .save(output, ResourceKey.create(Registries.RECIPE,
                                 Identifier.withDefaultNamespace("hopper")));
+                shaped(RecipeCategory.DECORATIONS, BuiltInRegistries.ITEM.getValue(
+                                Identifier.withDefaultNamespace("copper_chest")))
+                        .pattern("III").pattern("ICI").pattern("III")
+                        .define('I', Items.COPPER_INGOT).define('C', ModChests.CHEST_VARIANTS)
+                        .unlockedBy("has_chest_variant", has(ModChests.CHEST_VARIANTS))
+                        .unlockedBy("has_copper_ingot", has(Items.COPPER_INGOT))
+                        .save(output, ResourceKey.create(Registries.RECIPE,
+                                Identifier.withDefaultNamespace("copper_chest")));
             }
 
             private void addHydrangeaDyeRecipes() {
