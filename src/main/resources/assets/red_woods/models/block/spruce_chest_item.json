@@ -1,6 +1,7 @@
 {
   "parent": "red_woods:block/variant_chest_item",
   "textures": {
+    "particle": "#chest",
     "chest": "red_woods:block/spruce_chest"
   }
 }
