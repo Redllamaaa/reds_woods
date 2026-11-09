@@ -387,5 +387,18 @@
   "item.red_woods.pink_hydrangea": "Pink Hydrangea",
   "item.red_woods.red_hydrangea": "Red Hydrangea",
   "item.red_woods.violet_hydrangea": "Violet Hydrangea",
-  "item.red_woods.white_hydrangea": "White Hydrangea"
+  "item.red_woods.white_hydrangea": "White Hydrangea",
+  "tag.item.red_woods.barrel_variants": "Barrel Variants",
+  "tag.item.red_woods.barrels": "Barrels",
+  "tag.item.red_woods.beehive_variants": "Beehive Variants",
+  "tag.item.red_woods.bookshelf_variants": "Bookshelf Variants",
+  "tag.item.red_woods.chest_variants": "Chest Variants",
+  "tag.item.red_woods.chests": "Chests",
+  "tag.item.red_woods.chiseled_bookshelf_variants": "Chiseled Bookshelf Variants",
+  "tag.item.red_woods.concrete_walls": "Concrete Walls",
+  "tag.item.red_woods.crafting_tables": "Crafting Tables",
+  "tag.item.red_woods.lectern_variants": "Lectern Variants",
+  "tag.item.red_woods.terracotta_slabs": "Terracotta Slabs",
+  "tag.item.red_woods.terracotta_stairs": "Terracotta Stairs",
+  "tag.item.red_woods.terracotta_walls": "Terracotta Walls"
 }
