@@ -1,0 +1,44 @@
+{
+  "type": "minecraft:simple_block",
+  "to_place": {
+    "type": "minecraft:weighted",
+    "entries": [
+      {
+        "weight": 1,
+        "data": {
+          "id": "red_woods:blue_hydrangea"
+        }
+      },
+      {
+        "weight": 1,
+        "data": {
+          "id": "red_woods:green_hydrangea"
+        }
+      },
+      {
+        "weight": 1,
+        "data": {
+          "id": "red_woods:pink_hydrangea"
+        }
+      },
+      {
+        "weight": 1,
+        "data": {
+          "id": "red_woods:red_hydrangea"
+        }
+      },
+      {
+        "weight": 1,
+        "data": {
+          "id": "red_woods:violet_hydrangea"
+        }
+      },
+      {
+        "weight": 1,
+        "data": {
+          "id": "red_woods:white_hydrangea"
+        }
+      }
+    ]
+  }
+}
