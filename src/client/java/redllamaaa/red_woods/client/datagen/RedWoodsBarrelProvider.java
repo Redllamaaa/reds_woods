@@ -44,6 +44,9 @@ public final class RedWoodsBarrelProvider implements DataProvider {
             for (boolean open : List.of(false, true)) {
                 JsonObject model = new JsonObject();
                 model.addProperty("model", Red_woods.id("block/" + name + "_barrel" + (open ? "_open" : "" )).toString());
+                // The model's opening is on its top face, so tip it toward the
+                // horizontal facing before applying the north/east/south/west turn.
+                if (List.of("north", "east", "south", "west").contains(facing)) model.addProperty("x", 90);
                 if (facing.equals("east")) model.addProperty("y", 90);
                 if (facing.equals("south")) model.addProperty("y", 180);
                 if (facing.equals("west")) model.addProperty("y", 270);
