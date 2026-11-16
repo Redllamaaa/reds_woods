@@ -7,10 +7,9 @@ import net.fabricmc.fabric.api.biome.v1.BiomeSelectors;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
-import net.minecraft.world.item.component.SuspiciousStewEffects;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.block.FlowerBlock;
+import redllamaaa.red_woods.block.HydrangeaBlock;
 import net.minecraft.world.level.levelgen.GenerationStep;
 import net.minecraft.world.level.levelgen.placement.PlacedFeature;
 import net.minecraft.world.level.biome.Biome;
@@ -32,7 +31,7 @@ public final class ModHydrangeas {
 
     private static Block register(String id) {
         return ModBlocks.register(id, Blocks.POPPY,
-                properties -> new FlowerBlock(SuspiciousStewEffects.EMPTY, properties));
+                HydrangeaBlock::new);
     }
 
     public static void init() {
