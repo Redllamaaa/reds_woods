@@ -22,6 +22,7 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.CarpetBlock;
 import net.minecraft.world.level.block.SlabBlock;
 import net.minecraft.world.level.block.StairBlock;
 import net.minecraft.world.level.block.WallBlock;
@@ -38,6 +39,9 @@ public final class ModBlocks {
     private static final List<FlammableBlock> FLAMMABLE_BLOCKS = new ArrayList<>();
     private static final List<StairSlabVariant> STAIR_SLAB_VARIANTS = new ArrayList<>();
     private static final List<WallVariant> WALL_VARIANTS = new ArrayList<>();
+
+    public static final Block ORANGE_MOSS = register("orange_moss", Blocks.MOSS_BLOCK, Block::new);
+    public static final Block ORANGE_MOSS_CARPET = register("orange_moss_carpet", Blocks.MOSS_CARPET, CarpetBlock::new);
 
     private static List<BlockMaterial> defaultTerracottaMaterials() {
         List<BlockMaterial> materials = new ArrayList<>();

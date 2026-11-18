@@ -19,6 +19,7 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.level.ItemLike;
+import net.minecraft.world.level.block.Blocks;
 
 import redllamaaa.red_woods.*;
 
@@ -40,6 +41,7 @@ public class RedWoodsRecipeProvider extends FabricRecipeProvider {
             public void buildRecipes() {
                 addVariantRecipes();
                 addHydrangeaDyeRecipes();
+                addOrangeMossRecipes();
                 addChestVariantVanillaRecipes();
                 for (WoodFamily f : WoodFamily.all()) {
                     shaped(RecipeCategory.MISC, f.chest)
@@ -349,6 +351,23 @@ public class RedWoodsRecipeProvider extends FabricRecipeProvider {
                 hydrangeaDyeRecipe("red", ModHydrangeas.RED, "red_dye");
                 hydrangeaDyeRecipe("violet", ModHydrangeas.VIOLET, "purple_dye");
                 hydrangeaDyeRecipe("white", ModHydrangeas.WHITE, "white_dye");
+            }
+
+            private void addOrangeMossRecipes() {
+                Item orangeDye = BuiltInRegistries.ITEM.getValue(Identifier.withDefaultNamespace("orange_dye"));
+                shaped(RecipeCategory.BUILDING_BLOCKS, ModBlocks.ORANGE_MOSS, 8)
+                        .pattern("###").pattern("#D#").pattern("###")
+                        .define('#', Blocks.MOSS_BLOCK)
+                        .define('D', orangeDye)
+                        .unlockedBy("has_moss_block", has(Blocks.MOSS_BLOCK))
+                        .unlockedBy("has_orange_dye", has(orangeDye))
+                        .save(output);
+
+                shaped(RecipeCategory.DECORATIONS, ModBlocks.ORANGE_MOSS_CARPET, 3)
+                        .pattern("##")
+                        .define('#', ModBlocks.ORANGE_MOSS)
+                        .unlockedBy("has_orange_moss", has(ModBlocks.ORANGE_MOSS))
+                        .save(output);
             }
 
             private void hydrangeaDyeRecipe(String color, ItemLike flower, String dyePath) {
