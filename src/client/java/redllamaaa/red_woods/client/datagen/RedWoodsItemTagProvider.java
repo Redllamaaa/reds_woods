@@ -27,6 +27,7 @@ public final class RedWoodsItemTagProvider extends FabricTagsProvider.ItemTagsPr
 
     @Override
     protected void addTags(HolderLookup.Provider registries) {
+        builder(itemTag("moss_blocks")).add(key(ModBlocks.ORANGE_MOSS.asItem()));
         var variants = builder(ModChests.CHEST_VARIANTS);
         for (ModChests.ChestVariant variant : ModChests.all()) {
             variants.add(key(variant.block().asItem()));

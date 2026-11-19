@@ -44,6 +44,8 @@ public class RedWoodsBlockTagProvider extends FabricTagsProvider.BlockTagsProvid
                 .add(key(ModWoods.WILLOW_SAPLING), key(ModWoods.FEVER_SAPLING));
         builder(BlockTags.MINEABLE_WITH_HOE)
                 .add(key(ModBlocks.ORANGE_MOSS), key(ModBlocks.ORANGE_MOSS_CARPET));
+        builder(blockTag("moss_blocks")).add(key(ModBlocks.ORANGE_MOSS));
+        builder(blockTag("supports_small_dripleaf")).add(key(ModBlocks.ORANGE_MOSS));
         builder(blockTag("leaves")).add(key(ModWoods.WILLOW.leaves), key(ModWoods.WILLOW_LEAVES_SPECKLED),
                 key(ModWoods.FEVER.leaves));
         for (ModBookshelves.Variant bookshelf : ModBookshelves.all()) {
