@@ -22,8 +22,8 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.block.CarpetBlock;
 import net.minecraft.world.level.block.BonemealableFeaturePlacerBlock;
+import net.minecraft.world.level.block.MossyCarpetBlock;
 import net.minecraft.world.level.block.SlabBlock;
 import net.minecraft.world.level.block.StairBlock;
 import net.minecraft.world.level.block.WallBlock;
@@ -44,7 +44,8 @@ public final class ModBlocks {
     public static final Block ORANGE_MOSS = register("orange_moss", Blocks.MOSS_BLOCK,
             properties -> new BonemealableFeaturePlacerBlock(
                     ResourceKey.create(Registries.FEATURE, Red_woods.id("orange_moss_patch_bonemeal")), properties));
-    public static final Block ORANGE_MOSS_CARPET = register("orange_moss_carpet", Blocks.MOSS_CARPET, CarpetBlock::new);
+    public static final Block ORANGE_MOSS_CARPET = register("orange_moss_carpet", Blocks.MOSS_CARPET,
+            MossyCarpetBlock::new);
 
     private static List<BlockMaterial> defaultTerracottaMaterials() {
         List<BlockMaterial> materials = new ArrayList<>();
