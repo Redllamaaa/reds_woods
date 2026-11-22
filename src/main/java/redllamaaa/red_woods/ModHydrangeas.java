@@ -11,6 +11,7 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.FlowerPotBlock;
 import net.minecraft.world.level.block.state.BlockBehaviour;
+import net.minecraft.world.level.storage.loot.providers.number.ints.ContextIntProviders;
 import redllamaaa.red_woods.block.HydrangeaBlock;
 import net.minecraft.world.level.levelgen.GenerationStep;
 import net.minecraft.world.level.levelgen.placement.PlacedFeature;
@@ -39,7 +40,8 @@ public final class ModHydrangeas {
 
     private static Block register(String id) {
         return ModBlocks.register(id, Blocks.POPPY,
-                HydrangeaBlock::new);
+                HydrangeaBlock::new,
+                itemProperties -> itemProperties.compostable(ContextIntProviders.COMPOSTABLE_LOW));
     }
 
     private static Block registerPotted(String id, Block flower) {
