@@ -28,7 +28,6 @@ public final class FeverSaplingBlock extends SaplingBlock {
     private static final Vec3i TREE_SIZE = new Vec3i(12, 10, 12);
     // The template's stump is at this relative position, so align it with the sapling.
     private static final Vec3i TREE_STUMP = new Vec3i(5, 0, 4);
-    private static volatile Set<Vec3i> TEMPLATE_AIR_POSITIONS;
     private static final BlockIgnoreProcessor IGNORE_EMPTY = new BlockIgnoreProcessor(List.of(
             Blocks.AIR, Blocks.STRUCTURE_BLOCK));
 
@@ -152,21 +151,11 @@ public final class FeverSaplingBlock extends SaplingBlock {
     }
 
     private static Set<Vec3i> templateAirPositions(StructureTemplate tree) {
-        Set<Vec3i> positions = TEMPLATE_AIR_POSITIONS;
-        if (positions == null) {
-            synchronized (FeverSaplingBlock.class) {
-                positions = TEMPLATE_AIR_POSITIONS;
-                if (positions == null) {
-                    Set<Vec3i> airPositions = new HashSet<>();
-                    for (var block : tree.filterBlocks(BlockPos.ZERO, new StructurePlaceSettings(), Blocks.AIR)) {
-                        BlockPos pos = block.pos();
-                        airPositions.add(new Vec3i(pos.getX(), pos.getY(), pos.getZ()));
-                    }
-                    positions = Set.copyOf(airPositions);
-                    TEMPLATE_AIR_POSITIONS = positions;
-                }
-            }
+        Set<Vec3i> airPositions = new HashSet<>();
+        for (var block : tree.filterBlocks(BlockPos.ZERO, new StructurePlaceSettings(), Blocks.AIR)) {
+            BlockPos pos = block.pos();
+            airPositions.add(new Vec3i(pos.getX(), pos.getY(), pos.getZ()));
         }
-        return positions;
+        return airPositions;
     }
 }
