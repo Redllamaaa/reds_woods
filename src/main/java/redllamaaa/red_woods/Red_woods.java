@@ -35,7 +35,7 @@ public class Red_woods implements ModInitializer {
 		ModWoods.init();
 		ModCreativeTabs.init();
 
-		LOGGER.info("[Red Woods] Initialized.");
+		LOGGER.info("[Red Additons] Initialized.");
 	}
 
 	public static Identifier id(String path) {

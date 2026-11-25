@@ -97,7 +97,21 @@ public final class RedWoodsBeehiveProvider implements DataProvider {
     private static JsonObject lootTable(String name) {
         JsonObject silkItem = new JsonObject();
         silkItem.addProperty("type", "minecraft:item");
-        silkItem.addProperty("condition", "minecraft:tool/can_silk_touch");
+        JsonObject silkTouchEnchant = new JsonObject();
+        silkTouchEnchant.addProperty("enchantments", "minecraft:silk_touch");
+        JsonObject silkTouchLevel = new JsonObject();
+        silkTouchLevel.addProperty("min", 1);
+        silkTouchEnchant.add("levels", silkTouchLevel);
+        JsonArray enchantments = new JsonArray();
+        enchantments.add(silkTouchEnchant);
+        JsonObject toolPredicates = new JsonObject();
+        toolPredicates.add("minecraft:enchantments", enchantments);
+        JsonObject toolPredicate = new JsonObject();
+        toolPredicate.add("predicates", toolPredicates);
+        JsonObject silkTouchCondition = new JsonObject();
+        silkTouchCondition.addProperty("type", "minecraft:match_tool");
+        silkTouchCondition.add("predicate", toolPredicate);
+        silkItem.add("condition", silkTouchCondition);
         silkItem.addProperty("name", "red_woods:" + name + "_beehive");
         JsonObject copyBees = new JsonObject();
         copyBees.addProperty("type", "minecraft:copy_components");
@@ -119,6 +133,9 @@ public final class RedWoodsBeehiveProvider implements DataProvider {
         JsonObject normalItem = new JsonObject();
         normalItem.addProperty("type", "minecraft:item");
         normalItem.addProperty("name", "red_woods:" + name + "_beehive");
+        JsonObject survivesExplosion = new JsonObject();
+        survivesExplosion.addProperty("type", "minecraft:survives_explosion");
+        normalItem.add("condition", survivesExplosion);
         JsonObject alternatives = new JsonObject();
         alternatives.addProperty("type", "minecraft:alternatives");
         JsonArray children = new JsonArray();

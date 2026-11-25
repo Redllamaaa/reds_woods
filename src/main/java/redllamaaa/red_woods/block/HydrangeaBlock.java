@@ -13,7 +13,6 @@ import net.minecraft.world.level.block.BonemealableBlock;
 import net.minecraft.world.level.block.FlowerBlock;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.LevelReader;
 
 /** Hydrangea flower that can be duplicated with bone meal. */
 public final class HydrangeaBlock extends FlowerBlock implements BonemealableBlock {
@@ -32,7 +31,7 @@ public final class HydrangeaBlock extends FlowerBlock implements BonemealableBlo
 
     @Override
     public boolean isValidBonemealTarget(LevelReader level, BlockPos pos, BlockState state, BonemealSource source) {
-        return true;
+        return state.is(this);
     }
 
     @Override
