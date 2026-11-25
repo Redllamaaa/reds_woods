@@ -42,3 +42,4 @@ replay_*.log
 *.hprof
 *.jfr
 AGENTS.md
+/.agents

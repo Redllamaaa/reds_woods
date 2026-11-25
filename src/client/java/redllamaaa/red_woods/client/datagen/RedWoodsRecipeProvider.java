@@ -253,6 +253,13 @@ public class RedWoodsRecipeProvider extends FabricRecipeProvider {
                         .pattern("###")
                         .unlockedBy("has_dark_oak_planks", has(Items.DARK_OAK_PLANKS))
                         .save(output);
+                shaped(RecipeCategory.DECORATIONS, ModWoods.FEVER_SHELF, 6)
+                        .pattern("###")
+                        .pattern("   ")
+                        .pattern("###")
+                        .define('#', ModWoods.FEVER.strippedLog)
+                        .unlockedBy("has_stripped_fever_log", has(ModWoods.FEVER.strippedLog))
+                        .save(output);
 
                 Item greenDye = BuiltInRegistries.ITEM.getValue(
                         Identifier.withDefaultNamespace("green_dye"));
@@ -455,23 +462,6 @@ public class RedWoodsRecipeProvider extends FabricRecipeProvider {
             }
 
             private void addVariantRecipes() {
-                for (WoodFamily f : WoodFamily.all()) {
-                    variantRecipe(Items.OAK_LOG, f.log, f.planks);
-                    variantRecipe(Items.STRIPPED_OAK_LOG, f.strippedLog, f.planks);
-                    variantRecipe(Items.OAK_WOOD, f.wood, f.planks);
-                    variantRecipe(Items.STRIPPED_OAK_WOOD, f.strippedWood, f.planks);
-                    variantRecipe(Items.OAK_PLANKS, f.planks, f.planks);
-                    variantRecipe(Items.OAK_STAIRS, f.stairs, f.planks);
-                    variantRecipe(Items.OAK_SLAB, f.slab, f.planks);
-                    variantRecipe(Items.OAK_FENCE, f.fence, f.planks);
-                    variantRecipe(Items.OAK_FENCE_GATE, f.fenceGate, f.planks);
-                    variantRecipe(Items.OAK_DOOR, f.door, f.planks);
-                    variantRecipe(Items.OAK_TRAPDOOR, f.trapdoor, f.planks);
-                    variantRecipe(Items.OAK_PRESSURE_PLATE, f.pressurePlate, f.planks);
-                    variantRecipe(Items.OAK_BUTTON, f.button, f.planks);
-                    variantRecipe(Items.OAK_SIGN, f.signItem, f.planks);
-                    variantRecipe(Items.OAK_HANGING_SIGN, f.hangingSignItem, f.planks);
-                }
                 for (ModChests.ChestVariant v : ModChests.all())
                     variantRecipe(Items.CHEST, v.block(), v.material());
                 for (ModBarrels.BarrelVariant v : ModBarrels.all())
