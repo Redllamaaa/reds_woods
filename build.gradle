@@ -22,10 +22,23 @@ loom {
 	}
 }
 
+sourceSets.main.resources {
+	srcDir "src/main/generated"
+	exclude ".cache/**"
+	// These are vanilla files emitted as inputs by the model provider, not mod assets.
+	exclude "assets/minecraft/blockstates/**"
+	exclude "assets/minecraft/models/**"
+}
+
 fabricApi {
 	configureDataGeneration {
 		client = true
 		modId = "red_woods"
+	}
+	configureTests {
+		createSourceSet = true
+		modId = "red_woods_test"
+		enableGameTests = true
 	}
 }
 
@@ -47,6 +60,34 @@ processResources {
 	filesMatching("fabric.mod.json") {
 		expand "version": version
 	}
+}
+
+tasks.register("verifyGeneratedResources") {
+	dependsOn tasks.named("processResources")
+	doLast {
+		def generated = fileTree("src/main/generated") {
+			exclude ".cache/**", "assets/minecraft/blockstates/**", "assets/minecraft/models/**"
+		}
+		if (generated.isEmpty()) {
+			throw new GradleException("No generated resources found in src/main/generated")
+		}
+		def packaged = layout.buildDirectory.dir("resources/main").get().asFile
+		generated.each { source ->
+			def relativePath = file("src/main/generated").toPath().relativize(source.toPath()).toString()
+			if (!new File(packaged, relativePath).isFile()) {
+				throw new GradleException("Generated resource was not packaged: $relativePath")
+			}
+		}
+		["assets/minecraft/blockstates", "assets/minecraft/models"].each { relativePath ->
+			if (new File(packaged, relativePath).exists()) {
+				throw new GradleException("Generated vanilla assets must not be packaged: $relativePath")
+			}
+		}
+	}
+}
+
+tasks.named("check") {
+	dependsOn tasks.named("verifyGeneratedResources")
 }
 
 tasks.withType(Jar).configureEach {

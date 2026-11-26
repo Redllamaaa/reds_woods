@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "id": "red_woods_test",
+  "version": "1.0.0",
+  "name": "Red Woods Tests",
+  "environment": "*",
+  "entrypoints": {
+    "fabric-gametest": [
+      "redllamaaa.red_woods.gametest.RedWoodsGameTests"
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=0.20.1",
+    "minecraft": "~26.3",
+    "red_woods": "*"
+  }
+}

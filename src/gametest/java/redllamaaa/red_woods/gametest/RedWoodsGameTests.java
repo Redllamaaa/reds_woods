@@ -1,0 +1,55 @@
+package redllamaaa.red_woods.gametest;
+
+import java.lang.reflect.Method;
+
+import net.fabricmc.fabric.api.gametest.v1.CustomTestMethodInvoker;
+import net.fabricmc.fabric.api.gametest.v1.GameTest;
+import net.minecraft.core.BlockPos;
+import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.util.RandomSource;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.SaplingBlock;
+import net.minecraft.world.level.block.state.BlockState;
+import redllamaaa.red_woods.ModWoods;
+
+public final class RedWoodsGameTests implements CustomTestMethodInvoker {
+    @GameTest
+    public void willowSaplingGrowsItsTree(GameTestHelper context) {
+        assertTreeGrows(context, ModWoods.WILLOW_SAPLING, ModWoods.WILLOW.log);
+    }
+
+    @GameTest
+    public void feverSaplingGrowsItsTree(GameTestHelper context) {
+        assertTreeGrows(context, ModWoods.FEVER_SAPLING, ModWoods.FEVER.log);
+    }
+
+    private static void assertTreeGrows(GameTestHelper context, Block sapling, Block trunk) {
+        BlockPos pos = context.absolutePos(new BlockPos(1, 1, 1));
+        SaplingBlock saplingBlock = (SaplingBlock) sapling;
+        BlockState matureSapling = saplingBlock.defaultBlockState().setValue(SaplingBlock.STAGE, 1);
+        for (int x = -5; x <= 7; x++) {
+            for (int y = 1; y <= 10; y++) {
+                for (int z = -5; z <= 8; z++) {
+                    context.setBlock(x, y, z, Blocks.AIR);
+                }
+            }
+        }
+        context.setBlock(1, 0, 1, Blocks.DIRT);
+        context.setBlock(1, 1, 1, matureSapling);
+        if (!saplingBlock.isValidBonemealTarget(context.getLevel(), pos, matureSapling, null)) {
+            throw new AssertionError("Sapling rejected the open test area");
+        }
+
+        saplingBlock.advanceTree(context.getLevel(), pos, matureSapling, RandomSource.create(1L));
+
+        context.assertBlockPresent(trunk, 1, 1, 1);
+        context.succeed();
+    }
+
+    @Override
+    public void invokeTestMethod(GameTestHelper context, Method method) throws ReflectiveOperationException {
+        context.setBlock(0, 0, 0, Blocks.AIR);
+        method.invoke(this, context);
+    }
+}
