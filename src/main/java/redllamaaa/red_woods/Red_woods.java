@@ -22,6 +22,9 @@ public class Red_woods implements ModInitializer {
 		ModHydrangeas.init();
 		ModBlocks.registerDefaultStairSlabVariants();
 		ModBlocks.registerStairSlabVariants(
+				new ModBlocks.BlockMaterial("moss", Blocks.MOSS_BLOCK),
+				new ModBlocks.BlockMaterial("orange_moss", ModBlocks.ORANGE_MOSS),
+				new ModBlocks.BlockMaterial("pale_moss", Blocks.PALE_MOSS_BLOCK),
 				new ModBlocks.BlockMaterial("red_mushroom", Blocks.RED_MUSHROOM_BLOCK),
 				new ModBlocks.BlockMaterial("brown_mushroom", Blocks.BROWN_MUSHROOM_BLOCK),
 				new ModBlocks.BlockMaterial("mushroom_stem", Blocks.MUSHROOM_STEM)

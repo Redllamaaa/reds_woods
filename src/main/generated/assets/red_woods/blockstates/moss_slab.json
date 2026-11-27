@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "red_woods:block/moss_slab"
+    },
+    "type=double": {
+      "model": "minecraft:block/moss"
+    },
+    "type=top": {
+      "model": "red_woods:block/moss_slab_top"
+    }
+  }
+}
