@@ -11,8 +11,8 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.LevelReader;
-import net.minecraft.world.level.block.BonemealSource;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.BonemealSource;
 import net.minecraft.world.level.block.SaplingBlock;
 import net.minecraft.world.level.block.grower.TreeGrower;
 import net.minecraft.world.level.block.state.BlockBehaviour;
@@ -21,44 +21,38 @@ import net.minecraft.world.level.levelgen.structure.templatesystem.BlockIgnorePr
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructurePlaceSettings;
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplate;
 
-/** Sapling that grows the Willow structure saved under data/red_woods/structure. */
-public final class WillowSaplingBlock extends SaplingBlock {
-    private static final Identifier TREE_STRUCTURE = Identifier.fromNamespaceAndPath("red_woods", "willow_tree_one");
-    // Matches the 9x10x9 size saved in willow_tree_one.nbt. Bonemeal checks also run
-    // on the client, where the server's structure template manager is unavailable.
-    private static final Vec3i TREE_SIZE = new Vec3i(9, 10, 9);
+/** Sapling that grows a saved structure template, aligned by its stump position. */
+public final class StructureSaplingBlock extends SaplingBlock {
     private static final BlockIgnoreProcessor IGNORE_EMPTY = new BlockIgnoreProcessor(List.of(
             Blocks.AIR, Blocks.STRUCTURE_BLOCK));
 
-    public WillowSaplingBlock(BlockBehaviour.Properties properties) {
-        // SaplingBlock requires a TreeGrower for its bonemeal eligibility check. Growth itself is overridden below.
+    private final Identifier treeStructure;
+    private final Vec3i treeSize;
+    private final Vec3i stumpPosition;
+
+    public StructureSaplingBlock(BlockBehaviour.Properties properties, Identifier treeStructure,
+                                 Vec3i treeSize, Vec3i stumpPosition) {
         super(TreeGrower.OAK, properties);
+        this.treeStructure = treeStructure;
+        this.treeSize = treeSize;
+        this.stumpPosition = stumpPosition;
     }
 
     @Override
     public boolean isValidBonemealTarget(LevelReader level, BlockPos pos, BlockState state, BonemealSource source) {
-        // SaplingBlock delegates this check to its vanilla TreeGrower. That checks whether an oak tree
-        // can grow here, which can reject this sapling even though its own structure is valid.
-        if (!level.isInsideBuildHeight(pos.above(TREE_SIZE.getY() - 1))) {
+        if (!level.isInsideBuildHeight(pos.above(treeSize.getY() - 1))) {
             return false;
         }
 
-        // The client cannot access the server's structure template manager, so check the full
-        // template bounds as a conservative approximation. The server checks the actual occupied
-        // template positions authoritatively before bonemeal is consumed.
         if (level instanceof ServerLevel serverLevel) {
-            StructureTemplate tree = serverLevel.getServer().getStructureTemplateManager()
-                    .getOrCreate(TREE_STRUCTURE);
-            Vec3i size = tree.getSize();
-            if (!size.equals(TREE_SIZE)) {
+            StructureTemplate tree = getTree(serverLevel);
+            if (!tree.getSize().equals(treeSize)) {
                 return false;
             }
-            BlockPos origin = pos.offset(-size.getX() / 2, 0, -size.getZ() / 2);
-            return hasRoomForTree(serverLevel, tree, size, origin);
+            return hasRoomForTree(serverLevel, tree, treeSize, templateOrigin(pos));
         }
 
-        BlockPos origin = pos.offset(-TREE_SIZE.getX() / 2, 0, -TREE_SIZE.getZ() / 2);
-        return hasRoomForTreeBounds(level, TREE_SIZE, origin);
+        return hasRoomForTreeBounds(level, treeSize, templateOrigin(pos));
     }
 
     @Override
@@ -68,17 +62,13 @@ public final class WillowSaplingBlock extends SaplingBlock {
             return;
         }
 
-        StructureTemplate tree = level.getServer().getStructureTemplateManager().getOrCreate(TREE_STRUCTURE);
+        StructureTemplate tree = getTree(level);
         Vec3i size = tree.getSize();
-        if (size.getX() == 0 || size.getY() == 0 || size.getZ() == 0) {
-            return;
-        }
-        if (!size.equals(TREE_SIZE)) {
+        if (size.getX() == 0 || size.getY() == 0 || size.getZ() == 0 || !size.equals(treeSize)) {
             return;
         }
 
-        // The saved Willow trunk is at the center of the 9x9 footprint and at the bottom layer.
-        BlockPos origin = pos.offset(-size.getX() / 2, 0, -size.getZ() / 2);
+        BlockPos origin = templateOrigin(pos);
         StructurePlaceSettings settings = new StructurePlaceSettings()
                 .setIgnoreEntities(true)
                 .addProcessor(IGNORE_EMPTY);
@@ -94,20 +84,25 @@ public final class WillowSaplingBlock extends SaplingBlock {
         }
     }
 
+    private StructureTemplate getTree(ServerLevel level) {
+        return level.getServer().getStructureTemplateManager().getOrCreate(treeStructure);
+    }
+
+    private BlockPos templateOrigin(BlockPos saplingPos) {
+        return saplingPos.offset(-stumpPosition.getX(), -stumpPosition.getY(), -stumpPosition.getZ());
+    }
+
     private boolean hasRoomForTree(LevelReader level, StructureTemplate tree, Vec3i size, BlockPos origin) {
         BlockPos top = origin.offset(size.getX() - 1, size.getY() - 1, size.getZ() - 1);
         if (!level.isInsideBuildHeight(top)) {
             return false;
         }
 
-        // This template stores every position in its 9x10x9 volume, including air.
         Set<Vec3i> templateAir = templateAirPositions(tree);
-
         for (int x = 0; x < size.getX(); x++) {
             for (int y = 0; y < size.getY(); y++) {
                 for (int z = 0; z < size.getZ(); z++) {
-                    BlockPos relativePos = new BlockPos(x, y, z);
-                    if (templateAir.contains(relativePos)) {
+                    if (templateAir.contains(new Vec3i(x, y, z))) {
                         continue;
                     }
 
@@ -120,7 +115,6 @@ public final class WillowSaplingBlock extends SaplingBlock {
                 }
             }
         }
-
         return true;
     }
 
@@ -141,7 +135,6 @@ public final class WillowSaplingBlock extends SaplingBlock {
                 }
             }
         }
-
         return true;
     }
 

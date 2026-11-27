@@ -11,8 +11,8 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.LeavesBlock;
 import net.minecraft.world.level.block.ShelfBlock;
 import net.minecraft.world.level.block.sounds.AmbientLeavesBlockSoundPlayer;
-import redllamaaa.red_woods.block.WillowSaplingBlock;
-import redllamaaa.red_woods.block.FeverSaplingBlock;
+import net.minecraft.core.Vec3i;
+import redllamaaa.red_woods.block.StructureSaplingBlock;
 
 public final class ModWoods {
     public static WoodFamily WILLOW;
@@ -37,7 +37,8 @@ public final class ModWoods {
         WILLOW = WoodFamily.create("willow");
         WILLOW_SAPLING = ModBlocks.register(
                 "willow_sapling", Blocks.OAK_SAPLING,
-                WillowSaplingBlock::new);
+                properties -> new StructureSaplingBlock(properties, Red_woods.id("willow_tree_one"),
+                        new Vec3i(9, 10, 9), new Vec3i(4, 0, 4)));
         WILLOW_LEAVES_SPECKLED = ModBlocks.register(
                 "willow_leaves_speckled", Blocks.OAK_LEAVES,
                 properties -> new LeavesBlock(AmbientLeavesBlockSoundPlayer.noAmbientSound(), properties));
@@ -49,7 +50,8 @@ public final class ModWoods {
         FEVER = WoodFamily.create("fever");
         FEVER_SAPLING = ModBlocks.register(
                 "fever_sapling", Blocks.OAK_SAPLING,
-                FeverSaplingBlock::new);
+                properties -> new StructureSaplingBlock(properties, Red_woods.id("yellow_fever_tree_one"),
+                        new Vec3i(12, 10, 12), new Vec3i(5, 0, 4)));
         FEVER_SHELF = ModBlocks.registerWooden(
                 "fever_shelf", Blocks.OAK_SHELF, ShelfBlock::new);
 
