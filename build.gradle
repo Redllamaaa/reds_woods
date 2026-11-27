@@ -62,24 +62,28 @@ processResources {
 	}
 }
 
+def generatedResources = fileTree("src/main/generated") {
+	exclude ".cache/**", "assets/minecraft/blockstates/**", "assets/minecraft/models/**"
+}
+def generatedResourcesRoot = layout.projectDirectory.dir("src/main/generated").asFile
+def packagedResourcesRoot = layout.buildDirectory.dir("resources/main").get().asFile
+
 tasks.register("verifyGeneratedResources") {
 	dependsOn tasks.named("processResources")
+	inputs.files(generatedResources)
 	doLast {
-		def generated = fileTree("src/main/generated") {
-			exclude ".cache/**", "assets/minecraft/blockstates/**", "assets/minecraft/models/**"
-		}
+		def generated = inputs.files.files
 		if (generated.isEmpty()) {
 			throw new GradleException("No generated resources found in src/main/generated")
 		}
-		def packaged = layout.buildDirectory.dir("resources/main").get().asFile
 		generated.each { source ->
-			def relativePath = file("src/main/generated").toPath().relativize(source.toPath()).toString()
-			if (!new File(packaged, relativePath).isFile()) {
+			def relativePath = generatedResourcesRoot.toPath().relativize(source.toPath()).toString()
+			if (!new File(packagedResourcesRoot, relativePath).isFile()) {
 				throw new GradleException("Generated resource was not packaged: $relativePath")
 			}
 		}
 		["assets/minecraft/blockstates", "assets/minecraft/models"].each { relativePath ->
-			if (new File(packaged, relativePath).exists()) {
+			if (new File(packagedResourcesRoot, relativePath).exists()) {
 				throw new GradleException("Generated vanilla assets must not be packaged: $relativePath")
 			}
 		}
