@@ -428,5 +428,9 @@
   "item.red_woods.dark_prismarine_wall": "Dark Prismarine Wall",
   "item.red_woods.red_mushroom_wall": "Red Mushroom Wall",
   "item.red_woods.brown_mushroom_wall": "Brown Mushroom Wall",
-  "item.red_woods.mushroom_stem_wall": "Mushroom Stem Wall"
+  "item.red_woods.mushroom_stem_wall": "Mushroom Stem Wall",
+  "block.red_woods.hanging_moss": "Hanging Moss",
+  "item.red_woods.hanging_moss": "Hanging Moss",
+  "block.red_woods.hanging_peat_moss": "Hanging Peat Moss",
+  "item.red_woods.hanging_peat_moss": "Hanging Peat Moss"
 }

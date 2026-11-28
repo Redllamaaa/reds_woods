@@ -25,6 +25,7 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.CarpetBlock;
 import net.minecraft.world.level.block.FenceBlock;
+import net.minecraft.world.level.block.HangingMossBlock;
 import net.minecraft.world.level.block.BonemealableFeaturePlacerBlock;
 import net.minecraft.world.level.block.SlabBlock;
 import net.minecraft.world.level.block.StairBlock;
@@ -52,6 +53,10 @@ public final class ModBlocks {
     public static final Block ORANGE_MOSS_CARPET = register("orange_moss_carpet", Blocks.MOSS_CARPET,
             CarpetBlock::new,
             itemProperties -> itemProperties.compostable(ContextIntProviders.COMPOSTABLE_LOW));
+    public static final Block HANGING_MOSS = register("hanging_moss", Blocks.PALE_HANGING_MOSS,
+            HangingMossBlock::new);
+    public static final Block HANGING_PEAT_MOSS = register("hanging_peat_moss", Blocks.PALE_HANGING_MOSS,
+            HangingMossBlock::new);
 
     private static List<BlockMaterial> defaultTerracottaMaterials() {
         List<BlockMaterial> materials = new ArrayList<>();

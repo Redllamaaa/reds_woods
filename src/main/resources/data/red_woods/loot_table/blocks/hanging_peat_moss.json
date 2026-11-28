@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "condition": {
+        "type": "minecraft:any_of",
+        "terms": [
+          "minecraft:tool/can_shear",
+          "minecraft:tool/can_silk_touch"
+        ]
+      },
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "red_woods:hanging_peat_moss"
+        }
+      ],
+      "rolls": 1
+    }
+  ],
+  "random_sequence": "red_woods:blocks/hanging_peat_moss"
+}

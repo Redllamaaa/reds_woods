@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.6.42+26.3 - 2026-11-28
+
+- Added hanging moss and hanging peat moss blocks using the textures by Eam.
+
 ## 1.6.41+26.3 - 2026-11-28
 
 - Added display names for shared item tags.
