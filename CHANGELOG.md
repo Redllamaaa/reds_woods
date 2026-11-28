@@ -6,6 +6,7 @@
 - Added game tests ensuring custom saplings do not overwrite solid blocks when growing.
 - Switched hanging moss variants to flat item textures when held.
 - Added a game test for hanging moss bonemeal growth.
+- Updated texture of Orange Peat Moss block, thanks Eam.
 
 ## 1.6.41+26.3 - 2026-11-28
 
