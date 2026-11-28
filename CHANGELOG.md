@@ -1,10 +1,10 @@
 # Changelog
 
-## Unreleased
+## 1.6.41+26.3 - 2026-11-28
 
-- Require a changelog entry for every repository change, including internal refactors and documentation-only changes.
-- Require a patch version increment in `gradle.properties` for every major code or gameplay change.
-- Updated Git guidance to keep work on `main` instead of creating task branches.
+- Added display names for shared item tags.
+
+## Unreleased
 
 ## 1.6.40+26.3 - 2026-11-28
 
