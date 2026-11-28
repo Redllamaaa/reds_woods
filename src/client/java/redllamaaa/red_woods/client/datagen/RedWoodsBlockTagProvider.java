@@ -36,6 +36,14 @@ public class RedWoodsBlockTagProvider extends FabricTagsProvider.BlockTagsProvid
             addMiningToolTags(variant.material(), variant.stairs());
             addMiningToolTags(variant.material(), variant.slab());
         }
+        for (ModBlocks.StairVariant variant : ModBlocks.stairVariants()) {
+            builder(BlockTags.STAIRS).add(key(variant.stairs()));
+            addMiningToolTags(variant.material(), variant.stairs());
+        }
+        for (ModBlocks.FenceVariant variant : ModBlocks.fenceVariants()) {
+            builder(BlockTags.FENCES).add(key(variant.fence()));
+            addMiningToolTags(variant.material(), variant.fence());
+        }
         for (ModBlocks.WallVariant variant : ModBlocks.wallVariants()) {
             builder(BlockTags.WALLS).add(key(variant.wall()));
             addMiningToolTags(variant.material(), variant.wall());

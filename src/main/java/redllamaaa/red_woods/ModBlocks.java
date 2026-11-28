@@ -24,6 +24,7 @@ import net.minecraft.world.level.storage.loot.providers.number.ints.ContextIntPr
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.CarpetBlock;
+import net.minecraft.world.level.block.FenceBlock;
 import net.minecraft.world.level.block.BonemealableFeaturePlacerBlock;
 import net.minecraft.world.level.block.SlabBlock;
 import net.minecraft.world.level.block.StairBlock;
@@ -40,6 +41,8 @@ public final class ModBlocks {
     private static final List<Block> LOOT_TABLE_BLOCKS = new ArrayList<>();
     private static final List<FlammableBlock> FLAMMABLE_BLOCKS = new ArrayList<>();
     private static final List<StairSlabVariant> STAIR_SLAB_VARIANTS = new ArrayList<>();
+    private static final List<StairVariant> STAIR_VARIANTS = new ArrayList<>();
+    private static final List<FenceVariant> FENCE_VARIANTS = new ArrayList<>();
     private static final List<WallVariant> WALL_VARIANTS = new ArrayList<>();
 
     public static final Block ORANGE_MOSS = register("orange_moss", Blocks.MOSS_BLOCK,
@@ -72,6 +75,8 @@ public final class ModBlocks {
     public record BlockMaterial(String name, Block material) {}
     private record FlammableBlock(Block block, int flammability, int spreadChance) {}
     public record StairSlabVariant(String name, String unlockName, Block material, Block stairs, Block slab) {}
+    public record StairVariant(String name, String unlockName, Block material, Block stairs) {}
+    public record FenceVariant(String name, String unlockName, Block material, Block fence) {}
     public record WallVariant(String name, String unlockName, Block material, Block wall) {}
 
     private ModBlocks() {}
@@ -278,6 +283,33 @@ public final class ModBlocks {
         return variant;
     }
 
+    /** Registers one stair block using an existing block as its material. */
+    public static StairVariant registerStairVariant(String name, Block material) {
+        if (material == null) {
+            throw new IllegalArgumentException("Stair material block must not be null");
+        }
+        validateStairName(name);
+        Block stairs = register(name + "_stairs", material,
+                properties -> new StairBlock(material.defaultBlockState(), properties));
+        StairVariant variant = new StairVariant(name,
+                BuiltInRegistries.BLOCK.getKey(material).getPath(), material, stairs);
+        STAIR_VARIANTS.add(variant);
+        return variant;
+    }
+
+    /** Registers one fence block using an existing block as its material. */
+    public static FenceVariant registerFenceVariant(String name, Block material) {
+        if (material == null) {
+            throw new IllegalArgumentException("Fence material block must not be null");
+        }
+        validateFenceName(name);
+        Block fence = register(name + "_fence", material, FenceBlock::new);
+        FenceVariant variant = new FenceVariant(name,
+                BuiltInRegistries.BLOCK.getKey(material).getPath(), material, fence);
+        FENCE_VARIANTS.add(variant);
+        return variant;
+    }
+
     /** Registers a standalone stair and slab pair using an existing block as their material. */
     public static StairSlabVariant registerStairSlabVariant(String name, Block material) {
         if (material == null) {
@@ -301,6 +333,18 @@ public final class ModBlocks {
                 BuiltInRegistries.BLOCK.getKey(material).getPath(), material, stairs, slab));
     }
 
+    private static void validateStairName(String name) {
+        ensureVariantNameAvailable(name);
+        if (name.isBlank()) {
+            throw new IllegalArgumentException("Stair variant name must not be blank");
+        }
+        Identifier id = Red_woods.id(name + "_stairs");
+        if (BuiltInRegistries.BLOCK.containsKey(id) || BuiltInRegistries.ITEM.containsKey(id)) {
+            throw new IllegalArgumentException("Cannot register stair variant '" + name
+                    + "': block or item ID already exists: " + id);
+        }
+    }
+
     private static void validateStairSlabName(String name) {
         ensureVariantNameAvailable(name);
         if (name == null || name.isBlank()) {
@@ -317,8 +361,23 @@ public final class ModBlocks {
     }
 
     private static void ensureVariantNameAvailable(String name) {
-        if (name == null || STAIR_SLAB_VARIANTS.stream().anyMatch(variant -> variant.name().equals(name))) {
+        if (name == null || STAIR_SLAB_VARIANTS.stream().anyMatch(variant -> variant.name().equals(name))
+                || STAIR_VARIANTS.stream().anyMatch(variant -> variant.name().equals(name))) {
             throw new IllegalArgumentException("Stair/slab variant name is null or already registered: " + name);
+        }
+    }
+
+    private static void validateFenceName(String name) {
+        if (name == null || name.isBlank()) {
+            throw new IllegalArgumentException("Fence variant name must not be blank");
+        }
+        if (FENCE_VARIANTS.stream().anyMatch(variant -> variant.name().equals(name))) {
+            throw new IllegalArgumentException("Fence variant name is already registered: " + name);
+        }
+        Identifier id = Red_woods.id(name + "_fence");
+        if (BuiltInRegistries.BLOCK.containsKey(id) || BuiltInRegistries.ITEM.containsKey(id)) {
+            throw new IllegalArgumentException("Cannot register fence variant '" + name
+                    + "': block or item ID already exists: " + id);
         }
     }
 
@@ -338,6 +397,14 @@ public final class ModBlocks {
 
     public static List<StairSlabVariant> stairSlabVariants() {
         return List.copyOf(STAIR_SLAB_VARIANTS);
+    }
+
+    public static List<StairVariant> stairVariants() {
+        return List.copyOf(STAIR_VARIANTS);
+    }
+
+    public static List<FenceVariant> fenceVariants() {
+        return List.copyOf(FENCE_VARIANTS);
     }
 
     public static List<WallVariant> wallVariants() {

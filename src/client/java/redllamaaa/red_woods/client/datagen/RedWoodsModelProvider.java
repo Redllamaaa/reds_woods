@@ -6,10 +6,12 @@ import java.util.Map;
 import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
 import net.fabricmc.fabric.api.client.datagen.v1.provider.FabricModelProvider;
 import net.minecraft.client.data.models.BlockModelGenerators;
+import net.minecraft.client.data.models.BlockModelGenerators.BlockFamilyProvider;
 import net.minecraft.client.data.models.ItemModelGenerators;
 import net.minecraft.client.data.models.model.ModelTemplates;
 import net.minecraft.client.data.models.model.TexturedModel;
 import net.minecraft.client.data.models.model.TextureMapping;
+import net.minecraft.client.data.models.model.TextureSlot;
 import net.minecraft.client.data.models.model.ModelLocationUtils;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
@@ -69,6 +71,12 @@ public class RedWoodsModelProvider extends FabricModelProvider {
             gen.new BlockFamilyProvider(new TextureMapping()
                     .put(TextureSlot.WALL, TextureMapping.getBlockTexture(variant.material())))
                     .wall(variant.wall());
+        }
+        for (ModBlocks.StairVariant variant : ModBlocks.stairVariants()) {
+            families.computeIfAbsent(variant.material(), gen::family).stairs(variant.stairs());
+        }
+        for (ModBlocks.FenceVariant variant : ModBlocks.fenceVariants()) {
+            families.computeIfAbsent(variant.material(), gen::family).fence(variant.fence());
         }
         for (ModChests.ChestVariant chest : ModChests.all()) {
             gen.createParticleOnlyBlock(chest.block(), chest.material());

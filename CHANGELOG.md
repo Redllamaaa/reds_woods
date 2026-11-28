@@ -5,6 +5,10 @@
 - Require a changelog entry for every repository change, including internal refactors and documentation-only changes.
 - Require a patch version increment in `gradle.properties` for every major code or gameplay change.
 
+## 1.6.38+26.3 - 2026-11-28
+
+- Added one-off fence and stair registration with generated models, recipes, tags, and loot tables.
+
 ## 1.6.37+26.3 - 2026-11-28
 
 - Added walls for smooth stone, stone, polished granite, polished diorite, polished andesite, sandstone variants, prismarine variants, and mushroom blocks.

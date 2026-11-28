@@ -305,6 +305,24 @@ public class RedWoodsRecipeProvider extends FabricRecipeProvider {
                         stonecut(RecipeCategory.BUILDING_BLOCKS, variant.slab(), variant.material(), 2);
                     }
                 }
+                for (ModBlocks.StairVariant variant : ModBlocks.stairVariants()) {
+                    shaped(RecipeCategory.BUILDING_BLOCKS, variant.stairs(), 4)
+                            .pattern("#  ").pattern("## ").pattern("###")
+                            .define('#', variant.material())
+                            .unlockedBy("has_" + variant.unlockName(), has(variant.material()))
+                            .save(output);
+                    if (isStonecuttable(variant.name())) {
+                        stonecut(RecipeCategory.BUILDING_BLOCKS, variant.stairs(), variant.material(), 1);
+                    }
+                }
+                for (ModBlocks.FenceVariant variant : ModBlocks.fenceVariants()) {
+                    shaped(RecipeCategory.DECORATIONS, variant.fence(), 3)
+                            .pattern("#S#").pattern("#S#")
+                            .define('#', variant.material())
+                            .define('S', Items.STICK)
+                            .unlockedBy("has_" + variant.unlockName(), has(variant.material()))
+                            .save(output);
+                }
                 for (ModBlocks.WallVariant variant : ModBlocks.wallVariants()) {
                     shaped(RecipeCategory.DECORATIONS, variant.wall(), 6)
                             .pattern("###")
