@@ -5,6 +5,10 @@
 - Require a changelog entry for every repository change, including internal refactors and documentation-only changes.
 - Require a patch version increment in `gradle.properties` for every major code or gameplay change.
 
+## 1.6.39+26.3 - 2026-11-28
+
+- Added the missing requested stone and sandstone stairs, red cut sandstone wall, and red nether brick fence.
+
 ## 1.6.38+26.3 - 2026-11-28
 
 - Added one-off fence and stair registration with generated models, recipes, tags, and loot tables.

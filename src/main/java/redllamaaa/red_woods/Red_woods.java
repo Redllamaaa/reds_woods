@@ -26,6 +26,10 @@ public class Red_woods implements ModInitializer {
 				new ModBlocks.BlockMaterial("brown_mushroom", Blocks.BROWN_MUSHROOM_BLOCK),
 				new ModBlocks.BlockMaterial("mushroom_stem", Blocks.MUSHROOM_STEM)
 		);
+		ModBlocks.registerStairVariant("smooth_stone", Blocks.SMOOTH_STONE);
+		ModBlocks.registerStairVariant("cut_sandstone", Blocks.CUT_SANDSTONE);
+		ModBlocks.registerStairVariant("cut_red_sandstone", Blocks.CUT_RED_SANDSTONE);
+		ModBlocks.registerFenceVariant("red_nether_brick", Blocks.RED_NETHER_BRICKS);
 		ModBlocks.registerDefaultWallVariants();
 		ModBlocks.registerWallVariants(
 				new ModBlocks.BlockMaterial("smooth_stone", Blocks.SMOOTH_STONE),
@@ -36,6 +40,7 @@ public class Red_woods implements ModInitializer {
 				new ModBlocks.BlockMaterial("smooth_sandstone", Blocks.SMOOTH_SANDSTONE),
 				new ModBlocks.BlockMaterial("cut_sandstone", Blocks.CUT_SANDSTONE),
 				new ModBlocks.BlockMaterial("smooth_red_sandstone", Blocks.SMOOTH_RED_SANDSTONE),
+				new ModBlocks.BlockMaterial("cut_red_sandstone", Blocks.CUT_RED_SANDSTONE),
 				new ModBlocks.BlockMaterial("prismarine_bricks", Blocks.PRISMARINE_BRICKS),
 				new ModBlocks.BlockMaterial("dark_prismarine", Blocks.DARK_PRISMARINE),
 				new ModBlocks.BlockMaterial("red_mushroom", Blocks.RED_MUSHROOM_BLOCK),
