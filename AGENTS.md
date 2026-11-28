@@ -77,9 +77,8 @@ gradle.properties                 version pins and mod properties
 - [ ] Anything you could not test is stated plainly in your summary
 
 ## Git
-- Create a new branch before starting each task, named `type/short-description` (for example, `feat/smooth-stone-variants`).
-- Conventional commits: `feat:`, `fix:`, `chore:`, `docs:`. Branch: `type/short-description`.
-- One PR per change. In the PR description say what changed and how you tested it.
+- Work directly on `main`; do not create task branches.
+- Use conventional commit prefixes: `feat:`, `fix:`, `chore:`, `docs:`.
 
 ## Do not
 

@@ -68,8 +68,14 @@ public class RedWoodsModelProvider extends FabricModelProvider {
                     .slab(variant.slab());
         }
         for (ModBlocks.WallVariant variant : ModBlocks.wallVariants()) {
+            var texture = TextureMapping.getBlockTexture(variant.material());
+            if (variant.material() == Blocks.SMOOTH_SANDSTONE) {
+                texture = TextureMapping.getBlockTexture(Blocks.SANDSTONE, "_top");
+            } else if (variant.material() == Blocks.SMOOTH_RED_SANDSTONE) {
+                texture = TextureMapping.getBlockTexture(Blocks.RED_SANDSTONE, "_top");
+            }
             gen.new BlockFamilyProvider(new TextureMapping()
-                    .put(TextureSlot.WALL, TextureMapping.getBlockTexture(variant.material())))
+                    .put(TextureSlot.WALL, texture))
                     .wall(variant.wall());
         }
         for (ModBlocks.StairVariant variant : ModBlocks.stairVariants()) {
