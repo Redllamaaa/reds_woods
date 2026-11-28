@@ -27,6 +27,21 @@ public class Red_woods implements ModInitializer {
 				new ModBlocks.BlockMaterial("mushroom_stem", Blocks.MUSHROOM_STEM)
 		);
 		ModBlocks.registerDefaultWallVariants();
+		ModBlocks.registerWallVariants(
+				new ModBlocks.BlockMaterial("smooth_stone", Blocks.SMOOTH_STONE),
+				new ModBlocks.BlockMaterial("stone", Blocks.STONE),
+				new ModBlocks.BlockMaterial("polished_diorite", Blocks.POLISHED_DIORITE),
+				new ModBlocks.BlockMaterial("polished_granite", Blocks.POLISHED_GRANITE),
+				new ModBlocks.BlockMaterial("polished_andesite", Blocks.POLISHED_ANDESITE),
+				new ModBlocks.BlockMaterial("smooth_sandstone", Blocks.SMOOTH_SANDSTONE),
+				new ModBlocks.BlockMaterial("cut_sandstone", Blocks.CUT_SANDSTONE),
+				new ModBlocks.BlockMaterial("smooth_red_sandstone", Blocks.SMOOTH_RED_SANDSTONE),
+				new ModBlocks.BlockMaterial("prismarine_bricks", Blocks.PRISMARINE_BRICKS),
+				new ModBlocks.BlockMaterial("dark_prismarine", Blocks.DARK_PRISMARINE),
+				new ModBlocks.BlockMaterial("red_mushroom", Blocks.RED_MUSHROOM_BLOCK),
+				new ModBlocks.BlockMaterial("brown_mushroom", Blocks.BROWN_MUSHROOM_BLOCK),
+				new ModBlocks.BlockMaterial("mushroom_stem", Blocks.MUSHROOM_STEM)
+		);
 		ModBlocks.registerWallVariants(Blocks.WOOL.asList());
 		ModChests.registerVanillaVariants();
 		ModBarrels.registerVanillaVariants();
@@ -35,7 +50,7 @@ public class Red_woods implements ModInitializer {
 		ModWoods.init();
 		ModCreativeTabs.init();
 
-		LOGGER.info("[Red Additons] Initialized.");
+		LOGGER.info("[Red Additions] Initialized.");
 	}
 
 	public static Identifier id(String path) {

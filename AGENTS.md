@@ -63,7 +63,7 @@ gradle.properties                 version pins and mod properties
 
 - Mod version format: `{mod_version}+{mc_version}`, for example `1.2.0+26.3`.
 - For every major code or gameplay change (a new feature, user-visible behavior change, or substantial fix), increment the patch number in `gradle.properties` by one, for example `1.6.34` to `1.6.35`. Keep the Minecraft version suffix unchanged. Documentation-only changes and internal refactors do not require a version bump.
-- Add an entry to `CHANGELOG.md` for every repository change, including internal refactors and documentation-only changes. Put unreleased work under an `Unreleased` heading.
+- Add an entry to `CHANGELOG.md` for every repository change, including internal refactors and documentation-only changes. Put versioned work under a header matching `gradle.properties` (`{version}+{minecraft_version}`); reserve `Unreleased` for changes not yet assigned a version.
 - Never commit tokens. Publishing credentials (Modrinth, CurseForge) come from environment variables or CI secrets.
 
 ## Before you finish a task
@@ -77,6 +77,7 @@ gradle.properties                 version pins and mod properties
 - [ ] Anything you could not test is stated plainly in your summary
 
 ## Git
+- Create a new branch before starting each task, named `type/short-description` (for example, `feat/smooth-stone-variants`).
 - Conventional commits: `feat:`, `fix:`, `chore:`, `docs:`. Branch: `type/short-description`.
 - One PR per change. In the PR description say what changed and how you tested it.
 

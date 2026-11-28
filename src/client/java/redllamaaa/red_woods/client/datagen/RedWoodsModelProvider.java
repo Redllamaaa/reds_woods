@@ -66,7 +66,9 @@ public class RedWoodsModelProvider extends FabricModelProvider {
                     .slab(variant.slab());
         }
         for (ModBlocks.WallVariant variant : ModBlocks.wallVariants()) {
-            families.computeIfAbsent(variant.material(), gen::family).wall(variant.wall());
+            gen.new BlockFamilyProvider(new TextureMapping()
+                    .put(TextureSlot.WALL, TextureMapping.getBlockTexture(variant.material())))
+                    .wall(variant.wall());
         }
         for (ModChests.ChestVariant chest : ModChests.all()) {
             gen.createParticleOnlyBlock(chest.block(), chest.material());
