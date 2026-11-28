@@ -6,6 +6,8 @@
 
 ## Unreleased
 
+- Added a manual trigger for syncing the Graphify wiki.
+
 ## 1.6.40+26.3 - 2026-11-28
 
 - Fixed smooth sandstone walls to use their matching sandstone top textures.
