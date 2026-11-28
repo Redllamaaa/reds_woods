@@ -9,8 +9,10 @@ import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.HangingMossBlock;
 import net.minecraft.world.level.block.SaplingBlock;
 import net.minecraft.world.level.block.state.BlockState;
+import redllamaaa.red_woods.ModBlocks;
 import redllamaaa.red_woods.ModWoods;
 
 public final class RedWoodsGameTests implements CustomTestMethodInvoker {
@@ -32,6 +34,13 @@ public final class RedWoodsGameTests implements CustomTestMethodInvoker {
     @GameTest
     public void feverSaplingDoesNotOverwriteSolidBlocks(GameTestHelper context) {
         assertTreeDoesNotGrowIntoSolidBlock(context, ModWoods.FEVER_SAPLING);
+    }
+
+    @GameTest
+    public void hangingMossGrowsWithBonemeal(GameTestHelper context) {
+        assertHangingMossGrows(context, ModBlocks.HANGING_MOSS, 1);
+        assertHangingMossGrows(context, ModBlocks.HANGING_PEAT_MOSS, 3);
+        context.succeed();
     }
 
     private static void assertTreeGrows(GameTestHelper context, Block sapling, Block trunk) {
@@ -70,6 +79,20 @@ public final class RedWoodsGameTests implements CustomTestMethodInvoker {
         context.assertBlockPresent(sapling, 1, 1, 1);
         context.assertBlockPresent(Blocks.STONE, 1, 2, 1);
         context.succeed();
+    }
+
+    private static void assertHangingMossGrows(GameTestHelper context, Block moss, int x) {
+        BlockPos pos = context.absolutePos(new BlockPos(x, 2, 1));
+        HangingMossBlock hangingMoss = (HangingMossBlock) moss;
+        context.setBlock(x, 3, 1, Blocks.STONE);
+        context.setBlock(x, 2, 1, moss);
+        BlockState state = context.getLevel().getBlockState(pos);
+        if (!hangingMoss.isValidBonemealTarget(context.getLevel(), pos, state, null)) {
+            throw new AssertionError("Hanging moss rejected an open block below its tip");
+        }
+
+        hangingMoss.performBonemeal(context.getLevel(), RandomSource.create(1L), pos, state, null);
+        context.assertBlockPresent(moss, x, 1, 1);
     }
 
     @Override

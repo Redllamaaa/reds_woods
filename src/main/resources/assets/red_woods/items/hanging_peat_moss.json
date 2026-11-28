@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "red_woods:block/hanging_peat_moss"
+    "model": "red_woods:item/hanging_peat_moss"
   }
 }
