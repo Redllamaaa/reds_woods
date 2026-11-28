@@ -1,7 +1,0 @@
-{
-  "type": "minecraft:stonecutting",
-  "ingredient": "red_woods:orange_moss",
-  "result": {
-    "id": "red_woods:orange_moss_stairs"
-  }
-}
