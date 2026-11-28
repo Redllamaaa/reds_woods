@@ -1,8 +1,14 @@
 # Changelog
 
+## 1.6.43+26.3 - 2026-11-28
+
+- Switched hanging moss variants to flat item textures when held.
+- Added a game test for hanging moss bonemeal growth.
+
 ## 1.6.42+26.3 - 2026-11-28
 
 - Added hanging moss and hanging peat moss blocks using the textures by Eam.
+- Added game tests ensuring custom saplings do not overwrite solid blocks when growing.
 
 ## 1.6.41+26.3 - 2026-11-28
 

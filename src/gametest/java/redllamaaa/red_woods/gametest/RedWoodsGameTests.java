@@ -24,6 +24,16 @@ public final class RedWoodsGameTests implements CustomTestMethodInvoker {
         assertTreeGrows(context, ModWoods.FEVER_SAPLING, ModWoods.FEVER.log);
     }
 
+    @GameTest
+    public void willowSaplingDoesNotOverwriteSolidBlocks(GameTestHelper context) {
+        assertTreeDoesNotGrowIntoSolidBlock(context, ModWoods.WILLOW_SAPLING);
+    }
+
+    @GameTest
+    public void feverSaplingDoesNotOverwriteSolidBlocks(GameTestHelper context) {
+        assertTreeDoesNotGrowIntoSolidBlock(context, ModWoods.FEVER_SAPLING);
+    }
+
     private static void assertTreeGrows(GameTestHelper context, Block sapling, Block trunk) {
         BlockPos pos = context.absolutePos(new BlockPos(1, 1, 1));
         SaplingBlock saplingBlock = (SaplingBlock) sapling;
@@ -44,6 +54,21 @@ public final class RedWoodsGameTests implements CustomTestMethodInvoker {
         saplingBlock.advanceTree(context.getLevel(), pos, matureSapling, RandomSource.create(1L));
 
         context.assertBlockPresent(trunk, 1, 1, 1);
+        context.succeed();
+    }
+
+    private static void assertTreeDoesNotGrowIntoSolidBlock(GameTestHelper context, Block sapling) {
+        BlockPos pos = context.absolutePos(new BlockPos(1, 1, 1));
+        SaplingBlock saplingBlock = (SaplingBlock) sapling;
+        BlockState matureSapling = saplingBlock.defaultBlockState().setValue(SaplingBlock.STAGE, 1);
+        context.setBlock(1, 0, 1, Blocks.DIRT);
+        context.setBlock(1, 1, 1, matureSapling);
+        context.setBlock(1, 2, 1, Blocks.STONE);
+
+        saplingBlock.advanceTree(context.getLevel(), pos, matureSapling, RandomSource.create(1L));
+
+        context.assertBlockPresent(sapling, 1, 1, 1);
+        context.assertBlockPresent(Blocks.STONE, 1, 2, 1);
         context.succeed();
     }
 
