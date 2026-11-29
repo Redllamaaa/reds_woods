@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.6.44+26.3
+
+- Added a summonable duck animal with its supplied model and texture, thanks Eam for the texture!
+- Registered the duck's default attributes so it can be created and summoned.
+
 ## 1.6.43+26.3 - 2026-11-29
 
 - Added the `/villager variant <targets> <type>` command for assigning vanilla villager types used by the external EMF/ETF resource pack.

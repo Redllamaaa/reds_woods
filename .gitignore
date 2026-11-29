@@ -43,3 +43,4 @@ replay_*.log
 *.jfr
 AGENTS.md
 /.agents
+/resourcepacks

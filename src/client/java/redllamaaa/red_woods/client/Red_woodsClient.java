@@ -10,11 +10,16 @@ import net.minecraft.client.renderer.entity.EntityRenderers;
 import redllamaaa.red_woods.Red_woods;
 import redllamaaa.red_woods.WoodFamily;
 import redllamaaa.red_woods.ModChests;
+import redllamaaa.red_woods.ModEntities;
 import redllamaaa.red_woods.client.render.VariantChestRenderer;
+import redllamaaa.red_woods.client.model.DuckModelLayers;
+import redllamaaa.red_woods.client.model.DuckRenderer;
 
 public class Red_woodsClient implements ClientModInitializer {
 	@Override
 	public void onInitializeClient() {
+		DuckModelLayers.register();
+		EntityRenderers.register(ModEntities.DUCK, DuckRenderer::new);
 		for (WoodFamily family : WoodFamily.all()) {
 			ModelLayerLocation boatLayer = new ModelLayerLocation(Red_woods.id("boat/" + family.name), "main");
 			ModelLayerLocation chestBoatLayer = new ModelLayerLocation(Red_woods.id("chest_boat/" + family.name), "main");

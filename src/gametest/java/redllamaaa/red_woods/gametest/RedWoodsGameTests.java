@@ -16,10 +16,17 @@ import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.world.entity.npc.villager.Villager;
 import net.minecraft.world.entity.npc.villager.VillagerType;
 import redllamaaa.red_woods.ModBlocks;
+import redllamaaa.red_woods.ModEntities;
 import redllamaaa.red_woods.ModVillagerVariants;
 import redllamaaa.red_woods.ModWoods;
 
 public final class RedWoodsGameTests implements CustomTestMethodInvoker {
+    @GameTest
+    public void duckCanBeSpawned(GameTestHelper context) {
+        context.spawn(ModEntities.DUCK, 1, 1, 1);
+        context.succeed();
+    }
+
     @GameTest
     public void willowSaplingGrowsItsTree(GameTestHelper context) {
         assertTreeGrows(context, ModWoods.WILLOW_SAPLING, ModWoods.WILLOW.log);
