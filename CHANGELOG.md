@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.6.45+26.3
+
+- Added a duck spawn egg using the supplied texture.
+- Added natural duck spawning in Dappled Forests, using the chicken spawn weight and group size.
+
 ## 1.6.44+26.3
 
 - Added a summonable duck animal with its supplied model and texture, thanks Eam for the texture!
