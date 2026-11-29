@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.6.43+26.3 - 2026-11-29
+
+- Added the `/villager variant <targets> <type>` command for assigning vanilla villager types used by the external EMF/ETF resource pack.
+- Added the `red_woods:fantasy` custom villager type for EMF/ETF resource-pack models and textures.
+
 ## 1.6.42+26.3 - 2026-11-28
 
 - Added hanging moss and hanging peat moss blocks using the textures by Eam.
@@ -11,10 +16,6 @@
 ## 1.6.41+26.3 - 2026-11-28
 
 - Added display names for shared item tags.
-
-## Unreleased
-
-- Added a manual trigger for syncing the Graphify wiki.
 
 ## 1.6.40+26.3 - 2026-11-28
 

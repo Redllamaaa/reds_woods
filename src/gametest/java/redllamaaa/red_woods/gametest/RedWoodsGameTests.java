@@ -12,7 +12,11 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.HangingMossBlock;
 import net.minecraft.world.level.block.SaplingBlock;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.entity.EntityTypes;
+import net.minecraft.world.entity.npc.villager.Villager;
+import net.minecraft.world.entity.npc.villager.VillagerType;
 import redllamaaa.red_woods.ModBlocks;
+import redllamaaa.red_woods.ModVillagerVariants;
 import redllamaaa.red_woods.ModWoods;
 
 public final class RedWoodsGameTests implements CustomTestMethodInvoker {
@@ -40,6 +44,34 @@ public final class RedWoodsGameTests implements CustomTestMethodInvoker {
     public void hangingMossGrowsWithBonemeal(GameTestHelper context) {
         assertHangingMossGrows(context, ModBlocks.HANGING_MOSS, 1);
         assertHangingMossGrows(context, ModBlocks.HANGING_PEAT_MOSS, 3);
+        context.succeed();
+    }
+
+    @GameTest
+    public void villagerVariantUsesVanillaVillagerType(GameTestHelper context) {
+        Villager villager = context.spawn(EntityTypes.VILLAGER, 1, 1, 1);
+        context.assertTrue(
+                ModVillagerVariants.setVariant(villager, context.getLevel().registryAccess(), "swamp"),
+                "Expected the swamp variant to be available"
+        );
+        context.assertTrue(
+                villager.getVillagerData().type().is(VillagerType.SWAMP),
+                "Expected the villager to use the swamp type"
+        );
+        context.succeed();
+    }
+
+    @GameTest
+    public void villagerVariantUsesCustomVillagerType(GameTestHelper context) {
+        Villager villager = context.spawn(EntityTypes.VILLAGER, 1, 1, 1);
+        context.assertTrue(
+                ModVillagerVariants.setVariant(villager, context.getLevel().registryAccess(), "fantasy"),
+                "Expected the fantasy variant to be available"
+        );
+        context.assertTrue(
+                villager.getVillagerData().type().is(ModVillagerVariants.FANTASY),
+                "Expected the villager to use the custom fantasy type"
+        );
         context.succeed();
     }
 

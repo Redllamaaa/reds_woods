@@ -54,6 +54,7 @@ public class Red_woods implements ModInitializer {
 		ModBanners.register();
 		ModWoods.init();
 		ModCreativeTabs.init();
+		ModVillagerVariants.init();
 
 		LOGGER.info("[Red Additions] Initialized.");
 	}
