@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.6.47+26.3
+
+- Replaced the deprecated hydrangea placement solidity check with a sturdy-face check.
+
+## 1.6.46+26.3
+
+- Added a separate model and texture for baby ducks.
+- Fixed baby duck body and wings separating from the legs during rendering.
+- Corrected baby duck box UV offsets and restored the flat wings and legs from the Blockbench model.
+
 ## 1.6.45+26.3
 
 - Added a duck spawn egg using the supplied texture.
