@@ -16,6 +16,8 @@ import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
+import net.minecraft.sounds.SoundEvent;
+import redllamaaa.red_woods.ModSounds;
 
 public class DuckEntity extends Animal {
 	public static AttributeSupplier.Builder createAttributes() {
@@ -24,6 +26,16 @@ public class DuckEntity extends Animal {
 
 	public DuckEntity(EntityType<? extends Animal> type, Level level) {
 		super(type, level);
+	}
+
+	@Override
+	protected SoundEvent getAmbientSound() {
+		return ModSounds.DUCK_QUACK;
+	}
+
+	@Override
+	public int getAmbientSoundInterval() {
+		return 200;
 	}
 
 	@Override

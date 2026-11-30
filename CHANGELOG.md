@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.6.48+26.3
+
+- Added occasional duck quacks using the supplied sound.
+
 ## 1.6.47+26.3
 
 - Replaced the deprecated hydrangea placement solidity check with a sturdy-face check.

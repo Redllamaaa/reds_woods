@@ -1,0 +1,8 @@
+{
+  "entity.duck.quack": {
+    "subtitle": "subtitles.red_woods.entity.duck.quack",
+    "sounds": [
+      "red_woods:entity/duck/quack"
+    ]
+  }
+}
