@@ -1,6 +1,7 @@
 package redllamaaa.red_woods.block;
 
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.item.ItemStack;
@@ -23,7 +24,7 @@ public final class HydrangeaBlock extends FlowerBlock implements BonemealableBlo
     @Override
     public boolean canSurvive(BlockState state, LevelReader level, BlockPos pos) {
         if (level instanceof WorldGenLevel
-                && level.getBlockState(pos.above()).isSolid()) {
+                && level.getBlockState(pos.above()).isFaceSturdy(level, pos.above(), Direction.DOWN)) {
             return false;
         }
         return super.canSurvive(state, level, pos);
