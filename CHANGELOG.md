@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.6.51+26.3
+
+- Fixed the duck wing UVs to match their Blockbench face layout.
+
 ## 1.6.50+26.3
 
 - Added randomly assigned green and teal duck texture variants.

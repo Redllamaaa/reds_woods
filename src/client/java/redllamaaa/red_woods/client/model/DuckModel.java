@@ -64,12 +64,12 @@ public class DuckModel extends EntityModel<DuckRenderState> {
 
 		body.addOrReplaceChild("left_wing",
 				CubeListBuilder.create()
-						.texOffs(0, 13).addBox(-0.5f, 0f, -3.5f, 1f, 3f, 7f),
+						.texOffs(0, 13).mirror().addBox(-0.5f, 0f, -3.5f, 1f, 3f, 7f),
 				PartPose.offset(-3f, -2f, 1.5f));
 
 		body.addOrReplaceChild("right_wing",
 				CubeListBuilder.create()
-						.texOffs(16, 13).addBox(-0.5f, 0f, -3.5f, 1f, 3f, 7f),
+						.texOffs(16, 13).mirror().addBox(-0.5f, 0f, -3.5f, 1f, 3f, 7f),
 				PartPose.offset(3f, -2f, 1.5f));
 
 		root.addOrReplaceChild("left_leg",
