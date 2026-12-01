@@ -1,15 +1,19 @@
 package redllamaaa.red_woods;
 
 import net.fabricmc.fabric.api.creativetab.v1.FabricCreativeModeTab;
+import net.fabricmc.fabric.api.creativetab.v1.CreativeModeTabEvents;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceKey;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Block;
 
 public final class ModCreativeTabs {
+    private static final ResourceKey<CreativeModeTab> SPAWN_EGGS_KEY = ResourceKey.create(
+            BuiltInRegistries.CREATIVE_MODE_TAB.key(), Identifier.withDefaultNamespace("spawn_eggs"));
     private static final ResourceKey<CreativeModeTab> RED_WOODS_KEY = ResourceKey.create(
             BuiltInRegistries.CREATIVE_MODE_TAB.key(), Red_woods.id("woods"));
 
@@ -37,5 +41,7 @@ public final class ModCreativeTabs {
 
     public static void init() {
         Registry.register(BuiltInRegistries.CREATIVE_MODE_TAB, RED_WOODS_KEY, RED_WOODS);
+        CreativeModeTabEvents.modifyOutputEvent(SPAWN_EGGS_KEY)
+                .register(output -> output.accept(new ItemStack(ModEntities.DUCK_SPAWN_EGG)));
     }
 }
