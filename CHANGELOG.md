@@ -1,5 +1,8 @@
 # Changelog
 
+## 1.6.49+26.3
+
+- Allowed weeping vines to attach to leaves, matching cave vines.
 - Allowed crimson roots to be placed on top of leaves.
 - Allowed Red Shrub to be placed on any block.
 - Added the duck spawn egg to Minecraft's Spawn Eggs creative tab.
