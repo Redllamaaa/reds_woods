@@ -1,41 +1,44 @@
 # Changelog
 
-## 1.6.51+26.3
+## 1.6.52+26.3 - 2026-12-01
+- Added Tuff & Deepslate buttons.
+
+## 1.6.51+26.3 - 2026-12-01
 
 - Fixed the duck wing UVs to match their Blockbench face layout.
 
-## 1.6.50+26.3
+## 1.6.50+26.3 - 2026-12-01
 
 - Added randomly assigned green and teal duck texture variants.
 - Fixed adult duck wings folding inward instead of angling outward.
 
-## 1.6.49+26.3
+## 1.6.49+26.3 - 2026-12-01
 
 - Allowed weeping vines to attach to leaves, matching cave vines.
 - Allowed crimson roots to be placed on top of leaves.
 - Allowed Red Shrub to be placed on any block.
 - Added the duck spawn egg to Minecraft's Spawn Eggs creative tab.
 
-## 1.6.48+26.3
+## 1.6.48+26.3 - 2026-11-31
 
 - Added occasional duck quacks from my amazing sound.
 
-## 1.6.47+26.3
+## 1.6.47+26.3 - 2026-11-30
 
 - Replaced the deprecated hydrangea placement solidity check with a sturdy-face check.
 
-## 1.6.46+26.3
+## 1.6.46+26.3 - 2026-11-30
 
 - Added a separate model and texture for baby ducks.
 - Fixed baby duck body and wings separating from the legs during rendering.
 - Corrected baby duck box UV offsets and restored the flat wings and legs from the Blockbench model.
 
-## 1.6.45+26.3
+## 1.6.45+26.3 - 2026-11-30
 
 - Added a duck spawn egg using the supplied texture.
 - Added natural duck spawning in Dappled Forests, using the chicken spawn weight and group size.
 
-## 1.6.44+26.3
+## 1.6.44+26.3 - 2026-11-30
 
 - Added a summonable duck animal with its supplied model and texture, thanks Eam for the texture!
 - Registered the duck's default attributes so it can be created and summoned.

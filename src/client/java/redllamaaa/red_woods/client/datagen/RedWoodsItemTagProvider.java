@@ -91,6 +91,9 @@ public final class RedWoodsItemTagProvider extends FabricTagsProvider.ItemTagsPr
                 builder(itemTag("wool")).add(key(variant.wall().asItem()));
             }
         }
+        for (ModBlocks.ButtonVariant variant : ModBlocks.buttonVariants()) {
+            builder(itemTag("stone_buttons")).add(key(variant.button().asItem()));
+        }
 
         for (WoodFamily family : WoodFamily.all()) {
             builder(itemTag("logs")).add(key(family.log.asItem()), key(family.strippedLog.asItem()),

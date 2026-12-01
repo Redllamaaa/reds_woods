@@ -234,6 +234,13 @@ public class RedWoodsRecipeProvider extends FabricRecipeProvider {
                         .unlockedBy("has_beehive_variant", has(ModBeehives.BEEHIVE_VARIANTS))
                         .save(output, ResourceKey.create(Registries.RECIPE,
                                 Red_woods.id("beehive_variant_to_beehive")));
+                for (ModBlocks.ButtonVariant variant : ModBlocks.buttonVariants()) {
+                    shapeless(RecipeCategory.REDSTONE, variant.button(), 1)
+                            .requires(variant.material())
+                            .unlockedBy("has_" + variant.unlockName(), has(variant.material()))
+                            .save(output);
+                    stonecut(RecipeCategory.REDSTONE, variant.button(), variant.material(), 1);
+                }
                 for (ModCraftingTables.CraftingTableVariant table : ModCraftingTables.all()) {
                     shaped(RecipeCategory.BUILDING_BLOCKS, table.block())
                             .pattern("##").pattern("##")

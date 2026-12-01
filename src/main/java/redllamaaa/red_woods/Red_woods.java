@@ -49,6 +49,8 @@ public class Red_woods implements ModInitializer {
 				new ModBlocks.BlockMaterial("brown_mushroom", Blocks.BROWN_MUSHROOM_BLOCK),
 				new ModBlocks.BlockMaterial("mushroom_stem", Blocks.MUSHROOM_STEM)
 		);
+		ModBlocks.registerButtonVariant("deepslate", Blocks.DEEPSLATE);
+		ModBlocks.registerButtonVariant("tuff", Blocks.TUFF);
 		ModBlocks.registerWallVariants(Blocks.WOOL.asList());
 		ModChests.registerVanillaVariants();
 		ModBarrels.registerVanillaVariants();

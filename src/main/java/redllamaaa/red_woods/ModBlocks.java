@@ -31,6 +31,9 @@ import net.minecraft.world.level.block.SlabBlock;
 import net.minecraft.world.level.block.StairBlock;
 import net.minecraft.world.level.block.WallBlock;
 import net.minecraft.world.level.block.state.BlockBehaviour;
+import net.minecraft.world.level.block.ButtonBlock;
+import net.minecraft.world.level.block.state.properties.BlockSetType;
+import net.minecraft.world.level.material.PushReaction;
 
 /** Registers standalone blocks and their matching items.*/
 public final class ModBlocks {
@@ -45,6 +48,7 @@ public final class ModBlocks {
     private static final List<StairVariant> STAIR_VARIANTS = new ArrayList<>();
     private static final List<FenceVariant> FENCE_VARIANTS = new ArrayList<>();
     private static final List<WallVariant> WALL_VARIANTS = new ArrayList<>();
+    private static final List<ButtonVariant> BUTTON_VARIANTS = new ArrayList<>();
 
     public static final Block ORANGE_MOSS = register("orange_moss", Blocks.MOSS_BLOCK,
             properties -> new BonemealableFeaturePlacerBlock(
@@ -83,6 +87,7 @@ public final class ModBlocks {
     public record StairVariant(String name, String unlockName, Block material, Block stairs) {}
     public record FenceVariant(String name, String unlockName, Block material, Block fence) {}
     public record WallVariant(String name, String unlockName, Block material, Block wall) {}
+    public record ButtonVariant(String name, String unlockName, Block material, Block button) {}
 
     private ModBlocks() {}
 
@@ -315,6 +320,21 @@ public final class ModBlocks {
         return variant;
     }
 
+    /** Registers one stone-style button using an existing block as its material. */
+    public static ButtonVariant registerButtonVariant(String name, Block material) {
+        if (material == null) {
+            throw new IllegalArgumentException("Button material block must not be null");
+        }
+        validateButtonName(name);
+        Block button = register(name + "_button", Blocks.STONE_BUTTON, properties ->
+                new ButtonBlock(BlockSetType.STONE, 20,
+                        properties.sound(material.defaultBlockState().getSoundType())));
+        ButtonVariant variant = new ButtonVariant(name,
+                BuiltInRegistries.BLOCK.getKey(material).getPath(), material, button);
+        BUTTON_VARIANTS.add(variant);
+        return variant;
+    }
+
     /** Registers a standalone stair and slab pair using an existing block as their material. */
     public static StairSlabVariant registerStairSlabVariant(String name, Block material) {
         if (material == null) {
@@ -400,6 +420,20 @@ public final class ModBlocks {
         }
     }
 
+    private static void validateButtonName(String name) {
+        if (name == null || name.isBlank()) {
+            throw new IllegalArgumentException("Button variant name must not be blank");
+        }
+        if (BUTTON_VARIANTS.stream().anyMatch(variant -> variant.name().equals(name))) {
+            throw new IllegalArgumentException("Button variant name is already registered: " + name);
+        }
+        Identifier id = Red_woods.id(name + "_button");
+        if (BuiltInRegistries.BLOCK.containsKey(id) || BuiltInRegistries.ITEM.containsKey(id)) {
+            throw new IllegalArgumentException("Cannot register button variant '" + name
+                    + "': block or item ID already exists: " + id);
+        }
+    }
+
     public static List<StairSlabVariant> stairSlabVariants() {
         return List.copyOf(STAIR_SLAB_VARIANTS);
     }
@@ -415,6 +449,8 @@ public final class ModBlocks {
     public static List<WallVariant> wallVariants() {
         return List.copyOf(WALL_VARIANTS);
     }
+
+    public static List<ButtonVariant> buttonVariants() { return List.copyOf(BUTTON_VARIANTS);}
 
     public static List<Block> all() {
         return List.copyOf(BLOCKS);
