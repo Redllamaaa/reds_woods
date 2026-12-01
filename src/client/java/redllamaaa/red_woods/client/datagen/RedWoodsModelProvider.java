@@ -87,6 +87,9 @@ public class RedWoodsModelProvider extends FabricModelProvider {
         for (ModBlocks.ButtonVariant variant : ModBlocks.buttonVariants()) {
             families.computeIfAbsent(variant.material(), gen::family).button(variant.button());
         }
+        for (ModBlocks.PressurePlateVariant variant : ModBlocks.pressurePlateVariants()) {
+            families.computeIfAbsent(variant.material(), gen::family).pressurePlate(variant.pressurePlate());
+        }
         for (ModChests.ChestVariant chest : ModChests.all()) {
             gen.createParticleOnlyBlock(chest.block(), chest.material());
             gen.registerSimpleItemModel(chest.block(),

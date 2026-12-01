@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "key": {
+    "#": "minecraft:deepslate"
+  },
+  "pattern": [
+    "##"
+  ],
+  "result": {
+    "id": "red_woods:deepslate_pressure_plate"
+  }
+}

@@ -241,6 +241,13 @@ public class RedWoodsRecipeProvider extends FabricRecipeProvider {
                             .save(output);
                     stonecut(RecipeCategory.REDSTONE, variant.button(), variant.material(), 1);
                 }
+                for (ModBlocks.PressurePlateVariant variant : ModBlocks.pressurePlateVariants()) {
+                    shaped(RecipeCategory.REDSTONE, variant.pressurePlate(), 1)
+                            .pattern("##")
+                            .define('#', variant.material())
+                            .unlockedBy("has_" + variant.unlockName(), has(variant.material()))
+                            .save(output);
+                }
                 for (ModCraftingTables.CraftingTableVariant table : ModCraftingTables.all()) {
                     shaped(RecipeCategory.BUILDING_BLOCKS, table.block())
                             .pattern("##").pattern("##")

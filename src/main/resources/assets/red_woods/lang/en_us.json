@@ -437,5 +437,7 @@
   "block.red_woods.hanging_peat_moss": "Hanging Peat Moss",
   "item.red_woods.hanging_peat_moss": "Hanging Peat Moss",
   "item.red_woods.tuff_button": "Tuff Button",
-  "item.red_woods.deepslate_button": "Deepslate Button"
+  "item.red_woods.deepslate_button": "Deepslate Button",
+  "item.red_woods.tuff_pressure_plate": "Tuff Pressure Plate",
+  "item.red_woods.deepslate_pressure_plate": "Deepslate Pressure Plate"
 }

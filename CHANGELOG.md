@@ -2,6 +2,7 @@
 
 ## 1.6.52+26.3 - 2026-12-01
 - Added Tuff & Deepslate buttons.
+- Added Tuff & Deepslate pressure plates.
 
 ## 1.6.51+26.3 - 2026-12-01
 

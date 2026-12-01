@@ -51,6 +51,8 @@ public class Red_woods implements ModInitializer {
 		);
 		ModBlocks.registerButtonVariant("deepslate", Blocks.DEEPSLATE);
 		ModBlocks.registerButtonVariant("tuff", Blocks.TUFF);
+		ModBlocks.registerPressurePlateVariant("deepslate", Blocks.DEEPSLATE);
+		ModBlocks.registerPressurePlateVariant("tuff", Blocks.TUFF);
 		ModBlocks.registerWallVariants(Blocks.WOOL.asList());
 		ModChests.registerVanillaVariants();
 		ModBarrels.registerVanillaVariants();

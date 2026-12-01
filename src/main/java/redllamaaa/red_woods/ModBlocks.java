@@ -33,7 +33,7 @@ import net.minecraft.world.level.block.WallBlock;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.ButtonBlock;
 import net.minecraft.world.level.block.state.properties.BlockSetType;
-import net.minecraft.world.level.material.PushReaction;
+import net.minecraft.world.level.block.PressurePlateBlock;
 
 /** Registers standalone blocks and their matching items.*/
 public final class ModBlocks {
@@ -49,6 +49,7 @@ public final class ModBlocks {
     private static final List<FenceVariant> FENCE_VARIANTS = new ArrayList<>();
     private static final List<WallVariant> WALL_VARIANTS = new ArrayList<>();
     private static final List<ButtonVariant> BUTTON_VARIANTS = new ArrayList<>();
+    private static final List<PressurePlateVariant> PRESSURE_PLATE_VARIANTS = new ArrayList<>();
 
     public static final Block ORANGE_MOSS = register("orange_moss", Blocks.MOSS_BLOCK,
             properties -> new BonemealableFeaturePlacerBlock(
@@ -88,6 +89,7 @@ public final class ModBlocks {
     public record FenceVariant(String name, String unlockName, Block material, Block fence) {}
     public record WallVariant(String name, String unlockName, Block material, Block wall) {}
     public record ButtonVariant(String name, String unlockName, Block material, Block button) {}
+    public record PressurePlateVariant(String name, String unlockName, Block material, Block pressurePlate) {}
 
     private ModBlocks() {}
 
@@ -335,6 +337,21 @@ public final class ModBlocks {
         return variant;
     }
 
+    /** Registers one stone-style pressure plate using an existing block as its material. */
+    public static PressurePlateVariant registerPressurePlateVariant(String name, Block material) {
+        if (material == null) {
+            throw new IllegalArgumentException("Pressure plate material block must not be null");
+        }
+        validatePressurePlateName(name);
+        Block plate = register(name + "_pressure_plate", Blocks.STONE_PRESSURE_PLATE, properties ->
+                new PressurePlateBlock(BlockSetType.STONE,
+                        properties.sound(material.defaultBlockState().getSoundType())));
+        PressurePlateVariant variant = new PressurePlateVariant(name,
+                BuiltInRegistries.BLOCK.getKey(material).getPath(), material, plate);
+        PRESSURE_PLATE_VARIANTS.add(variant);
+        return variant;
+    }
+
     /** Registers a standalone stair and slab pair using an existing block as their material. */
     public static StairSlabVariant registerStairSlabVariant(String name, Block material) {
         if (material == null) {
@@ -434,6 +451,20 @@ public final class ModBlocks {
         }
     }
 
+    private static void validatePressurePlateName(String name) {
+        if (name == null || name.isBlank()) {
+            throw new IllegalArgumentException("Pressure plate variant name must not be blank");
+        }
+        if (PRESSURE_PLATE_VARIANTS.stream().anyMatch(variant -> variant.name().equals(name))) {
+            throw new IllegalArgumentException("Pressure plate variant name is already registered: " + name);
+        }
+        Identifier id = Red_woods.id(name + "_pressure_plate");
+        if (BuiltInRegistries.BLOCK.containsKey(id) || BuiltInRegistries.ITEM.containsKey(id)) {
+            throw new IllegalArgumentException("Cannot register pressure plate variant '" + name
+                    + "': block or item ID already exists: " + id);
+        }
+    }
+
     public static List<StairSlabVariant> stairSlabVariants() {
         return List.copyOf(STAIR_SLAB_VARIANTS);
     }
@@ -451,6 +482,8 @@ public final class ModBlocks {
     }
 
     public static List<ButtonVariant> buttonVariants() { return List.copyOf(BUTTON_VARIANTS);}
+
+    public static List<PressurePlateVariant> pressurePlateVariants() { return List.copyOf(PRESSURE_PLATE_VARIANTS);}
 
     public static List<Block> all() {
         return List.copyOf(BLOCKS);
