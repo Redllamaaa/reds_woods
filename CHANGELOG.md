@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.6.50+26.3
+
+- Added randomly assigned green and teal duck texture variants.
+
 ## 1.6.49+26.3
 
 - Allowed weeping vines to attach to leaves, matching cave vines.

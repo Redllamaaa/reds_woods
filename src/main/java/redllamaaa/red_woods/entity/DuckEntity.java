@@ -59,4 +59,8 @@ public class DuckEntity extends Animal {
 	public DuckEntity getBreedOffspring(ServerLevel level, AgeableMob otherParent) {
 		return new DuckEntity(redllamaaa.red_woods.ModEntities.DUCK, level);
 	}
+
+	public int getTextureVariant() {
+		return Math.floorMod(getUUID().hashCode(), 3);
+	}
 }

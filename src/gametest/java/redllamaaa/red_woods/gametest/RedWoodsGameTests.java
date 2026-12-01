@@ -23,7 +23,11 @@ import redllamaaa.red_woods.ModWoods;
 public final class RedWoodsGameTests implements CustomTestMethodInvoker {
     @GameTest
     public void duckCanBeSpawned(GameTestHelper context) {
-        context.spawn(ModEntities.DUCK, 1, 1, 1);
+        var duck = context.spawn(ModEntities.DUCK, 1, 1, 1);
+        context.assertTrue(duck.getTextureVariant() >= 0 && duck.getTextureVariant() < 3,
+                "Duck texture variant should be in the supported range");
+        context.assertTrue(duck.getTextureVariant() == Math.floorMod(duck.getUUID().hashCode(), 3),
+                "Duck texture variant should remain tied to its UUID");
         context.succeed();
     }
 
