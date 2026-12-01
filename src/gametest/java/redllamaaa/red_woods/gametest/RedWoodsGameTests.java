@@ -83,6 +83,14 @@ public final class RedWoodsGameTests implements CustomTestMethodInvoker {
                 villager.getVillagerData().type().is(ModVillagerVariants.FANTASY),
                 "Expected the villager to use the custom fantasy type"
         );
+        context.assertTrue(
+                ModVillagerVariants.setVariant(villager, context.getLevel().registryAccess(), "dwarves"),
+                "Expected the dwarf variant to be available"
+        );
+        context.assertTrue(
+                villager.getVillagerData().type().is(ModVillagerVariants.DWARVES),
+                "Expected the villager to use the custom dwarf type"
+        );
         context.succeed();
     }
 

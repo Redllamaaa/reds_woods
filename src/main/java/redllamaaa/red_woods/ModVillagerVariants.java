@@ -41,6 +41,7 @@ public final class ModVillagerVariants {
 
     public static void init() {
         Registry.register(BuiltInRegistries.VILLAGER_TYPE, FANTASY, new VillagerType());
+        Registry.register(BuiltInRegistries.VILLAGER_TYPE, DWARVES, new VillagerType());
         CommandRegistrationCallback.EVENT.register((dispatcher, registryAccess, environment) -> {
             dispatcher.register(Commands.literal("villager")
                     .requires(source -> source.permissions().hasPermission(Permissions.COMMANDS_GAMEMASTER))
