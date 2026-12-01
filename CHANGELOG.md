@@ -1,8 +1,11 @@
 # Changelog
 
+- Allowed Red Shrub to be placed on any block.
+- Added the duck spawn egg to Minecraft's Spawn Eggs creative tab.
+
 ## 1.6.48+26.3
 
-- Added occasional duck quacks using the supplied sound.
+- Added occasional duck quacks from my amazing sound.
 
 ## 1.6.47+26.3
 
