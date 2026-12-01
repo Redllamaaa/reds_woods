@@ -11,11 +11,11 @@ import redllamaaa.red_woods.entity.DuckEntity;
 
 public class DuckRenderer extends MobRenderer<DuckEntity, DuckRenderState, EntityModel<DuckRenderState>> {
 	private static final Identifier BABY_TEXTURE =
-			Identifier.fromNamespaceAndPath("red_woods", "textures/entity/duck_baby.png");
+			Identifier.fromNamespaceAndPath("red_woods", "textures/entity/duck/duck_baby.png");
 	private static final Identifier[] ADULT_TEXTURES = {
-			Identifier.fromNamespaceAndPath("red_woods", "textures/entity/duck.png"),
-			Identifier.fromNamespaceAndPath("red_woods", "textures/entity/green_duck.png"),
-			Identifier.fromNamespaceAndPath("red_woods", "textures/entity/teal_duck.png")
+			Identifier.fromNamespaceAndPath("red_woods", "textures/entity/duck/white_duck.png"),
+			Identifier.fromNamespaceAndPath("red_woods", "textures/entity/duck/green_duck.png"),
+			Identifier.fromNamespaceAndPath("red_woods", "textures/entity/duck/teal_duck.png")
 	};
 	private final EntityModel<DuckRenderState> adultModel;
 	private final DuckBabyModel babyModel;
