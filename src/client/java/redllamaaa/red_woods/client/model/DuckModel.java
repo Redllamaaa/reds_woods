@@ -118,7 +118,7 @@ public class DuckModel extends EntityModel<DuckRenderState> {
 		// ---- wings: tuck while walking, gentle breathing in idle ----
 		float wingBase = 0.05f + swing * 0.08f * speed;
 		float breathe = Mth.sin(t * 0.1f) * 0.05f * idle;
-		this.leftWing.zRot = -(wingBase + breathe);
-		this.rightWing.zRot = wingBase + breathe;
+		this.leftWing.zRot = wingBase + breathe;
+		this.rightWing.zRot = -(wingBase + breathe);
 	}
 }
