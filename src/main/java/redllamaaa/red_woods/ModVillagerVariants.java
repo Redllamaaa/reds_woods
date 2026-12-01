@@ -22,10 +22,12 @@ import net.minecraft.world.entity.npc.villager.VillagerType;
 
 public final class ModVillagerVariants {
     public static final ResourceKey<VillagerType> FANTASY = ResourceKey.create(Registries.VILLAGER_TYPE, Red_woods.id("fantasy"));
+    public static final ResourceKey<VillagerType> DWARVES = ResourceKey.create(Registries.VILLAGER_TYPE, Red_woods.id("dwarves"));
 
     private static final Map<String, ResourceKey<VillagerType>> TYPES = Map.of(
             "desert", VillagerType.DESERT,
             "fantasy", FANTASY,
+            "dwarves", DWARVES,
             "jungle", VillagerType.JUNGLE,
             "plains", VillagerType.PLAINS,
             "savanna", VillagerType.SAVANNA,
