@@ -121,7 +121,6 @@ public class DuckModel extends EntityModel<DuckRenderState> {
 		this.leftWing.zRot = wingBase + breathe;
 		this.rightWing.zRot = -(wingBase + breathe);
 
-		// Swimming
 		this.leftLeg.visible = this.rightLeg.visible = !state.swimming;
 	}
 }
