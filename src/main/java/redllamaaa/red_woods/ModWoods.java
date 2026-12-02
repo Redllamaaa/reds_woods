@@ -72,7 +72,6 @@ public final class ModWoods {
             hangingSigns.add(family.ceilingHangingSign);
             hangingSigns.add(family.wallHangingSign);
         }
-        ModBlocks.registerBehaviors();
 
         // These vanilla blocks create vanilla block entities which validate their block types.
         addValidBlocks("shelf", Set.of(DARK_OAK_PLANK_SHELF, WILLOW_SHELF, FEVER_SHELF));

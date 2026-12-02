@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Simplified registration code: flammability goes straight to Fabric's registry instead of a deferred list, the mushroom materials are listed once, and template comments are removed.
+
 ## 1.6.57+26.3 - 2026-12-02
 
 - Fixed Red Shrubs generating on water, on top of plants and on leaves: they now need a block with a solid top face (stone, dirt, planks, ice and so on).
