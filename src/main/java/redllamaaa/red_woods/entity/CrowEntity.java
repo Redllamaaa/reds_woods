@@ -12,6 +12,7 @@ import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.ai.control.FlyingMoveControl;
 import net.minecraft.world.entity.ai.control.MoveControl;
+import net.minecraft.world.entity.ai.goal.FollowOwnerGoal;
 import net.minecraft.world.entity.ai.goal.Goal;
 import net.minecraft.world.entity.ai.goal.TemptGoal;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
@@ -34,6 +35,7 @@ public class CrowEntity extends Parrot {
 				.add(Attributes.MAX_HEALTH, 5.0);
 	}
 
+	private static final double OWNER_LEASH = 15; // calibration: how far a tamed crow roams from its owner
 	private final CrowMoveControl crowMoveControl;
 	private Vec3 flockCall; // where another crow called this one to fly (y unused); null when not called
 
@@ -71,12 +73,18 @@ public class CrowEntity extends Parrot {
 		return stack.is(ItemTags.PARROT_FOOD);
 	}
 
-	/** Calls wild crows on the ground within 16 blocks to fly to (x, z) too, spread a few blocks apart. */
+	/** Calls wild crows on the ground within 16 blocks to fly to (x, z) too, spread up to 2 blocks apart. */
 	public void callFlock(double x, double z) {
 		for (CrowEntity other : level().getEntitiesOfClass(CrowEntity.class, getBoundingBox().inflate(16),
 				c -> c != this && !c.isTame() && c.onGround())) {
-			other.flockCall = new Vec3(x + (getRandom().nextDouble() - 0.5) * 8, 0, z + (getRandom().nextDouble() - 0.5) * 8);
+			other.flockCall = new Vec3(x + (getRandom().nextDouble() - 0.5) * 4, 0, z + (getRandom().nextDouble() - 0.5) * 4);
 		}
+	}
+
+	/** Teleport only when well past the leash, so a crow that strayed flies back instead (vanilla: 12 blocks). */
+	@Override
+	public boolean shouldTryTeleportToOwner() {
+		return getOwner() != null && distanceToSqr(getOwner()) >= 24 * 24;
 	}
 
 	public boolean isFleeingPlayer() {
@@ -88,6 +96,9 @@ public class CrowEntity extends Parrot {
 		super.registerGoals();
 		// the parrot's short random hop becomes a long cross-country flight
 		goalSelector.removeAllGoals(goal -> goal.getClass().getSimpleName().equals("ParrotWanderGoal"));
+		// tamed crows roam up to OWNER_LEASH blocks (parrots: 5) before flying back to within 5
+		goalSelector.removeAllGoals(goal -> goal instanceof FollowOwnerGoal);
+		goalSelector.addGoal(2, new FollowOwnerGoal(this, 1.0, (float) OWNER_LEASH, 5f));
 		// cat-style trust: wild crows come to a player holding seeds and only bolt if that player sprints
 		goalSelector.addGoal(1, new TemptGoal(this, 1.0, CrowEntity::isCrowFood, false) {
 			@Override
@@ -146,7 +157,7 @@ public class CrowEntity extends Parrot {
 			// a tamed crow cuts its stroll short once its owner wanders off, so the vanilla follow-owner goal can take over
 			// a called crow drops its stroll to join the flock
 			return sessionTicks > 0 && crow.onGround() && !crow.isOrderedToSit() && crow.flockCall == null
-					&& !(crow.getOwner() != null && crow.distanceToSqr(crow.getOwner()) > 64);
+					&& !(crow.getOwner() != null && crow.distanceToSqr(crow.getOwner()) > OWNER_LEASH * OWNER_LEASH);
 		}
 
 		@Override

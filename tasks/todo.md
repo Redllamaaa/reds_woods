@@ -34,7 +34,7 @@
 
 ## Phase 2: Social and daily rhythm
 - [x] **Task 5: Flocks**  (M)
-  - Done: spawn groups of 3-5; a wild crow starting a long flight calls grounded wild crows within 16 blocks (`callFlock`) to the same spot, spread ~8 blocks; answering crows don't call others; tamed crows never join. Fleeing is not shared yet.
+  - Done: spawn groups of 3-5; a wild crow starting a long flight calls grounded wild crows within 16 blocks (`callFlock`) to the same spot, spread up to 2 blocks; answering crows don't call others; tamed crows never join. Fleeing is not shared yet.
   - Group spawn size 3-5 and a `FollowMobGoal`-style cohesion so flocks fly roughly together (shared flight destination near flock leader).
   - Accept: spawned groups stay within ~20 blocks while flying; single crows still fine.
   - Verify: gametest spawning 4 crows and asserting spread after N ticks; build.

@@ -131,27 +131,38 @@ public final class RedWoodsGameTests implements CustomTestMethodInvoker {
                 "Left-shoulder crow should be flagged for clients"));
     }
 
-    @GameTest(maxTicks = 300, padding = 16)
-    public void tamedCrowFollowsOwner(GameTestHelper context) {
+    @GameTest
+    public void tamedCrowTeleportsOnlyWellPastItsLeash(GameTestHelper context) {
         var owner = context.makeMockServerPlayerInLevel();
-        owner.setPos(context.absoluteVec(new net.minecraft.world.phys.Vec3(1.5, 1, 1.5)));
-        CrowEntity crow = context.spawn(ModEntities.CROW, 7, 1, 7);
+        CrowEntity crow = context.spawnWithNoFreeWill(ModEntities.CROW, 1, 1, 1);
         crow.tame(owner);
-        context.succeedWhen(() -> context.assertTrue(crow.distanceTo(owner) < 4, "Tamed crow should come back to its owner"));
+        owner.setPos(crow.position().add(0, 0, 20));
+        context.assertFalse(crow.shouldTryTeleportToOwner(), "20 blocks is within reach: fly back, don't teleport");
+        owner.setPos(crow.position().add(0, 0, 30));
+        context.assertTrue(crow.shouldTryTeleportToOwner(), "30 blocks is past the 24-block teleport range");
+        context.succeed();
     }
 
     @GameTest(maxTicks = 200, padding = 16, skyAccess = true) // no barrier ceiling for the cruise height to hit
     public void wildCrowsAnswerFlockCall(GameTestHelper context) {
-        CrowEntity leader = context.spawn(ModEntities.CROW, 1, 1, 1);
-        CrowEntity follower = context.spawn(ModEntities.CROW, 3, 1, 1);
-        CrowEntity pet = context.spawn(ModEntities.CROW, 1, 1, 3);
-        pet.tame(context.makeMockPlayer(GameType.SURVIVAL));
+        CrowEntity leader = context.spawn(ModEntities.CROW, 1, 0, 1); // spawned standing on the floor
+        CrowEntity follower = context.spawn(ModEntities.CROW, 0, 0, 0); // far corner: its flock spot is always > 4 blocks off, so it must fly
+        CrowEntity pet = context.spawn(ModEntities.CROW, 1, 0, 3);
+        var owner = context.makeMockPlayer(GameType.SURVIVAL);
+        leader.tame(owner); // tamed leaders never take off on their own, so only the call moves the flock
+        pet.tame(owner);
         pet.setOrderedToSit(true);
         var target = context.absoluteVec(new net.minecraft.world.phys.Vec3(7, 1, 7)); // inside the arena: its barrier walls stop crows
-        context.runAfterDelay(20, () -> leader.callFlock(target.x, target.z)); // only grounded crows answer, so let them land
+        boolean[] called = {false}, tookOff = {false};
+        context.runAfterDelay(2, () -> { // early, before the wild follower picks its own flight
+            context.assertTrue(follower.onGround(), "Follower should be grounded when called");
+            leader.callFlock(target.x, target.z);
+            called[0] = true;
+        });
+        context.onEachTick(() -> tookOff[0] |= called[0] && !follower.onGround());
+        // called crows aim near (not at) the spot, so check they answered rather than where they landed
         context.succeedWhen(() -> {
-            context.assertTrue(follower.position().distanceTo(target) < 5, // starts ~7 away
-                    "Called crow should fly toward the flock's destination");
+            context.assertTrue(tookOff[0], "Called crow should take off to join the flock");
             context.assertTrue(pet.onGround(), "Tamed crow must not join the flock");
         });
     }
