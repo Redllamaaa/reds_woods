@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+## 1.6.55+26.3 - 2026-12-02
+
 - Bumped Fabric API from 0.165.0+26.3 to 0.166.0+26.3.
 - Tidied duck swimming code: restored goal order and imports, removed redundant baby swing branch and comments.
 - Simplified registration code: removed redundant variant validation, unused helpers and duplicate boat registration, and merged the stair, fence, wall, button and pressure plate variant records into one.
