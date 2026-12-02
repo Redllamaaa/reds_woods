@@ -88,7 +88,9 @@ public final class RedWoodsGameTests implements CustomTestMethodInvoker {
     private static net.minecraft.server.level.ServerPlayer seedHolder(GameTestHelper context) {
         var player = context.makeMockServerPlayerInLevel();
         player.setPos(context.absoluteVec(new net.minecraft.world.phys.Vec3(1.5, 1, 1.5)));
-        player.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.WHEAT_SEEDS));
+        // Melon seeds, not wheat: crows accept any parrot-food seed, but ducks follow wheat seeds, and tests run concurrently,
+        // so a wheat-holding player here could lure a duck out of a neighbouring test's pool.
+        player.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.MELON_SEEDS));
         return player;
     }
 

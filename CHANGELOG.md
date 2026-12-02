@@ -34,6 +34,7 @@
 - Updated the crow model and texture from the new Blockbench file: hooked three-block beak and a second, narrower set of central tail feathers; the crow texture is now the hand-painted 64x64 one and the model layer is 64x64.
 - Repainted the crow texture (beak and tail now fully painted) and gave the crow spawn egg a new "CAW" icon.
 - Added `tasks/plan.md` and `tasks/todo.md`: review of crow behaviour against real crows and other crow mods, with a task breakdown.
+- Fixed a flaky duck game test on CI: the crow game tests used a player holding wheat seeds, which lured ducks out of a neighbouring test's pool; they now hold melon seeds (crows accept them too, ducks ignore them).
 
 ## 1.6.63+26.3 - 2026-12-02
 
