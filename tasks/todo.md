@@ -66,7 +66,7 @@
 
 ## Phase 4: Polish
 - [x] **Task 10: Animation polish**  (S): take-off/landing now ease over ~4 ticks via a client-side `flight` blend (wings, body lean, tail, legs). Perch lean skipped: the sitting pose already settles the body.
-- [ ] **Task 11: Hand-painted texture** (user): paint over `crow_untextured.png`; replace `textures/entity/crow/crow.png`
+- [x] **Task 11: Hand-painted texture** (user): paint over `crow_untextured.png`; replace `textures/entity/crow/crow.png` Done: the hand-painted 64x64 texture from crow_updated.bbmodel is now crow.png.
 - [x] **Task 12: Housekeeping** (XS): renamed `DuckModelLayers` to `ModModelLayers` (holds both mobs, one file instead of two). Version stays 1.6.57: the whole crow branch is one feature release.
 
 ### Checkpoint: Complete

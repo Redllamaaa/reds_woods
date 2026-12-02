@@ -11,7 +11,7 @@ import net.minecraft.client.model.geom.builders.PartDefinition;
 import net.minecraft.client.renderer.entity.state.ParrotRenderState;
 import net.minecraft.util.Mth;
 
-/** Converted from crow.bbmodel (box UV, 32x32). Reuses the parrot render state so the crow flies, sits and flaps like one. */
+/** Converted from crow.bbmodel (box UV, 64x64). Reuses the parrot render state so the crow flies, sits and flaps like one. */
 public class CrowModel extends EntityModel<CrowModel.CrowRenderState> {
 	/** The parrot's render state plus how far into flight the crow is (0 perched, 1 flying), eased by the entity. */
 	public static class CrowRenderState extends ParrotRenderState {
@@ -48,7 +48,9 @@ public class CrowModel extends EntityModel<CrowModel.CrowRenderState> {
 		root.addOrReplaceChild("head",
 				CubeListBuilder.create()
 						.texOffs(0, 16).addBox(-1.5f, -4f, -1.5f, 3f, 4f, 3f)
-						.texOffs(20, 0).addBox(-1f, -2.5f, -3.5f, 2f, 1f, 2f),
+						.texOffs(22, 1).addBox(-0.5f, -3.25f, -2.5f, 1f, 1.75f, 1f) // hooked beak: three stacked blocks stepping forward and down
+						.texOffs(0, 0).addBox(-0.5f, -3f, -3.5f, 1f, 1.75f, 1f)
+						.texOffs(0, 2).addBox(-0.5f, -2.15f, -4f, 1f, 1f, 1f),
 				PartPose.offset(0f, 15.25f, -3.5f));
 		root.addOrReplaceChild("body",
 				CubeListBuilder.create()
@@ -64,7 +66,8 @@ public class CrowModel extends EntityModel<CrowModel.CrowRenderState> {
 				PartPose.offsetAndRotation(2.5f, 15.6131f, -3.2188f, 0.3927f, 0f, 0f));
 		root.addOrReplaceChild("tail",
 				CubeListBuilder.create()
-						.texOffs(0, 0).addBox(-1f, -1f, -1f, 4f, 1f, 6f),
+						.texOffs(1, 1).addBox(-1f, -1f, -1f, 4f, 1f, 5f)
+						.texOffs(22, 18).addBox(0f, -1f, -1f, 2f, 1f, 6f), // central tail feathers
 				PartPose.offsetAndRotation(-1f, 20.5f, -0.25f, -0.48f, 0f, 0f));
 		root.addOrReplaceChild("left_leg",
 				CubeListBuilder.create()
@@ -79,7 +82,7 @@ public class CrowModel extends EntityModel<CrowModel.CrowRenderState> {
 						.texOffs(16, 15).addBox(-0.5f, 3.95f, -0.75f, 1f, 0f, 1f), // toes: a hair above the ground so they don't flicker against it
 				PartPose.offset(1.25f, 20f, -2.25f));
 
-		return LayerDefinition.create(mesh, 32, 32);
+		return LayerDefinition.create(mesh, 64, 64);
 	}
 
 	@Override
