@@ -47,9 +47,6 @@ public final class ModBarrels {
     }
 
     private static BarrelVariant register(String name, Block material, boolean familyBlock) {
-        if (BARRELS_BY_NAME.containsKey(name)) {
-            throw new IllegalArgumentException("Barrel variant already registered: " + name);
-        }
         BarrelBlock block = familyBlock
                 ? ModBlocks.registerFamilyBlock(name + "_barrel", Blocks.BARREL,
                         BarrelBlock::new)

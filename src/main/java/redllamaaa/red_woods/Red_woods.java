@@ -1,5 +1,6 @@
 package redllamaaa.red_woods;
 
+import java.util.List;
 import net.fabricmc.api.ModInitializer;
 
 import net.minecraft.resources.Identifier;
@@ -23,17 +24,17 @@ public class Red_woods implements ModInitializer {
 		ModEntities.init();
 		ModHydrangeas.init();
 		ModBlocks.registerDefaultStairSlabVariants();
-		ModBlocks.registerStairSlabVariants(
+		ModBlocks.registerStairSlabVariants(List.of(
 				new ModBlocks.BlockMaterial("red_mushroom", Blocks.RED_MUSHROOM_BLOCK),
 				new ModBlocks.BlockMaterial("brown_mushroom", Blocks.BROWN_MUSHROOM_BLOCK),
 				new ModBlocks.BlockMaterial("mushroom_stem", Blocks.MUSHROOM_STEM)
-		);
+		));
 		ModBlocks.registerStairVariant("smooth_stone", Blocks.SMOOTH_STONE);
 		ModBlocks.registerStairVariant("cut_sandstone", Blocks.CUT_SANDSTONE);
 		ModBlocks.registerStairVariant("cut_red_sandstone", Blocks.CUT_RED_SANDSTONE);
 		ModBlocks.registerFenceVariant("red_nether_brick", Blocks.RED_NETHER_BRICKS);
 		ModBlocks.registerDefaultWallVariants();
-		ModBlocks.registerWallVariants(
+		ModBlocks.registerWallVariantsFromMaterials(List.of(
 				new ModBlocks.BlockMaterial("smooth_stone", Blocks.SMOOTH_STONE),
 				new ModBlocks.BlockMaterial("stone", Blocks.STONE),
 				new ModBlocks.BlockMaterial("polished_diorite", Blocks.POLISHED_DIORITE),
@@ -48,7 +49,7 @@ public class Red_woods implements ModInitializer {
 				new ModBlocks.BlockMaterial("red_mushroom", Blocks.RED_MUSHROOM_BLOCK),
 				new ModBlocks.BlockMaterial("brown_mushroom", Blocks.BROWN_MUSHROOM_BLOCK),
 				new ModBlocks.BlockMaterial("mushroom_stem", Blocks.MUSHROOM_STEM)
-		);
+		));
 		ModBlocks.registerButtonVariant("deepslate", Blocks.DEEPSLATE);
 		ModBlocks.registerButtonVariant("tuff", Blocks.TUFF);
 		ModBlocks.registerPressurePlateVariant("deepslate", Blocks.DEEPSLATE);

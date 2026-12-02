@@ -234,15 +234,15 @@ public class RedWoodsRecipeProvider extends FabricRecipeProvider {
                         .unlockedBy("has_beehive_variant", has(ModBeehives.BEEHIVE_VARIANTS))
                         .save(output, ResourceKey.create(Registries.RECIPE,
                                 Red_woods.id("beehive_variant_to_beehive")));
-                for (ModBlocks.ButtonVariant variant : ModBlocks.buttonVariants()) {
-                    shapeless(RecipeCategory.REDSTONE, variant.button(), 1)
+                for (ModBlocks.Variant variant : ModBlocks.buttonVariants()) {
+                    shapeless(RecipeCategory.REDSTONE, variant.block(), 1)
                             .requires(variant.material())
                             .unlockedBy("has_" + variant.unlockName(), has(variant.material()))
                             .save(output);
-                    stonecut(RecipeCategory.REDSTONE, variant.button(), variant.material(), 1);
+                    stonecut(RecipeCategory.REDSTONE, variant.block(), variant.material(), 1);
                 }
-                for (ModBlocks.PressurePlateVariant variant : ModBlocks.pressurePlateVariants()) {
-                    shaped(RecipeCategory.REDSTONE, variant.pressurePlate(), 1)
+                for (ModBlocks.Variant variant : ModBlocks.pressurePlateVariants()) {
+                    shaped(RecipeCategory.REDSTONE, variant.block(), 1)
                             .pattern("##")
                             .define('#', variant.material())
                             .unlockedBy("has_" + variant.unlockName(), has(variant.material()))
@@ -319,26 +319,26 @@ public class RedWoodsRecipeProvider extends FabricRecipeProvider {
                         stonecut(RecipeCategory.BUILDING_BLOCKS, variant.slab(), variant.material(), 2);
                     }
                 }
-                for (ModBlocks.StairVariant variant : ModBlocks.stairVariants()) {
-                    shaped(RecipeCategory.BUILDING_BLOCKS, variant.stairs(), 4)
+                for (ModBlocks.Variant variant : ModBlocks.stairVariants()) {
+                    shaped(RecipeCategory.BUILDING_BLOCKS, variant.block(), 4)
                             .pattern("#  ").pattern("## ").pattern("###")
                             .define('#', variant.material())
                             .unlockedBy("has_" + variant.unlockName(), has(variant.material()))
                             .save(output);
                     if (isStonecuttable(variant.name())) {
-                        stonecut(RecipeCategory.BUILDING_BLOCKS, variant.stairs(), variant.material(), 1);
+                        stonecut(RecipeCategory.BUILDING_BLOCKS, variant.block(), variant.material(), 1);
                     }
                 }
-                for (ModBlocks.FenceVariant variant : ModBlocks.fenceVariants()) {
-                    shaped(RecipeCategory.DECORATIONS, variant.fence(), 3)
+                for (ModBlocks.Variant variant : ModBlocks.fenceVariants()) {
+                    shaped(RecipeCategory.DECORATIONS, variant.block(), 3)
                             .pattern("#S#").pattern("#S#")
                             .define('#', variant.material())
                             .define('S', Items.STICK)
                             .unlockedBy("has_" + variant.unlockName(), has(variant.material()))
                             .save(output);
                 }
-                for (ModBlocks.WallVariant variant : ModBlocks.wallVariants()) {
-                    shaped(RecipeCategory.DECORATIONS, variant.wall(), 6)
+                for (ModBlocks.Variant variant : ModBlocks.wallVariants()) {
+                    shaped(RecipeCategory.DECORATIONS, variant.block(), 6)
                             .pattern("###")
                             .pattern("###")
                             .define('#', variant.material())
@@ -346,7 +346,7 @@ public class RedWoodsRecipeProvider extends FabricRecipeProvider {
                             .save(output);
 
                     if (isStonecuttable(variant.name())) {
-                        stonecut(RecipeCategory.DECORATIONS, variant.wall(), variant.material(), 1);
+                        stonecut(RecipeCategory.DECORATIONS, variant.block(), variant.material(), 1);
                     }
                 }
 
@@ -461,16 +461,16 @@ public class RedWoodsRecipeProvider extends FabricRecipeProvider {
 
                 }
 
-                java.util.Map<String, ModBlocks.WallVariant> wallsByName = new java.util.HashMap<>();
-                for (ModBlocks.WallVariant variant : ModBlocks.wallVariants()) {
+                java.util.Map<String, ModBlocks.Variant> wallsByName = new java.util.HashMap<>();
+                for (ModBlocks.Variant variant : ModBlocks.wallVariants()) {
                     wallsByName.put(variant.name(), variant);
                 }
                 for (DyeColor color : DyeColor.values()) {
-                    ModBlocks.WallVariant dyedWall = wallsByName.get(color.getName() + "_terracotta");
+                    ModBlocks.Variant dyedWall = wallsByName.get(color.getName() + "_terracotta");
                     if (dyedWall == null) continue;
                     Item dye = BuiltInRegistries.ITEM.getValue(
                             Identifier.withDefaultNamespace(color.getName() + "_dye"));
-                    shapeless(RecipeCategory.DECORATIONS, dyedWall.wall())
+                    shapeless(RecipeCategory.DECORATIONS, dyedWall.block())
                             .requires(ModBlocks.TERRACOTTA_WALLS)
                             .requires(dye)
                             .unlockedBy("has_terracotta_wall", has(ModBlocks.TERRACOTTA_WALLS))
@@ -478,16 +478,16 @@ public class RedWoodsRecipeProvider extends FabricRecipeProvider {
                             .save(output, dyeingRecipeKey(dyedWall.name() + "_wall"));
                 }
 
-                ModBlocks.WallVariant whiteWoolWall = wallsByName.get("white_wool");
+                ModBlocks.Variant whiteWoolWall = wallsByName.get("white_wool");
                 for (DyeColor color : DyeColor.values()) {
-                    ModBlocks.WallVariant dyedWoolWall = wallsByName.get(color.getName() + "_wool");
+                    ModBlocks.Variant dyedWoolWall = wallsByName.get(color.getName() + "_wool");
                     if (dyedWoolWall == null) continue;
                     Item dye = BuiltInRegistries.ITEM.getValue(
                             Identifier.withDefaultNamespace(color.getName() + "_dye"));
-                    shapeless(RecipeCategory.DECORATIONS, dyedWoolWall.wall())
-                            .requires(whiteWoolWall.wall())
+                    shapeless(RecipeCategory.DECORATIONS, dyedWoolWall.block())
+                            .requires(whiteWoolWall.block())
                             .requires(dye)
-                            .unlockedBy("has_white_wool_wall", has(whiteWoolWall.wall()))
+                            .unlockedBy("has_white_wool_wall", has(whiteWoolWall.block()))
                             .unlockedBy("has_" + color.getName() + "_dye", has(dye))
                             .save(output, woolWallDyeingRecipeKey(dyedWoolWall.name() + "_wall"));
                 }

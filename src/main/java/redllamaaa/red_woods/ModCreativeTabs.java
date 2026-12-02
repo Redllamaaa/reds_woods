@@ -31,7 +31,7 @@ public final class ModCreativeTabs {
                     output.accept(block);
                 }
                 for (ModBanners.Banner banner : ModBanners.all()) {
-                    output.accept(ModBanners.bannerStack(banner));
+                    output.accept(banner.item());
                 }
                 output.accept(ModEntities.DUCK_SPAWN_EGG);
             })

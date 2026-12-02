@@ -67,7 +67,7 @@ public class RedWoodsModelProvider extends FabricModelProvider {
                     .stairs(variant.stairs())
                     .slab(variant.slab());
         }
-        for (ModBlocks.WallVariant variant : ModBlocks.wallVariants()) {
+        for (ModBlocks.Variant variant : ModBlocks.wallVariants()) {
             var texture = TextureMapping.getBlockTexture(variant.material());
             if (variant.material() == Blocks.SMOOTH_SANDSTONE) {
                 texture = TextureMapping.getBlockTexture(Blocks.SANDSTONE, "_top");
@@ -76,19 +76,19 @@ public class RedWoodsModelProvider extends FabricModelProvider {
             }
             gen.new BlockFamilyProvider(new TextureMapping()
                     .put(TextureSlot.WALL, texture))
-                    .wall(variant.wall());
+                    .wall(variant.block());
         }
-        for (ModBlocks.StairVariant variant : ModBlocks.stairVariants()) {
-            families.computeIfAbsent(variant.material(), gen::family).stairs(variant.stairs());
+        for (ModBlocks.Variant variant : ModBlocks.stairVariants()) {
+            families.computeIfAbsent(variant.material(), gen::family).stairs(variant.block());
         }
-        for (ModBlocks.FenceVariant variant : ModBlocks.fenceVariants()) {
-            families.computeIfAbsent(variant.material(), gen::family).fence(variant.fence());
+        for (ModBlocks.Variant variant : ModBlocks.fenceVariants()) {
+            families.computeIfAbsent(variant.material(), gen::family).fence(variant.block());
         }
-        for (ModBlocks.ButtonVariant variant : ModBlocks.buttonVariants()) {
-            families.computeIfAbsent(variant.material(), gen::family).button(variant.button());
+        for (ModBlocks.Variant variant : ModBlocks.buttonVariants()) {
+            families.computeIfAbsent(variant.material(), gen::family).button(variant.block());
         }
-        for (ModBlocks.PressurePlateVariant variant : ModBlocks.pressurePlateVariants()) {
-            families.computeIfAbsent(variant.material(), gen::family).pressurePlate(variant.pressurePlate());
+        for (ModBlocks.Variant variant : ModBlocks.pressurePlateVariants()) {
+            families.computeIfAbsent(variant.material(), gen::family).pressurePlate(variant.block());
         }
         for (ModChests.ChestVariant chest : ModChests.all()) {
             gen.createParticleOnlyBlock(chest.block(), chest.material());

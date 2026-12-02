@@ -36,27 +36,27 @@ public class RedWoodsBlockTagProvider extends FabricTagsProvider.BlockTagsProvid
             addMiningToolTags(variant.material(), variant.stairs());
             addMiningToolTags(variant.material(), variant.slab());
         }
-        for (ModBlocks.StairVariant variant : ModBlocks.stairVariants()) {
-            builder(BlockTags.STAIRS).add(key(variant.stairs()));
-            addMiningToolTags(variant.material(), variant.stairs());
+        for (ModBlocks.Variant variant : ModBlocks.stairVariants()) {
+            builder(BlockTags.STAIRS).add(key(variant.block()));
+            addMiningToolTags(variant.material(), variant.block());
         }
-        for (ModBlocks.FenceVariant variant : ModBlocks.fenceVariants()) {
-            builder(BlockTags.FENCES).add(key(variant.fence()));
-            addMiningToolTags(variant.material(), variant.fence());
+        for (ModBlocks.Variant variant : ModBlocks.fenceVariants()) {
+            builder(BlockTags.FENCES).add(key(variant.block()));
+            addMiningToolTags(variant.material(), variant.block());
         }
-        for (ModBlocks.ButtonVariant variant : ModBlocks.buttonVariants()) {
-            builder(BlockTags.BUTTONS).add(key(variant.button()));
-            builder(BlockTags.STONE_BUTTONS).add(key(variant.button()));
-            builder(BlockTags.MINEABLE_WITH_PICKAXE).add(key(variant.button()));
+        for (ModBlocks.Variant variant : ModBlocks.buttonVariants()) {
+            builder(BlockTags.BUTTONS).add(key(variant.block()));
+            builder(BlockTags.STONE_BUTTONS).add(key(variant.block()));
+            builder(BlockTags.MINEABLE_WITH_PICKAXE).add(key(variant.block()));
         }
-        for (ModBlocks.PressurePlateVariant variant : ModBlocks.pressurePlateVariants()) {
-            builder(BlockTags.PRESSURE_PLATES).add(key(variant.pressurePlate()));
-            builder(BlockTags.STONE_PRESSURE_PLATES).add(key(variant.pressurePlate()));
-            builder(BlockTags.MINEABLE_WITH_PICKAXE).add(key(variant.pressurePlate()));
+        for (ModBlocks.Variant variant : ModBlocks.pressurePlateVariants()) {
+            builder(BlockTags.PRESSURE_PLATES).add(key(variant.block()));
+            builder(BlockTags.STONE_PRESSURE_PLATES).add(key(variant.block()));
+            builder(BlockTags.MINEABLE_WITH_PICKAXE).add(key(variant.block()));
         }
-        for (ModBlocks.WallVariant variant : ModBlocks.wallVariants()) {
-            builder(BlockTags.WALLS).add(key(variant.wall()));
-            addMiningToolTags(variant.material(), variant.wall());
+        for (ModBlocks.Variant variant : ModBlocks.wallVariants()) {
+            builder(BlockTags.WALLS).add(key(variant.block()));
+            addMiningToolTags(variant.material(), variant.block());
         }
         builder(RedWoodsDataGen.blockTag("saplings"))
                 .add(key(ModWoods.WILLOW_SAPLING), key(ModWoods.FEVER_SAPLING));

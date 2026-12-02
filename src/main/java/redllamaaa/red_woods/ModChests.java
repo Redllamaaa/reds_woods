@@ -61,10 +61,6 @@ public final class ModChests {
     }
 
     private static ChestVariant register(String name, Block material, boolean familyBlock) {
-        if (CHESTS.containsKey(name)) {
-            throw new IllegalArgumentException("Chest variant already registered: " + name);
-        }
-
         AtomicReference<BlockEntityType<VariantChestBlockEntity>> typeReference = new AtomicReference<>();
         Supplier<BlockEntityType<? extends ChestBlockEntity>> typeSupplier = typeReference::get;
         VariantChestBlock block = familyBlock

@@ -12,7 +12,6 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.item.BannerItem;
 import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.Item;
-import net.minecraft.world.item.ItemStack;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.world.level.block.BannerBlock;
 import net.minecraft.world.level.block.Block;
@@ -63,9 +62,5 @@ public final class ModBanners {
 
     public static List<Banner> all() {
         return List.copyOf(BANNERS);
-    }
-
-    public static ItemStack bannerStack(Banner banner) {
-        return new ItemStack(banner.item());
     }
 }

@@ -22,6 +22,7 @@ import net.minecraft.world.item.HangingSignItem;
 import net.minecraft.world.item.BoatItem;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MobCategory;
+import net.minecraft.world.entity.vehicle.boat.AbstractBoat;
 import net.minecraft.world.entity.vehicle.boat.Boat;
 import net.minecraft.world.entity.vehicle.boat.ChestBoat;
 import net.fabricmc.fabric.api.object.builder.v1.block.type.BlockSetTypeBuilder;
@@ -82,7 +83,7 @@ public final class WoodFamily {
                 new StrippableLogBlock((RotatedPillarBlock) strippedWood, properties));
         this.leaves = ModBlocks.registerFamilyBlock(name + "_leaves", Blocks.OAK_LEAVES, properties ->
                 new LeavesBlock(AmbientLeavesBlockSoundPlayer.noAmbientSound(), properties));
-        this.planks = ModBlocks.registerFamilyBlock(name + "_planks", properties -> new Block(properties));
+        this.planks = ModBlocks.registerFamilyBlock(name + "_planks", Block::new);
         this.stairs = ModBlocks.registerFamilyBlock(name + "_stairs", properties -> new StairBlock(planks.defaultBlockState(), properties));
         this.slab = ModBlocks.registerFamilyBlock(name + "_slab", SlabBlock::new);
         ModBlocks.trackStairSlabVariant(name, planks, stairs, slab);
@@ -115,7 +116,7 @@ public final class WoodFamily {
                 (type, level) -> new Boat(type, level,
                         () -> BuiltInRegistries.ITEM.getValue(Red_woods.id(name + "_boat"))));
         this.boatItem = ModBlocks.registerItem(name + "_boat", properties -> new BoatItem(boatType, properties));
-        this.chestBoatType = registerChestBoatType(name + "_chest_boat",
+        this.chestBoatType = registerBoatType(name + "_chest_boat",
                 (type, level) -> new ChestBoat(type, level,
                         () -> BuiltInRegistries.ITEM.getValue(Red_woods.id(name + "_chest_boat"))));
         this.chestBoatItem = ModBlocks.registerItem(name + "_chest_boat",
@@ -157,20 +158,9 @@ public final class WoodFamily {
         }
     }
 
-    private static EntityType<Boat> registerBoatType(String path, EntityType.EntityFactory<Boat> factory) {
-        Identifier id = Red_woods.id(path);
-        ResourceKey<EntityType<?>> key = ResourceKey.create(Registries.ENTITY_TYPE, id);
-        EntityType<Boat> type = EntityType.Builder.of(factory, MobCategory.MISC)
-                .sized(1.375F, 0.5625F)
-                .clientTrackingRange(10)
-                .build(key);
-        return Registry.register(BuiltInRegistries.ENTITY_TYPE, key, type);
-    }
-
-    private static EntityType<ChestBoat> registerChestBoatType(String path, EntityType.EntityFactory<ChestBoat> factory) {
-        Identifier id = Red_woods.id(path);
-        ResourceKey<EntityType<?>> key = ResourceKey.create(Registries.ENTITY_TYPE, id);
-        EntityType<ChestBoat> type = EntityType.Builder.of(factory, MobCategory.MISC)
+    private static <T extends AbstractBoat> EntityType<T> registerBoatType(String path, EntityType.EntityFactory<T> factory) {
+        ResourceKey<EntityType<?>> key = ResourceKey.create(Registries.ENTITY_TYPE, Red_woods.id(path));
+        EntityType<T> type = EntityType.Builder.of(factory, MobCategory.MISC)
                 .sized(1.375F, 0.5625F)
                 .clientTrackingRange(10)
                 .build(key);

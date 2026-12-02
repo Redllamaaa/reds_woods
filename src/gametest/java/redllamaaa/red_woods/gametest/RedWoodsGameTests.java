@@ -199,7 +199,7 @@ public final class RedWoodsGameTests implements CustomTestMethodInvoker {
     private static void assertButtonPowers(GameTestHelper context, String name, int x) {
         Block button = ModBlocks.buttonVariants().stream()
                 .filter(variant -> variant.name().equals(name)).findFirst()
-                .orElseThrow(() -> new AssertionError("Missing " + name + " button")).button();
+                .orElseThrow(() -> new AssertionError("Missing " + name + " button")).block();
         BlockPos pos = new BlockPos(x, 1, 1);
         context.setBlock(x, 0, 1, Blocks.STONE);
         context.setBlock(pos, button.defaultBlockState().setValue(BlockStateProperties.ATTACH_FACE, AttachFace.FLOOR));
@@ -210,7 +210,7 @@ public final class RedWoodsGameTests implements CustomTestMethodInvoker {
     private static BlockPos placePressurePlateWithDuck(GameTestHelper context, String name, int x) {
         Block plate = ModBlocks.pressurePlateVariants().stream()
                 .filter(variant -> variant.name().equals(name)).findFirst()
-                .orElseThrow(() -> new AssertionError("Missing " + name + " pressure plate")).pressurePlate();
+                .orElseThrow(() -> new AssertionError("Missing " + name + " pressure plate")).block();
         BlockPos pos = new BlockPos(x, 1, 1);
         context.setBlock(x, 0, 1, Blocks.STONE);
         context.setBlock(pos, plate);

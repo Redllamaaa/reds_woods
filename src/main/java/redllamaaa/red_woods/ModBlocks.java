@@ -2,10 +2,8 @@ package redllamaaa.red_woods;
 
 import java.util.ArrayList;
 import java.util.Collection;
-import java.util.HashSet;
 import java.util.List;
 import java.util.Optional;
-import java.util.Set;
 import java.util.function.Consumer;
 import java.util.function.Function;
 
@@ -28,6 +26,7 @@ import net.minecraft.world.level.block.FenceBlock;
 import net.minecraft.world.level.block.HangingMossBlock;
 import net.minecraft.world.level.block.BonemealableFeaturePlacerBlock;
 import net.minecraft.world.level.block.SlabBlock;
+import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.StairBlock;
 import net.minecraft.world.level.block.WallBlock;
 import net.minecraft.world.level.block.state.BlockBehaviour;
@@ -45,11 +44,11 @@ public final class ModBlocks {
     private static final List<Block> LOOT_TABLE_BLOCKS = new ArrayList<>();
     private static final List<FlammableBlock> FLAMMABLE_BLOCKS = new ArrayList<>();
     private static final List<StairSlabVariant> STAIR_SLAB_VARIANTS = new ArrayList<>();
-    private static final List<StairVariant> STAIR_VARIANTS = new ArrayList<>();
-    private static final List<FenceVariant> FENCE_VARIANTS = new ArrayList<>();
-    private static final List<WallVariant> WALL_VARIANTS = new ArrayList<>();
-    private static final List<ButtonVariant> BUTTON_VARIANTS = new ArrayList<>();
-    private static final List<PressurePlateVariant> PRESSURE_PLATE_VARIANTS = new ArrayList<>();
+    private static final List<Variant> STAIR_VARIANTS = new ArrayList<>();
+    private static final List<Variant> FENCE_VARIANTS = new ArrayList<>();
+    private static final List<Variant> WALL_VARIANTS = new ArrayList<>();
+    private static final List<Variant> BUTTON_VARIANTS = new ArrayList<>();
+    private static final List<Variant> PRESSURE_PLATE_VARIANTS = new ArrayList<>();
 
     public static final Block ORANGE_MOSS = register("orange_moss", Blocks.MOSS_BLOCK,
             properties -> new BonemealableFeaturePlacerBlock(
@@ -84,12 +83,8 @@ public final class ModBlocks {
 
     public record BlockMaterial(String name, Block material) {}
     private record FlammableBlock(Block block, int flammability, int spreadChance) {}
+    public record Variant(String name, String unlockName, Block material, Block block) {}
     public record StairSlabVariant(String name, String unlockName, Block material, Block stairs, Block slab) {}
-    public record StairVariant(String name, String unlockName, Block material, Block stairs) {}
-    public record FenceVariant(String name, String unlockName, Block material, Block fence) {}
-    public record WallVariant(String name, String unlockName, Block material, Block wall) {}
-    public record ButtonVariant(String name, String unlockName, Block material, Block button) {}
-    public record PressurePlateVariant(String name, String unlockName, Block material, Block pressurePlate) {}
 
     private ModBlocks() {}
 
@@ -124,9 +119,7 @@ public final class ModBlocks {
     /** Registers a wood-family block with standard wood properties and a matching BlockItem. */
     static <T extends Block> T registerFamilyBlock(String path,
                                                    Function<BlockBehaviour.Properties, T> factory) {
-        T block = registerBlock(path,
-                key -> BlockBehaviour.Properties.of().strength(2.0F).sound(net.minecraft.world.level.block.SoundType.WOOD)
-                        .setId(key), factory, false);
+        T block = registerFamilyBlockOnly(path, factory);
         registerBlockItem(path, block);
         return block;
     }
@@ -163,7 +156,7 @@ public final class ModBlocks {
     static <T extends Block> T registerFamilyBlockOnly(String path,
                                                        Function<BlockBehaviour.Properties, T> factory) {
         return registerBlock(path,
-                key -> BlockBehaviour.Properties.of().strength(2.0F).sound(net.minecraft.world.level.block.SoundType.WOOD)
+                key -> BlockBehaviour.Properties.of().strength(2.0F).sound(SoundType.WOOD)
                         .setId(key), factory, false);
     }
 
@@ -220,270 +213,105 @@ public final class ModBlocks {
         FLAMMABLE_BLOCKS.add(new FlammableBlock(block, flammability, spreadChance));
     }
 
-    /** Registers stair and slab pairs for any named material blocks. */
-    public static List<StairSlabVariant> registerStairSlabVariants(BlockMaterial... materials) {
-        return registerStairSlabVariants(java.util.Arrays.asList(materials));
-    }
-
     /** Registers stair and slab pairs for a collection of named material blocks. */
     public static List<StairSlabVariant> registerStairSlabVariants(Collection<BlockMaterial> materials) {
-        Set<String> names = new HashSet<>();
-        for (BlockMaterial material : materials) {
-            if (material == null || material.material() == null) {
-                throw new IllegalArgumentException("Materials and blocks must not be null");
-            }
-            validateStairSlabName(material.name());
-            if (!names.add(material.name())) {
-                throw new IllegalArgumentException("Duplicate stair/slab variant name in batch: " + material.name());
-            }
-        }
-
-        List<StairSlabVariant> registered = new ArrayList<>();
-        for (BlockMaterial material : materials) {
-            registered.add(registerStairSlabVariant(material.name(), material.material()));
-        }
-        return List.copyOf(registered);
+        return materials.stream().map(m -> registerStairSlabVariant(m.name(), m.material())).toList();
     }
 
     /** Registers walls for a collection of material blocks, deriving each wall name from its block ID. */
-    public static List<WallVariant> registerWallVariants(Collection<? extends Block> materials) {
-        List<BlockMaterial> namedMaterials = new ArrayList<>();
-        for (Block material : materials) {
-            if (material == null) {
-                throw new IllegalArgumentException("Wall material blocks must not be null");
-            }
-            namedMaterials.add(new BlockMaterial(BuiltInRegistries.BLOCK.getKey(material).getPath(), material));
-        }
-        return registerWallVariantsFromMaterials(namedMaterials);
-    }
-
-    /** Registers walls for explicitly named material blocks. */
-    public static List<WallVariant> registerWallVariants(BlockMaterial... materials) {
-        return registerWallVariantsFromMaterials(java.util.Arrays.asList(materials));
+    public static List<Variant> registerWallVariants(Collection<? extends Block> materials) {
+        return registerWallVariantsFromMaterials(materials.stream()
+                .map(m -> new BlockMaterial(BuiltInRegistries.BLOCK.getKey(m).getPath(), m)).toList());
     }
 
     /** Registers walls for a collection of explicitly named material blocks. */
-    public static List<WallVariant> registerWallVariantsFromMaterials(Collection<BlockMaterial> materials) {
-        Set<String> names = new HashSet<>();
-        for (BlockMaterial material : materials) {
-            if (material == null || material.material() == null) {
-                throw new IllegalArgumentException("Materials and blocks must not be null");
-            }
-            validateWallName(material.name());
-            if (!names.add(material.name())) {
-                throw new IllegalArgumentException("Duplicate wall variant name in batch: " + material.name());
-            }
-        }
-
-        List<WallVariant> registered = new ArrayList<>();
-        for (BlockMaterial material : materials) {
-            registered.add(registerWallVariant(material.name(), material.material()));
-        }
-        return List.copyOf(registered);
+    public static List<Variant> registerWallVariantsFromMaterials(Collection<BlockMaterial> materials) {
+        return materials.stream().map(m -> registerWallVariant(m.name(), m.material())).toList();
     }
 
     /** Registers one wall using an existing block as its material. */
-    public static WallVariant registerWallVariant(String name, Block material) {
-        if (material == null) {
-            throw new IllegalArgumentException("Wall material block must not be null");
-        }
-        validateWallName(name);
-        Block wall = register(name + "_wall", material, WallBlock::new);
-        WallVariant variant = new WallVariant(name,
-                BuiltInRegistries.BLOCK.getKey(material).getPath(), material, wall);
+    public static Variant registerWallVariant(String name, Block material) {
+        Variant variant = variant(name, material, register(name + "_wall", material, WallBlock::new));
         WALL_VARIANTS.add(variant);
         return variant;
     }
 
     /** Registers one stair block using an existing block as its material. */
-    public static StairVariant registerStairVariant(String name, Block material) {
-        if (material == null) {
-            throw new IllegalArgumentException("Stair material block must not be null");
-        }
-        validateStairName(name);
-        Block stairs = register(name + "_stairs", material,
-                properties -> new StairBlock(material.defaultBlockState(), properties));
-        StairVariant variant = new StairVariant(name,
-                BuiltInRegistries.BLOCK.getKey(material).getPath(), material, stairs);
+    public static Variant registerStairVariant(String name, Block material) {
+        Variant variant = variant(name, material, register(name + "_stairs", material,
+                properties -> new StairBlock(material.defaultBlockState(), properties)));
         STAIR_VARIANTS.add(variant);
         return variant;
     }
 
     /** Registers one fence block using an existing block as its material. */
-    public static FenceVariant registerFenceVariant(String name, Block material) {
-        if (material == null) {
-            throw new IllegalArgumentException("Fence material block must not be null");
-        }
-        validateFenceName(name);
-        Block fence = register(name + "_fence", material, FenceBlock::new);
-        FenceVariant variant = new FenceVariant(name,
-                BuiltInRegistries.BLOCK.getKey(material).getPath(), material, fence);
+    public static Variant registerFenceVariant(String name, Block material) {
+        Variant variant = variant(name, material, register(name + "_fence", material, FenceBlock::new));
         FENCE_VARIANTS.add(variant);
         return variant;
     }
 
     /** Registers one stone-style button using an existing block as its material. */
-    public static ButtonVariant registerButtonVariant(String name, Block material) {
-        if (material == null) {
-            throw new IllegalArgumentException("Button material block must not be null");
-        }
-        validateButtonName(name);
-        Block button = register(name + "_button", Blocks.STONE_BUTTON, properties ->
+    public static Variant registerButtonVariant(String name, Block material) {
+        Variant variant = variant(name, material, register(name + "_button", Blocks.STONE_BUTTON, properties ->
                 new ButtonBlock(BlockSetType.STONE, 20,
-                        properties.sound(material.defaultBlockState().getSoundType())));
-        ButtonVariant variant = new ButtonVariant(name,
-                BuiltInRegistries.BLOCK.getKey(material).getPath(), material, button);
+                        properties.sound(material.defaultBlockState().getSoundType()))));
         BUTTON_VARIANTS.add(variant);
         return variant;
     }
 
     /** Registers one stone-style pressure plate using an existing block as its material. */
-    public static PressurePlateVariant registerPressurePlateVariant(String name, Block material) {
-        if (material == null) {
-            throw new IllegalArgumentException("Pressure plate material block must not be null");
-        }
-        validatePressurePlateName(name);
-        Block plate = register(name + "_pressure_plate", Blocks.STONE_PRESSURE_PLATE, properties ->
-                new PressurePlateBlock(BlockSetType.STONE,
-                        properties.sound(material.defaultBlockState().getSoundType())));
-        PressurePlateVariant variant = new PressurePlateVariant(name,
-                BuiltInRegistries.BLOCK.getKey(material).getPath(), material, plate);
+    public static Variant registerPressurePlateVariant(String name, Block material) {
+        Variant variant = variant(name, material, register(name + "_pressure_plate", Blocks.STONE_PRESSURE_PLATE,
+                properties -> new PressurePlateBlock(BlockSetType.STONE,
+                        properties.sound(material.defaultBlockState().getSoundType()))));
         PRESSURE_PLATE_VARIANTS.add(variant);
         return variant;
     }
 
     /** Registers a standalone stair and slab pair using an existing block as their material. */
     public static StairSlabVariant registerStairSlabVariant(String name, Block material) {
-        if (material == null) {
-            throw new IllegalArgumentException("Stair/slab material block must not be null");
-        }
-        validateStairSlabName(name);
-
         Block stairs = register(name + "_stairs", material,
                 properties -> new StairBlock(material.defaultBlockState(), properties));
         Block slab = register(name + "_slab", material, SlabBlock::new);
+        return trackStairSlabVariant(name, material, stairs, slab);
+    }
+
+    /** Adds existing registered stairs and slabs to shared model and recipe generation. */
+    public static StairSlabVariant trackStairSlabVariant(String name, Block material, Block stairs, Block slab) {
         StairSlabVariant variant = new StairSlabVariant(name,
                 BuiltInRegistries.BLOCK.getKey(material).getPath(), material, stairs, slab);
         STAIR_SLAB_VARIANTS.add(variant);
         return variant;
     }
 
-    /** Adds existing registered stairs and slabs to shared model and recipe generation. */
-    public static void trackStairSlabVariant(String name, Block material, Block stairs, Block slab) {
-        ensureVariantNameAvailable(name);
-        STAIR_SLAB_VARIANTS.add(new StairSlabVariant(name,
-                BuiltInRegistries.BLOCK.getKey(material).getPath(), material, stairs, slab));
-    }
-
-    private static void validateStairName(String name) {
-        ensureVariantNameAvailable(name);
-        if (name.isBlank()) {
-            throw new IllegalArgumentException("Stair variant name must not be blank");
-        }
-        Identifier id = Red_woods.id(name + "_stairs");
-        if (BuiltInRegistries.BLOCK.containsKey(id) || BuiltInRegistries.ITEM.containsKey(id)) {
-            throw new IllegalArgumentException("Cannot register stair variant '" + name
-                    + "': block or item ID already exists: " + id);
-        }
-    }
-
-    private static void validateStairSlabName(String name) {
-        ensureVariantNameAvailable(name);
-        if (name == null || name.isBlank()) {
-            throw new IllegalArgumentException("Stair/slab variant name must not be blank");
-        }
-
-        for (String suffix : List.of("_stairs", "_slab")) {
-            Identifier id = Red_woods.id(name + suffix);
-            if (BuiltInRegistries.BLOCK.containsKey(id) || BuiltInRegistries.ITEM.containsKey(id)) {
-                throw new IllegalArgumentException("Cannot register stair/slab variant '" + name
-                        + "': block or item ID already exists: " + id);
-            }
-        }
-    }
-
-    private static void ensureVariantNameAvailable(String name) {
-        if (name == null || STAIR_SLAB_VARIANTS.stream().anyMatch(variant -> variant.name().equals(name))
-                || STAIR_VARIANTS.stream().anyMatch(variant -> variant.name().equals(name))) {
-            throw new IllegalArgumentException("Stair/slab variant name is null or already registered: " + name);
-        }
-    }
-
-    private static void validateFenceName(String name) {
-        if (name == null || name.isBlank()) {
-            throw new IllegalArgumentException("Fence variant name must not be blank");
-        }
-        if (FENCE_VARIANTS.stream().anyMatch(variant -> variant.name().equals(name))) {
-            throw new IllegalArgumentException("Fence variant name is already registered: " + name);
-        }
-        Identifier id = Red_woods.id(name + "_fence");
-        if (BuiltInRegistries.BLOCK.containsKey(id) || BuiltInRegistries.ITEM.containsKey(id)) {
-            throw new IllegalArgumentException("Cannot register fence variant '" + name
-                    + "': block or item ID already exists: " + id);
-        }
-    }
-
-    private static void validateWallName(String name) {
-        if (name == null || name.isBlank()) {
-            throw new IllegalArgumentException("Wall variant name must not be blank");
-        }
-        if (WALL_VARIANTS.stream().anyMatch(variant -> variant.name().equals(name))) {
-            throw new IllegalArgumentException("Wall variant name is already registered: " + name);
-        }
-        Identifier id = Red_woods.id(name + "_wall");
-        if (BuiltInRegistries.BLOCK.containsKey(id) || BuiltInRegistries.ITEM.containsKey(id)) {
-            throw new IllegalArgumentException("Cannot register wall variant '" + name
-                    + "': block or item ID already exists: " + id);
-        }
-    }
-
-    private static void validateButtonName(String name) {
-        if (name == null || name.isBlank()) {
-            throw new IllegalArgumentException("Button variant name must not be blank");
-        }
-        if (BUTTON_VARIANTS.stream().anyMatch(variant -> variant.name().equals(name))) {
-            throw new IllegalArgumentException("Button variant name is already registered: " + name);
-        }
-        Identifier id = Red_woods.id(name + "_button");
-        if (BuiltInRegistries.BLOCK.containsKey(id) || BuiltInRegistries.ITEM.containsKey(id)) {
-            throw new IllegalArgumentException("Cannot register button variant '" + name
-                    + "': block or item ID already exists: " + id);
-        }
-    }
-
-    private static void validatePressurePlateName(String name) {
-        if (name == null || name.isBlank()) {
-            throw new IllegalArgumentException("Pressure plate variant name must not be blank");
-        }
-        if (PRESSURE_PLATE_VARIANTS.stream().anyMatch(variant -> variant.name().equals(name))) {
-            throw new IllegalArgumentException("Pressure plate variant name is already registered: " + name);
-        }
-        Identifier id = Red_woods.id(name + "_pressure_plate");
-        if (BuiltInRegistries.BLOCK.containsKey(id) || BuiltInRegistries.ITEM.containsKey(id)) {
-            throw new IllegalArgumentException("Cannot register pressure plate variant '" + name
-                    + "': block or item ID already exists: " + id);
-        }
+    private static Variant variant(String name, Block material, Block block) {
+        return new Variant(name, BuiltInRegistries.BLOCK.getKey(material).getPath(), material, block);
     }
 
     public static List<StairSlabVariant> stairSlabVariants() {
         return List.copyOf(STAIR_SLAB_VARIANTS);
     }
 
-    public static List<StairVariant> stairVariants() {
+    public static List<Variant> stairVariants() {
         return List.copyOf(STAIR_VARIANTS);
     }
 
-    public static List<FenceVariant> fenceVariants() {
+    public static List<Variant> fenceVariants() {
         return List.copyOf(FENCE_VARIANTS);
     }
 
-    public static List<WallVariant> wallVariants() {
+    public static List<Variant> wallVariants() {
         return List.copyOf(WALL_VARIANTS);
     }
 
-    public static List<ButtonVariant> buttonVariants() { return List.copyOf(BUTTON_VARIANTS);}
+    public static List<Variant> buttonVariants() {
+        return List.copyOf(BUTTON_VARIANTS);
+    }
 
-    public static List<PressurePlateVariant> pressurePlateVariants() { return List.copyOf(PRESSURE_PLATE_VARIANTS);}
+    public static List<Variant> pressurePlateVariants() {
+        return List.copyOf(PRESSURE_PLATE_VARIANTS);
+    }
 
     public static List<Block> all() {
         return List.copyOf(BLOCKS);

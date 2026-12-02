@@ -25,8 +25,7 @@ public final class ModBookshelves {
 
     static Variant registerWoodFamily(String name, Block planks, Block slab) {
         Block bookshelf = ModBlocks.registerWooden(name + "_bookshelf", planks, Block::new);
-        Block chiseled = ModBlocks.registerFamilyBlock(name + "_chiseled_bookshelf", properties ->
-                new ChiseledBookShelfBlock(properties));
+        Block chiseled = ModBlocks.registerFamilyBlock(name + "_chiseled_bookshelf", ChiseledBookShelfBlock::new);
         ModBlocks.registerFlammable(chiseled, 5, 20);
         Variant variant = new Variant(name, bookshelf, chiseled, planks, slab);
         VARIANTS.add(variant);

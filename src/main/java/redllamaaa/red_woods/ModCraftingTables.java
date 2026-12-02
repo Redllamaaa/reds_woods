@@ -1,11 +1,9 @@
 package redllamaaa.red_woods;
 
 import java.util.ArrayList;
-import java.util.IdentityHashMap;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
-import java.util.Optional;
 
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
@@ -21,7 +19,6 @@ public final class ModCraftingTables {
     public static final TagKey<Item> TABLE_ITEMS = TagKey.create(Registries.ITEM, Red_woods.id("crafting_tables"));
 
     private static final Map<String, CraftingTableVariant> TABLES = new LinkedHashMap<>();
-    private static final Map<Block, String> NAMES_BY_BLOCK = new IdentityHashMap<>();
     private static final List<CraftingTableVariant> STANDALONE = new ArrayList<>();
 
     public record CraftingTableVariant(String name, Block material, Block block) {}
@@ -53,17 +50,12 @@ public final class ModCraftingTables {
     }
 
     private static CraftingTableVariant register(String name, Block material, boolean familyBlock) {
-        if (TABLES.containsKey(name)) {
-            throw new IllegalArgumentException("Crafting table variant already registered: " + name);
-        }
-
         String path = name + "_crafting_table";
         Block block = familyBlock
                 ? ModBlocks.registerFamilyBlock(path, Blocks.CRAFTING_TABLE, CraftingTableBlock::new)
                 : ModBlocks.registerWooden(path, Blocks.CRAFTING_TABLE, CraftingTableBlock::new);
         CraftingTableVariant variant = new CraftingTableVariant(name, material, block);
         TABLES.put(name, variant);
-        NAMES_BY_BLOCK.put(block, name);
         return variant;
     }
 
@@ -77,14 +69,6 @@ public final class ModCraftingTables {
 
     public static List<Block> blocks() {
         return TABLES.values().stream().map(CraftingTableVariant::block).toList();
-    }
-
-    public static Optional<String> variantName(Block block) {
-        return Optional.ofNullable(NAMES_BY_BLOCK.get(block));
-    }
-
-    public static boolean isVariant(Block block) {
-        return NAMES_BY_BLOCK.containsKey(block);
     }
 
 }

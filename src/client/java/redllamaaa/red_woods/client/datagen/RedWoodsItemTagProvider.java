@@ -80,19 +80,19 @@ public final class RedWoodsItemTagProvider extends FabricTagsProvider.ItemTagsPr
                 terracottaSlabs.add(key(variant.slab().asItem()));
             }
         }
-        for (ModBlocks.WallVariant variant : ModBlocks.wallVariants()) {
+        for (ModBlocks.Variant variant : ModBlocks.wallVariants()) {
             if (isTerracotta(variant.material())) {
-                terracottaWalls.add(key(variant.wall().asItem()));
+                terracottaWalls.add(key(variant.block().asItem()));
             }
             if (isConcrete(variant.material())) {
-                concreteWalls.add(key(variant.wall().asItem()));
+                concreteWalls.add(key(variant.block().asItem()));
             }
             if (Blocks.WOOL.asList().contains(variant.material())) {
-                builder(itemTag("wool")).add(key(variant.wall().asItem()));
+                builder(itemTag("wool")).add(key(variant.block().asItem()));
             }
         }
-        for (ModBlocks.ButtonVariant variant : ModBlocks.buttonVariants()) {
-            builder(itemTag("stone_buttons")).add(key(variant.button().asItem()));
+        for (ModBlocks.Variant variant : ModBlocks.buttonVariants()) {
+            builder(itemTag("stone_buttons")).add(key(variant.block().asItem()));
         }
 
         for (WoodFamily family : WoodFamily.all()) {
