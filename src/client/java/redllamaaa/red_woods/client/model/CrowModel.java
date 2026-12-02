@@ -12,7 +12,12 @@ import net.minecraft.client.renderer.entity.state.ParrotRenderState;
 import net.minecraft.util.Mth;
 
 /** Converted from crow.bbmodel (box UV, 32x32). Reuses the parrot render state so the crow flies, sits and flaps like one. */
-public class CrowModel extends EntityModel<ParrotRenderState> {
+public class CrowModel extends EntityModel<CrowModel.CrowRenderState> {
+	/** The parrot's render state plus how far into flight the crow is (0 perched, 1 flying), eased by the entity. */
+	public static class CrowRenderState extends ParrotRenderState {
+		public float flight;
+	}
+
 	private static final float PITCH = 0.9f; // forward lean in flight (rad)
 	private static final float SIT_DROP = 2f; // body settles onto the perch when sitting (px)
 	private static final float PIVOT_Y = 17f, PIVOT_Z = -1.5f; // body centre
@@ -78,23 +83,23 @@ public class CrowModel extends EntityModel<ParrotRenderState> {
 	}
 
 	@Override
-	public void setupAnim(ParrotRenderState state) {
+	public void setupAnim(CrowRenderState state) {
 		super.setupAnim(state);
 		head.xRot = state.xRot * Mth.DEG_TO_RAD;
 		head.yRot = state.yRot * Mth.DEG_TO_RAD;
 
-		boolean flying = state.pose == ParrotModel.Pose.FLYING;
+		float f = state.flight; // every pose below blends from perched (0) to flying (1), so take-off and landing are smooth
 		float t = state.ageInTicks;
 		// Flying: wings spread out sideways and beat up/down in flap-flap-glide bursts; resting: folded.
 		float beat = Mth.clamp(1.5f * Mth.sin(t * 0.06f) + 0.8f, 0f, 1f); // 0 = glide
-		float wing = flying ? 1.3f + Mth.sin(t * 0.8f) * 0.8f * beat : 0.1f;
+		float wing = Mth.lerp(f, 0.1f, 1.3f + Mth.sin(t * 0.8f) * 0.8f * beat);
 		leftWing.zRot = wing;
 		rightWing.zRot = -wing;
-		leftWing.yScale = rightWing.yScale = flying ? 1.8f : 1f; // spread wing reads longer than a folded one
-		tail.xRot = flying ? -0.15f + Mth.sin(t * 0.8f - 0.6f) * 0.1f * beat : -0.48f; // level and trailing in flight
+		leftWing.yScale = rightWing.yScale = Mth.lerp(f, 1f, 1.8f); // spread wing reads longer than a folded one
+		tail.xRot = Mth.lerp(f, -0.48f, -0.15f + Mth.sin(t * 0.8f - 0.6f) * 0.1f * beat); // level and trailing in flight
 
 		boolean sitting = state.pose == ParrotModel.Pose.SITTING || state.pose == ParrotModel.Pose.ON_SHOULDER;
-		float pitch = flying ? PITCH : 0f;
+		float pitch = PITCH * f;
 		body.xRot = 0.3927f + pitch;
 		for (ModelPart part : new ModelPart[] {body, head, leftWing, rightWing, tail, leftLeg, rightLeg}) {
 			orbit(part, pitch); // swing every part's pivot around the body centre so the whole bird leans together
@@ -102,11 +107,11 @@ public class CrowModel extends EntityModel<ParrotRenderState> {
 		}
 		leftLeg.visible = rightLeg.visible = !sitting; // legs tuck under the feathers when perched
 		// head bobs forward and back twice per stride, like a strutting crow
-		head.z += flying ? 0f : Mth.sin(state.walkAnimationPos * 1.3324f) * 0.8f * Mth.clamp(state.walkAnimationSpeed * 2f, 0f, 1f);
+		head.z += (1 - f) * Mth.sin(state.walkAnimationPos * 1.3324f) * 0.8f * Mth.clamp(state.walkAnimationSpeed * 2f, 0f, 1f);
 
-		float swing = flying ? 0f : Mth.cos(state.walkAnimationPos * 0.6662f) * 1.4f * state.walkAnimationSpeed;
-		leftLeg.xRot = flying ? 1.3f : swing; // legs tucked back in flight
-		rightLeg.xRot = flying ? 1.3f : -swing;
+		float swing = Mth.cos(state.walkAnimationPos * 0.6662f) * 1.4f * state.walkAnimationSpeed;
+		leftLeg.xRot = Mth.lerp(f, swing, 1.3f); // legs tucked back in flight
+		rightLeg.xRot = Mth.lerp(f, -swing, 1.3f);
 	}
 
 	private static void orbit(ModelPart part, float pitch) {

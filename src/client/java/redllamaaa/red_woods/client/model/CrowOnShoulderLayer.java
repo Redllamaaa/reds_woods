@@ -9,7 +9,6 @@ import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.RenderLayerParent;
 import net.minecraft.client.renderer.entity.layers.RenderLayer;
 import net.minecraft.client.renderer.entity.state.AvatarRenderState;
-import net.minecraft.client.renderer.entity.state.ParrotRenderState;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.world.entity.Entity;
 import redllamaaa.red_woods.ModEntities;
@@ -22,7 +21,7 @@ public class CrowOnShoulderLayer extends RenderLayer<AvatarRenderState, PlayerMo
 
 	public CrowOnShoulderLayer(RenderLayerParent<AvatarRenderState, PlayerModel> parent, EntityRendererProvider.Context context) {
 		super(parent);
-		model = new CrowModel(context.bakeLayer(DuckModelLayers.CROW));
+		model = new CrowModel(context.bakeLayer(ModModelLayers.CROW));
 	}
 
 	@Override
@@ -38,7 +37,7 @@ public class CrowOnShoulderLayer extends RenderLayer<AvatarRenderState, PlayerMo
 		poseStack.pushPose();
 		// vanilla parrot offsets, nudged back (the crow's head sits further forward) and down (no visible legs to stand on)
 		poseStack.translate(left ? 0.4f : -0.4f, (state.isCrouching ? -1.3f : -1.5f) + DOWN_OFFSET, BACK_OFFSET);
-		ParrotRenderState crow = new ParrotRenderState();
+		CrowModel.CrowRenderState crow = new CrowModel.CrowRenderState(); // flight stays 0: perched
 		crow.pose = ParrotModel.Pose.ON_SHOULDER;
 		crow.ageInTicks = state.ageInTicks;
 		crow.yRot = yRot;

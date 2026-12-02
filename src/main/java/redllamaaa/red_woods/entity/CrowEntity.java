@@ -42,6 +42,8 @@ public class CrowEntity extends Parrot {
 	private static final double OWNER_LEASH = 15; // calibration: how far a tamed crow roams from its owner
 	private final CrowMoveControl crowMoveControl;
 	private Vec3 flockCall; // where another crow called this one to fly (y unused); null when not called
+	/** Client-side ease from perched (0) to flying (1), so the model blends take-offs and landings instead of snapping. */
+	public float flight, oFlight;
 
 	public CrowEntity(EntityType<? extends Parrot> type, Level level) {
 		super(type, level);
@@ -75,6 +77,15 @@ public class CrowEntity extends Parrot {
 	/** The seeds Parrot#mobInteract tames with; Parrot#isFood is always false because parrots can't breed. */
 	private static boolean isCrowFood(ItemStack stack) {
 		return stack.is(ItemTags.PARROT_FOOD);
+	}
+
+	@Override
+	public void tick() {
+		super.tick();
+		if (level().isClientSide()) {
+			oFlight = flight;
+			flight = Mth.approach(flight, isFlying() ? 1f : 0f, 0.25f); // calibration: ~4 ticks to spread or fold
+		}
 	}
 
 	/** Top of the nearest tree within 12 blocks (a column topped by leaves or a log), or null if there's none. */

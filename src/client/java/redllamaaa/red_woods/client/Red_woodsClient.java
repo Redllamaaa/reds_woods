@@ -16,13 +16,13 @@ import redllamaaa.red_woods.client.render.VariantChestRenderer;
 import net.minecraft.client.renderer.entity.player.AvatarRenderer;
 import redllamaaa.red_woods.client.model.CrowOnShoulderLayer;
 import redllamaaa.red_woods.client.model.CrowRenderer;
-import redllamaaa.red_woods.client.model.DuckModelLayers;
+import redllamaaa.red_woods.client.model.ModModelLayers;
 import redllamaaa.red_woods.client.model.DuckRenderer;
 
 public class Red_woodsClient implements ClientModInitializer {
 	@Override
 	public void onInitializeClient() {
-		DuckModelLayers.register();
+		ModModelLayers.register();
 		EntityRenderers.register(ModEntities.DUCK, DuckRenderer::new);
 		EntityRenderers.register(ModEntities.CROW, CrowRenderer::new);
 		LivingEntityRenderLayerRegistrationCallback.EVENT.register((type, renderer, helper, context) -> {

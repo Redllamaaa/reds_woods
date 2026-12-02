@@ -65,9 +65,9 @@
   - Verify: gametest; manual.
 
 ## Phase 4: Polish
-- [ ] **Task 10: Animation polish**  (S): take-off/landing wing pose, perch lean
+- [x] **Task 10: Animation polish**  (S): take-off/landing now ease over ~4 ticks via a client-side `flight` blend (wings, body lean, tail, legs). Perch lean skipped: the sitting pose already settles the body.
 - [ ] **Task 11: Hand-painted texture** (user): paint over `crow_untextured.png`; replace `textures/entity/crow/crow.png`
-- [ ] **Task 12: Housekeeping** (XS): move `CROW` layer out of `DuckModelLayers` into `CrowModelLayers`; version bump + changelog
+- [x] **Task 12: Housekeeping** (XS): renamed `DuckModelLayers` to `ModModelLayers` (holds both mobs, one file instead of two). Version stays 1.6.57: the whole crow branch is one feature release.
 
 ### Checkpoint: Complete
 - [ ] All tasks done, `./gradlew build` passes, user review
