@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Added a gametest that checks ducks float back up when pushed underwater, and a plan for duck swimming and water-preference work in `tasks/`.
+
 ## 1.6.60+26.3 - 2026-12-02
 
 - Fixed ducks sinking when pushed into water: the float correction had its sign inverted, so deeper meant pushed further down. They now bob back up to the surface.

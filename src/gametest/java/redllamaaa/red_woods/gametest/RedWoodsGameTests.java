@@ -110,6 +110,29 @@ public final class RedWoodsGameTests implements CustomTestMethodInvoker {
         context.succeed();
     }
 
+    @GameTest(maxTicks = 200)
+    public void duckFloatsBackUpWhenPushedUnderwater(GameTestHelper context) {
+        // 1x1 water column, 4 deep, walled in so the water cannot spread.
+        context.setBlock(1, 0, 1, Blocks.STONE);
+        for (int y = 1; y <= 4; y++) {
+            for (int x = 0; x <= 2; x++) {
+                for (int z = 0; z <= 2; z++) {
+                    context.setBlock(x, y, z, x == 1 && z == 1 ? Blocks.WATER : Blocks.STONE);
+                }
+            }
+        }
+        DuckEntity duck = context.spawnWithNoFreeWill(ModEntities.DUCK, 1, 1, 1);
+        double surfaceY = context.absolutePos(new BlockPos(1, 4, 1)).getY() + 0.5;
+        context.runAfterDelay(80, () -> {
+            context.assertTrue(duck.getY() > surfaceY, "Duck should float up to the surface, y=" + duck.getY());
+            duck.setPos(duck.getX(), context.absolutePos(new BlockPos(1, 1, 1)).getY(), duck.getZ());
+        });
+        context.runAfterDelay(160, () -> {
+            context.assertTrue(duck.getY() > surfaceY, "Duck pushed down should float back up, y=" + duck.getY());
+            context.succeed();
+        });
+    }
+
     @GameTest
     public void tuffAndDeepslateButtonsPower(GameTestHelper context) {
         assertButtonPowers(context, "tuff", 1);
