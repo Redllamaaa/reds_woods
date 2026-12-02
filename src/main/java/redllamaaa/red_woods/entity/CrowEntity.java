@@ -134,7 +134,9 @@ public class CrowEntity extends Parrot {
 
 		@Override
 		public boolean canContinueToUse() {
-			return sessionTicks > 0 && crow.onGround() && !crow.isOrderedToSit();
+			// a tamed crow cuts its stroll short once its owner wanders off, so the vanilla follow-owner goal can take over
+			return sessionTicks > 0 && crow.onGround() && !crow.isOrderedToSit()
+					&& !(crow.getOwner() != null && crow.distanceToSqr(crow.getOwner()) > 64);
 		}
 
 		@Override
@@ -194,7 +196,8 @@ public class CrowEntity extends Parrot {
 
 		@Override
 		public boolean canUse() {
-			return !crow.isOrderedToSit() && !crow.isPassenger() && !crow.isInWater() && crow.getRandom().nextInt(40) == 0; // calibration: same odds as ForageGoal, so ~every other ground session ends in a flight
+			// tamed crows stay with their owner; for wild ones, same odds as ForageGoal, so ~every other ground session ends in a flight
+			return !crow.isTame() && !crow.isPassenger() && !crow.isInWater() && crow.getRandom().nextInt(40) == 0;
 		}
 
 		@Override

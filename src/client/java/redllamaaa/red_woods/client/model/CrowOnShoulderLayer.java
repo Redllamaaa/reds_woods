@@ -17,7 +17,7 @@ import redllamaaa.red_woods.ModEntities;
 /** Draws crows perched on a player's shoulders, mirroring vanilla's ParrotOnShoulderLayer. */
 public class CrowOnShoulderLayer extends RenderLayer<AvatarRenderState, PlayerModel> {
 	private static final float BACK_OFFSET = 0.15f; // calibration: blocks behind the parrot spot (+z is behind the player)
-	private static final float DOWN_OFFSET = 0.1f; // calibration: blocks below the parrot spot; the perched crow's legs are tucked away
+	private static final float DOWN_OFFSET = 0.3f; // calibration: blocks below the parrot spot; the perched crow's legs are tucked away
 	private final CrowModel model;
 
 	public CrowOnShoulderLayer(RenderLayerParent<AvatarRenderState, PlayerModel> parent, EntityRendererProvider.Context context) {

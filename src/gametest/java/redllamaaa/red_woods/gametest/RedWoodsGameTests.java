@@ -131,6 +131,15 @@ public final class RedWoodsGameTests implements CustomTestMethodInvoker {
                 "Left-shoulder crow should be flagged for clients"));
     }
 
+    @GameTest(maxTicks = 300, padding = 16)
+    public void tamedCrowFollowsOwner(GameTestHelper context) {
+        var owner = context.makeMockServerPlayerInLevel();
+        owner.setPos(context.absoluteVec(new net.minecraft.world.phys.Vec3(1.5, 1, 1.5)));
+        CrowEntity crow = context.spawn(ModEntities.CROW, 7, 1, 7);
+        crow.tame(owner);
+        context.succeedWhen(() -> context.assertTrue(crow.distanceTo(owner) < 4, "Tamed crow should come back to its owner"));
+    }
+
     @GameTest
     public void tamedCrowDoesNotFleeOwner(GameTestHelper context) {
         Player player = context.makeMockPlayer(GameType.SURVIVAL);
