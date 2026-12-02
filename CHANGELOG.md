@@ -24,6 +24,7 @@
 - Tidied crow spawn-rule and ground-session code.
 - Crows on a player's shoulder are now visible: the server syncs which shoulders hold crows and a new player render layer draws them perched there. The crow sits slightly further back and lower than a parrot so its head clears yours and it rests on the shoulder.
 - Fixed tamed crows ignoring their owner: they no longer take long flights, and a ground stroll ends once the owner is more than 8 blocks away so they follow (and perch) like parrots.
+- Crows now live in flocks: they spawn in groups of 3-5, and when a wild crow takes off on a long flight, nearby wild crows on the ground fly with it.
 - Tamed crows now have a sitting pose: body settled down with legs tucked under.
 
 ## 1.6.56+26.3 - 2026-12-02

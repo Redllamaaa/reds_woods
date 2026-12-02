@@ -140,6 +140,22 @@ public final class RedWoodsGameTests implements CustomTestMethodInvoker {
         context.succeedWhen(() -> context.assertTrue(crow.distanceTo(owner) < 4, "Tamed crow should come back to its owner"));
     }
 
+    @GameTest(maxTicks = 200, padding = 16, skyAccess = true) // no barrier ceiling for the cruise height to hit
+    public void wildCrowsAnswerFlockCall(GameTestHelper context) {
+        CrowEntity leader = context.spawn(ModEntities.CROW, 1, 1, 1);
+        CrowEntity follower = context.spawn(ModEntities.CROW, 3, 1, 1);
+        CrowEntity pet = context.spawn(ModEntities.CROW, 1, 1, 3);
+        pet.tame(context.makeMockPlayer(GameType.SURVIVAL));
+        pet.setOrderedToSit(true);
+        var target = context.absoluteVec(new net.minecraft.world.phys.Vec3(7, 1, 7)); // inside the arena: its barrier walls stop crows
+        context.runAfterDelay(20, () -> leader.callFlock(target.x, target.z)); // only grounded crows answer, so let them land
+        context.succeedWhen(() -> {
+            context.assertTrue(follower.position().distanceTo(target) < 5, // starts ~7 away
+                    "Called crow should fly toward the flock's destination");
+            context.assertTrue(pet.onGround(), "Tamed crow must not join the flock");
+        });
+    }
+
     @GameTest
     public void tamedCrowDoesNotFleeOwner(GameTestHelper context) {
         Player player = context.makeMockPlayer(GameType.SURVIVAL);

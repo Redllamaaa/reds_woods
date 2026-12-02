@@ -35,6 +35,7 @@ public class CrowEntity extends Parrot {
 	}
 
 	private final CrowMoveControl crowMoveControl;
+	private Vec3 flockCall; // where another crow called this one to fly (y unused); null when not called
 
 	public CrowEntity(EntityType<? extends Parrot> type, Level level) {
 		super(type, level);
@@ -68,6 +69,14 @@ public class CrowEntity extends Parrot {
 	/** The seeds Parrot#mobInteract tames with; Parrot#isFood is always false because parrots can't breed. */
 	private static boolean isCrowFood(ItemStack stack) {
 		return stack.is(ItemTags.PARROT_FOOD);
+	}
+
+	/** Calls wild crows on the ground within 16 blocks to fly to (x, z) too, spread a few blocks apart. */
+	public void callFlock(double x, double z) {
+		for (CrowEntity other : level().getEntitiesOfClass(CrowEntity.class, getBoundingBox().inflate(16),
+				c -> c != this && !c.isTame() && c.onGround())) {
+			other.flockCall = new Vec3(x + (getRandom().nextDouble() - 0.5) * 8, 0, z + (getRandom().nextDouble() - 0.5) * 8);
+		}
 	}
 
 	public boolean isFleeingPlayer() {
@@ -135,7 +144,8 @@ public class CrowEntity extends Parrot {
 		@Override
 		public boolean canContinueToUse() {
 			// a tamed crow cuts its stroll short once its owner wanders off, so the vanilla follow-owner goal can take over
-			return sessionTicks > 0 && crow.onGround() && !crow.isOrderedToSit()
+			// a called crow drops its stroll to join the flock
+			return sessionTicks > 0 && crow.onGround() && !crow.isOrderedToSit() && crow.flockCall == null
 					&& !(crow.getOwner() != null && crow.distanceToSqr(crow.getOwner()) > 64);
 		}
 
@@ -197,7 +207,8 @@ public class CrowEntity extends Parrot {
 		@Override
 		public boolean canUse() {
 			// tamed crows stay with their owner; for wild ones, same odds as ForageGoal, so ~every other ground session ends in a flight
-			return !crow.isTame() && !crow.isPassenger() && !crow.isInWater() && crow.getRandom().nextInt(40) == 0;
+			return !crow.isTame() && !crow.isPassenger() && !crow.isInWater()
+					&& (crow.flockCall != null || crow.getRandom().nextInt(40) == 0);
 		}
 
 		@Override
@@ -209,10 +220,18 @@ public class CrowEntity extends Parrot {
 
 		@Override
 		public void start() {
+			if (crow.flockCall != null) { // answering another crow's call: follow it, but don't call others
+				double dx = crow.flockCall.x - crow.getX(), dz = crow.flockCall.z - crow.getZ();
+				double len = Math.max(1.0E-3, Math.sqrt(dx * dx + dz * dz));
+				aimDry(dx / len, dz / len, len);
+				crow.flockCall = null;
+				return;
+			}
 			for (int attempt = 0; attempt < 10; attempt++) { // prefer a dry landing spot; keep the last pick otherwise
 				double angle = crow.getRandom().nextDouble() * Mth.TWO_PI;
 				if (aimDry(Mth.cos(angle), Mth.sin(angle), 40 + crow.getRandom().nextInt(40))) break;
 			}
+			crow.callFlock(destX, destZ);
 		}
 
 		/** Heads along the unit direction (x, z) for the given distance; true if that spot is dry land. */

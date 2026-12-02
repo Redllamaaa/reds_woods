@@ -74,6 +74,6 @@ public final class ModEntities {
 			}
 		}));
 		BiomeModifications.addSpawn(BiomeSelectors.includeByKey(DAPPLED_FOREST), MobCategory.CREATURE, DUCK, 10, 1, 4);
-		BiomeModifications.addSpawn(BiomeSelectors.includeByKey(DAPPLED_FOREST), MobCategory.CREATURE, CROW, 10, 1, 3);
+		BiomeModifications.addSpawn(BiomeSelectors.includeByKey(DAPPLED_FOREST), MobCategory.CREATURE, CROW, 10, 3, 5); // crows live in flocks
 	}
 }
