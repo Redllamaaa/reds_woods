@@ -167,6 +167,16 @@ public final class RedWoodsGameTests implements CustomTestMethodInvoker {
         });
     }
 
+    @GameTest(skyAccess = true, padding = 16) // open sky so the leaves top their column; padding keeps other tests' trees out of range
+    public void crowRoostsOnNearestTreetop(GameTestHelper context) {
+        context.setBlock(4, 1, 4, Blocks.OAK_LOG);
+        context.setBlock(4, 2, 4, Blocks.OAK_LEAVES);
+        context.assertTrue(context.absolutePos(new BlockPos(4, 3, 4)).equals(
+                CrowEntity.findRoost(context.getLevel(), context.absolutePos(new BlockPos(1, 1, 1)))),
+                "Crow should roost just above the nearest treetop");
+        context.succeed();
+    }
+
     @GameTest
     public void tamedCrowDoesNotFleeOwner(GameTestHelper context) {
         Player player = context.makeMockPlayer(GameType.SURVIVAL);

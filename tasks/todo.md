@@ -39,7 +39,8 @@
   - Accept: spawned groups stay within ~20 blocks while flying; single crows still fine.
   - Verify: gametest spawning 4 crows and asserting spread after N ticks; build.
   - Files: `ModEntities.java`, `CrowEntity.java`
-- [ ] **Task 6: Roost at night**  (M)
+- [x] **Task 6: Roost at night**  (M)
+  - Done: `RoostGoal` (priority 1, wild only) flies to the nearest treetop within 12 blocks (`findRoost`, nearest-first via `BlockPos.spiralAround`) when `isDarkOutside()`, then perches in the sitting pose until dawn; stays put if no tree. Not communal yet (each crow picks its own nearest tree). Night behaviour itself is not game-tested: changing the time would affect every concurrent test.
   - At dusk crows fly to a nearby log/leaf block, land and stay until dawn; skip when tamed.
   - Accept: at night most wild crows are perched/on the ground; they resume flights at day.
   - Verify: gametest with set time; manual.

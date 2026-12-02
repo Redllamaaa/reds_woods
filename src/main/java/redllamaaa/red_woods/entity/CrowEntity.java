@@ -73,6 +73,17 @@ public class CrowEntity extends Parrot {
 		return stack.is(ItemTags.PARROT_FOOD);
 	}
 
+	/** Top of the nearest tree within 12 blocks (a column topped by leaves or a log), or null if there's none. */
+	public static BlockPos findRoost(Level level, BlockPos from) {
+		for (BlockPos column : BlockPos.spiralAround(from, 12, Direction.EAST, Direction.SOUTH)) { // nearest first
+			if (!level.hasChunkAt(column)) continue;
+			BlockPos top = level.getHeightmapPos(Heightmap.Types.MOTION_BLOCKING, column);
+			BlockState crown = level.getBlockState(top.below());
+			if (crown.is(BlockTags.LEAVES) || crown.is(BlockTags.LOGS)) return top.immutable();
+		}
+		return null;
+	}
+
 	/** Calls wild crows on the ground within 16 blocks to fly to (x, z) too, spread up to 2 blocks apart. */
 	public void callFlock(double x, double z) {
 		for (CrowEntity other : level().getEntitiesOfClass(CrowEntity.class, getBoundingBox().inflate(16),
@@ -107,6 +118,7 @@ public class CrowEntity extends Parrot {
 			}
 		});
 		goalSelector.addGoal(0, new AvoidPlayerGoal(this)); // outranks the seed lure, so sprinting still scares a tempted crow
+		goalSelector.addGoal(1, new RoostGoal(this)); // outranks strolls and flights; fleeing (0) still wakes it
 		goalSelector.addGoal(2, new LongFlightGoal(this));
 		goalSelector.addGoal(2, new ForageGoal(this)); // same rank as flights, so neither cuts the other short
 	}
@@ -132,6 +144,53 @@ public class CrowEntity extends Parrot {
 			} else {
 				super.tick();
 			}
+		}
+	}
+
+	/** At night a wild crow flies to the nearest treetop (or stays put if there's none) and perches there until dawn. */
+	private static class RoostGoal extends Goal {
+		private final CrowEntity crow;
+		private BlockPos roost;
+
+		RoostGoal(CrowEntity crow) {
+			this.crow = crow;
+			setFlags(EnumSet.of(Flag.MOVE));
+		}
+
+		@Override
+		public boolean canUse() {
+			// the random check staggers a flock heading off to roost
+			return !crow.isTame() && !crow.isPassenger() && crow.level().isDarkOutside() && crow.getRandom().nextInt(20) == 0;
+		}
+
+		@Override
+		public boolean canContinueToUse() {
+			return !crow.isTame() && crow.level().isDarkOutside();
+		}
+
+		@Override
+		public void start() {
+			roost = findRoost(crow.level(), crow.blockPosition());
+		}
+
+		@Override
+		public boolean requiresUpdateEveryTick() {
+			return true; // the flying move control drops back to gravity on any tick without a target
+		}
+
+		@Override
+		public void tick() {
+			if (roost != null && crow.position().distanceToSqr(Vec3.atBottomCenterOf(roost)) > 1) {
+				crow.setInSittingPose(false);
+				crow.getMoveControl().setWantedPosition(roost.getX() + 0.5, roost.getY() + 0.5, roost.getZ() + 0.5, 1.0);
+			} else {
+				crow.setInSittingPose(crow.onGround()); // no more steering: it drops onto the perch and tucks in
+			}
+		}
+
+		@Override
+		public void stop() {
+			crow.setInSittingPose(false);
 		}
 	}
 
