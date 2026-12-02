@@ -56,6 +56,10 @@ public class Red_woods implements ModInitializer {
 		ModCraftingTables.registerVanillaVariants();
 		ModBanners.register();
 		ModWoods.init();
+		for (var plant : new net.minecraft.world.level.block.Block[] {ModBlocks.SHORT_YELLOW_GRASS,
+				ModBlocks.TALL_YELLOW_GRASS, ModBlocks.YELLOW_BUSH}) {
+			ModBlocks.registerFlammable(plant, 60, 100);
+		}
 		ModCreativeTabs.init();
 		ModVillagerVariants.init();
 

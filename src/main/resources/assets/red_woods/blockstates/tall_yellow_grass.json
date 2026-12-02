@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "half=lower": {
+      "model": "red_woods:block/tall_yellow_grass_bottom"
+    },
+    "half=upper": {
+      "model": "red_woods:block/tall_yellow_grass_top"
+    }
+  }
+}

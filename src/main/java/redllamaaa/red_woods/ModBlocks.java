@@ -22,6 +22,7 @@ import net.minecraft.world.level.storage.loot.providers.number.ints.ContextIntPr
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.CarpetBlock;
+import net.minecraft.world.level.block.DoublePlantBlock;
 import net.minecraft.world.level.block.FenceBlock;
 import net.minecraft.world.level.block.HangingMossBlock;
 import net.minecraft.world.level.block.BonemealableFeaturePlacerBlock;
@@ -31,6 +32,8 @@ import net.minecraft.world.level.block.StairBlock;
 import net.minecraft.world.level.block.WallBlock;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.ButtonBlock;
+import redllamaaa.red_woods.block.YellowBushBlock;
+import redllamaaa.red_woods.block.YellowGrassBlock;
 import net.minecraft.world.level.block.state.properties.BlockSetType;
 import net.minecraft.world.level.block.PressurePlateBlock;
 
@@ -60,6 +63,13 @@ public final class ModBlocks {
             HangingMossBlock::new);
     public static final Block HANGING_PEAT_MOSS = register("hanging_peat_moss", Blocks.PALE_HANGING_MOSS,
             HangingMossBlock::new);
+
+    public static final Block SHORT_YELLOW_GRASS = register("short_yellow_grass", Blocks.SHORT_GRASS,
+            YellowGrassBlock::new, itemProperties -> itemProperties.compostable(ContextIntProviders.COMPOSTABLE_LOW));
+    public static final Block TALL_YELLOW_GRASS = register("tall_yellow_grass", Blocks.TALL_GRASS,
+            DoublePlantBlock::new, itemProperties -> itemProperties.compostable(ContextIntProviders.COMPOSTABLE_LOW));
+    public static final Block YELLOW_BUSH = register("yellow_bush", Blocks.BUSH,
+            YellowBushBlock::new, itemProperties -> itemProperties.compostable(ContextIntProviders.COMPOSTABLE_LOW));
 
     private static List<BlockMaterial> defaultTerracottaMaterials() {
         List<BlockMaterial> materials = new ArrayList<>();

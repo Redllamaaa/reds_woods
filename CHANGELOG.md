@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.6.65+26.3 - 2026-12-02
+
+- Added Short Yellow Grass, Tall Yellow Grass and Yellow Bush: they behave like vanilla short grass, tall grass and bush (replaceable, shears drops, seed drops, bone meal grows short grass into tall, flammable, compostable).
+
 ## 1.6.64+26.3 - 2026-12-02
 
 - Added the crow: a parrot-like bird (flies, tameable with seeds, sits on shoulders) that spawns in the Dappled Forest, with its own model, texture and spawn egg.

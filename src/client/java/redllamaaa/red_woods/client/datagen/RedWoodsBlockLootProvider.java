@@ -35,7 +35,7 @@ public final class RedWoodsBlockLootProvider implements DataProvider {
             // Leaves have hand-authored Silk Touch, Fortune, sapling, and stick drops.
             if (block instanceof LeavesBlock || block instanceof HangingMossBlock
                     || path.endsWith("_barrel") || path.endsWith("_beehive")
-                    || path.endsWith("_lectern")) {
+                    || path.endsWith("_lectern") || path.endsWith("yellow_grass") || path.equals("yellow_bush")) {
                 continue;
             }
             String itemPath = path.startsWith("wall_") ? path.substring("wall_".length()) : path;

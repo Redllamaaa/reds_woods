@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/cross",
+  "textures": {
+    "cross": "red_woods:block/tall_yellow_grass"
+  }
+}
