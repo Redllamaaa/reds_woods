@@ -68,15 +68,20 @@ public class DuckEntity extends Animal {
 		goalSelector.addGoal(3, new TemptGoal(this, 0.25, stack -> stack.is(Items.WHEAT_SEEDS), false));
 		goalSelector.addGoal(4, new FollowParentGoal(this, 0.25));
 		goalSelector.addGoal(5, new SeekWaterGoal(this));
-		goalSelector.addGoal(6, new RandomStrollGoal(this, 0.25) {
+		goalSelector.addGoal(6, new RandomStrollGoal(this, 0.25, 60) {
 			@Override
 			protected Vec3 getPosition() {
-				// A duck already swimming only strolls to other water, never back onto land.
-				Vec3 pos = super.getPosition();
-				// 10% of land targets pass through so ducks can still leave small pools.
-				if (pos != null && isInWater() && getRandom().nextInt(10) != 0
-						&& !level().getFluidState(BlockPos.containing(pos)).is(FluidTags.WATER)) return null;
-				return pos;
+				if (!isInWater()) return super.getPosition();
+				// Swimming: paddle to a random open surface-water block nearby (vanilla's picker
+				// rarely finds water targets, which left ducks sitting still).
+				for (int i = 0; i < 10; i++) {
+					BlockPos p = blockPosition().offset(getRandom().nextInt(13) - 6, 0, getRandom().nextInt(13) - 6);
+					if (level().getFluidState(p).is(FluidTags.WATER) && level().getBlockState(p.above()).isAir()) {
+						return Vec3.atBottomCenterOf(p);
+					}
+				}
+				// No water found: 10% of the time stroll anywhere so ducks can leave small pools.
+				return getRandom().nextInt(10) == 0 ? super.getPosition() : null;
 			}
 		});
 		goalSelector.addGoal(7, new LookAtPlayerGoal(this, Player.class, 6.0F));

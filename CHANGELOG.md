@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.6.63+26.3 - 2026-12-02
+
+- Fixed ducks sitting still once in water; they now paddle around the pond.
+- Added a gametest that checks a duck swims at least 3 blocks across a large pool.
+
 ## 1.6.62+26.3 - 2026-12-02
 
 - Ducks seek water more eagerly (before wandering, about 5% of checks instead of 1%) and, once swimming, mostly wander to other water instead of strolling back onto land (it occasionally wanders out of small pools).
