@@ -178,6 +178,15 @@ public final class RedWoodsGameTests implements CustomTestMethodInvoker {
     }
 
     @GameTest
+    public void crowCawsInsteadOfChirping(GameTestHelper context) {
+        CrowEntity crow = context.spawnWithNoFreeWill(ModEntities.CROW, 1, 1, 1);
+        for (int i = 0; i < 20; i++) { // the parrot's mimicry can pick another mob's sound, but never its own chirp
+            context.assertFalse(crow.getAmbientSound() == net.minecraft.sounds.SoundEvents.PARROT_AMBIENT, "Crow must not chirp like a parrot");
+        }
+        context.succeed();
+    }
+
+    @GameTest
     public void tamedCrowDoesNotFleeOwner(GameTestHelper context) {
         Player player = context.makeMockPlayer(GameType.SURVIVAL);
         player.setPos(context.absoluteVec(new net.minecraft.world.phys.Vec3(1.5, 1, 1.5)));

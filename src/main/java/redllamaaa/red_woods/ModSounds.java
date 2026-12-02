@@ -10,7 +10,15 @@ public final class ModSounds {
 			Red_woods.id("entity.duck.quack"),
 			SoundEvent.createVariableRangeEvent(Red_woods.id("entity.duck.quack")));
 
+	public static final SoundEvent CROW_CAW = register("entity.crow.caw");
+	public static final SoundEvent CROW_HURT = register("entity.crow.hurt");
+	public static final SoundEvent CROW_DEATH = register("entity.crow.death");
+
 	private ModSounds() {}
+
+	private static SoundEvent register(String name) {
+		return Registry.register(BuiltInRegistries.SOUND_EVENT, Red_woods.id(name), SoundEvent.createVariableRangeEvent(Red_woods.id(name)));
+	}
 
 	public static void init() {}
 }

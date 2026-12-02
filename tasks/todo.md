@@ -45,8 +45,9 @@
   - Accept: at night most wild crows are perched/on the ground; they resume flights at day.
   - Verify: gametest with set time; manual.
   - Files: `CrowEntity.java`
-- [ ] **Task 7: Caw sounds**  (S; first find a public-domain/CC0 crow call and get user approval of the source and licence)
+- [x] **Task 7: Caw sounds**  (S; first find a public-domain/CC0 crow call and get user approval of the source and licence)
   - Ambient/hurt/death events in `ModSounds`, `sounds.json`, lang subtitles, override parrot sounds (keep mimicry).
+  - Done: three clips (`caw1-3.ogg`) cut from the public-domain USGS American crow recording on Wikimedia Commons (File:Corvus_brachyrhynchos_call.ogg); hurt = caw1 at pitch 1.4, death = caw3 at pitch 0.7 via `sounds.json`. Parrot mob mimicry kept.
   - Accept: crows caw instead of chirp; subtitles present.
   - Verify: build; manual listen.
   - Files: `ModSounds.java`, `CrowEntity.java`, `sounds.json`, `en_us.json`, `.ogg` assets

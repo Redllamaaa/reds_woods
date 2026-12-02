@@ -8,6 +8,9 @@ import net.minecraft.tags.BlockTags;
 import net.minecraft.tags.FluidTags;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.util.Mth;
+import net.minecraft.sounds.SoundEvent;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.ai.control.FlyingMoveControl;
@@ -25,6 +28,7 @@ import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.phys.Vec3;
+import redllamaaa.red_woods.ModSounds;
 
 /** A parrot in everything but looks and where it spawns: flies, can be tamed with seeds, sits on shoulders. */
 public class CrowEntity extends Parrot {
@@ -96,6 +100,22 @@ public class CrowEntity extends Parrot {
 	@Override
 	public boolean shouldTryTeleportToOwner() {
 		return getOwner() != null && distanceToSqr(getOwner()) >= 24 * 24;
+	}
+
+	@Override
+	public SoundEvent getAmbientSound() {
+		SoundEvent sound = super.getAmbientSound(); // keeps the parrot's occasional mob mimicry: real crows mimic too
+		return sound == SoundEvents.PARROT_AMBIENT ? ModSounds.CROW_CAW : sound;
+	}
+
+	@Override
+	protected SoundEvent getHurtSound(DamageSource source) {
+		return ModSounds.CROW_HURT;
+	}
+
+	@Override
+	protected SoundEvent getDeathSound() {
+		return ModSounds.CROW_DEATH;
 	}
 
 	public boolean isFleeingPlayer() {
