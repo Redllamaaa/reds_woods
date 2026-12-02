@@ -197,6 +197,16 @@ public final class RedWoodsGameTests implements CustomTestMethodInvoker {
         context.succeed();
     }
 
+    @GameTest(skyAccess = true)
+    public void crowRisesStraightUpToNearbyPerch(GameTestHelper context) {
+        CrowEntity crow = context.spawnWithNoFreeWill(ModEntities.CROW, 1, 1, 1);
+        var perch = context.absoluteVec(new net.minecraft.world.phys.Vec3(4.5, 7, 1.5)); // 3 blocks across, 6 up
+        CrowEntity.steer(crow, perch.x, perch.y, perch.z, 1.0);
+        context.assertTrue(Mth.lengthSquared(crow.getMoveControl().getWantedX() - crow.getX(), crow.getMoveControl().getWantedZ() - crow.getZ()) < 0.25,
+                "Below a nearby perch the crow should rise straight up, not cut across toward it");
+        context.succeed();
+    }
+
     @GameTest
     public void tamedCrowDoesNotFleeOwner(GameTestHelper context) {
         Player player = context.makeMockPlayer(GameType.SURVIVAL);

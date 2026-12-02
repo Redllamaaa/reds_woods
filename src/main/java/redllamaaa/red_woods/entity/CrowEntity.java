@@ -91,7 +91,8 @@ public class CrowEntity extends Parrot {
 	/**
 	 * Flies toward (x, y, z) without ramming leaves, since flight steers straight at its target with no pathfinding.
 	 * Under a canopy the crow keeps just below the leaves and heads out from under them (away from a target overhead,
-	 * such as a roost in the same tree); in the open it climbs steeply so it doesn't clip treetops it is rising past.
+	 * such as a roost in the same tree); in the open it rises straight up to a nearby perch, or climbs steeply toward a
+	 * distant target, so it doesn't clip treetops it is rising past.
 	 */
 	public static void steer(CrowEntity crow, double x, double y, double z, double speed) {
 		Level level = crow.level();
@@ -108,7 +109,12 @@ public class CrowEntity extends Parrot {
 				z = crow.getZ() + oz / len * 6;
 			}
 			y = Math.min(y, ceiling - 1.0);
-		} else if (y > crow.getY() + 2 && dist > 1.5) { // open sky: climb steeply, edging forward only a little
+		} else if (y > crow.getY() + 0.5 && dist < 10) {
+			// target up and nearby (a treetop): rise straight up, then step across, so it can't drift back under the canopy;
+			// the small step along its current heading keeps the controller from spinning it on the spot
+			x = crow.getX() - Mth.sin(crow.getYRot() * Mth.DEG_TO_RAD) * 0.3;
+			z = crow.getZ() + Mth.cos(crow.getYRot() * Mth.DEG_TO_RAD) * 0.3;
+		} else if (y > crow.getY() + 2 && dist > 1.5) { // open sky, distant target: climb steeply, edging forward only a little
 			x = crow.getX() + dx / dist * 1.5;
 			z = crow.getZ() + dz / dist * 1.5;
 		}
