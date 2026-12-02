@@ -7,6 +7,8 @@ import net.minecraft.tags.FluidTags;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.ai.control.FlyingMoveControl;
+import net.minecraft.world.entity.ai.control.MoveControl;
 import net.minecraft.world.entity.ai.goal.Goal;
 import net.minecraft.world.entity.ai.goal.TemptGoal;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
@@ -28,8 +30,17 @@ public class CrowEntity extends Parrot {
 
 	}
 
+	private final CrowMoveControl crowMoveControl;
+
 	public CrowEntity(EntityType<? extends Parrot> type, Level level) {
 		super(type, level);
+		moveControl = crowMoveControl = new CrowMoveControl(this);
+	}
+
+	/** Walks (with gravity, stepping up blocks) toward x, z for this tick. Call every tick to keep walking. */
+	public void walkTo(double x, double z) {
+		crowMoveControl.walking = true;
+		crowMoveControl.setWantedPosition(x, getY(), z, 0.5); // calibration: strut speed, fraction of MOVEMENT_SPEED
 	}
 
 	/** True when the top block of this column is water, i.e. a crow that stops flying here would land in it. */
@@ -63,6 +74,75 @@ public class CrowEntity extends Parrot {
 		});
 		goalSelector.addGoal(0, new AvoidPlayerGoal(this)); // outranks the seed lure, so sprinting still scares a tempted crow
 		goalSelector.addGoal(2, new LongFlightGoal(this));
+		goalSelector.addGoal(3, new ForageGoal(this));
+	}
+
+	/** The parrot's flying controller, except a tick requested via {@link #walkTo} walks on the ground instead. */
+	private static class CrowMoveControl extends FlyingMoveControl<CrowEntity> {
+		private final MoveControl<CrowEntity> walker;
+		private boolean walking;
+
+		CrowMoveControl(CrowEntity crow) {
+			super(crow, 10, false); // same as Parrot
+			walker = new MoveControl<>(crow);
+		}
+
+		@Override
+		public void tick() {
+			if (walking && operation == Operation.MOVE_TO) {
+				walking = false;
+				operation = Operation.WAIT;
+				mob.setNoGravity(false);
+				walker.setWantedPosition(wantedX, wantedY, wantedZ, speedModifier);
+				walker.tick();
+			} else {
+				super.tick();
+			}
+		}
+	}
+
+	/** Struts a few blocks across the ground between flights, like a crow picking through grass. */
+	private static class ForageGoal extends Goal {
+		private final CrowEntity crow;
+		private double targetX, targetZ;
+		private int ticks;
+
+		ForageGoal(CrowEntity crow) {
+			this.crow = crow;
+			setFlags(EnumSet.of(Flag.MOVE));
+		}
+
+		@Override
+		public boolean canUse() {
+			if (!crow.onGround() || crow.isOrderedToSit() || crow.isPassenger() || crow.isInWater()
+					|| crow.getRandom().nextInt(60) != 0) return false;
+			double angle = crow.getRandom().nextDouble() * Mth.TWO_PI;
+			double dist = 2 + crow.getRandom().nextInt(4);
+			targetX = crow.getX() + Mth.cos(angle) * dist;
+			targetZ = crow.getZ() + Mth.sin(angle) * dist;
+			return !isWaterBelow(crow.level(), targetX, targetZ);
+		}
+
+		@Override
+		public boolean canContinueToUse() {
+			return ticks < 100 && crow.onGround() && Mth.lengthSquared(targetX - crow.getX(), targetZ - crow.getZ()) > 0.25;
+		}
+
+		@Override
+		public void start() {
+			ticks = 0;
+		}
+
+		@Override
+		public boolean requiresUpdateEveryTick() {
+			return true; // walking only lasts for the tick it was requested
+		}
+
+		@Override
+		public void tick() {
+			ticks++;
+			crow.walkTo(targetX, targetZ);
+		}
 	}
 
 	/** Picks a spot 40-80 blocks away and flies there, cruising a few blocks above the terrain and treetops. */

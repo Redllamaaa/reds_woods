@@ -7,6 +7,7 @@ import net.fabricmc.fabric.api.gametest.v1.CustomTestMethodInvoker;
 import net.fabricmc.fabric.api.gametest.v1.GameTest;
 import net.minecraft.core.BlockPos;
 import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
@@ -85,6 +86,19 @@ public final class RedWoodsGameTests implements CustomTestMethodInvoker {
         player.setSprinting(true);
         CrowEntity crow = context.spawn(ModEntities.CROW, 3, 1, 1);
         context.succeedWhen(() -> context.assertTrue(crow.isFleeingPlayer(), "Sprinting player should scare the crow"));
+    }
+
+    @GameTest(maxTicks = 100)
+    public void crowWalksOnTheGround(GameTestHelper context) {
+        CrowEntity crow = context.spawn(ModEntities.CROW, 1, 1, 1);
+        crow.tame(context.makeMockPlayer(GameType.SURVIVAL));
+        crow.setOrderedToSit(true); // keeps random flights and strolls out of the way
+        var target = context.absoluteVec(new net.minecraft.world.phys.Vec3(4.5, 1, 1.5));
+        context.onEachTick(() -> crow.walkTo(target.x, target.z));
+        context.succeedWhen(() -> {
+            context.assertTrue(crow.onGround(), "Walking crow should stay on the ground");
+            context.assertTrue(Mth.lengthSquared(target.x - crow.getX(), target.z - crow.getZ()) < 0.5, "Crow should walk to the target, at " + crow.position() + " target " + target);
+        });
     }
 
     @GameTest

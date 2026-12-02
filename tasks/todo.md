@@ -11,8 +11,8 @@
   - Files: `CrowEntity.java`, `RedWoodsGameTests.java`
 - [x] **Task 1b: Cat-style taming**  (S)
   - Cat-style: hold seeds and wild crows within ~10 blocks come to you and don't flee; sprinting scares them. Feeding tames with the parrot's 1-in-10 chance. (Ocelot-style head-turn scaring was too strict in play: turning to feed the crow spooked it.)
-- [ ] **Task 2: Ground foraging stroll**  (S)
-  - Between flights, walk on the ground with `WaterAvoidingRandomStrollGoal` at low priority; add a small head-bob in `CrowModel` while walking.
+- [x] **Task 2: Ground foraging stroll**  (S)
+  - Done with a custom `ForageGoal`: struts 2-5 blocks on the ground (never toward water) via `CrowMoveControl`, which walks with gravity for a requested tick and otherwise flies like the parrot. The vanilla stroll goal would have used the flying controller and hopped. Head bobs twice per stride in `CrowModel`.
   - Accept: crow no longer freezes between flights; walk animation uses head bob.
   - Verify: build; manual walk check.
   - Files: `CrowEntity.java`, `CrowModel.java`

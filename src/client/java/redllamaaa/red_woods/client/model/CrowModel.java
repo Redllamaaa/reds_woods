@@ -101,6 +101,9 @@ public class CrowModel extends EntityModel<ParrotRenderState> {
 			part.y += sitting ? SIT_DROP : 0f;
 		}
 		leftLeg.visible = rightLeg.visible = !sitting; // legs tuck under the feathers when perched
+		if (!flying) { // head bobs forward and back twice per stride, like a strutting crow
+			head.z += Mth.sin(state.walkAnimationPos * 1.3324f) * 0.8f * Mth.clamp(state.walkAnimationSpeed * 2f, 0f, 1f);
+		}
 
 		float swing = flying ? 0f : Mth.cos(state.walkAnimationPos * 0.6662f) * 1.4f * state.walkAnimationSpeed;
 		leftLeg.xRot = flying ? 1.3f : swing; // legs tucked back in flight
