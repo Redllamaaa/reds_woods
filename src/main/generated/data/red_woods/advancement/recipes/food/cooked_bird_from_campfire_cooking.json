@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_raw_bird": {
+      "conditions": {
+        "items": [
+          {
+            "items": "red_woods:raw_bird"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipes": "red_woods:cooked_bird_from_campfire_cooking"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_raw_bird"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "red_woods:cooked_bird_from_campfire_cooking"
+    ]
+  }
+}

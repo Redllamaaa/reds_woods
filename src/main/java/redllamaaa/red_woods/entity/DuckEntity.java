@@ -22,6 +22,7 @@ import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.level.pathfinder.PathType;
 import net.minecraft.sounds.SoundEvent;
 import redllamaaa.red_woods.ModSounds;
@@ -31,7 +32,8 @@ public class DuckEntity extends Animal {
 
 	public static AttributeSupplier.Builder createAttributes() {
 		return Animal.createAnimalAttributes()
-				.add(Attributes.MAX_HEALTH, 4.0);
+				.add(Attributes.MAX_HEALTH, 4.0)
+				.add(Attributes.WATER_MOVEMENT_EFFICIENCY, 1.0); // full speed in water, like a swimmer
 	}
 
 	public DuckEntity(EntityType<? extends Animal> type, Level level) {
@@ -44,7 +46,7 @@ public class DuckEntity extends Animal {
 		super.tick();
 		if (isInWater()) {
 			double h = getFluidHeight(FluidTags.WATER);
-			setDeltaMovement(getDeltaMovement().x, Mth.clamp((FLOAT_DEPTH - h) * 0.5, -0.1, 0.1), getDeltaMovement().z);
+			setDeltaMovement(getDeltaMovement().x, Mth.clamp((h - FLOAT_DEPTH) * 0.5, -0.1, 0.1), getDeltaMovement().z);
 		}
 	}
 
@@ -65,8 +67,23 @@ public class DuckEntity extends Animal {
 		goalSelector.addGoal(2, new BreedGoal(this, 0.25));
 		goalSelector.addGoal(3, new TemptGoal(this, 0.25, stack -> stack.is(Items.WHEAT_SEEDS), false));
 		goalSelector.addGoal(4, new FollowParentGoal(this, 0.25));
-		goalSelector.addGoal(5, new RandomStrollGoal(this, 0.25));
-		goalSelector.addGoal(6, new SeekWaterGoal(this));
+		goalSelector.addGoal(5, new SeekWaterGoal(this));
+		goalSelector.addGoal(6, new RandomStrollGoal(this, 0.25, 60) {
+			@Override
+			protected Vec3 getPosition() {
+				if (!isInWater()) return super.getPosition();
+				// Swimming: paddle to a random open surface-water block nearby (vanilla's picker
+				// rarely finds water targets, which left ducks sitting still).
+				for (int i = 0; i < 10; i++) {
+					BlockPos p = blockPosition().offset(getRandom().nextInt(13) - 6, 0, getRandom().nextInt(13) - 6);
+					if (level().getFluidState(p).is(FluidTags.WATER) && level().getBlockState(p.above()).isAir()) {
+						return Vec3.atBottomCenterOf(p);
+					}
+				}
+				// No water found: 10% of the time stroll anywhere so ducks can leave small pools.
+				return getRandom().nextInt(10) == 0 ? super.getPosition() : null;
+			}
+		});
 		goalSelector.addGoal(7, new LookAtPlayerGoal(this, Player.class, 6.0F));
 		goalSelector.addGoal(8, new RandomLookAroundGoal(this));
 	}
@@ -96,7 +113,7 @@ public class DuckEntity extends Animal {
 
 		@Override
 		public boolean canUse() {
-			if (duck.isInWater() || duck.getRandom().nextInt(100) != 0) return false;
+			if (duck.isInWater() || duck.getRandom().nextInt(20) != 0) return false; // ~5% per tick-check: seek water often
 			for (int i = 0; i < 20; i++) {
 				BlockPos p = duck.blockPosition().offset(
 						duck.getRandom().nextInt(21) - 10, duck.getRandom().nextInt(5) - 2, duck.getRandom().nextInt(21) - 10);

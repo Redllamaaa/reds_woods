@@ -35,6 +35,8 @@ public final class ModCreativeTabs {
                 }
                 output.accept(ModEntities.DUCK_SPAWN_EGG);
                 output.accept(ModEntities.CROW_SPAWN_EGG);
+                output.accept(ModFoods.RAW_BIRD);
+                output.accept(ModFoods.COOKED_BIRD);
             })
             .build();
 

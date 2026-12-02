@@ -42,7 +42,6 @@ public final class ModBlocks {
     public static final TagKey<Item> CONCRETE_WALLS = TagKey.create(Registries.ITEM, Red_woods.id("concrete_walls"));
     private static final List<Block> BLOCKS = new ArrayList<>();
     private static final List<Block> LOOT_TABLE_BLOCKS = new ArrayList<>();
-    private static final List<FlammableBlock> FLAMMABLE_BLOCKS = new ArrayList<>();
     private static final List<StairSlabVariant> STAIR_SLAB_VARIANTS = new ArrayList<>();
     private static final List<Variant> STAIR_VARIANTS = new ArrayList<>();
     private static final List<Variant> FENCE_VARIANTS = new ArrayList<>();
@@ -82,7 +81,6 @@ public final class ModBlocks {
     }
 
     public record BlockMaterial(String name, Block material) {}
-    private record FlammableBlock(Block block, int flammability, int spreadChance) {}
     public record Variant(String name, String unlockName, Block material, Block block) {}
     public record StairSlabVariant(String name, String unlockName, Block material, Block stairs, Block slab) {}
 
@@ -210,7 +208,7 @@ public final class ModBlocks {
     }
 
     static void registerFlammable(Block block, int flammability, int spreadChance) {
-        FLAMMABLE_BLOCKS.add(new FlammableBlock(block, flammability, spreadChance));
+        FlammableBlockRegistry.getDefaultInstance().add(block, flammability, spreadChance);
     }
 
     /** Registers stair and slab pairs for a collection of named material blocks. */
@@ -319,12 +317,5 @@ public final class ModBlocks {
 
     public static List<Block> lootTableBlocks() {
         return List.copyOf(LOOT_TABLE_BLOCKS);
-    }
-
-    static void registerBehaviors() {
-        FlammableBlockRegistry flammables = FlammableBlockRegistry.getDefaultInstance();
-        for (FlammableBlock entry : FLAMMABLE_BLOCKS) {
-            flammables.add(entry.block(), entry.flammability(), entry.spreadChance());
-        }
     }
 }

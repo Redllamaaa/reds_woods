@@ -1,10 +1,6 @@
 # Changelog
 
-## Unreleased
-
-- Added `tasks/plan.md` and `tasks/todo.md`: review of crow behaviour against real crows and other crow mods, with a task breakdown.
-
-## 1.6.57+26.3 - 2026-12-02
+## 1.6.64+26.3 - 2026-12-02
 
 - Added the crow: a parrot-like bird (flies, tameable with seeds, sits on shoulders) that spawns in the Dappled Forest, with its own model, texture and spawn egg.
 - Crows now fly like real birds: wings spread wide and beat in flap-flap-glide bursts, legs tucked back, tail level.
@@ -37,6 +33,37 @@
 - Tamed crows now have a sitting pose: body settled down with legs tucked under.
 - Updated the crow model and texture from the new Blockbench file: hooked three-block beak and a second, narrower set of central tail feathers; the crow texture is now the hand-painted 64x64 one and the model layer is 64x64.
 - Repainted the crow texture (beak and tail now fully painted) and gave the crow spawn egg a new "CAW" icon.
+- Added `tasks/plan.md` and `tasks/todo.md`: review of crow behaviour against real crows and other crow mods, with a task breakdown.
+
+## 1.6.63+26.3 - 2026-12-02
+
+- Fixed ducks sitting still once in water; they now paddle around the pond.
+- Added a gametest that checks a duck swims at least 3 blocks across a large pool.
+
+## 1.6.62+26.3 - 2026-12-02
+
+- Ducks seek water more eagerly (before wandering, about 5% of checks instead of 1%) and, once swimming, mostly wander to other water instead of strolling back onto land (it occasionally wanders out of small pools).
+- Added gametests: a duck walks to a pool a few blocks away, and a duck in a pool stays in it.
+
+## 1.6.61+26.3 - 2026-12-02
+
+- Ducks now swim at full speed in water (water movement efficiency 1.0 instead of the default reduction).
+- Added a gametest that checks ducks float back up when pushed underwater, and a plan for duck swimming and water-preference work in `tasks/`.
+
+## 1.6.60+26.3 - 2026-12-02
+
+- Fixed ducks sinking when pushed into water: the float correction had its sign inverted, so deeper meant pushed further down. They now bob back up to the surface.
+
+- Simplified registration code: flammability goes straight to Fabric's registry instead of a deferred list, the mushroom materials are listed once, and template comments are removed.
+
+## 1.6.59+26.3 - 2026-12-02
+
+- Ducks now drop 0-2 feathers and 1 Raw Bird (Cooked Bird if killed on fire; Looting adds more), like chickens.
+- Added Raw Bird (30% chance of Hunger, like raw chicken) and Cooked Bird (chicken-equivalent food). Cooked Bird is made by smelting, smoking (half time) or campfire cooking Raw Bird. Both are in the `meat` item tag, plus `c:foods/raw_meat` and `c:foods/cooked_meat`.
+
+## 1.6.57+26.3 - 2026-12-02
+
+- Fixed Red Shrubs generating on water, on top of plants and on leaves: they now need a block with a solid top face (stone, dirt, planks, ice and so on).
 
 ## 1.6.56+26.3 - 2026-12-02
 

@@ -20,6 +20,7 @@ import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.GameType;
 import redllamaaa.red_woods.entity.CrowEntity;
+import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.npc.villager.Villager;
 import net.minecraft.world.entity.npc.villager.VillagerType;
 import redllamaaa.red_woods.ModBlocks;
@@ -295,6 +296,99 @@ public final class RedWoodsGameTests implements CustomTestMethodInvoker {
         context.succeed();
     }
 
+    @GameTest(maxTicks = 200)
+    public void duckFloatsBackUpWhenPushedUnderwater(GameTestHelper context) {
+        // 1x1 water column, 4 deep, walled in so the water cannot spread.
+        context.setBlock(1, 0, 1, Blocks.STONE);
+        for (int y = 1; y <= 4; y++) {
+            for (int x = 0; x <= 2; x++) {
+                for (int z = 0; z <= 2; z++) {
+                    context.setBlock(x, y, z, x == 1 && z == 1 ? Blocks.WATER : Blocks.STONE);
+                }
+            }
+        }
+        DuckEntity duck = context.spawnWithNoFreeWill(ModEntities.DUCK, 1, 1, 1);
+        double surfaceY = context.absolutePos(new BlockPos(1, 4, 1)).getY() + 0.5;
+        context.runAfterDelay(80, () -> {
+            context.assertTrue(duck.getY() > surfaceY, "Duck should float up to the surface, y=" + duck.getY());
+            duck.setPos(duck.getX(), context.absolutePos(new BlockPos(1, 1, 1)).getY(), duck.getZ());
+        });
+        context.runAfterDelay(160, () -> {
+            context.assertTrue(duck.getY() > surfaceY, "Duck pushed down should float back up, y=" + duck.getY());
+            context.succeed();
+        });
+    }
+
+    /** Stone slab 9x9 (3 thick, top at y=3) with a 2-deep water pool cut into it over [x0,x1] x [z0,z1]. */
+    private static void buildPoolInFloor(GameTestHelper context, int x0, int x1, int z0, int z1) {
+        for (int x = 0; x <= 8; x++) {
+            for (int z = 0; z <= 8; z++) {
+                for (int y = 0; y <= 2; y++) {
+                    boolean pool = x >= x0 && x <= x1 && z >= z0 && z <= z1 && y >= 1;
+                    context.setBlock(x, y, z, pool ? Blocks.WATER : Blocks.STONE);
+                }
+            }
+        }
+    }
+
+    @GameTest(maxTicks = 600)
+    public void duckWalksToNearbyWater(GameTestHelper context) {
+        // Pool is 4 wide: the duck only samples ~20 random spots per attempt, a tiny pool is found too rarely to test reliably.
+        buildPoolInFloor(context, 4, 7, 0, 8);
+        DuckEntity duck = context.spawn(ModEntities.DUCK, 1, 3, 2);
+        context.succeedWhen(() -> context.assertTrue(duck.isInWater(), "Duck should have reached the pool, duck at " + duck.blockPosition() + " rel " + context.relativePos(duck.blockPosition())));
+    }
+
+    @GameTest(maxTicks = 300)
+    public void duckMostlyStaysInLargePool(GameTestHelper context) {
+        // Ducks may occasionally wander out; require a clear majority of samples in water.
+        buildPoolInFloor(context, 1, 7, 1, 7);
+        DuckEntity duck = context.spawn(ModEntities.DUCK, 4, 3, 4);
+        int[] inWater = {0};
+        for (int t = 10; t <= 200; t += 10) {
+            context.runAfterDelay(t, () -> { if (duck.isInWater()) inWater[0]++; });
+        }
+        context.runAfterDelay(201, () -> {
+            context.assertTrue(inWater[0] >= 12, "Duck in water for only " + inWater[0] + "/20 samples");
+            context.succeed();
+        });
+    }
+
+    @GameTest(maxTicks = 600)
+    public void duckSwimsAroundLargePool(GameTestHelper context) {
+        // Regression: ducks used to sit still once in water. Pool is x/z 1..7, duck starts near one side so 3 blocks is reachable; it must paddle >= 3 blocks away.
+        buildPoolInFloor(context, 1, 7, 1, 7);
+        // Wall the rim so the duck can't walk off and the test only measures swimming.
+        for (int i = 0; i <= 8; i++) {
+            for (int y = 3; y <= 4; y++) {
+                context.setBlock(i, y, 0, Blocks.STONE);
+                context.setBlock(i, y, 8, Blocks.STONE);
+                context.setBlock(0, y, i, Blocks.STONE);
+                context.setBlock(8, y, i, Blocks.STONE);
+            }
+        }
+        DuckEntity duck = context.spawn(ModEntities.DUCK, 2, 3, 4);
+        double startX = duck.getX();
+        double startZ = duck.getZ();
+        // Strolling stops once noActionTime >= 100 (no player nearby in a gametest), so keep resetting it.
+        for (int t = 10; t <= 600; t += 10) context.runAfterDelay(t, () -> duck.setNoActionTime(0));
+        context.succeedWhen(() -> context.assertTrue(
+                duck.isInWater() && Math.hypot(duck.getX() - startX, duck.getZ() - startZ) >= 3.0,
+                "Duck never swam 3 blocks from its start, now at " + duck.blockPosition() + " rel " + context.relativePos(duck.blockPosition())));
+    }
+
+    @GameTest
+    public void duckHasFullWaterMovementEfficiency(GameTestHelper context) {
+        // Displacement comparison is not robust (water drag vs. forced velocity), so assert the attribute.
+        DuckEntity duck = context.spawnWithNoFreeWill(ModEntities.DUCK, 1, 1, 1);
+        var chicken = context.spawnWithNoFreeWill(EntityTypes.CHICKEN, 2, 1, 1);
+        context.assertTrue(duck.getAttributeValue(Attributes.WATER_MOVEMENT_EFFICIENCY) == 1.0,
+                "Duck water movement efficiency should be 1.0");
+        context.assertTrue(chicken.getAttributeValue(Attributes.WATER_MOVEMENT_EFFICIENCY) < 1.0,
+                "Chicken keeps the default (reduced) water movement efficiency");
+        context.succeed();
+    }
+
     @GameTest
     public void tuffAndDeepslateButtonsPower(GameTestHelper context) {
         assertButtonPowers(context, "tuff", 1);
@@ -324,6 +418,12 @@ public final class RedWoodsGameTests implements CustomTestMethodInvoker {
         assertCanSurvive(context, Blocks.WEEPING_VINES, new BlockPos(3, 0, 1), true, "hanging from leaves");
         assertCanSurvive(context, Blocks.CAVE_VINES, new BlockPos(5, 0, 1), true, "hanging from leaves");
         assertCanSurvive(context, Blocks.RED_SHRUB, new BlockPos(1, 5, 1), true, "on stone");
+        context.setBlock(3, 4, 1, Blocks.WATER);
+        context.setBlock(5, 3, 1, Blocks.GRASS_BLOCK);
+        context.setBlock(5, 4, 1, Blocks.SHORT_GRASS);
+        assertCanSurvive(context, Blocks.RED_SHRUB, new BlockPos(3, 5, 1), false, "on water");
+        assertCanSurvive(context, Blocks.RED_SHRUB, new BlockPos(5, 5, 1), false, "on short grass");
+        assertCanSurvive(context, Blocks.RED_SHRUB, new BlockPos(1, 2, 1), false, "on top of leaves");
         // The roots mixin is scoped to leaves, so other vanilla rules still apply.
         assertCanSurvive(context, Blocks.CRIMSON_ROOTS, new BlockPos(1, 5, 1), false, "on stone");
         context.succeed();

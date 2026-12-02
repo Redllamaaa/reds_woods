@@ -13,7 +13,6 @@ public class ModModelLayers {
 	public static final ModelLayerLocation DUCK_BABY =
 			new ModelLayerLocation(Red_woods.id("duck_baby"), "main");
 
-	/** Call from your ClientModInitializer#onInitializeClient. */
 	public static void register() {
 		ModelLayerRegistry.registerModelLayer(DUCK, DuckModel::createBodyLayer);
 		ModelLayerRegistry.registerModelLayer(CROW, CrowModel::createBodyLayer);
