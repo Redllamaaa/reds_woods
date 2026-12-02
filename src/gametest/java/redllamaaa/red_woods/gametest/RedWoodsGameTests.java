@@ -7,6 +7,7 @@ import net.fabricmc.fabric.api.gametest.v1.CustomTestMethodInvoker;
 import net.fabricmc.fabric.api.gametest.v1.GameTest;
 import net.minecraft.core.BlockPos;
 import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
@@ -16,6 +17,9 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.AttachFace;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.entity.EntityTypes;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.level.GameType;
+import redllamaaa.red_woods.entity.CrowEntity;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.npc.villager.Villager;
 import net.minecraft.world.entity.npc.villager.VillagerType;
@@ -34,6 +38,189 @@ public final class RedWoodsGameTests implements CustomTestMethodInvoker {
         context.assertTrue(duck.getTextureVariant() == Math.floorMod(duck.getUUID().hashCode(), 3),
                 "Duck texture variant should remain tied to its UUID");
         context.succeed();
+    }
+
+    @GameTest
+    public void crowCanBeSpawned(GameTestHelper context) {
+        context.assertTrue(context.spawn(ModEntities.CROW, 1, 1, 1).isAlive(), "Crow should spawn alive");
+        context.succeed();
+    }
+
+    @GameTest(maxTicks = 200)
+    public void wildCrowFleesPlayer(GameTestHelper context) {
+        Player player = context.makeMockPlayer(GameType.SURVIVAL);
+        player.setPos(context.absoluteVec(new net.minecraft.world.phys.Vec3(1.5, 1, 1.5)));
+        context.getLevel().addFreshEntity(player); // mock players aren't in the level, so mobs can't see them otherwise
+        CrowEntity crow = context.spawn(ModEntities.CROW, 3, 1, 1);
+        context.succeedWhen(() -> context.assertTrue(crow.isFleeingPlayer(), "Wild crow should flee a nearby player"));
+    }
+
+    @GameTest(skyAccess = true) // no barrier ceiling, so the water is the top block of its column
+    public void crowSeesWaterBelow(GameTestHelper context) {
+        context.setBlock(1, 2, 1, Blocks.WATER);
+        context.setBlock(2, 2, 1, Blocks.STONE);
+        var wet = context.absolutePos(new BlockPos(1, 2, 1));
+        var dry = context.absolutePos(new BlockPos(2, 2, 1));
+        context.assertTrue(CrowEntity.isWaterBelow(context.getLevel(), wet.getX() + 0.5, wet.getZ() + 0.5), "Water column should count as water");
+        context.assertFalse(CrowEntity.isWaterBelow(context.getLevel(), dry.getX() + 0.5, dry.getZ() + 0.5), "Stone column should not count as water");
+        context.succeed();
+    }
+
+    @GameTest(maxTicks = 200, padding = 16) // keep other tests' seed-holding players out of tempt range
+    public void wildCrowApproachesStillPlayerHoldingSeeds(GameTestHelper context) {
+        var player = seedHolder(context);
+        CrowEntity crow = context.spawn(ModEntities.CROW, 6, 1, 6); // inside the arena, ~6 blocks out
+        context.runAfterDelay(120, () -> {
+            context.assertFalse(crow.isFleeingPlayer(), "Tempted crow should not flee");
+            context.assertTrue(crow.distanceTo(player) < 4, "Tempted crow should come close, was " + crow.distanceTo(player));
+            context.succeed();
+        });
+    }
+
+    @GameTest(maxTicks = 200, padding = 16)
+    public void sprintingPlayerWithSeedsStillScaresCrow(GameTestHelper context) {
+        var player = seedHolder(context);
+        player.setSprinting(true);
+        CrowEntity crow = context.spawn(ModEntities.CROW, 3, 1, 1);
+        context.succeedWhen(() -> context.assertTrue(crow.isFleeingPlayer(), "Sprinting player should scare the crow"));
+    }
+
+    private static net.minecraft.server.level.ServerPlayer seedHolder(GameTestHelper context) {
+        var player = context.makeMockServerPlayerInLevel();
+        player.setPos(context.absoluteVec(new net.minecraft.world.phys.Vec3(1.5, 1, 1.5)));
+        // Melon seeds, not wheat: crows accept any parrot-food seed, but ducks follow wheat seeds, and tests run concurrently,
+        // so a wheat-holding player here could lure a duck out of a neighbouring test's pool.
+        player.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.MELON_SEEDS));
+        return player;
+    }
+
+    @GameTest(maxTicks = 100)
+    public void crowWalksOnTheGround(GameTestHelper context) {
+        CrowEntity crow = context.spawn(ModEntities.CROW, 1, 1, 1);
+        crow.tame(context.makeMockPlayer(GameType.SURVIVAL));
+        crow.setOrderedToSit(true); // keeps random flights and strolls out of the way
+        var target = context.absoluteVec(new net.minecraft.world.phys.Vec3(4.5, 1, 1.5));
+        context.onEachTick(() -> crow.walkTo(target.x, target.z));
+        context.succeedWhen(() -> {
+            context.assertTrue(crow.onGround(), "Walking crow should stay on the ground");
+            context.assertTrue(Mth.lengthSquared(target.x - crow.getX(), target.z - crow.getZ()) < 0.5, "Crow should walk to the target, at " + crow.position() + " target " + target);
+        });
+    }
+
+    @GameTest(skyAccess = true) // daylight for the brightness check
+    public void crowNaturallySpawnsOnlyOnSolidGround(GameTestHelper context) {
+        context.setBlock(1, 1, 1, Blocks.GRASS_BLOCK);
+        context.setBlock(3, 1, 1, Blocks.OAK_LEAVES);
+        var natural = net.minecraft.world.entity.EntitySpawnReason.NATURAL;
+        CrowEntity onGrass = context.spawnWithNoFreeWill(ModEntities.CROW, 1, 2, 1);
+        CrowEntity onLeaves = context.spawnWithNoFreeWill(ModEntities.CROW, 3, 2, 1);
+        CrowEntity inAir = context.spawnWithNoFreeWill(ModEntities.CROW, 5, 4, 1);
+        context.assertTrue(onGrass.checkSpawnRules(context.getLevel(), natural), "Crow may spawn on grass");
+        context.assertFalse(onLeaves.checkSpawnRules(context.getLevel(), natural), "Crow must not spawn on leaves");
+        context.assertFalse(inAir.checkSpawnRules(context.getLevel(), natural), "Crow must not spawn mid-air");
+        context.succeed();
+    }
+
+    @GameTest
+    public void crowOnShoulderIsSyncedForRendering(GameTestHelper context) {
+        var player = context.makeMockServerPlayerInLevel();
+        CrowEntity crow = context.spawn(ModEntities.CROW, 1, 1, 1);
+        crow.tame(player);
+        player.setOnGround(true); // vanilla only lets a bird onto a grounded player's shoulder
+        context.assertTrue(crow.setEntityOnShoulder(player), "Tamed crow should hop onto the shoulder");
+        context.succeedWhen(() -> context.assertTrue(player.getAttachedOrElse(ModEntities.CROW_SHOULDERS, 0) == 1,
+                "Left-shoulder crow should be flagged for clients"));
+    }
+
+    @GameTest
+    public void tamedCrowTeleportsOnlyWellPastItsLeash(GameTestHelper context) {
+        var owner = context.makeMockServerPlayerInLevel();
+        CrowEntity crow = context.spawnWithNoFreeWill(ModEntities.CROW, 1, 1, 1);
+        crow.tame(owner);
+        owner.setPos(crow.position().add(0, 0, 20));
+        context.assertFalse(crow.shouldTryTeleportToOwner(), "20 blocks is within reach: fly back, don't teleport");
+        owner.setPos(crow.position().add(0, 0, 30));
+        context.assertTrue(crow.shouldTryTeleportToOwner(), "30 blocks is past the 24-block teleport range");
+        context.succeed();
+    }
+
+    @GameTest(maxTicks = 200, padding = 16, skyAccess = true) // no barrier ceiling for the cruise height to hit
+    public void wildCrowsAnswerFlockCall(GameTestHelper context) {
+        CrowEntity leader = context.spawn(ModEntities.CROW, 1, 0, 1); // spawned standing on the floor
+        CrowEntity follower = context.spawn(ModEntities.CROW, 0, 0, 0); // far corner: its flock spot is always > 4 blocks off, so it must fly
+        CrowEntity pet = context.spawn(ModEntities.CROW, 1, 0, 3);
+        var owner = context.makeMockPlayer(GameType.SURVIVAL);
+        leader.tame(owner); // tamed leaders never take off on their own, so only the call moves the flock
+        pet.tame(owner);
+        pet.setOrderedToSit(true);
+        var target = context.absoluteVec(new net.minecraft.world.phys.Vec3(7, 1, 7)); // inside the arena: its barrier walls stop crows
+        boolean[] called = {false}, tookOff = {false};
+        context.runAfterDelay(2, () -> { // early, before the wild follower picks its own flight
+            context.assertTrue(follower.onGround(), "Follower should be grounded when called");
+            leader.callFlock(target.x, target.z);
+            called[0] = true;
+        });
+        context.onEachTick(() -> tookOff[0] |= called[0] && !follower.onGround());
+        // called crows aim near (not at) the spot, so check they answered rather than where they landed
+        context.succeedWhen(() -> {
+            context.assertTrue(tookOff[0], "Called crow should take off to join the flock");
+            context.assertTrue(pet.onGround(), "Tamed crow must not join the flock");
+        });
+    }
+
+    @GameTest(skyAccess = true, padding = 16) // open sky so the leaves top their column; padding keeps other tests' trees out of range
+    public void crowRoostsOnNearestTreetop(GameTestHelper context) {
+        context.setBlock(4, 1, 4, Blocks.OAK_LOG);
+        context.setBlock(4, 2, 4, Blocks.OAK_LEAVES);
+        context.assertTrue(context.absolutePos(new BlockPos(4, 3, 4)).equals(
+                CrowEntity.findRoost(context.getLevel(), context.absolutePos(new BlockPos(1, 1, 1)))),
+                "Crow should roost just above the nearest treetop");
+        context.succeed();
+    }
+
+    @GameTest
+    public void crowCawsInsteadOfChirping(GameTestHelper context) {
+        CrowEntity crow = context.spawnWithNoFreeWill(ModEntities.CROW, 1, 1, 1);
+        for (int i = 0; i < 20; i++) { // the parrot's mimicry can pick another mob's sound, but never its own chirp
+            context.assertFalse(crow.getAmbientSound() == net.minecraft.sounds.SoundEvents.PARROT_AMBIENT, "Crow must not chirp like a parrot");
+        }
+        context.succeed();
+    }
+
+    @GameTest(skyAccess = true) // the leaves must be the only thing overhead
+    public void crowStaysUnderCanopyUntilClear(GameTestHelper context) {
+        for (int x = 0; x < 3; x++) for (int z = 0; z < 3; z++) context.setBlock(x, 4, z, Blocks.OAK_LEAVES);
+        CrowEntity crow = context.spawnWithNoFreeWill(ModEntities.CROW, 1, 1, 1);
+        var sky = context.absoluteVec(new net.minecraft.world.phys.Vec3(1.5, 20, 1.5)); // straight up through the leaves
+        CrowEntity.steer(crow, sky.x, sky.y, sky.z, 1.0);
+        context.assertTrue(crow.getMoveControl().getWantedY() <= context.absolutePos(new BlockPos(1, 4, 1)).getY() - 1,
+                "Under leaves the crow should stay below them, not fly into them");
+        context.assertTrue(Mth.lengthSquared(crow.getMoveControl().getWantedX() - crow.getX(), crow.getMoveControl().getWantedZ() - crow.getZ()) > 9,
+                "With its target overhead the crow should head out from under the canopy");
+        context.succeed();
+    }
+
+    @GameTest(skyAccess = true)
+    public void crowRisesStraightUpToNearbyPerch(GameTestHelper context) {
+        CrowEntity crow = context.spawnWithNoFreeWill(ModEntities.CROW, 1, 1, 1);
+        var perch = context.absoluteVec(new net.minecraft.world.phys.Vec3(4.5, 7, 1.5)); // 3 blocks across, 6 up
+        CrowEntity.steer(crow, perch.x, perch.y, perch.z, 1.0);
+        context.assertTrue(Mth.lengthSquared(crow.getMoveControl().getWantedX() - crow.getX(), crow.getMoveControl().getWantedZ() - crow.getZ()) < 0.25,
+                "Below a nearby perch the crow should rise straight up, not cut across toward it");
+        context.succeed();
+    }
+
+    @GameTest
+    public void tamedCrowDoesNotFleeOwner(GameTestHelper context) {
+        Player player = context.makeMockPlayer(GameType.SURVIVAL);
+        player.setPos(context.absoluteVec(new net.minecraft.world.phys.Vec3(1.5, 1, 1.5)));
+        context.getLevel().addFreshEntity(player);
+        CrowEntity crow = context.spawn(ModEntities.CROW, 3, 1, 1);
+        crow.tame(player);
+        context.runAfterDelay(20, () -> {
+            context.assertFalse(crow.isFleeingPlayer(), "Tamed crow must not flee its owner");
+            context.succeed();
+        });
     }
 
     @GameTest

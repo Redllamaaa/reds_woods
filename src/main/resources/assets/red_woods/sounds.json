@@ -4,5 +4,31 @@
     "sounds": [
       "red_woods:entity/duck/quack"
     ]
+  },
+  "entity.crow.caw": {
+    "subtitle": "subtitles.red_woods.entity.crow.caw",
+    "sounds": [
+      "red_woods:entity/crow/caw1",
+      "red_woods:entity/crow/caw2",
+      "red_woods:entity/crow/caw3"
+    ]
+  },
+  "entity.crow.hurt": {
+    "subtitle": "subtitles.red_woods.entity.crow.hurt",
+    "sounds": [
+      {
+        "name": "red_woods:entity/crow/caw1",
+        "pitch": 1.4
+      }
+    ]
+  },
+  "entity.crow.death": {
+    "subtitle": "subtitles.red_woods.entity.crow.death",
+    "sounds": [
+      {
+        "name": "red_woods:entity/crow/caw3",
+        "pitch": 0.7
+      }
+    ]
   }
 }
