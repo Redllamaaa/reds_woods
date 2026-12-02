@@ -64,7 +64,7 @@ public final class ModBlocks {
     public static final Block HANGING_PEAT_MOSS = register("hanging_peat_moss", Blocks.PALE_HANGING_MOSS,
             HangingMossBlock::new);
 
-    public static final Block SHORT_YELLOW_GRASS = register("short_yellow_grass", Blocks.SHORT_GRASS,
+    public static final Block SHORT_YELLOW_GRASS = register("short_yellow_grass", Blocks.SHORT_DRY_GRASS,
             YellowGrassBlock::new, itemProperties -> itemProperties.compostable(ContextIntProviders.COMPOSTABLE_LOW));
     public static final Block TALL_YELLOW_GRASS = register("tall_yellow_grass", Blocks.TALL_DRY_GRASS,
             YellowTallGrassBlock::new, itemProperties -> itemProperties.compostable(ContextIntProviders.COMPOSTABLE_LOW));

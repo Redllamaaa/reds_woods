@@ -2,37 +2,17 @@
   "type": "minecraft:block",
   "pools": [
     {
+      "condition": {
+        "type": "minecraft:any_of",
+        "terms": [
+          "minecraft:tool/can_shear",
+          "minecraft:tool/can_silk_touch"
+        ]
+      },
       "entries": [
         {
-          "type": "minecraft:alternatives",
-          "children": [
-            {
-              "type": "minecraft:item",
-              "condition": "minecraft:tool/can_shear",
-              "name": "red_woods:short_yellow_grass"
-            },
-            {
-              "type": "minecraft:item",
-              "condition": {
-                "type": "minecraft:random_chance",
-                "chance": 0.125
-              },
-              "modifier": [
-                {
-                  "type": "minecraft:apply_bonus",
-                  "enchantment": "minecraft:fortune",
-                  "formula": "minecraft:uniform_bonus_count",
-                  "parameters": {
-                    "bonusMultiplier": 2
-                  }
-                },
-                {
-                  "type": "minecraft:explosion_decay"
-                }
-              ],
-              "name": "minecraft:wheat_seeds"
-            }
-          ]
+          "type": "minecraft:item",
+          "name": "red_woods:short_yellow_grass"
         }
       ],
       "rolls": 1
