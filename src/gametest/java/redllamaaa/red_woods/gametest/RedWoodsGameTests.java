@@ -67,9 +67,7 @@ public final class RedWoodsGameTests implements CustomTestMethodInvoker {
 
     @GameTest(maxTicks = 200, padding = 16) // keep other tests' seed-holding players out of tempt range
     public void wildCrowApproachesStillPlayerHoldingSeeds(GameTestHelper context) {
-        var player = context.makeMockServerPlayerInLevel();
-        player.setPos(context.absoluteVec(new net.minecraft.world.phys.Vec3(1.5, 1, 1.5)));
-        player.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.WHEAT_SEEDS));
+        var player = seedHolder(context);
         CrowEntity crow = context.spawn(ModEntities.CROW, 6, 1, 6); // inside the arena, ~6 blocks out
         context.runAfterDelay(120, () -> {
             context.assertFalse(crow.isFleeingPlayer(), "Tempted crow should not flee");
@@ -80,12 +78,17 @@ public final class RedWoodsGameTests implements CustomTestMethodInvoker {
 
     @GameTest(maxTicks = 200, padding = 16)
     public void sprintingPlayerWithSeedsStillScaresCrow(GameTestHelper context) {
-        var player = context.makeMockServerPlayerInLevel();
-        player.setPos(context.absoluteVec(new net.minecraft.world.phys.Vec3(1.5, 1, 1.5)));
-        player.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.WHEAT_SEEDS));
+        var player = seedHolder(context);
         player.setSprinting(true);
         CrowEntity crow = context.spawn(ModEntities.CROW, 3, 1, 1);
         context.succeedWhen(() -> context.assertTrue(crow.isFleeingPlayer(), "Sprinting player should scare the crow"));
+    }
+
+    private static net.minecraft.server.level.ServerPlayer seedHolder(GameTestHelper context) {
+        var player = context.makeMockServerPlayerInLevel();
+        player.setPos(context.absoluteVec(new net.minecraft.world.phys.Vec3(1.5, 1, 1.5)));
+        player.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.WHEAT_SEEDS));
+        return player;
     }
 
     @GameTest(maxTicks = 100)

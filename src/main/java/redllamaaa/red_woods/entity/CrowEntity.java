@@ -27,7 +27,6 @@ public class CrowEntity extends Parrot {
 				.add(Attributes.FLYING_SPEED, 0.6) // parrot: 0.4
 				.add(Attributes.MOVEMENT_SPEED, 0.3) // parrot: 0.2
 				.add(Attributes.MAX_HEALTH, 5.0);
-
 	}
 
 	private final CrowMoveControl crowMoveControl;

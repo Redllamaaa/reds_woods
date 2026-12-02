@@ -17,6 +17,7 @@
 - Simplified crow code: the flee goal now reuses the long-flight steering, and removed an unused flap-angle calculation from the renderer.
 - Crows can be tamed cat-style: hold seeds and wild crows fly over to you instead of fleeing; sprinting still scares them. Feed them seeds to tame.
 - Crows now strut a few blocks across the ground between flights, bobbing their heads as they walk.
+- Tidied crow code: one-line head bob, shared seed-holding player setup in game tests.
 - Tamed crows now have a sitting pose: body settled down with legs tucked under.
 
 ## 1.6.56+26.3 - 2026-12-02
