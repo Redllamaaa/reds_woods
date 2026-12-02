@@ -7,6 +7,7 @@ import java.util.concurrent.CompletableFuture;
 
 import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
+import com.google.gson.JsonParser;
 import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
 import net.minecraft.data.CachedOutput;
 import net.minecraft.data.DataProvider;
@@ -43,9 +44,7 @@ public final class RedWoodsBeehiveProvider implements DataProvider {
             for (int honey = 0; honey <= 5; honey++) {
                 JsonObject model = new JsonObject();
                 model.addProperty("model", Red_woods.id("block/" + name + "_beehive_" + (honey == 5 ? "honey" : "empty")).toString());
-                if (facing.equals("east")) model.addProperty("y", 90);
-                if (facing.equals("south")) model.addProperty("y", 180);
-                if (facing.equals("west")) model.addProperty("y", 270);
+                RedWoodsDataGen.yRot(model, facing);
                 variants.add("facing=" + facing + ",honey_level=" + honey, model);
             }
         }
@@ -95,65 +94,19 @@ public final class RedWoodsBeehiveProvider implements DataProvider {
     }
 
     private static JsonObject lootTable(String name) {
-        JsonObject silkItem = new JsonObject();
-        silkItem.addProperty("type", "minecraft:item");
-        JsonObject silkTouchEnchant = new JsonObject();
-        silkTouchEnchant.addProperty("enchantments", "minecraft:silk_touch");
-        JsonObject silkTouchLevel = new JsonObject();
-        silkTouchLevel.addProperty("min", 1);
-        silkTouchEnchant.add("levels", silkTouchLevel);
-        JsonArray enchantments = new JsonArray();
-        enchantments.add(silkTouchEnchant);
-        JsonObject toolPredicates = new JsonObject();
-        toolPredicates.add("minecraft:enchantments", enchantments);
-        JsonObject toolPredicate = new JsonObject();
-        toolPredicate.add("predicates", toolPredicates);
-        JsonObject silkTouchCondition = new JsonObject();
-        silkTouchCondition.addProperty("type", "minecraft:match_tool");
-        silkTouchCondition.add("predicate", toolPredicate);
-        silkItem.add("condition", silkTouchCondition);
-        silkItem.addProperty("name", "red_woods:" + name + "_beehive");
-        JsonObject copyBees = new JsonObject();
-        copyBees.addProperty("type", "minecraft:copy_components");
-        copyBees.addProperty("source", "block_entity");
-        JsonArray components = new JsonArray();
-        components.add("minecraft:bees");
-        copyBees.add("include", components);
-        JsonObject copyHoneyState = new JsonObject();
-        copyHoneyState.addProperty("type", "minecraft:copy_state");
-        copyHoneyState.addProperty("block", "red_woods:" + name + "_beehive");
-        JsonArray properties = new JsonArray();
-        properties.add("honey_level");
-        copyHoneyState.add("properties", properties);
-        JsonArray modifiers = new JsonArray();
-        modifiers.add(copyBees);
-        modifiers.add(copyHoneyState);
-        silkItem.add("modifier", modifiers);
-
-        JsonObject normalItem = new JsonObject();
-        normalItem.addProperty("type", "minecraft:item");
-        normalItem.addProperty("name", "red_woods:" + name + "_beehive");
-        JsonObject survivesExplosion = new JsonObject();
-        survivesExplosion.addProperty("type", "minecraft:survives_explosion");
-        normalItem.add("condition", survivesExplosion);
-        JsonObject alternatives = new JsonObject();
-        alternatives.addProperty("type", "minecraft:alternatives");
-        JsonArray children = new JsonArray();
-        children.add(silkItem);
-        children.add(normalItem);
-        alternatives.add("children", children);
-        JsonArray entries = new JsonArray();
-        entries.add(alternatives);
-        JsonObject pool = new JsonObject();
-        pool.add("entries", entries);
-        pool.addProperty("rolls", 1);
-        JsonArray pools = new JsonArray();
-        pools.add(pool);
-        JsonObject root = new JsonObject();
-        root.addProperty("type", "minecraft:block");
-        root.add("pools", pools);
-        root.addProperty("random_sequence", "red_woods:blocks/" + name + "_beehive");
-        return root;
+        return JsonParser.parseString("""
+                {"type": "minecraft:block", "random_sequence": "red_woods:blocks/NAME_beehive", "pools": [{
+                  "rolls": 1,
+                  "entries": [{"type": "minecraft:alternatives", "children": [
+                    {"type": "minecraft:item", "name": "red_woods:NAME_beehive",
+                     "condition": {"type": "minecraft:match_tool", "predicate": {"predicates": {
+                       "minecraft:enchantments": [{"enchantments": "minecraft:silk_touch", "levels": {"min": 1}}]}}},
+                     "modifier": [
+                       {"type": "minecraft:copy_components", "source": "block_entity", "include": ["minecraft:bees"]},
+                       {"type": "minecraft:copy_state", "block": "red_woods:NAME_beehive", "properties": ["honey_level"]}]},
+                    {"type": "minecraft:item", "name": "red_woods:NAME_beehive",
+                     "condition": {"type": "minecraft:survives_explosion"}}]}]}]}
+                """.replace("NAME", name)).getAsJsonObject();
     }
 
     @Override

@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Simplified datagen providers: beehive loot table now comes from a JSON template, shared facing rotation helper, removed single-use helpers.
+
 ## 1.6.55+26.3 - 2026-12-02
 
 - Bumped Fabric API from 0.165.0+26.3 to 0.166.0+26.3.

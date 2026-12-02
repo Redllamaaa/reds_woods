@@ -31,7 +31,7 @@ public final class RedWoodsBarrelProvider implements DataProvider {
             writes.add(DataProvider.saveStable(cache, blockstate(name), assets.resolve("blockstates/" + name + "_barrel.json")));
             writes.add(DataProvider.saveStable(cache, barrelModel(name, false), assets.resolve("models/block/" + name + "_barrel.json")));
             writes.add(DataProvider.saveStable(cache, barrelModel(name, true), assets.resolve("models/block/" + name + "_barrel_open.json")));
-            writes.add(DataProvider.saveStable(cache, itemModel(name), assets.resolve("items/" + name + "_barrel.json")));
+            writes.add(DataProvider.saveStable(cache, RedWoodsDataGen.simpleItemModel("red_woods:block/" + name + "_barrel"), assets.resolve("items/" + name + "_barrel.json")));
             writes.add(DataProvider.saveStable(cache, lootTable(name), data.resolve(name + "_barrel.json")));
         }
         return CompletableFuture.allOf(writes.toArray(CompletableFuture[]::new));
@@ -46,10 +46,8 @@ public final class RedWoodsBarrelProvider implements DataProvider {
                 model.addProperty("model", Red_woods.id("block/" + name + "_barrel" + (open ? "_open" : "" )).toString());
                 // The model's opening is on its top face, so tip it toward the
                 // horizontal facing before applying the north/east/south/west turn.
-                if (List.of("north", "east", "south", "west").contains(facing)) model.addProperty("x", 90);
-                if (facing.equals("east")) model.addProperty("y", 90);
-                if (facing.equals("south")) model.addProperty("y", 180);
-                if (facing.equals("west")) model.addProperty("y", 270);
+                if (!facing.equals("up") && !facing.equals("down")) model.addProperty("x", 90);
+                RedWoodsDataGen.yRot(model, facing);
                 if (facing.equals("down")) model.addProperty("x", 180);
                 variants.add("facing=" + facing + ",open=" + open, model);
             }
@@ -68,10 +66,6 @@ public final class RedWoodsBarrelProvider implements DataProvider {
         textures.addProperty("top", base + (open ? "top_open" : "top"));
         root.add("textures", textures);
         return root;
-    }
-
-    private static JsonObject itemModel(String name) {
-        return RedWoodsDataGen.simpleItemModel("red_woods:block/" + name + "_barrel");
     }
 
     private static JsonObject lootTable(String name) {

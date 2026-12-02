@@ -1,5 +1,6 @@
 package redllamaaa.red_woods.client.datagen;
 
+import java.util.List;
 import java.nio.file.Path;
 import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
@@ -8,7 +9,6 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.data.PackOutput;
 import net.minecraft.resources.Identifier;
-import net.minecraft.resources.ResourceKey;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
@@ -27,28 +27,12 @@ final class RedWoodsDataGen {
                 .resolve(Red_woods.MOD_ID + "/loot_table/blocks");
     }
 
-    static ResourceKey<Block> blockKey(Block block) {
-        return ResourceKey.create(Registries.BLOCK, BuiltInRegistries.BLOCK.getKey(block));
-    }
-
-    static ResourceKey<Item> itemKey(Item item) {
-        return ResourceKey.create(Registries.ITEM, BuiltInRegistries.ITEM.getKey(item));
-    }
-
     static TagKey<Block> blockTag(String path) {
         return TagKey.create(Registries.BLOCK, Identifier.withDefaultNamespace(path));
     }
 
-    static TagKey<Block> blockTag(String namespace, String path) {
-        return TagKey.create(Registries.BLOCK, Identifier.fromNamespaceAndPath(namespace, path));
-    }
-
     static TagKey<Item> itemTag(String path) {
         return TagKey.create(Registries.ITEM, Identifier.withDefaultNamespace(path));
-    }
-
-    static TagKey<Item> itemTag(String namespace, String path) {
-        return TagKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath(namespace, path));
     }
 
     static JsonObject simpleItemModel(String blockModel) {
@@ -85,5 +69,11 @@ final class RedWoodsDataGen {
         root.add("pools", pools);
         root.addProperty("random_sequence", sequenceId);
         return root;
+    }
+
+    /** Turns a horizontal blockstate model to face {@code facing}; north is the unrotated default. */
+    static void yRot(JsonObject model, String facing) {
+        int y = List.of("north", "east", "south", "west").indexOf(facing) * 90;
+        if (y > 0) model.addProperty("y", y);
     }
 }

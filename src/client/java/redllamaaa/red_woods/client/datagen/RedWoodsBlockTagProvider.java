@@ -1,5 +1,7 @@
 package redllamaaa.red_woods.client.datagen;
 
+import net.minecraft.resources.Identifier;
+import net.minecraft.core.registries.Registries;
 import java.util.concurrent.CompletableFuture;
 
 import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
@@ -151,7 +153,7 @@ public class RedWoodsBlockTagProvider extends FabricTagsProvider.BlockTagsProvid
     }
 
     private static ResourceKey<Block> key(Block block) {
-        return RedWoodsDataGen.blockKey(block);
+        return ResourceKey.create(Registries.BLOCK, BuiltInRegistries.BLOCK.getKey(block));
     }
 
     private static TagKey<Block> blockTag(String path) {
@@ -159,7 +161,7 @@ public class RedWoodsBlockTagProvider extends FabricTagsProvider.BlockTagsProvid
     }
 
     private static TagKey<Block> commonBlockTag(String path) {
-        return RedWoodsDataGen.blockTag("c", path);
+        return TagKey.create(Registries.BLOCK, Identifier.fromNamespaceAndPath("c", path));
     }
 
     private void addMiningToolTags(Block material, Block variant) {

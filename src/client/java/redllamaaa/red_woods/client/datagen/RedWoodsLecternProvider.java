@@ -30,7 +30,7 @@ public final class RedWoodsLecternProvider implements DataProvider {
             String name = variant.name();
             writes.add(DataProvider.saveStable(cache, blockstate(name), assets.resolve("blockstates/" + name + "_lectern.json")));
             writes.add(DataProvider.saveStable(cache, model(variant), assets.resolve("models/block/" + name + "_lectern.json")));
-            writes.add(DataProvider.saveStable(cache, itemModel(name), assets.resolve("items/" + name + "_lectern.json")));
+            writes.add(DataProvider.saveStable(cache, RedWoodsDataGen.simpleItemModel("red_woods:block/" + name + "_lectern"), assets.resolve("items/" + name + "_lectern.json")));
             writes.add(DataProvider.saveStable(cache, lootTable(name), lootTables.resolve(name + "_lectern.json")));
         }
         return CompletableFuture.allOf(writes.toArray(CompletableFuture[]::new));
@@ -41,9 +41,7 @@ public final class RedWoodsLecternProvider implements DataProvider {
         for (String facing : List.of("north", "east", "south", "west")) {
             JsonObject model = new JsonObject();
             model.addProperty("model", Red_woods.id("block/" + name + "_lectern").toString());
-            if (facing.equals("east")) model.addProperty("y", 90);
-            if (facing.equals("south")) model.addProperty("y", 180);
-            if (facing.equals("west")) model.addProperty("y", 270);
+            RedWoodsDataGen.yRot(model, facing);
             variants.add("facing=" + facing, model);
         }
         JsonObject root = new JsonObject();
@@ -66,10 +64,6 @@ public final class RedWoodsLecternProvider implements DataProvider {
         root.addProperty("parent", "minecraft:block/lectern");
         root.add("textures", textures);
         return root;
-    }
-
-    private static JsonObject itemModel(String name) {
-        return RedWoodsDataGen.simpleItemModel("red_woods:block/" + name + "_lectern");
     }
 
     private static JsonObject lootTable(String name) {

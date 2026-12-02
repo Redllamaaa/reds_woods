@@ -1,5 +1,8 @@
 package redllamaaa.red_woods.client.datagen;
 
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.resources.Identifier;
+import net.minecraft.core.registries.Registries;
 import java.util.concurrent.CompletableFuture;
 
 import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
@@ -123,7 +126,7 @@ public final class RedWoodsItemTagProvider extends FabricTagsProvider.ItemTagsPr
     }
 
     private static ResourceKey<Item> key(Item item) {
-        return RedWoodsDataGen.itemKey(item);
+        return ResourceKey.create(Registries.ITEM, BuiltInRegistries.ITEM.getKey(item));
     }
 
     private static TagKey<Item> itemTag(String path) {
@@ -131,6 +134,6 @@ public final class RedWoodsItemTagProvider extends FabricTagsProvider.ItemTagsPr
     }
 
     private static TagKey<Item> commonItemTag(String path) {
-        return RedWoodsDataGen.itemTag("c", path);
+        return TagKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath("c", path));
     }
 }
