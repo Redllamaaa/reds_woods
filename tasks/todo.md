@@ -9,8 +9,8 @@
   - Accept: untamed crow within 6 blocks of a player moves away; tamed crow does not. Tamed sit/follow unaffected.
   - Verify: gametest (spawn crow + player, assert distance grows; tame crow stays); `./gradlew build`; manual in `runClient`.
   - Files: `CrowEntity.java`, `RedWoodsGameTests.java`
-- [x] **Task 1b: Ocelot-style taming**  (S)
-  - Hold seeds and stay still or sneak, and wild crows within ~10 blocks come to you (vanilla `TemptGoal` with scaring on); sudden movement spooks them into fleeing. Feeding tames with the parrot's 1-in-10 chance.
+- [x] **Task 1b: Cat-style taming**  (S)
+  - Cat-style: hold seeds and wild crows within ~10 blocks come to you and don't flee; sprinting scares them. Feeding tames with the parrot's 1-in-10 chance. (Ocelot-style head-turn scaring was too strict in play: turning to feed the crow spooked it.)
 - [ ] **Task 2: Ground foraging stroll**  (S)
   - Between flights, walk on the ground with `WaterAvoidingRandomStrollGoal` at low priority; add a small head-bob in `CrowModel` while walking.
   - Accept: crow no longer freezes between flights; walk animation uses head bob.

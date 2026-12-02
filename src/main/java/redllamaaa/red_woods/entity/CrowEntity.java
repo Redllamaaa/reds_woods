@@ -13,14 +13,13 @@ import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.animal.parrot.Parrot;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.phys.Vec3;
 
 /** A parrot in everything but looks and where it spawns: flies, can be tamed with seeds, sits on shoulders. */
 public class CrowEntity extends Parrot {
-	private TemptGoal tempt;
-
 	public static AttributeSupplier.Builder createAttributes() {
 		return Parrot.createAttributes()
 				.add(Attributes.FLYING_SPEED, 0.6) // parrot: 0.4
@@ -41,8 +40,9 @@ public class CrowEntity extends Parrot {
 		return level.getFluidState(column.atY(top)).is(FluidTags.WATER);
 	}
 
-	public boolean isTempted() {
-		return tempt.isRunning();
+	/** The seeds Parrot#mobInteract tames with; Parrot#isFood is always false because parrots can't breed. */
+	private static boolean isCrowFood(ItemStack stack) {
+		return stack.is(ItemTags.PARROT_FOOD);
 	}
 
 	public boolean isFleeingPlayer() {
@@ -54,15 +54,14 @@ public class CrowEntity extends Parrot {
 		super.registerGoals();
 		// the parrot's short random hop becomes a long cross-country flight
 		goalSelector.removeAllGoals(goal -> goal.getClass().getSimpleName().equals("ParrotWanderGoal"));
-		// ocelot-style trust: hold seeds and stay still and wild crows come to you; move suddenly and they bolt
-		tempt = new TemptGoal(this, 1.0, stack -> stack.is(ItemTags.PARROT_FOOD), true) { // the seeds Parrot#mobInteract tames with; Parrot#isFood is always false
+		// cat-style trust: wild crows come to a player holding seeds and only bolt if that player sprints
+		goalSelector.addGoal(1, new TemptGoal(this, 1.0, CrowEntity::isCrowFood, false) {
 			@Override
 			public boolean canUse() {
 				return !isTame() && super.canUse(); // tamed crows obey sit instead
 			}
-		};
-		goalSelector.addGoal(1, tempt);
-		goalSelector.addGoal(1, new AvoidPlayerGoal(this));
+		});
+		goalSelector.addGoal(0, new AvoidPlayerGoal(this)); // outranks the seed lure, so sprinting still scares a tempted crow
 		goalSelector.addGoal(2, new LongFlightGoal(this));
 	}
 
@@ -151,9 +150,10 @@ public class CrowEntity extends Parrot {
 
 		@Override
 		public boolean canUse() {
-			if (crow.isTame() || crow.tempt.isRunning()) return false;
+			if (crow.isTame()) return false;
 			threat = crow.level().getEntitiesOfClass(Player.class, crow.getBoundingBox().inflate(SCARE_RADIUS),
-							p -> !p.isSpectator() && p.distanceToSqr(crow) < SCARE_RADIUS * SCARE_RADIUS)
+							p -> !p.isSpectator() && p.distanceToSqr(crow) < SCARE_RADIUS * SCARE_RADIUS
+									&& (p.isSprinting() || !p.isHolding(CrowEntity::isCrowFood))) // seeds earn trust unless you sprint
 					.stream().min(Comparator.comparingDouble(p -> p.distanceToSqr(crow))).orElse(null);
 			return threat != null;
 		}

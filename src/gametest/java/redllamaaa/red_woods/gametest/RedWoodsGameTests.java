@@ -64,17 +64,27 @@ public final class RedWoodsGameTests implements CustomTestMethodInvoker {
         context.succeed();
     }
 
-    @GameTest(maxTicks = 200)
+    @GameTest(maxTicks = 200, padding = 16) // keep other tests' seed-holding players out of tempt range
     public void wildCrowApproachesStillPlayerHoldingSeeds(GameTestHelper context) {
         var player = context.makeMockServerPlayerInLevel();
         player.setPos(context.absoluteVec(new net.minecraft.world.phys.Vec3(1.5, 1, 1.5)));
         player.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.WHEAT_SEEDS));
-        CrowEntity crow = context.spawn(ModEntities.CROW, 9, 1, 1);
+        CrowEntity crow = context.spawn(ModEntities.CROW, 6, 1, 6); // inside the arena, ~6 blocks out
         context.runAfterDelay(120, () -> {
             context.assertFalse(crow.isFleeingPlayer(), "Tempted crow should not flee");
-            context.assertTrue(crow.distanceTo(player) < 5, "Tempted crow should come close, was " + crow.distanceTo(player));
+            context.assertTrue(crow.distanceTo(player) < 4, "Tempted crow should come close, was " + crow.distanceTo(player));
             context.succeed();
         });
+    }
+
+    @GameTest(maxTicks = 200, padding = 16)
+    public void sprintingPlayerWithSeedsStillScaresCrow(GameTestHelper context) {
+        var player = context.makeMockServerPlayerInLevel();
+        player.setPos(context.absoluteVec(new net.minecraft.world.phys.Vec3(1.5, 1, 1.5)));
+        player.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.WHEAT_SEEDS));
+        player.setSprinting(true);
+        CrowEntity crow = context.spawn(ModEntities.CROW, 3, 1, 1);
+        context.succeedWhen(() -> context.assertTrue(crow.isFleeingPlayer(), "Sprinting player should scare the crow"));
     }
 
     @GameTest
