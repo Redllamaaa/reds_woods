@@ -238,10 +238,12 @@ public class CrowEntity extends Parrot {
 
 		@Override
 		public void tick() {
-			if (roost != null && crow.position().distanceToSqr(Vec3.atBottomCenterOf(roost)) > 1) {
+			double dist = roost == null ? 0 : Math.sqrt(crow.position().distanceToSqr(Vec3.atBottomCenterOf(roost)));
+			if (dist > 1) {
 				crow.setInSittingPose(false);
-				steer(crow, roost.getX() + 0.5, roost.getY() + 0.5, roost.getZ() + 0.5, 1.0);
+				steer(crow, roost.getX() + 0.5, roost.getY() + 0.5, roost.getZ() + 0.5, Math.min(1.0, 0.3 + dist / 6)); // ease in
 			} else {
+				crow.setDeltaMovement(crow.getDeltaMovement().multiply(0.5, 1, 0.5)); // brake over the perch so it doesn't slide off
 				crow.setInSittingPose(crow.onGround()); // no more steering: it drops onto the perch and tucks in
 			}
 		}
@@ -362,6 +364,11 @@ public class CrowEntity extends Parrot {
 			crow.callFlock(destX, destZ);
 		}
 
+		@Override
+		public void stop() {
+			crow.setDeltaMovement(crow.getDeltaMovement().multiply(0.1, 1, 0.1)); // flare: kill the forward slide on landing
+		}
+
 		/** Heads along the unit direction (x, z) for the given distance; true if that spot is dry land. */
 		protected boolean aimDry(double x, double z, double distance) {
 			dirX = x;
@@ -391,7 +398,7 @@ public class CrowEntity extends Parrot {
 			if (!crow.level().hasChunkAt(ahead)) { ticks = maxTicks; return; } // flew to the edge of the loaded world
 			double glide = Mth.clamp((dist - 4) / 12, 0, 1); // over the last 12 blocks, glide down and land moving instead of fluttering down from cruise height
 			double wy = crow.level().getHeight(Heightmap.Types.MOTION_BLOCKING, ahead.getX(), ahead.getZ()) + cruiseHeight * glide;
-			steer(crow, wx, wy, wz, speed);
+			steer(crow, wx, wy, wz, speed * (0.4 + 0.6 * glide)); // and ease off the speed while gliding in
 		}
 	}
 
