@@ -44,7 +44,7 @@ public class DuckEntity extends Animal {
 		super.tick();
 		if (isInWater()) {
 			double h = getFluidHeight(FluidTags.WATER);
-			setDeltaMovement(getDeltaMovement().x, Mth.clamp((FLOAT_DEPTH - h) * 0.5, -0.1, 0.1), getDeltaMovement().z);
+			setDeltaMovement(getDeltaMovement().x, Mth.clamp((h - FLOAT_DEPTH) * 0.5, -0.1, 0.1), getDeltaMovement().z);
 		}
 	}
 

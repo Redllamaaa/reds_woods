@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+## 1.6.60+26.3 - 2026-12-02
+
+- Fixed ducks sinking when pushed into water: the float correction had its sign inverted, so deeper meant pushed further down. They now bob back up to the surface.
+
 - Simplified registration code: flammability goes straight to Fabric's registry instead of a deferred list, the mushroom materials are listed once, and template comments are removed.
 
 ## 1.6.59+26.3 - 2026-12-02
