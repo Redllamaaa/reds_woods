@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+## 1.6.57+26.3 - 2026-12-02
+
+- Fixed Red Shrubs generating on water, on top of plants and on leaves: they now need a block with a solid top face (stone, dirt, planks, ice and so on).
+
 ## 1.6.56+26.3 - 2026-12-02
 
 - Simplified datagen providers: beehive loot table now comes from a JSON template, shared facing rotation helper, removed single-use helpers.

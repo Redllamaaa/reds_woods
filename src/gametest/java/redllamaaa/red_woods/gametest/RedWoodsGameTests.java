@@ -139,6 +139,12 @@ public final class RedWoodsGameTests implements CustomTestMethodInvoker {
         assertCanSurvive(context, Blocks.WEEPING_VINES, new BlockPos(3, 0, 1), true, "hanging from leaves");
         assertCanSurvive(context, Blocks.CAVE_VINES, new BlockPos(5, 0, 1), true, "hanging from leaves");
         assertCanSurvive(context, Blocks.RED_SHRUB, new BlockPos(1, 5, 1), true, "on stone");
+        context.setBlock(3, 4, 1, Blocks.WATER);
+        context.setBlock(5, 3, 1, Blocks.GRASS_BLOCK);
+        context.setBlock(5, 4, 1, Blocks.SHORT_GRASS);
+        assertCanSurvive(context, Blocks.RED_SHRUB, new BlockPos(3, 5, 1), false, "on water");
+        assertCanSurvive(context, Blocks.RED_SHRUB, new BlockPos(5, 5, 1), false, "on short grass");
+        assertCanSurvive(context, Blocks.RED_SHRUB, new BlockPos(1, 2, 1), false, "on top of leaves");
         // The roots mixin is scoped to leaves, so other vanilla rules still apply.
         assertCanSurvive(context, Blocks.CRIMSON_ROOTS, new BlockPos(1, 5, 1), false, "on stone");
         context.succeed();
