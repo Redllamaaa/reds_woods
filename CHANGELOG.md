@@ -36,6 +36,7 @@
 - Renamed `DuckModelLayers` to `ModModelLayers` now that it holds the crow layer too.
 - Tamed crows now have a sitting pose: body settled down with legs tucked under.
 - Updated the crow model and texture from the new Blockbench file: hooked three-block beak and a second, narrower set of central tail feathers; the crow texture is now the hand-painted 64x64 one and the model layer is 64x64.
+- Repainted the crow texture (beak and tail now fully painted) and gave the crow spawn egg a new "CAW" icon.
 
 ## 1.6.56+26.3 - 2026-12-02
 
