@@ -65,13 +65,13 @@ public class CrowModel extends EntityModel<ParrotRenderState> {
 				CubeListBuilder.create()
 						.texOffs(20, 3).addBox(-0.75f, 0f, -1f, 1.5f, 2f, 2f)
 						.texOffs(20, 18).addBox(-0.5f, 2f, 0.25f, 1f, 2f, 0f)
-						.texOffs(16, 14).addBox(-0.5f, 4f, -0.75f, 1f, 0f, 1f),
+						.texOffs(16, 14).addBox(-0.5f, 3.95f, -0.75f, 1f, 0f, 1f), // toes: a hair above the ground so they don't flicker against it
 				PartPose.offset(-1.25f, 20f, -2.25f));
 		root.addOrReplaceChild("right_leg",
 				CubeListBuilder.create()
 						.texOffs(20, 14).addBox(-0.75f, 0f, -1f, 1.5f, 2f, 2f)
 						.texOffs(20, 20).addBox(-0.5f, 2f, 0.25f, 1f, 2f, 0f)
-						.texOffs(16, 15).addBox(-0.5f, 4f, -0.75f, 1f, 0f, 1f),
+						.texOffs(16, 15).addBox(-0.5f, 3.95f, -0.75f, 1f, 0f, 1f), // toes: a hair above the ground so they don't flicker against it
 				PartPose.offset(1.25f, 20f, -2.25f));
 
 		return LayerDefinition.create(mesh, 32, 32);
