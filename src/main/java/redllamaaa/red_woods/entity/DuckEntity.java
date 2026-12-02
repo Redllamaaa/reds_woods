@@ -3,6 +3,8 @@ package redllamaaa.red_woods.entity;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.AgeableMob;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
+import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.ai.goal.BreedGoal;
 import net.minecraft.world.entity.ai.goal.FollowParentGoal;
 import net.minecraft.world.entity.ai.goal.LookAtPlayerGoal;
@@ -21,7 +23,8 @@ import redllamaaa.red_woods.ModSounds;
 
 public class DuckEntity extends Animal {
 	public static AttributeSupplier.Builder createAttributes() {
-		return Animal.createAnimalAttributes();
+		return Animal.createAnimalAttributes()
+				.add(Attributes.MAX_HEALTH, 4.0);
 	}
 
 	public DuckEntity(EntityType<? extends Animal> type, Level level) {

@@ -1,5 +1,6 @@
 # Changelog
 
+- Ducks now match health with the chicken, instead of default health.
 ## 1.6.52+26.3 - 2026-12-01
 - Added Tuff & Deepslate buttons.
 - Added Tuff & Deepslate pressure plates.
