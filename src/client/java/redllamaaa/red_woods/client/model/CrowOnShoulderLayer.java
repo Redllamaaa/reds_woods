@@ -16,6 +16,7 @@ import redllamaaa.red_woods.ModEntities;
 
 /** Draws crows perched on a player's shoulders, mirroring vanilla's ParrotOnShoulderLayer. */
 public class CrowOnShoulderLayer extends RenderLayer<AvatarRenderState, PlayerModel> {
+	private static final float BACK_OFFSET = 0.15f; // calibration: blocks behind the parrot spot (+z is behind the player)
 	private final CrowModel model;
 
 	public CrowOnShoulderLayer(RenderLayerParent<AvatarRenderState, PlayerModel> parent, EntityRendererProvider.Context context) {
@@ -34,7 +35,8 @@ public class CrowOnShoulderLayer extends RenderLayer<AvatarRenderState, PlayerMo
 	private void submitOnShoulder(PoseStack poseStack, SubmitNodeCollector collector, int light, AvatarRenderState state,
 			float yRot, float xRot, boolean left) {
 		poseStack.pushPose();
-		poseStack.translate(left ? 0.4f : -0.4f, state.isCrouching ? -1.3f : -1.5f, 0f); // vanilla parrot offsets
+		// vanilla parrot offsets, plus BACK_OFFSET: the crow's head sits further forward than a parrot's
+		poseStack.translate(left ? 0.4f : -0.4f, state.isCrouching ? -1.3f : -1.5f, BACK_OFFSET);
 		ParrotRenderState crow = new ParrotRenderState();
 		crow.pose = ParrotModel.Pose.ON_SHOULDER;
 		crow.ageInTicks = state.ageInTicks;
