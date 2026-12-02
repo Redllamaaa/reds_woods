@@ -98,13 +98,14 @@ public class CrowEntity extends Parrot {
 		Level level = crow.level();
 		BlockPos here = crow.blockPosition();
 		double dx = x - crow.getX(), dz = z - crow.getZ(), dist = Math.sqrt(dx * dx + dz * dz);
+		Vec3 heading = Vec3.directionFromRotation(0, crow.getYRot());
 		int top = level.getHeight(Heightmap.Types.MOTION_BLOCKING, here.getX(), here.getZ());
 		if (top > here.getY() + 1) { // something overhead
 			int ceiling = here.getY() + 1;
 			while (ceiling < top && level.getBlockState(here.atY(ceiling)).isAir()) ceiling++;
 			if (dist < 4) { // target is above the canopy we're under: fly out from under it first
 				double ox = -dx, oz = -dz, len = Math.sqrt(ox * ox + oz * oz);
-				if (len < 0.1) { ox = -Mth.sin(crow.getYRot() * Mth.DEG_TO_RAD); oz = Mth.cos(crow.getYRot() * Mth.DEG_TO_RAD); len = 1; }
+				if (len < 0.1) { ox = heading.x; oz = heading.z; len = 1; }
 				x = crow.getX() + ox / len * 6;
 				z = crow.getZ() + oz / len * 6;
 			}
@@ -112,8 +113,8 @@ public class CrowEntity extends Parrot {
 		} else if (y > crow.getY() + 0.5 && dist < 10) {
 			// target up and nearby (a treetop): rise straight up, then step across, so it can't drift back under the canopy;
 			// the small step along its current heading keeps the controller from spinning it on the spot
-			x = crow.getX() - Mth.sin(crow.getYRot() * Mth.DEG_TO_RAD) * 0.3;
-			z = crow.getZ() + Mth.cos(crow.getYRot() * Mth.DEG_TO_RAD) * 0.3;
+			x = crow.getX() + heading.x * 0.3;
+			z = crow.getZ() + heading.z * 0.3;
 		} else if (y > crow.getY() + 2 && dist > 1.5) { // open sky, distant target: climb steeply, edging forward only a little
 			x = crow.getX() + dx / dist * 1.5;
 			z = crow.getZ() + dz / dist * 1.5;

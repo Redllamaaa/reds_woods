@@ -32,6 +32,7 @@
 - Fixed crows getting stuck under leaves when taking off: they fly out from under the canopy before climbing, and climb steeply in the open. Crows now glide down over the last stretch of a flight and land moving, instead of hovering at cruise height and fluttering straight down.
 - Fixed landing crows sliding off their perch: they slow down on approach and flare to a stop, and roosting crows brake over their treetop.
 - Fixed crows spinning in place on the way to a treetop roost: they now rise straight up beside the tree, then step across onto it.
+- Tidied sound registration and crow steering code.
 - Renamed `DuckModelLayers` to `ModModelLayers` now that it holds the crow layer too.
 - Tamed crows now have a sitting pose: body settled down with legs tucked under.
 
