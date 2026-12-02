@@ -2,7 +2,8 @@
 
 ## 1.6.65+26.3 - 2026-12-02
 
-- Added Short Yellow Grass, Tall Yellow Grass and Yellow Bush: they behave like vanilla short grass, tall grass and bush (replaceable, shears drops, seed drops, bone meal grows short grass into tall, flammable, compostable).
+- Added Short Yellow Grass, Tall Yellow Grass and Yellow Bush: they behave like vanilla short grass, tall grass and bush (replaceable, shears drops, seed drops, bone meal turns short grass into tall, flammable, compostable).
+- Tall Yellow Grass is now a single block like vanilla tall dry grass (shears or Silk Touch to collect it, bone meal spreads short yellow grass) instead of a two-block plant.
 
 ## 1.6.64+26.3 - 2026-12-02
 

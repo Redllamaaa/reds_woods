@@ -71,7 +71,8 @@ public class RedWoodsBlockTagProvider extends FabricTagsProvider.BlockTagsProvid
             builder(blockTag(tag)).add(key(ModBlocks.SHORT_YELLOW_GRASS), key(ModBlocks.TALL_YELLOW_GRASS),
                     key(ModBlocks.YELLOW_BUSH));
         }
-        builder(blockTag("edible_for_sheep")).add(key(ModBlocks.SHORT_YELLOW_GRASS));
+        builder(blockTag("edible_for_sheep")).add(key(ModBlocks.SHORT_YELLOW_GRASS),
+                key(ModBlocks.TALL_YELLOW_GRASS));
         builder(blockTag("moss_blocks")).add(key(ModBlocks.ORANGE_MOSS));
         builder(blockTag("supports_small_dripleaf")).add(key(ModBlocks.ORANGE_MOSS));
         builder(blockTag("leaves")).add(key(ModWoods.WILLOW.leaves), key(ModWoods.WILLOW_LEAVES_SPECKLED),

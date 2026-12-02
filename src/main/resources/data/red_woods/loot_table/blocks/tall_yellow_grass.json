@@ -3,118 +3,16 @@
   "pools": [
     {
       "condition": {
-        "type": "minecraft:all_of",
+        "type": "minecraft:any_of",
         "terms": [
-          {
-            "type": "minecraft:match_block",
-            "blocks": "red_woods:tall_yellow_grass",
-            "state": {
-              "half": "lower"
-            }
-          },
-          {
-            "type": "minecraft:location_check",
-            "offsetY": 1,
-            "predicate": {
-              "block": {
-                "blocks": "red_woods:tall_yellow_grass",
-                "state": {
-                  "half": "upper"
-                }
-              }
-            }
-          }
+          "minecraft:tool/can_shear",
+          "minecraft:tool/can_silk_touch"
         ]
       },
       "entries": [
         {
-          "type": "minecraft:alternatives",
-          "children": [
-            {
-              "type": "minecraft:item",
-              "condition": "minecraft:tool/can_shear",
-              "modifier": {
-                "type": "minecraft:set_count",
-                "count": 2
-              },
-              "name": "red_woods:short_yellow_grass"
-            },
-            {
-              "type": "minecraft:item",
-              "condition": {
-                "type": "minecraft:all_of",
-                "terms": [
-                  {
-                    "type": "minecraft:survives_explosion"
-                  },
-                  {
-                    "type": "minecraft:random_chance",
-                    "chance": 0.125
-                  }
-                ]
-              },
-              "name": "minecraft:wheat_seeds"
-            }
-          ]
-        }
-      ],
-      "rolls": 1
-    },
-    {
-      "condition": {
-        "type": "minecraft:all_of",
-        "terms": [
-          {
-            "type": "minecraft:match_block",
-            "blocks": "red_woods:tall_yellow_grass",
-            "state": {
-              "half": "upper"
-            }
-          },
-          {
-            "type": "minecraft:location_check",
-            "offsetY": -1,
-            "predicate": {
-              "block": {
-                "blocks": "red_woods:tall_yellow_grass",
-                "state": {
-                  "half": "lower"
-                }
-              }
-            }
-          }
-        ]
-      },
-      "entries": [
-        {
-          "type": "minecraft:alternatives",
-          "children": [
-            {
-              "type": "minecraft:item",
-              "condition": "minecraft:tool/can_shear",
-              "modifier": {
-                "type": "minecraft:set_count",
-                "count": 2
-              },
-              "name": "red_woods:short_yellow_grass"
-            },
-            {
-              "type": "minecraft:item",
-              "condition": {
-                "type": "minecraft:all_of",
-                "terms": [
-                  {
-                    "type": "minecraft:survives_explosion"
-                  },
-                  {
-                    "type": "minecraft:random_chance",
-                    "chance": 0.125
-                  }
-                ]
-              },
-              "name": "minecraft:wheat_seeds"
-            }
-          ]
+          "type": "minecraft:item",
+          "name": "red_woods:tall_yellow_grass"
         }
       ],
       "rolls": 1
