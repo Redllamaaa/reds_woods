@@ -322,6 +322,13 @@ public final class RedWoodsGameTests implements CustomTestMethodInvoker {
     }
 
     /** Stone slab 9x9 (3 thick, top at y=3) with a 2-deep water pool cut into it over [x0,x1] x [z0,z1]. */
+    /** Free-will duck whose idle timer is reset each tick: with no player nearby vanilla stops strolling after 100 ticks. */
+    private static DuckEntity spawnActiveDuck(GameTestHelper context, int x, int y, int z) {
+        DuckEntity duck = context.spawn(ModEntities.DUCK, x, y, z);
+        context.onEachTick(() -> duck.setNoActionTime(0));
+        return duck;
+    }
+
     private static void buildPoolInFloor(GameTestHelper context, int x0, int x1, int z0, int z1) {
         for (int x = 0; x <= 8; x++) {
             for (int z = 0; z <= 8; z++) {
@@ -333,19 +340,33 @@ public final class RedWoodsGameTests implements CustomTestMethodInvoker {
         }
     }
 
-    @GameTest(maxTicks = 600)
+    @GameTest(maxTicks = 2400)
     public void duckWalksToNearbyWater(GameTestHelper context) {
         // Pool is 4 wide: the duck only samples ~20 random spots per attempt, a tiny pool is found too rarely to test reliably.
         buildPoolInFloor(context, 4, 7, 0, 8);
-        DuckEntity duck = context.spawn(ModEntities.DUCK, 1, 3, 2);
+        DuckEntity duck = spawnActiveDuck(context, 1, 3, 2);
         context.succeedWhen(() -> context.assertTrue(duck.isInWater(), "Duck should have reached the pool, duck at " + duck.blockPosition() + " rel " + context.relativePos(duck.blockPosition())));
+    }
+
+    @GameTest(maxTicks = 1500)
+    public void duckLeavesWaterNowAndThen(GameTestHelper context) {
+        // Regression: ducks used to get into water and never leave. Rim is deliberately not walled.
+        buildPoolInFloor(context, 4, 7, 0, 8);
+        DuckEntity duck = spawnActiveDuck(context, 5, 3, 4);
+        boolean[] wasInWater = {false};
+        int[] tick = {0};
+        context.succeedWhen(() -> {
+            tick[0]++;
+            if (duck.isInWater()) wasInWater[0] = true;
+            context.assertTrue(wasInWater[0] && !duck.isInWater(), "Duck should enter and then leave the water (entered=" + wasInWater[0] + ", inWater=" + duck.isInWater() + "), tick " + tick[0] + ", duck at " + duck.blockPosition() + " rel " + context.relativePos(duck.blockPosition()));
+        });
     }
 
     @GameTest(maxTicks = 300)
     public void duckMostlyStaysInLargePool(GameTestHelper context) {
         // Ducks may occasionally wander out; require a clear majority of samples in water.
         buildPoolInFloor(context, 1, 7, 1, 7);
-        DuckEntity duck = context.spawn(ModEntities.DUCK, 4, 3, 4);
+        DuckEntity duck = spawnActiveDuck(context, 4, 3, 4);
         int[] inWater = {0};
         for (int t = 10; t <= 200; t += 10) {
             context.runAfterDelay(t, () -> { if (duck.isInWater()) inWater[0]++; });
@@ -369,14 +390,17 @@ public final class RedWoodsGameTests implements CustomTestMethodInvoker {
                 context.setBlock(8, y, i, Blocks.STONE);
             }
         }
-        DuckEntity duck = context.spawn(ModEntities.DUCK, 2, 3, 4);
+        DuckEntity duck = spawnActiveDuck(context, 2, 3, 4);
         double startX = duck.getX();
         double startZ = duck.getZ();
+        StringBuilder trace = new StringBuilder(); // TRACE-TEMP
+        BlockPos origin = context.absolutePos(BlockPos.ZERO); // TRACE-TEMP
+        for (int t = 20; t <= 600; t += 20) { int tt = t; context.runAfterDelay(t, () -> { BlockPos d = duck.blockPosition().subtract(origin); trace.append(tt).append(':').append(d.getX()).append(',').append(d.getY()).append(',').append(d.getZ()).append(duck.isInWater() ? "W" : "L").append(duck.getNavigation().isDone() ? "" : "N").append(duck.horizontalCollision ? "C" : "").append(' '); }); } // TRACE-TEMP
         // Strolling stops once noActionTime >= 100 (no player nearby in a gametest), so keep resetting it.
         for (int t = 10; t <= 600; t += 10) context.runAfterDelay(t, () -> duck.setNoActionTime(0));
         context.succeedWhen(() -> context.assertTrue(
                 duck.isInWater() && Math.hypot(duck.getX() - startX, duck.getZ() - startZ) >= 3.0,
-                "Duck never swam 3 blocks from its start, now at " + duck.blockPosition() + " rel " + context.relativePos(duck.blockPosition())));
+                "TRACE " + trace + " Duck never swam 3 blocks from its start, now at " + duck.blockPosition() + " rel " + context.relativePos(duck.blockPosition())));
     }
 
     @GameTest

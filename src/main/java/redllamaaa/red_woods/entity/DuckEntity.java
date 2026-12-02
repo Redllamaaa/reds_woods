@@ -2,6 +2,7 @@ package redllamaaa.red_woods.entity;
 
 import java.util.EnumSet;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.tags.FluidTags;
 import net.minecraft.util.Mth;
@@ -46,7 +47,10 @@ public class DuckEntity extends Animal {
 		super.tick();
 		if (isInWater()) {
 			double h = getFluidHeight(FluidTags.WATER);
-			setDeltaMovement(getDeltaMovement().x, Mth.clamp((h - FLOAT_DEPTH) * 0.5, -0.1, 0.1), getDeltaMovement().z);
+			double vy = Mth.clamp((h - FLOAT_DEPTH) * 0.5, -0.1, 0.1);
+			// Pushing into a bank while walking somewhere: hop, since a floating duck can't step up onto land.
+			if (horizontalCollision && !getNavigation().isDone()) vy = 0.3;
+			setDeltaMovement(getDeltaMovement().x, vy, getDeltaMovement().z);
 		}
 	}
 
@@ -72,6 +76,17 @@ public class DuckEntity extends Animal {
 			@Override
 			protected Vec3 getPosition() {
 				if (!isInWater()) return super.getPosition();
+				// Every ~6th stroll, head for shore so ducks come out of the water now and then.
+				if (getRandom().nextInt(6) == 0) {
+					for (int i = 0; i < 15; i++) {
+						BlockPos p = blockPosition().offset(getRandom().nextInt(17) - 8, getRandom().nextInt(3) - 1, getRandom().nextInt(17) - 8);
+						BlockPos below = p.below();
+						if (level().getBlockState(p).isAir()
+								&& level().getBlockState(below).isFaceSturdy(level(), below, Direction.UP)) {
+							return Vec3.atBottomCenterOf(p);
+						}
+					}
+				}
 				// Swimming: paddle to a random open surface-water block nearby (vanilla's picker
 				// rarely finds water targets, which left ducks sitting still).
 				for (int i = 0; i < 10; i++) {
@@ -113,7 +128,7 @@ public class DuckEntity extends Animal {
 
 		@Override
 		public boolean canUse() {
-			if (duck.isInWater() || duck.getRandom().nextInt(20) != 0) return false; // ~5% per tick-check: seek water often
+			if (duck.isInWater() || duck.getRandom().nextInt(200) != 0) return false; // ~20 s on land (goal is checked every other tick) before heading back to water
 			for (int i = 0; i < 20; i++) {
 				BlockPos p = duck.blockPosition().offset(
 						duck.getRandom().nextInt(21) - 10, duck.getRandom().nextInt(5) - 2, duck.getRandom().nextInt(21) - 10);
