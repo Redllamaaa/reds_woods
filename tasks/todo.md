@@ -12,7 +12,7 @@
 - [x] **Task 1b: Cat-style taming**  (S)
   - Cat-style: hold seeds and wild crows within ~10 blocks come to you and don't flee; sprinting scares them. Feeding tames with the parrot's 1-in-10 chance. (Ocelot-style head-turn scaring was too strict in play: turning to feed the crow spooked it.)
 - [x] **Task 2: Ground foraging stroll**  (S)
-  - Done with a custom `ForageGoal`: struts 2-5 blocks on the ground (never toward water) via `CrowMoveControl`, which walks with gravity for a requested tick and otherwise flies like the parrot. The vanilla stroll goal would have used the flying controller and hopped. Head bobs twice per stride in `CrowModel`.
+  - Done with a custom `ForageGoal`: 20-40 s ground sessions alternating 2-6 block struts (never toward water) with 1-4 s of standing around; about every other session ends in a flight (~1 per minute), and flights can't interrupt a session. Walking goes via `CrowMoveControl`, which walks with gravity for a requested tick and otherwise flies like the parrot. The vanilla stroll goal would have used the flying controller and hopped. Head bobs twice per stride in `CrowModel`.
   - Accept: crow no longer freezes between flights; walk animation uses head bob.
   - Verify: build; manual walk check.
   - Files: `CrowEntity.java`, `CrowModel.java`

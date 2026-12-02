@@ -73,7 +73,7 @@ public class CrowEntity extends Parrot {
 		});
 		goalSelector.addGoal(0, new AvoidPlayerGoal(this)); // outranks the seed lure, so sprinting still scares a tempted crow
 		goalSelector.addGoal(2, new LongFlightGoal(this));
-		goalSelector.addGoal(3, new ForageGoal(this));
+		goalSelector.addGoal(2, new ForageGoal(this)); // same rank as flights, so neither cuts the other short
 	}
 
 	/** The parrot's flying controller, except a tick requested via {@link #walkTo} walks on the ground instead. */
@@ -100,11 +100,11 @@ public class CrowEntity extends Parrot {
 		}
 	}
 
-	/** Struts a few blocks across the ground between flights, like a crow picking through grass. */
+	/** Spends 20-40 s on the ground between flights: struts a few blocks, stands around a while, struts again. */
 	private static class ForageGoal extends Goal {
 		private final CrowEntity crow;
 		private double targetX, targetZ;
-		private int ticks;
+		private int sessionTicks, pauseTicks, stepTicks;
 
 		ForageGoal(CrowEntity crow) {
 			this.crow = crow;
@@ -113,23 +113,31 @@ public class CrowEntity extends Parrot {
 
 		@Override
 		public boolean canUse() {
-			if (!crow.onGround() || crow.isOrderedToSit() || crow.isPassenger() || crow.isInWater()
-					|| crow.getRandom().nextInt(60) != 0) return false;
-			double angle = crow.getRandom().nextDouble() * Mth.TWO_PI;
-			double dist = 2 + crow.getRandom().nextInt(4);
-			targetX = crow.getX() + Mth.cos(angle) * dist;
-			targetZ = crow.getZ() + Mth.sin(angle) * dist;
-			return !isWaterBelow(crow.level(), targetX, targetZ);
+			return crow.onGround() && !crow.isOrderedToSit() && !crow.isPassenger() && !crow.isInWater()
+					&& crow.getRandom().nextInt(40) == 0;
 		}
 
 		@Override
 		public boolean canContinueToUse() {
-			return ticks < 100 && crow.onGround() && Mth.lengthSquared(targetX - crow.getX(), targetZ - crow.getZ()) > 0.25;
+			return sessionTicks > 0 && crow.onGround() && !crow.isOrderedToSit();
 		}
 
 		@Override
 		public void start() {
-			ticks = 0;
+			sessionTicks = 400 + crow.getRandom().nextInt(400); // calibration: time on the ground
+			pauseTicks = 0;
+			nextStep();
+		}
+
+		/** Stand still for 1-4 s, then strut 2-6 blocks to a dry spot. */
+		private void nextStep() {
+			pauseTicks = 20 + crow.getRandom().nextInt(60); // calibration: standing-around time
+			stepTicks = 0;
+			double angle = crow.getRandom().nextDouble() * Mth.TWO_PI;
+			double dist = 2 + crow.getRandom().nextInt(5);
+			targetX = crow.getX() + Mth.cos(angle) * dist;
+			targetZ = crow.getZ() + Mth.sin(angle) * dist;
+			if (isWaterBelow(crow.level(), targetX, targetZ)) { targetX = crow.getX(); targetZ = crow.getZ(); } // stay put instead
 		}
 
 		@Override
@@ -139,7 +147,12 @@ public class CrowEntity extends Parrot {
 
 		@Override
 		public void tick() {
-			ticks++;
+			sessionTicks--;
+			if (pauseTicks > 0) { pauseTicks--; return; }
+			if (++stepTicks > 100 || Mth.lengthSquared(targetX - crow.getX(), targetZ - crow.getZ()) < 0.25) {
+				nextStep(); // arrived, or stuck against something
+				return;
+			}
 			crow.walkTo(targetX, targetZ);
 		}
 	}
@@ -167,7 +180,7 @@ public class CrowEntity extends Parrot {
 
 		@Override
 		public boolean canUse() {
-			return !crow.isOrderedToSit() && !crow.isPassenger() && !crow.isInWater() && crow.getRandom().nextInt(200) == 0;
+			return !crow.isOrderedToSit() && !crow.isPassenger() && !crow.isInWater() && crow.getRandom().nextInt(40) == 0; // calibration: same odds as ForageGoal, so ~every other ground session ends in a flight
 		}
 
 		@Override
