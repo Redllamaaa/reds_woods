@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+## 1.6.56+26.3 - 2026-12-02
+
 - Simplified datagen providers: beehive loot table now comes from a JSON template, shared facing rotation helper, removed single-use helpers.
 
 ## 1.6.55+26.3 - 2026-12-02
