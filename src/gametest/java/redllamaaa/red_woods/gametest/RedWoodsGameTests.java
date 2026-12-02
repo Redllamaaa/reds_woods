@@ -134,6 +134,41 @@ public final class RedWoodsGameTests implements CustomTestMethodInvoker {
         });
     }
 
+    /** Stone slab 9x9 (3 thick, top at y=3) with a 2-deep water pool cut into it over [x0,x1] x [z0,z1]. */
+    private static void buildPoolInFloor(GameTestHelper context, int x0, int x1, int z0, int z1) {
+        for (int x = 0; x <= 8; x++) {
+            for (int z = 0; z <= 8; z++) {
+                for (int y = 0; y <= 2; y++) {
+                    boolean pool = x >= x0 && x <= x1 && z >= z0 && z <= z1 && y >= 1;
+                    context.setBlock(x, y, z, pool ? Blocks.WATER : Blocks.STONE);
+                }
+            }
+        }
+    }
+
+    @GameTest(maxTicks = 600)
+    public void duckWalksToNearbyWater(GameTestHelper context) {
+        // Pool is 4 wide: the duck only samples ~20 random spots per attempt, a tiny pool is found too rarely to test reliably.
+        buildPoolInFloor(context, 4, 7, 0, 8);
+        DuckEntity duck = context.spawn(ModEntities.DUCK, 1, 3, 2);
+        context.succeedWhen(() -> context.assertTrue(duck.isInWater(), "Duck should have reached the pool, duck at " + duck.blockPosition() + " rel " + context.relativePos(duck.blockPosition())));
+    }
+
+    @GameTest(maxTicks = 300)
+    public void duckMostlyStaysInLargePool(GameTestHelper context) {
+        // Ducks may occasionally wander out; require a clear majority of samples in water.
+        buildPoolInFloor(context, 1, 7, 1, 7);
+        DuckEntity duck = context.spawn(ModEntities.DUCK, 4, 3, 4);
+        int[] inWater = {0};
+        for (int t = 10; t <= 200; t += 10) {
+            context.runAfterDelay(t, () -> { if (duck.isInWater()) inWater[0]++; });
+        }
+        context.runAfterDelay(201, () -> {
+            context.assertTrue(inWater[0] >= 12, "Duck in water for only " + inWater[0] + "/20 samples");
+            context.succeed();
+        });
+    }
+
     @GameTest
     public void duckHasFullWaterMovementEfficiency(GameTestHelper context) {
         // Displacement comparison is not robust (water drag vs. forced velocity), so assert the attribute.

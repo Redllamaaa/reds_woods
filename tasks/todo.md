@@ -26,8 +26,8 @@
 ## Task 3: Stronger water preference
 **Description:** Make `SeekWaterGoal` run before `RandomStrollGoal` and trigger more often when water is within range; stay put on water instead of strolling out.
 **Acceptance criteria:**
-- [ ] Duck on land with water within 10 blocks reaches water within a bounded number of ticks (gametest)
-- [ ] Duck in water does not immediately leave it
+- [x] Duck on land with water within 10 blocks reaches water within a bounded number of ticks (gametest)
+- [x] Duck in water does not immediately leave it
 **Verification:** gametest + `./gradlew build`; manual observation
 **Dependencies:** Task 2
 **Files:** `DuckEntity.java`, gametests

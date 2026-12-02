@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.6.62+26.3 - 2026-12-02
+
+- Ducks seek water more eagerly (before wandering, about 5% of checks instead of 1%) and, once swimming, mostly wander to other water instead of strolling back onto land (it occasionally wanders out of small pools).
+- Added gametests: a duck walks to a pool a few blocks away, and a duck in a pool stays in it.
+
 ## 1.6.61+26.3 - 2026-12-02
 
 - Ducks now swim at full speed in water (water movement efficiency 1.0 instead of the default reduction).

@@ -22,6 +22,7 @@ import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.level.pathfinder.PathType;
 import net.minecraft.sounds.SoundEvent;
 import redllamaaa.red_woods.ModSounds;
@@ -66,8 +67,18 @@ public class DuckEntity extends Animal {
 		goalSelector.addGoal(2, new BreedGoal(this, 0.25));
 		goalSelector.addGoal(3, new TemptGoal(this, 0.25, stack -> stack.is(Items.WHEAT_SEEDS), false));
 		goalSelector.addGoal(4, new FollowParentGoal(this, 0.25));
-		goalSelector.addGoal(5, new RandomStrollGoal(this, 0.25));
-		goalSelector.addGoal(6, new SeekWaterGoal(this));
+		goalSelector.addGoal(5, new SeekWaterGoal(this));
+		goalSelector.addGoal(6, new RandomStrollGoal(this, 0.25) {
+			@Override
+			protected Vec3 getPosition() {
+				// A duck already swimming only strolls to other water, never back onto land.
+				Vec3 pos = super.getPosition();
+				// 10% of land targets pass through so ducks can still leave small pools.
+				if (pos != null && isInWater() && getRandom().nextInt(10) != 0
+						&& !level().getFluidState(BlockPos.containing(pos)).is(FluidTags.WATER)) return null;
+				return pos;
+			}
+		});
 		goalSelector.addGoal(7, new LookAtPlayerGoal(this, Player.class, 6.0F));
 		goalSelector.addGoal(8, new RandomLookAroundGoal(this));
 	}
@@ -97,7 +108,7 @@ public class DuckEntity extends Animal {
 
 		@Override
 		public boolean canUse() {
-			if (duck.isInWater() || duck.getRandom().nextInt(100) != 0) return false;
+			if (duck.isInWater() || duck.getRandom().nextInt(20) != 0) return false; // ~5% per tick-check: seek water often
 			for (int i = 0; i < 20; i++) {
 				BlockPos p = duck.blockPosition().offset(
 						duck.getRandom().nextInt(21) - 10, duck.getRandom().nextInt(5) - 2, duck.getRandom().nextInt(21) - 10);
