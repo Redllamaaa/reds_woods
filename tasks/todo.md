@@ -16,8 +16,8 @@
   - Accept: crow no longer freezes between flights; walk animation uses head bob.
   - Verify: build; manual walk check.
   - Files: `CrowEntity.java`, `CrowModel.java`
-- [ ] **Task 3: Spawn placement rules**  (S)
-  - Override `checkSpawnRules` so crows need a solid non-leaf block below and daylight-ish light.
+- [x] **Task 3: Spawn placement rules**  (S)
+  - Done: `checkSpawnRules` override for natural and chunk-generation spawns needs a sturdy non-leaf block below and the vanilla animal light level (`isBrightEnoughToSpawn`). Any solid block, not vanilla's grass-only animal tag, so it doesn't depend on the Dappled Forest floor.
   - Accept: spawns never occur on leaves or mid-air; egg/spawner spawns still work.
   - Verify: gametest for spawn-rule helper; build.
   - Files: `CrowEntity.java`, gametests

@@ -20,6 +20,7 @@
 - Tidied crow code: one-line head bob, shared seed-holding player setup in game tests.
 - Crow toes now sit a hair above the ground so they no longer flicker against it.
 - Crows now spend 20-40 seconds on the ground between flights, strutting a few blocks then standing around; about every other ground session ends in a long flight, and flights no longer cut strutting short.
+- Crows now only spawn naturally on solid, non-leaf ground in daylight (no more spawning in trees, mid-air or in dark caves); spawn eggs and spawners are unaffected.
 - Tamed crows now have a sitting pose: body settled down with legs tucked under.
 
 ## 1.6.56+26.3 - 2026-12-02

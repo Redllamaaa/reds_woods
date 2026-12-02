@@ -3,9 +3,12 @@ package redllamaaa.red_woods.entity;
 import java.util.Comparator;
 import java.util.EnumSet;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.tags.BlockTags;
 import net.minecraft.tags.FluidTags;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.util.Mth;
+import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.ai.control.FlyingMoveControl;
 import net.minecraft.world.entity.ai.control.MoveControl;
@@ -17,6 +20,8 @@ import net.minecraft.world.entity.animal.parrot.Parrot;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.LevelAccessor;
+import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.phys.Vec3;
 
@@ -40,6 +45,18 @@ public class CrowEntity extends Parrot {
 	public void walkTo(double x, double z) {
 		crowMoveControl.walking = true;
 		crowMoveControl.setWantedPosition(x, getY(), z, 0.5); // calibration: strut speed, fraction of MOVEMENT_SPEED
+	}
+
+	/** Natural spawns need a solid, non-leaf block underfoot and daylight; spawn eggs and spawners are unaffected. */
+	@Override
+	public boolean checkSpawnRules(LevelAccessor level, EntitySpawnReason reason) {
+		if (reason != EntitySpawnReason.NATURAL && reason != EntitySpawnReason.CHUNK_GENERATION) {
+			return super.checkSpawnRules(level, reason);
+		}
+		BlockPos below = blockPosition().below();
+		BlockState ground = level.getBlockState(below);
+		return ground.isFaceSturdy(level, below, Direction.UP) && !ground.is(BlockTags.LEAVES)
+				&& isBrightEnoughToSpawn(level, blockPosition()) && super.checkSpawnRules(level, reason);
 	}
 
 	/** True when the top block of this column is water, i.e. a crow that stops flying here would land in it. */

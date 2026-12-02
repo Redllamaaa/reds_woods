@@ -104,6 +104,22 @@ public final class RedWoodsGameTests implements CustomTestMethodInvoker {
         });
     }
 
+    @GameTest(skyAccess = true) // daylight for the brightness check
+    public void crowNaturallySpawnsOnlyOnSolidGround(GameTestHelper context) {
+        context.setBlock(1, 1, 1, Blocks.GRASS_BLOCK);
+        context.setBlock(3, 1, 1, Blocks.OAK_LEAVES);
+        var natural = net.minecraft.world.entity.EntitySpawnReason.NATURAL;
+        CrowEntity onGrass = context.spawnWithNoFreeWill(ModEntities.CROW, 1, 2, 1);
+        CrowEntity onLeaves = context.spawnWithNoFreeWill(ModEntities.CROW, 3, 2, 1);
+        CrowEntity inAir = context.spawnWithNoFreeWill(ModEntities.CROW, 5, 4, 1);
+        context.assertTrue(onGrass.checkSpawnRules(context.getLevel(), natural), "Crow may spawn on grass");
+        context.assertFalse(onLeaves.checkSpawnRules(context.getLevel(), natural), "Crow must not spawn on leaves");
+        context.assertFalse(inAir.checkSpawnRules(context.getLevel(), natural), "Crow must not spawn mid-air");
+        context.assertTrue(inAir.checkSpawnRules(context.getLevel(), net.minecraft.world.entity.EntitySpawnReason.SPAWN_ITEM_USE),
+                "Spawn eggs are not restricted");
+        context.succeed();
+    }
+
     @GameTest
     public void tamedCrowDoesNotFleeOwner(GameTestHelper context) {
         Player player = context.makeMockPlayer(GameType.SURVIVAL);
