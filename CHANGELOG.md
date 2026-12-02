@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Bumped Fabric API from 0.165.0+26.3 to 0.166.0+26.3.
+
 ## 1.6.54+26.3 - 2026-12-02
 - Ducks will now swim on water.
 - Ducks now match health with the chicken, instead of default health.
