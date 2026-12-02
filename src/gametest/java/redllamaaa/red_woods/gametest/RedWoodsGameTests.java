@@ -1,6 +1,7 @@
 package redllamaaa.red_woods.gametest;
 
 import java.lang.reflect.Method;
+import java.util.UUID;
 
 import net.fabricmc.fabric.api.gametest.v1.CustomTestMethodInvoker;
 import net.fabricmc.fabric.api.gametest.v1.GameTest;
@@ -12,12 +13,15 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.HangingMossBlock;
 import net.minecraft.world.level.block.SaplingBlock;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.properties.AttachFace;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.world.entity.npc.villager.Villager;
 import net.minecraft.world.entity.npc.villager.VillagerType;
 import redllamaaa.red_woods.ModBlocks;
 import redllamaaa.red_woods.ModEntities;
 import redllamaaa.red_woods.ModVillagerVariants;
+import redllamaaa.red_woods.entity.DuckEntity;
 import redllamaaa.red_woods.ModWoods;
 
 public final class RedWoodsGameTests implements CustomTestMethodInvoker {
@@ -94,6 +98,52 @@ public final class RedWoodsGameTests implements CustomTestMethodInvoker {
         context.succeed();
     }
 
+    @GameTest
+    public void duckTextureVariantsCoverEveryColour(GameTestHelper context) {
+        // new UUID(0, n).hashCode() == n, so these pick white, green and teal in order.
+        for (int variant = 0; variant < 3; variant++) {
+            DuckEntity duck = context.spawnWithNoFreeWill(ModEntities.DUCK, 1, 1, 1);
+            duck.setUUID(new UUID(0L, variant));
+            context.assertTrue(duck.getTextureVariant() == variant,
+                    "Expected duck UUID " + duck.getUUID() + " to use texture variant " + variant);
+        }
+        context.succeed();
+    }
+
+    @GameTest
+    public void tuffAndDeepslateButtonsPower(GameTestHelper context) {
+        assertButtonPowers(context, "tuff", 1);
+        assertButtonPowers(context, "deepslate", 3);
+        context.succeed();
+    }
+
+    @GameTest
+    public void tuffAndDeepslatePressurePlatesDetectMobs(GameTestHelper context) {
+        BlockPos tuff = placePressurePlateWithDuck(context, "tuff", 1);
+        BlockPos deepslate = placePressurePlateWithDuck(context, "deepslate", 3);
+        context.succeedWhen(() -> {
+            context.assertBlockProperty(tuff, BlockStateProperties.POWERED, true);
+            context.assertBlockProperty(deepslate, BlockStateProperties.POWERED, true);
+        });
+    }
+
+    @GameTest
+    public void vanillaPlantsSurviveOnLeaves(GameTestHelper context) {
+        BlockState leaves = Blocks.OAK_LEAVES.defaultBlockState().setValue(BlockStateProperties.PERSISTENT, true);
+        context.setBlock(1, 1, 1, leaves);
+        context.setBlock(3, 1, 1, leaves);
+        context.setBlock(5, 1, 1, leaves);
+        context.setBlock(1, 4, 1, Blocks.STONE);
+
+        assertCanSurvive(context, Blocks.CRIMSON_ROOTS, new BlockPos(1, 2, 1), true, "on top of leaves");
+        assertCanSurvive(context, Blocks.WEEPING_VINES, new BlockPos(3, 0, 1), true, "hanging from leaves");
+        assertCanSurvive(context, Blocks.CAVE_VINES, new BlockPos(5, 0, 1), true, "hanging from leaves");
+        assertCanSurvive(context, Blocks.RED_SHRUB, new BlockPos(1, 5, 1), true, "on stone");
+        // The roots mixin is scoped to leaves, so other vanilla rules still apply.
+        assertCanSurvive(context, Blocks.CRIMSON_ROOTS, new BlockPos(1, 5, 1), false, "on stone");
+        context.succeed();
+    }
+
     private static void assertTreeGrows(GameTestHelper context, Block sapling, Block trunk) {
         BlockPos pos = context.absolutePos(new BlockPos(1, 1, 1));
         SaplingBlock saplingBlock = (SaplingBlock) sapling;
@@ -144,6 +194,36 @@ public final class RedWoodsGameTests implements CustomTestMethodInvoker {
 
         hangingMoss.performBonemeal(context.getLevel(), RandomSource.create(1L), pos, state, null);
         context.assertBlockPresent(moss, x, 1, 1);
+    }
+
+    private static void assertButtonPowers(GameTestHelper context, String name, int x) {
+        Block button = ModBlocks.buttonVariants().stream()
+                .filter(variant -> variant.name().equals(name)).findFirst()
+                .orElseThrow(() -> new AssertionError("Missing " + name + " button")).button();
+        BlockPos pos = new BlockPos(x, 1, 1);
+        context.setBlock(x, 0, 1, Blocks.STONE);
+        context.setBlock(pos, button.defaultBlockState().setValue(BlockStateProperties.ATTACH_FACE, AttachFace.FLOOR));
+        context.pressButton(pos);
+        context.assertBlockProperty(pos, BlockStateProperties.POWERED, true);
+    }
+
+    private static BlockPos placePressurePlateWithDuck(GameTestHelper context, String name, int x) {
+        Block plate = ModBlocks.pressurePlateVariants().stream()
+                .filter(variant -> variant.name().equals(name)).findFirst()
+                .orElseThrow(() -> new AssertionError("Missing " + name + " pressure plate")).pressurePlate();
+        BlockPos pos = new BlockPos(x, 1, 1);
+        context.setBlock(x, 0, 1, Blocks.STONE);
+        context.setBlock(pos, plate);
+        context.assertBlockProperty(pos, BlockStateProperties.POWERED, false);
+        context.spawnWithNoFreeWill(ModEntities.DUCK, x, 1, 1);
+        return pos;
+    }
+
+    private static void assertCanSurvive(GameTestHelper context, Block plant, BlockPos pos, boolean expected,
+                                         String where) {
+        boolean survives = plant.defaultBlockState().canSurvive(context.getLevel(), context.absolutePos(pos));
+        context.assertTrue(survives == expected,
+                plant.getName().getString() + (expected ? " should" : " should not") + " survive " + where);
     }
 
     @Override
