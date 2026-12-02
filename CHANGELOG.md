@@ -22,6 +22,7 @@
 - Crows now spend 20-40 seconds on the ground between flights, strutting a few blocks then standing around; about every other ground session ends in a long flight, and flights no longer cut strutting short.
 - Crows now only spawn naturally on solid, non-leaf ground in daylight (no more spawning in trees, mid-air or in dark caves); spawn eggs and spawners are unaffected.
 - Tidied crow spawn-rule and ground-session code.
+- Simplified the shoulder-crow sync update.
 - Crows on a player's shoulder are now visible: the server syncs which shoulders hold crows and a new player render layer draws them perched there. The crow sits slightly further back and lower than a parrot so its head clears yours and it rests on the shoulder.
 - Fixed tamed crows ignoring their owner: they no longer take long flights, and a ground stroll ends once the owner is more than 15 blocks away; tamed crows roam up to 15 blocks before flying back (parrots: 5) and only teleport beyond 24.
 - Crows now live in flocks: they spawn in groups of 3-5, and when a wild crow takes off on a long flight, nearby wild crows on the ground fly with it.

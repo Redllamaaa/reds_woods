@@ -69,9 +69,7 @@ public final class ModEntities {
 		// ponytail: polls every player each tick (two tag reads); a mixin on ServerPlayer#setShoulderEntity* if it ever shows in a profiler
 		ServerTickEvents.END_LEVEL_TICK.register(level -> level.players().forEach(player -> {
 			int crows = (isCrow(player.getShoulderEntityLeft()) ? 1 : 0) | (isCrow(player.getShoulderEntityRight()) ? 2 : 0);
-			if (crows != player.getAttachedOrElse(CROW_SHOULDERS, 0)) {
-				if (crows == 0) player.removeAttached(CROW_SHOULDERS); else player.setAttached(CROW_SHOULDERS, crows);
-			}
+			if (crows != player.getAttachedOrElse(CROW_SHOULDERS, 0)) player.setAttached(CROW_SHOULDERS, crows);
 		}));
 		BiomeModifications.addSpawn(BiomeSelectors.includeByKey(DAPPLED_FOREST), MobCategory.CREATURE, DUCK, 10, 1, 4);
 		BiomeModifications.addSpawn(BiomeSelectors.includeByKey(DAPPLED_FOREST), MobCategory.CREATURE, CROW, 10, 3, 5); // crows live in flocks
