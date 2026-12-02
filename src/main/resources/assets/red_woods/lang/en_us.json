@@ -1,6 +1,8 @@
 {
   "entity.red_woods.duck": "Duck",
   "item.red_woods.duck_spawn_egg": "Duck Spawn Egg",
+  "item.red_woods.raw_bird": "Raw Bird",
+  "item.red_woods.cooked_bird": "Cooked Bird",
   "subtitles.red_woods.entity.duck.quack": "Duck quacks",
   "creativeTab.red_woods.woods": "Red's Additions",
   "block.red_woods.gay_pride_banner": "Gay Pride Banner",

@@ -34,6 +34,8 @@ public final class ModCreativeTabs {
                     output.accept(banner.item());
                 }
                 output.accept(ModEntities.DUCK_SPAWN_EGG);
+                output.accept(ModFoods.RAW_BIRD);
+                output.accept(ModFoods.COOKED_BIRD);
             })
             .build();
 

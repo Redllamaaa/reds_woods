@@ -4,6 +4,11 @@
 
 - Simplified registration code: flammability goes straight to Fabric's registry instead of a deferred list, the mushroom materials are listed once, and template comments are removed.
 
+## 1.6.59+26.3 - 2026-12-02
+
+- Ducks now drop 0-2 feathers and 1 Raw Bird (Cooked Bird if killed on fire; Looting adds more), like chickens.
+- Added Raw Bird (30% chance of Hunger, like raw chicken) and Cooked Bird (chicken-equivalent food). Cooked Bird is made by smelting, smoking (half time) or campfire cooking Raw Bird. Both are in the `meat` item tag, plus `c:foods/raw_meat` and `c:foods/cooked_meat`.
+
 ## 1.6.57+26.3 - 2026-12-02
 
 - Fixed Red Shrubs generating on water, on top of plants and on leaves: they now need a block with a solid top face (stone, dirt, planks, ice and so on).

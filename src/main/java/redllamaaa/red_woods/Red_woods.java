@@ -19,6 +19,7 @@ public class Red_woods implements ModInitializer {
 
 		ModSounds.init();
 		ModEntities.init();
+		ModFoods.init();
 		ModHydrangeas.init();
 		List<ModBlocks.BlockMaterial> mushrooms = List.of(
 				new ModBlocks.BlockMaterial("red_mushroom", Blocks.RED_MUSHROOM_BLOCK),

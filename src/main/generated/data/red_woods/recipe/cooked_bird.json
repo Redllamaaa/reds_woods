@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:smelting",
+  "category": "food",
+  "cookingtime": 200,
+  "experience": 0.35,
+  "ingredient": "red_woods:raw_bird",
+  "result": {
+    "id": "red_woods:cooked_bird"
+  }
+}

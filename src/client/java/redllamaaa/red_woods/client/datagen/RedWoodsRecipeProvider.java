@@ -14,7 +14,9 @@ import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.Item;
 import net.minecraft.data.recipes.RecipeCategory;
 import net.minecraft.data.recipes.RecipeProvider;
+import net.minecraft.data.recipes.SimpleCookingRecipeBuilder;
 import net.minecraft.data.recipes.SingleItemRecipeBuilder;
+import net.minecraft.world.item.crafting.CookingBookCategory;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.world.item.crafting.Ingredient;
@@ -42,6 +44,14 @@ public class RedWoodsRecipeProvider extends FabricRecipeProvider {
                 addVariantRecipes();
                 addHydrangeaDyeRecipes();
                 addOrangeMossRecipes();
+                var raw = Ingredient.of(ModFoods.RAW_BIRD);
+                var unlock = has(ModFoods.RAW_BIRD);
+                SimpleCookingRecipeBuilder.smelting(raw, RecipeCategory.FOOD, CookingBookCategory.FOOD, ModFoods.COOKED_BIRD, 0.35F, 200)
+                        .unlockedBy("has_raw_bird", unlock).save(output, "cooked_bird");
+                SimpleCookingRecipeBuilder.smoking(raw, RecipeCategory.FOOD, ModFoods.COOKED_BIRD, 0.35F, 100)
+                        .unlockedBy("has_raw_bird", unlock).save(output, "cooked_bird_from_smoking");
+                SimpleCookingRecipeBuilder.campfireCooking(raw, RecipeCategory.FOOD, ModFoods.COOKED_BIRD, 0.35F, 600)
+                        .unlockedBy("has_raw_bird", unlock).save(output, "cooked_bird_from_campfire_cooking");
                 addChestVariantVanillaRecipes();
                 for (WoodFamily f : WoodFamily.all()) {
                     shaped(RecipeCategory.MISC, f.chest)
