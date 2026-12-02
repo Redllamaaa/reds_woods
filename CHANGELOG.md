@@ -28,7 +28,7 @@
 - Allowed Red Shrub to be placed on any block.
 - Added the duck spawn egg to Minecraft's Spawn Eggs creative tab.
 
-## 1.6.48+26.3 - 2026-11-31
+## 1.6.48+26.3 - 2026-11-30
 
 - Added occasional duck quacks from my amazing sound.
 
