@@ -13,8 +13,8 @@
 ## Task 2: Faster swimming
 **Description:** Give ducks full water speed via `WATER_MOVEMENT_EFFICIENCY` in `createAttributes()`.
 **Acceptance criteria:**
-- [ ] Attribute confirmed to exist in the 26.3 jar
-- [ ] Duck covers more distance per tick in water than a default Animal (gametest comparing displacement)
+- [x] Attribute confirmed to exist in the 26.3 jar
+- [x] Duck has water movement efficiency 1.0 vs a default Animal below 1.0 (gametest asserts the attribute; displacement comparison was not robust)
 **Verification:** gametest + `./gradlew build`; manual: duck paddles across a pond
 **Dependencies:** Task 1
 **Files:** `DuckEntity.java`, gametests

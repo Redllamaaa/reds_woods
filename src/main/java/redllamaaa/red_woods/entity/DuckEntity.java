@@ -31,7 +31,8 @@ public class DuckEntity extends Animal {
 
 	public static AttributeSupplier.Builder createAttributes() {
 		return Animal.createAnimalAttributes()
-				.add(Attributes.MAX_HEALTH, 4.0);
+				.add(Attributes.MAX_HEALTH, 4.0)
+				.add(Attributes.WATER_MOVEMENT_EFFICIENCY, 1.0); // full speed in water, like a swimmer
 	}
 
 	public DuckEntity(EntityType<? extends Animal> type, Level level) {

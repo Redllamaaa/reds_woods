@@ -1,7 +1,8 @@
 # Changelog
 
-## Unreleased
+## 1.6.61+26.3 - 2026-12-02
 
+- Ducks now swim at full speed in water (water movement efficiency 1.0 instead of the default reduction).
 - Added a gametest that checks ducks float back up when pushed underwater, and a plan for duck swimming and water-preference work in `tasks/`.
 
 ## 1.6.60+26.3 - 2026-12-02

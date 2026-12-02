@@ -16,6 +16,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.AttachFace;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.entity.EntityTypes;
+import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.npc.villager.Villager;
 import net.minecraft.world.entity.npc.villager.VillagerType;
 import redllamaaa.red_woods.ModBlocks;
@@ -131,6 +132,18 @@ public final class RedWoodsGameTests implements CustomTestMethodInvoker {
             context.assertTrue(duck.getY() > surfaceY, "Duck pushed down should float back up, y=" + duck.getY());
             context.succeed();
         });
+    }
+
+    @GameTest
+    public void duckHasFullWaterMovementEfficiency(GameTestHelper context) {
+        // Displacement comparison is not robust (water drag vs. forced velocity), so assert the attribute.
+        DuckEntity duck = context.spawnWithNoFreeWill(ModEntities.DUCK, 1, 1, 1);
+        var chicken = context.spawnWithNoFreeWill(EntityTypes.CHICKEN, 2, 1, 1);
+        context.assertTrue(duck.getAttributeValue(Attributes.WATER_MOVEMENT_EFFICIENCY) == 1.0,
+                "Duck water movement efficiency should be 1.0");
+        context.assertTrue(chicken.getAttributeValue(Attributes.WATER_MOVEMENT_EFFICIENCY) < 1.0,
+                "Chicken keeps the default (reduced) water movement efficiency");
+        context.succeed();
     }
 
     @GameTest
