@@ -93,7 +93,7 @@ public class CrowModel extends EntityModel<ParrotRenderState> {
 		leftWing.yScale = rightWing.yScale = flying ? 1.8f : 1f; // spread wing reads longer than a folded one
 		tail.xRot = flying ? -0.15f + Mth.sin(t * 0.8f - 0.6f) * 0.1f * beat : -0.48f; // level and trailing in flight
 
-		boolean sitting = state.pose == ParrotModel.Pose.SITTING;
+		boolean sitting = state.pose == ParrotModel.Pose.SITTING || state.pose == ParrotModel.Pose.ON_SHOULDER;
 		float pitch = flying ? PITCH : 0f;
 		body.xRot = 0.3927f + pitch;
 		for (ModelPart part : new ModelPart[] {body, head, leftWing, rightWing, tail, leftLeg, rightLeg}) {

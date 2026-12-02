@@ -21,8 +21,8 @@
   - Accept: spawns never occur on leaves or mid-air; egg/spawner spawns still work.
   - Verify: gametest for spawn-rule helper; build.
   - Files: `CrowEntity.java`, gametests
-- [ ] **Task 4: Render the crow on the player's shoulder**  (L, split when started: 4a find how vanilla stores/reads shoulder entity data; 4b client layer + mixin)
-  - Decision: custom player render layer + shoulder data access.
+- [x] **Task 4: Render the crow on the player's shoulder**  (L, split when started: 4a find how vanilla stores/reads shoulder entity data; 4b client layer + mixin)
+  - Done without mixins: vanilla only syncs shoulder *parrot variants*, so a server tick listener flags crow shoulders in a synced Fabric attachment (`red_woods:crow_shoulders`), and `CrowOnShoulderLayer` (registered on every `AvatarRenderer`) draws the crow at vanilla's parrot offsets in a perched pose.
   - Accept: no invisible crow on the player's shoulder.
   - Verify: manual: sneak-right-click tamed crow.
   - Files: `CrowEntity.java` (XS) / new client layer + mixin (L, split further if chosen)

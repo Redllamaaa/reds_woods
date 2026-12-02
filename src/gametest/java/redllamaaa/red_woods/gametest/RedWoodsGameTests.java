@@ -121,6 +121,17 @@ public final class RedWoodsGameTests implements CustomTestMethodInvoker {
     }
 
     @GameTest
+    public void crowOnShoulderIsSyncedForRendering(GameTestHelper context) {
+        var player = context.makeMockServerPlayerInLevel();
+        CrowEntity crow = context.spawn(ModEntities.CROW, 1, 1, 1);
+        crow.tame(player);
+        player.setOnGround(true); // vanilla only lets a bird onto a grounded player's shoulder
+        context.assertTrue(crow.setEntityOnShoulder(player), "Tamed crow should hop onto the shoulder");
+        context.succeedWhen(() -> context.assertTrue(player.getAttachedOrElse(ModEntities.CROW_SHOULDERS, 0) == 1,
+                "Left-shoulder crow should be flagged for clients"));
+    }
+
+    @GameTest
     public void tamedCrowDoesNotFleeOwner(GameTestHelper context) {
         Player player = context.makeMockPlayer(GameType.SURVIVAL);
         player.setPos(context.absoluteVec(new net.minecraft.world.phys.Vec3(1.5, 1, 1.5)));
