@@ -36,8 +36,3 @@ Gametests are a separate source set (`src/gametest`); there is no unit-test sour
 ## Code navigation
 
 Always use the Graphify MCP tools (`mcp__36bcee6a-…__graphify_find`, `graphify_callers`, `graphify_node`, `graphify_impact`, `graphify_tests_for`, `graphify_file_neighbors`, `query_graph`) for code structure questions (definitions, callers, impact, tests) before falling back to grep. They are deferred: load them with ToolSearch first. If a result's `commitSha` differs from `git rev-parse HEAD`, read the current file instead. Use grep only for literal strings, config values and unindexed files.
-
-## Subagents
-- Delegate code review to `code-reviewer` after any code change.
-- Delegate test runs to `test-runner` so verbose output stays out of the main context.
-- Don't delegate small, targeted edits.
