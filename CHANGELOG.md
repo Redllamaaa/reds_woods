@@ -29,6 +29,7 @@
 - Wild crows now roost at night: they fly to the nearest treetop and perch there, legs tucked, until dawn.
 - Crows now caw (three variants) and have their own hurt and death sounds, with subtitles; they still occasionally mimic other mobs. Audio cut from a public-domain USGS American crow recording (Wikimedia Commons: File:Corvus_brachyrhynchos_call.ogg).
 - Crow take-offs and landings now blend smoothly: wings spread, body leans and legs tuck over a few ticks instead of snapping.
+- Fixed crows getting stuck under leaves when taking off: they fly out from under the canopy before climbing, and climb steeply in the open. Crows now glide down over the last stretch of a flight and land moving, instead of hovering at cruise height and fluttering straight down.
 - Renamed `DuckModelLayers` to `ModModelLayers` now that it holds the crow layer too.
 - Tamed crows now have a sitting pose: body settled down with legs tucked under.
 

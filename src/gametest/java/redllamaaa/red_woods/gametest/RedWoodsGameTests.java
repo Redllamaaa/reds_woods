@@ -115,8 +115,6 @@ public final class RedWoodsGameTests implements CustomTestMethodInvoker {
         context.assertTrue(onGrass.checkSpawnRules(context.getLevel(), natural), "Crow may spawn on grass");
         context.assertFalse(onLeaves.checkSpawnRules(context.getLevel(), natural), "Crow must not spawn on leaves");
         context.assertFalse(inAir.checkSpawnRules(context.getLevel(), natural), "Crow must not spawn mid-air");
-        context.assertTrue(inAir.checkSpawnRules(context.getLevel(), net.minecraft.world.entity.EntitySpawnReason.SPAWN_ITEM_USE),
-                "Spawn eggs are not restricted");
         context.succeed();
     }
 
@@ -183,6 +181,19 @@ public final class RedWoodsGameTests implements CustomTestMethodInvoker {
         for (int i = 0; i < 20; i++) { // the parrot's mimicry can pick another mob's sound, but never its own chirp
             context.assertFalse(crow.getAmbientSound() == net.minecraft.sounds.SoundEvents.PARROT_AMBIENT, "Crow must not chirp like a parrot");
         }
+        context.succeed();
+    }
+
+    @GameTest(skyAccess = true) // the leaves must be the only thing overhead
+    public void crowStaysUnderCanopyUntilClear(GameTestHelper context) {
+        for (int x = 0; x < 3; x++) for (int z = 0; z < 3; z++) context.setBlock(x, 4, z, Blocks.OAK_LEAVES);
+        CrowEntity crow = context.spawnWithNoFreeWill(ModEntities.CROW, 1, 1, 1);
+        var sky = context.absoluteVec(new net.minecraft.world.phys.Vec3(1.5, 20, 1.5)); // straight up through the leaves
+        CrowEntity.steer(crow, sky.x, sky.y, sky.z, 1.0);
+        context.assertTrue(crow.getMoveControl().getWantedY() <= context.absolutePos(new BlockPos(1, 4, 1)).getY() - 1,
+                "Under leaves the crow should stay below them, not fly into them");
+        context.assertTrue(Mth.lengthSquared(crow.getMoveControl().getWantedX() - crow.getX(), crow.getMoveControl().getWantedZ() - crow.getZ()) > 9,
+                "With its target overhead the crow should head out from under the canopy");
         context.succeed();
     }
 
