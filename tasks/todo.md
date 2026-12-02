@@ -1,0 +1,70 @@
+# Crow behaviour review: task list
+
+## Phase 0: Decisions
+- [x] Answer the four open questions in `tasks/plan.md`: no scavenging (Phase 3 dropped), custom shoulder render layer (Task 4 L path), help finding a caw sound (Task 7), crows cosmetic only (no crop eating)
+
+## Phase 1: Basic believability
+- [x] **Task 1: Wild crows flee players**  (S)
+  - Done with a custom `AvoidPlayerGoal` that flies ~14 blocks directly away and stays above the terrain. Vanilla `AvoidEntityGoal` only looks for ground spots and didn't work for a flying crow. Spectators are ignored, but creative players do scare crows.
+  - Accept: untamed crow within 6 blocks of a player moves away; tamed crow does not. Tamed sit/follow unaffected.
+  - Verify: gametest (spawn crow + player, assert distance grows; tame crow stays); `./gradlew build`; manual in `runClient`.
+  - Files: `CrowEntity.java`, `RedWoodsGameTests.java`
+- [x] **Task 1b: Ocelot-style taming**  (S)
+  - Hold seeds and stay still or sneak, and wild crows within ~10 blocks come to you (vanilla `TemptGoal` with scaring on); sudden movement spooks them into fleeing. Feeding tames with the parrot's 1-in-10 chance.
+- [ ] **Task 2: Ground foraging stroll**  (S)
+  - Between flights, walk on the ground with `WaterAvoidingRandomStrollGoal` at low priority; add a small head-bob in `CrowModel` while walking.
+  - Accept: crow no longer freezes between flights; walk animation uses head bob.
+  - Verify: build; manual walk check.
+  - Files: `CrowEntity.java`, `CrowModel.java`
+- [ ] **Task 3: Spawn placement rules**  (S)
+  - Override `checkSpawnRules` so crows need a solid non-leaf block below and daylight-ish light.
+  - Accept: spawns never occur on leaves or mid-air; egg/spawner spawns still work.
+  - Verify: gametest for spawn-rule helper; build.
+  - Files: `CrowEntity.java`, gametests
+- [ ] **Task 4: Render the crow on the player's shoulder**  (L, split when started: 4a find how vanilla stores/reads shoulder entity data; 4b client layer + mixin)
+  - Decision: custom player render layer + shoulder data access.
+  - Accept: no invisible crow on the player's shoulder.
+  - Verify: manual: sneak-right-click tamed crow.
+  - Files: `CrowEntity.java` (XS) / new client layer + mixin (L, split further if chosen)
+
+### Checkpoint: Phase 1
+- [ ] Build + all gametests pass
+- [ ] Manual: wild crow flees, walks, flies long, spawns on ground only
+- [ ] Review with user
+
+## Phase 2: Social and daily rhythm
+- [ ] **Task 5: Flocks**  (M)
+  - Group spawn size 3-5 and a `FollowMobGoal`-style cohesion so flocks fly roughly together (shared flight destination near flock leader).
+  - Accept: spawned groups stay within ~20 blocks while flying; single crows still fine.
+  - Verify: gametest spawning 4 crows and asserting spread after N ticks; build.
+  - Files: `ModEntities.java`, `CrowEntity.java`
+- [ ] **Task 6: Roost at night**  (M)
+  - At dusk crows fly to a nearby log/leaf block, land and stay until dawn; skip when tamed.
+  - Accept: at night most wild crows are perched/on the ground; they resume flights at day.
+  - Verify: gametest with set time; manual.
+  - Files: `CrowEntity.java`
+- [ ] **Task 7: Caw sounds**  (S; first find a public-domain/CC0 crow call and get user approval of the source and licence)
+  - Ambient/hurt/death events in `ModSounds`, `sounds.json`, lang subtitles, override parrot sounds (keep mimicry).
+  - Accept: crows caw instead of chirp; subtitles present.
+  - Verify: build; manual listen.
+  - Files: `ModSounds.java`, `CrowEntity.java`, `sounds.json`, `en_us.json`, `.ogg` assets
+
+### Checkpoint: Phase 2
+- [ ] Build + gametests pass; manual day/night cycle check
+
+## Phase 3: Scavenging (DROPPED: user chose cosmetic wildlife only)
+- [ ] **Task 8: Wild crows pick up dropped items**  (M)
+  - Whitelisted items (seeds, gold nuggets...); flies off and later drops them.
+  - Accept: dropped whitelisted item near crow disappears into crow; no item duplication; hoppers/other mods unaffected.
+  - Verify: gametest for pickup and for no-dupe; build.
+- [ ] **Task 9: Tamed crow fetches items to owner**  (M)
+  - Depends on Task 8. Tamed crow collects whitelisted drops and delivers to owner.
+  - Verify: gametest; manual.
+
+## Phase 4: Polish
+- [ ] **Task 10: Animation polish**  (S): take-off/landing wing pose, perch lean
+- [ ] **Task 11: Hand-painted texture** (user): paint over `crow_untextured.png`; replace `textures/entity/crow/crow.png`
+- [ ] **Task 12: Housekeeping** (XS): move `CROW` layer out of `DuckModelLayers` into `CrowModelLayers`; version bump + changelog
+
+### Checkpoint: Complete
+- [ ] All tasks done, `./gradlew build` passes, user review

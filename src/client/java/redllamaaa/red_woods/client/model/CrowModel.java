@@ -1,0 +1,116 @@
+package redllamaaa.red_woods.client.model;
+
+import net.minecraft.client.model.EntityModel;
+import net.minecraft.client.model.animal.parrot.ParrotModel;
+import net.minecraft.client.model.geom.ModelPart;
+import net.minecraft.client.model.geom.PartPose;
+import net.minecraft.client.model.geom.builders.CubeListBuilder;
+import net.minecraft.client.model.geom.builders.LayerDefinition;
+import net.minecraft.client.model.geom.builders.MeshDefinition;
+import net.minecraft.client.model.geom.builders.PartDefinition;
+import net.minecraft.client.renderer.entity.state.ParrotRenderState;
+import net.minecraft.util.Mth;
+
+/** Converted from crow.bbmodel (box UV, 32x32). Reuses the parrot render state so the crow flies, sits and flaps like one. */
+public class CrowModel extends EntityModel<ParrotRenderState> {
+	private static final float PITCH = 0.9f; // forward lean in flight (rad)
+	private static final float SIT_DROP = 2f; // body settles onto the perch when sitting (px)
+	private static final float PIVOT_Y = 17f, PIVOT_Z = -1.5f; // body centre
+
+	private final ModelPart body;
+	private final ModelPart head;
+	private final ModelPart tail;
+	private final ModelPart leftWing;
+	private final ModelPart rightWing;
+	private final ModelPart leftLeg;
+	private final ModelPart rightLeg;
+
+	public CrowModel(ModelPart root) {
+		super(root);
+		body = root.getChild("body");
+		head = root.getChild("head");
+		tail = root.getChild("tail");
+		leftWing = root.getChild("left_wing");
+		rightWing = root.getChild("right_wing");
+		leftLeg = root.getChild("left_leg");
+		rightLeg = root.getChild("right_leg");
+	}
+
+	public static LayerDefinition createBodyLayer() {
+		MeshDefinition mesh = new MeshDefinition();
+		PartDefinition root = mesh.getRoot();
+
+		root.addOrReplaceChild("head",
+				CubeListBuilder.create()
+						.texOffs(0, 16).addBox(-1.5f, -4f, -1.5f, 3f, 4f, 3f)
+						.texOffs(20, 0).addBox(-1f, -2.5f, -3.5f, 2f, 1f, 2f),
+				PartPose.offset(0f, 15.25f, -3.5f));
+		root.addOrReplaceChild("body",
+				CubeListBuilder.create()
+						.texOffs(0, 7).addBox(-1f, -6f, -1f, 5f, 6f, 3.5f),
+				PartPose.offsetAndRotation(-1.5f, 20.5f, -2f, 0.3927f, 0f, 0f));
+		root.addOrReplaceChild("left_wing",
+				CubeListBuilder.create()
+						.texOffs(16, 7).addBox(-0.5f, 0f, -1.5f, 1f, 4f, 3f),
+				PartPose.offsetAndRotation(-2.5f, 15.6131f, -3.2188f, 0.3927f, 0f, 0f));
+		root.addOrReplaceChild("right_wing",
+				CubeListBuilder.create()
+						.texOffs(12, 16).addBox(-0.5f, 0f, -1.5f, 1f, 4f, 3f),
+				PartPose.offsetAndRotation(2.5f, 15.6131f, -3.2188f, 0.3927f, 0f, 0f));
+		root.addOrReplaceChild("tail",
+				CubeListBuilder.create()
+						.texOffs(0, 0).addBox(-1f, -1f, -1f, 4f, 1f, 6f),
+				PartPose.offsetAndRotation(-1f, 20.5f, -0.25f, -0.48f, 0f, 0f));
+		root.addOrReplaceChild("left_leg",
+				CubeListBuilder.create()
+						.texOffs(20, 3).addBox(-0.75f, 0f, -1f, 1.5f, 2f, 2f)
+						.texOffs(20, 18).addBox(-0.5f, 2f, 0.25f, 1f, 2f, 0f)
+						.texOffs(16, 14).addBox(-0.5f, 4f, -0.75f, 1f, 0f, 1f),
+				PartPose.offset(-1.25f, 20f, -2.25f));
+		root.addOrReplaceChild("right_leg",
+				CubeListBuilder.create()
+						.texOffs(20, 14).addBox(-0.75f, 0f, -1f, 1.5f, 2f, 2f)
+						.texOffs(20, 20).addBox(-0.5f, 2f, 0.25f, 1f, 2f, 0f)
+						.texOffs(16, 15).addBox(-0.5f, 4f, -0.75f, 1f, 0f, 1f),
+				PartPose.offset(1.25f, 20f, -2.25f));
+
+		return LayerDefinition.create(mesh, 32, 32);
+	}
+
+	@Override
+	public void setupAnim(ParrotRenderState state) {
+		super.setupAnim(state);
+		head.xRot = state.xRot * Mth.DEG_TO_RAD;
+		head.yRot = state.yRot * Mth.DEG_TO_RAD;
+
+		boolean flying = state.pose == ParrotModel.Pose.FLYING;
+		float t = state.ageInTicks;
+		// Flying: wings spread out sideways and beat up/down in flap-flap-glide bursts; resting: folded.
+		float beat = Mth.clamp(1.5f * Mth.sin(t * 0.06f) + 0.8f, 0f, 1f); // 0 = glide
+		float wing = flying ? 1.3f + Mth.sin(t * 0.8f) * 0.8f * beat : 0.1f;
+		leftWing.zRot = wing;
+		rightWing.zRot = -wing;
+		leftWing.yScale = rightWing.yScale = flying ? 1.8f : 1f; // spread wing reads longer than a folded one
+		tail.xRot = flying ? -0.15f + Mth.sin(t * 0.8f - 0.6f) * 0.1f * beat : -0.48f; // level and trailing in flight
+
+		boolean sitting = state.pose == ParrotModel.Pose.SITTING;
+		float pitch = flying ? PITCH : 0f;
+		body.xRot = 0.3927f + pitch;
+		for (ModelPart part : new ModelPart[] {body, head, leftWing, rightWing, tail, leftLeg, rightLeg}) {
+			orbit(part, pitch); // swing every part's pivot around the body centre so the whole bird leans together
+			part.y += sitting ? SIT_DROP : 0f;
+		}
+		leftLeg.visible = rightLeg.visible = !sitting; // legs tuck under the feathers when perched
+
+		float swing = flying ? 0f : Mth.cos(state.walkAnimationPos * 0.6662f) * 1.4f * state.walkAnimationSpeed;
+		leftLeg.xRot = flying ? 1.3f : swing; // legs tucked back in flight
+		rightLeg.xRot = flying ? 1.3f : -swing;
+	}
+
+	private static void orbit(ModelPart part, float pitch) {
+		float dy = part.getInitialPose().y() - PIVOT_Y;
+		float dz = part.getInitialPose().z() - PIVOT_Z;
+		part.y = PIVOT_Y + dy * Mth.cos(pitch) - dz * Mth.sin(pitch);
+		part.z = PIVOT_Z + dy * Mth.sin(pitch) + dz * Mth.cos(pitch);
+	}
+}

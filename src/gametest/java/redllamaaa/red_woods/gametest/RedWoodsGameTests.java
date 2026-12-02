@@ -16,6 +16,9 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.AttachFace;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.entity.EntityTypes;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.level.GameType;
+import redllamaaa.red_woods.entity.CrowEntity;
 import net.minecraft.world.entity.npc.villager.Villager;
 import net.minecraft.world.entity.npc.villager.VillagerType;
 import redllamaaa.red_woods.ModBlocks;
@@ -33,6 +36,58 @@ public final class RedWoodsGameTests implements CustomTestMethodInvoker {
         context.assertTrue(duck.getTextureVariant() == Math.floorMod(duck.getUUID().hashCode(), 3),
                 "Duck texture variant should remain tied to its UUID");
         context.succeed();
+    }
+
+    @GameTest
+    public void crowCanBeSpawned(GameTestHelper context) {
+        context.assertTrue(context.spawn(ModEntities.CROW, 1, 1, 1).isAlive(), "Crow should spawn alive");
+        context.succeed();
+    }
+
+    @GameTest(maxTicks = 200)
+    public void wildCrowFleesPlayer(GameTestHelper context) {
+        Player player = context.makeMockPlayer(GameType.SURVIVAL);
+        player.setPos(context.absoluteVec(new net.minecraft.world.phys.Vec3(1.5, 1, 1.5)));
+        context.getLevel().addFreshEntity(player); // mock players aren't in the level, so mobs can't see them otherwise
+        CrowEntity crow = context.spawn(ModEntities.CROW, 3, 1, 1);
+        context.succeedWhen(() -> context.assertTrue(crow.isFleeingPlayer(), "Wild crow should flee a nearby player"));
+    }
+
+    @GameTest(skyAccess = true) // no barrier ceiling, so the water is the top block of its column
+    public void crowSeesWaterBelow(GameTestHelper context) {
+        context.setBlock(1, 2, 1, Blocks.WATER);
+        context.setBlock(2, 2, 1, Blocks.STONE);
+        var wet = context.absolutePos(new BlockPos(1, 2, 1));
+        var dry = context.absolutePos(new BlockPos(2, 2, 1));
+        context.assertTrue(CrowEntity.isWaterBelow(context.getLevel(), wet.getX() + 0.5, wet.getZ() + 0.5), "Water column should count as water");
+        context.assertFalse(CrowEntity.isWaterBelow(context.getLevel(), dry.getX() + 0.5, dry.getZ() + 0.5), "Stone column should not count as water");
+        context.succeed();
+    }
+
+    @GameTest(maxTicks = 200)
+    public void wildCrowApproachesStillPlayerHoldingSeeds(GameTestHelper context) {
+        var player = context.makeMockServerPlayerInLevel();
+        player.setPos(context.absoluteVec(new net.minecraft.world.phys.Vec3(1.5, 1, 1.5)));
+        player.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.WHEAT_SEEDS));
+        CrowEntity crow = context.spawn(ModEntities.CROW, 9, 1, 1);
+        context.runAfterDelay(120, () -> {
+            context.assertFalse(crow.isFleeingPlayer(), "Tempted crow should not flee");
+            context.assertTrue(crow.distanceTo(player) < 5, "Tempted crow should come close, was " + crow.distanceTo(player));
+            context.succeed();
+        });
+    }
+
+    @GameTest
+    public void tamedCrowDoesNotFleeOwner(GameTestHelper context) {
+        Player player = context.makeMockPlayer(GameType.SURVIVAL);
+        player.setPos(context.absoluteVec(new net.minecraft.world.phys.Vec3(1.5, 1, 1.5)));
+        context.getLevel().addFreshEntity(player);
+        CrowEntity crow = context.spawn(ModEntities.CROW, 3, 1, 1);
+        crow.tame(player);
+        context.runAfterDelay(20, () -> {
+            context.assertFalse(crow.isFleeingPlayer(), "Tamed crow must not flee its owner");
+            context.succeed();
+        });
     }
 
     @GameTest

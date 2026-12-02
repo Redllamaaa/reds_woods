@@ -2,6 +2,22 @@
 
 ## Unreleased
 
+- Added `tasks/plan.md` and `tasks/todo.md`: review of crow behaviour against real crows and other crow mods, with a task breakdown.
+
+## 1.6.57+26.3 - 2026-12-02
+
+- Added the crow: a parrot-like bird (flies, tameable with seeds, sits on shoulders) that spawns in the Dappled Forest, with its own model, texture and spawn egg.
+- Crows now fly like real birds: wings spread wide and beat in flap-flap-glide bursts, legs tucked back, tail level.
+- Crows now lean their whole body forward in flight.
+- Crows are 50% faster than parrots in the air and 50% faster on the ground.
+- Crows now take long flights (40-80 blocks, cruising above the treetops) instead of short parrot hops.
+- Wild crows now fly away when a player comes within 6 blocks, creative included and spectators excluded; tamed crows stay.
+- Fixed crows hopping instead of flying when fleeing, and bobbing on long flights: flight goals now steer every tick.
+- Crows no longer end a flee or long flight over water: they pick dry landing spots and fly on past water until over land.
+- Simplified crow code: the flee goal now reuses the long-flight steering, and removed an unused flap-angle calculation from the renderer.
+- Crows can be tamed ocelot-style: hold seeds and stay still and wild crows fly over to you instead of fleeing; move suddenly and they bolt. Feed them seeds to tame.
+- Tamed crows now have a sitting pose: body settled down with legs tucked under.
+
 ## 1.6.56+26.3 - 2026-12-02
 
 - Simplified datagen providers: beehive loot table now comes from a JSON template, shared facing rotation helper, removed single-use helpers.

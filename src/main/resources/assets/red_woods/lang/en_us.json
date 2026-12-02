@@ -1,5 +1,7 @@
 {
   "entity.red_woods.duck": "Duck",
+  "entity.red_woods.crow": "Crow",
+  "item.red_woods.crow_spawn_egg": "Crow Spawn Egg",
   "item.red_woods.duck_spawn_egg": "Duck Spawn Egg",
   "subtitles.red_woods.entity.duck.quack": "Duck quacks",
   "creativeTab.red_woods.woods": "Red's Additions",

@@ -34,6 +34,7 @@ public final class ModCreativeTabs {
                     output.accept(banner.item());
                 }
                 output.accept(ModEntities.DUCK_SPAWN_EGG);
+                output.accept(ModEntities.CROW_SPAWN_EGG);
             })
             .build();
 
@@ -42,6 +43,9 @@ public final class ModCreativeTabs {
     public static void init() {
         Registry.register(BuiltInRegistries.CREATIVE_MODE_TAB, RED_WOODS_KEY, RED_WOODS);
         CreativeModeTabEvents.modifyOutputEvent(SPAWN_EGGS_KEY)
-                .register(output -> output.accept(new ItemStack(ModEntities.DUCK_SPAWN_EGG)));
+                .register(output -> {
+                    output.accept(new ItemStack(ModEntities.DUCK_SPAWN_EGG));
+                    output.accept(new ItemStack(ModEntities.CROW_SPAWN_EGG));
+                });
     }
 }
