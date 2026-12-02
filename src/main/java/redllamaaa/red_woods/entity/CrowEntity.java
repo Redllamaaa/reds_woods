@@ -50,13 +50,11 @@ public class CrowEntity extends Parrot {
 	/** Natural spawns need a solid, non-leaf block underfoot and daylight; spawn eggs and spawners are unaffected. */
 	@Override
 	public boolean checkSpawnRules(LevelAccessor level, EntitySpawnReason reason) {
-		if (reason != EntitySpawnReason.NATURAL && reason != EntitySpawnReason.CHUNK_GENERATION) {
-			return super.checkSpawnRules(level, reason);
-		}
 		BlockPos below = blockPosition().below();
 		BlockState ground = level.getBlockState(below);
-		return ground.isFaceSturdy(level, below, Direction.UP) && !ground.is(BlockTags.LEAVES)
-				&& isBrightEnoughToSpawn(level, blockPosition()) && super.checkSpawnRules(level, reason);
+		boolean natural = reason == EntitySpawnReason.NATURAL || reason == EntitySpawnReason.CHUNK_GENERATION;
+		return super.checkSpawnRules(level, reason) && (!natural || ground.isFaceSturdy(level, below, Direction.UP)
+				&& !ground.is(BlockTags.LEAVES) && isBrightEnoughToSpawn(level, blockPosition()));
 	}
 
 	/** True when the top block of this column is water, i.e. a crow that stops flying here would land in it. */
@@ -142,7 +140,6 @@ public class CrowEntity extends Parrot {
 		@Override
 		public void start() {
 			sessionTicks = 400 + crow.getRandom().nextInt(400); // calibration: time on the ground
-			pauseTicks = 0;
 			nextStep();
 		}
 
