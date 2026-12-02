@@ -1,5 +1,41 @@
 # Changelog
 
+## 1.6.64+26.3 - 2026-12-02
+
+- Added the crow: a parrot-like bird (flies, tameable with seeds, sits on shoulders) that spawns in the Dappled Forest, with its own model, texture and spawn egg.
+- Crows now fly like real birds: wings spread wide and beat in flap-flap-glide bursts, legs tucked back, tail level.
+- Crows now lean their whole body forward in flight.
+- Crows are 50% faster than parrots in the air and 50% faster on the ground.
+- Crows now take long flights (40-80 blocks, cruising above the treetops) instead of short parrot hops.
+- Wild crows now fly away when a player comes within 6 blocks, creative included and spectators excluded; tamed crows stay.
+- Fixed crows hopping instead of flying when fleeing, and bobbing on long flights: flight goals now steer every tick.
+- Crows no longer end a flee or long flight over water: they pick dry landing spots and fly on past water until over land.
+- Simplified crow code: the flee goal now reuses the long-flight steering, and removed an unused flap-angle calculation from the renderer.
+- Crows can be tamed cat-style: hold seeds and wild crows fly over to you instead of fleeing; sprinting still scares them. Feed them seeds to tame.
+- Crows now strut a few blocks across the ground between flights, bobbing their heads as they walk.
+- Tidied crow code: one-line head bob, shared seed-holding player setup in game tests.
+- Crow toes now sit a hair above the ground so they no longer flicker against it.
+- Crows now spend 20-40 seconds on the ground between flights, strutting a few blocks then standing around; about every other ground session ends in a long flight, and flights no longer cut strutting short.
+- Crows now only spawn naturally on solid, non-leaf ground in daylight (no more spawning in trees, mid-air or in dark caves); spawn eggs and spawners are unaffected.
+- Tidied crow spawn-rule and ground-session code.
+- Simplified the shoulder-crow sync update.
+- Crows on a player's shoulder are now visible: the server syncs which shoulders hold crows and a new player render layer draws them perched there. The crow sits slightly further back and lower than a parrot so its head clears yours and it rests on the shoulder.
+- Fixed tamed crows ignoring their owner: they no longer take long flights, and a ground stroll ends once the owner is more than 15 blocks away; tamed crows roam up to 15 blocks before flying back (parrots: 5) and only teleport beyond 24.
+- Crows now live in flocks: they spawn in groups of 3-5, and when a wild crow takes off on a long flight, nearby wild crows on the ground fly with it.
+- Wild crows now roost at night: they fly to the nearest treetop and perch there, legs tucked, until dawn.
+- Crows now caw (three variants) and have their own hurt and death sounds, with subtitles; they still occasionally mimic other mobs. Audio cut from a public-domain USGS American crow recording (Wikimedia Commons: File:Corvus_brachyrhynchos_call.ogg).
+- Crow take-offs and landings now blend smoothly: wings spread, body leans and legs tuck over a few ticks instead of snapping.
+- Fixed crows getting stuck under leaves when taking off: they fly out from under the canopy before climbing, and climb steeply in the open. Crows now glide down over the last stretch of a flight and land moving, instead of hovering at cruise height and fluttering straight down.
+- Fixed landing crows sliding off their perch: they slow down on approach and flare to a stop, and roosting crows brake over their treetop.
+- Fixed crows spinning in place on the way to a treetop roost: they now rise straight up beside the tree, then step across onto it.
+- Tidied sound registration and crow steering code.
+- Renamed `DuckModelLayers` to `ModModelLayers` now that it holds the crow layer too.
+- Tamed crows now have a sitting pose: body settled down with legs tucked under.
+- Updated the crow model and texture from the new Blockbench file: hooked three-block beak and a second, narrower set of central tail feathers; the crow texture is now the hand-painted 64x64 one and the model layer is 64x64.
+- Repainted the crow texture (beak and tail now fully painted) and gave the crow spawn egg a new "CAW" icon.
+- Added `tasks/plan.md` and `tasks/todo.md`: review of crow behaviour against real crows and other crow mods, with a task breakdown.
+- Fixed a flaky duck game test on CI: the crow game tests used a player holding wheat seeds, which lured ducks out of a neighbouring test's pool; they now hold melon seeds (crows accept them too, ducks ignore them).
+
 ## 1.6.63+26.3 - 2026-12-02
 
 - Fixed ducks sitting still once in water; they now paddle around the pond.

@@ -1,6 +1,7 @@
 package redllamaaa.red_woods.client;
 
 import net.fabricmc.api.ClientModInitializer;
+import net.fabricmc.fabric.api.client.rendering.v1.LivingEntityRenderLayerRegistrationCallback;
 import net.fabricmc.fabric.api.client.rendering.v1.ModelLayerRegistry;
 import net.minecraft.client.model.geom.ModelLayerLocation;
 import net.minecraft.client.model.object.boat.BoatModel;
@@ -12,14 +13,21 @@ import redllamaaa.red_woods.WoodFamily;
 import redllamaaa.red_woods.ModChests;
 import redllamaaa.red_woods.ModEntities;
 import redllamaaa.red_woods.client.render.VariantChestRenderer;
-import redllamaaa.red_woods.client.model.DuckModelLayers;
+import net.minecraft.client.renderer.entity.player.AvatarRenderer;
+import redllamaaa.red_woods.client.model.CrowOnShoulderLayer;
+import redllamaaa.red_woods.client.model.CrowRenderer;
+import redllamaaa.red_woods.client.model.ModModelLayers;
 import redllamaaa.red_woods.client.model.DuckRenderer;
 
 public class Red_woodsClient implements ClientModInitializer {
 	@Override
 	public void onInitializeClient() {
-		DuckModelLayers.register();
+		ModModelLayers.register();
 		EntityRenderers.register(ModEntities.DUCK, DuckRenderer::new);
+		EntityRenderers.register(ModEntities.CROW, CrowRenderer::new);
+		LivingEntityRenderLayerRegistrationCallback.EVENT.register((type, renderer, helper, context) -> {
+			if (renderer instanceof AvatarRenderer<?> avatar) helper.register(new CrowOnShoulderLayer(avatar, context));
+		});
 		for (WoodFamily family : WoodFamily.all()) {
 			ModelLayerLocation boatLayer = new ModelLayerLocation(Red_woods.id("boat/" + family.name), "main");
 			ModelLayerLocation chestBoatLayer = new ModelLayerLocation(Red_woods.id("chest_boat/" + family.name), "main");

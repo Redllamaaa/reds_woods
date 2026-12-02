@@ -21,9 +21,9 @@ public class DuckRenderer extends MobRenderer<DuckEntity, DuckRenderState, Entit
 	private final DuckBabyModel babyModel;
 
 	public DuckRenderer(EntityRendererProvider.Context context) {
-		super(context, new DuckModel(context.bakeLayer(DuckModelLayers.DUCK)), 0.4f); // shadow radius
+		super(context, new DuckModel(context.bakeLayer(ModModelLayers.DUCK)), 0.4f); // shadow radius
 		adultModel = model;
-		babyModel = new DuckBabyModel(context.bakeLayer(DuckModelLayers.DUCK_BABY));
+		babyModel = new DuckBabyModel(context.bakeLayer(ModModelLayers.DUCK_BABY));
 	}
 
 	@Override
