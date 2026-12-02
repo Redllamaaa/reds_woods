@@ -40,6 +40,7 @@ public class DuckRenderer extends MobRenderer<DuckEntity, DuckRenderState, Entit
 	public void extractRenderState(DuckEntity duck, DuckRenderState state, float partialTick) {
 		super.extractRenderState(duck, state, partialTick);
 		state.variant = duck.getTextureVariant();
+		state.swimming = duck.isInWater();
 	}
 
 	@Override

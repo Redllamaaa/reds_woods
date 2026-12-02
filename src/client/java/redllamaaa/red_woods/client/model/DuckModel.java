@@ -92,7 +92,7 @@ public class DuckModel extends EntityModel<DuckRenderState> {
 		super.setupAnim(state);
 
 		float pos = state.walkAnimationPos;
-		float speed = Mth.clamp(state.walkAnimationSpeed * 3.0f, 0.0f, 1.0f);
+		float speed = state.swimming ? 0f : Mth.clamp(state.walkAnimationSpeed * 3.0f, 0.0f, 1.0f);
 		float idle = 1.0f - Mth.clamp(speed * 2.0f, 0.0f, 1.0f); // fades idle out while walking
 		float t = state.ageInTicks;
 
@@ -120,5 +120,8 @@ public class DuckModel extends EntityModel<DuckRenderState> {
 		float breathe = Mth.sin(t * 0.1f) * 0.05f * idle;
 		this.leftWing.zRot = wingBase + breathe;
 		this.rightWing.zRot = -(wingBase + breathe);
+
+		// Swimming
+		this.leftLeg.visible = this.rightLeg.visible = !state.swimming;
 	}
 }

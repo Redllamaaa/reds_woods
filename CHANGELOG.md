@@ -1,6 +1,12 @@
 # Changelog
 
+## 1.6.54+26.3 - 2026-12-02
+- Ducks will now swim on water.
 - Ducks now match health with the chicken, instead of default health.
+
+## 1.6.53+26.3 - 2026-12-01
+- Fixed missing registry with the Dwarves.
+
 ## 1.6.52+26.3 - 2026-12-01
 - Added Tuff & Deepslate buttons.
 - Added Tuff & Deepslate pressure plates.

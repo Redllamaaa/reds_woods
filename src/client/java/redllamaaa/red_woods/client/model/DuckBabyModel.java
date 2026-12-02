@@ -55,10 +55,13 @@ public class DuckBabyModel extends EntityModel<DuckRenderState> {
 	@Override
 	public void setupAnim(DuckRenderState state) {
 		super.setupAnim(state);
-		float swing = Mth.cos(state.walkAnimationPos * 0.6662F) * state.walkAnimationSpeed;
+		float swing = state.swimming ? 0f : Mth.cos(state.walkAnimationPos * 0.6662F) * state.walkAnimationSpeed;
 		leftLeg.xRot = swing;
 		rightLeg.xRot = -swing;
 		leftWing.zRot = -0.05F - swing * 0.08F;
 		rightWing.zRot = 0.05F + swing * 0.08F;
+
+		// Swimming
+		leftLeg.visible = rightLeg.visible = !state.swimming;
 	}
 }
