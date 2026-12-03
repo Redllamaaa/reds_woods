@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.6.68+26.3 - 2026-12-03
+
+- Updated duck textures from Eam to fix missing texture under neck.
+
 ## 1.6.67+26.3 - 2026-12-03
 
 - Short and tall dry grass, short and tall yellow grass, golden dandelion, bush and yellow bush can now be placed on any block except air and fluids.
