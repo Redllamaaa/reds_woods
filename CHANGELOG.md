@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.6.67+26.3 - 2026-12-03
+
+- Short and tall dry grass, short and tall yellow grass, golden dandelion, bush and yellow bush can now be placed on any block except air and fluids.
+- Candles can now be placed on leaves.
+
 ## 1.6.66+26.3 - 2026-12-02
 
 - Added Short Yellow Grass, Tall Yellow Grass and Yellow Bush: single-block plants that behave like vanilla short dry grass, tall dry grass and bush (shears or Silk Touch to collect, replaceable, flammable, compostable).

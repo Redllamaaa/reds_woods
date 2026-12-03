@@ -6,6 +6,7 @@
 		"WeepingVinesSupportMixin",
 		"CrimsonRootsSupportMixin",
 		"RedShrubSupportMixin",
+		"CandleOnLeavesMixin",
 		"CaveVinesSupportMixin",
 		"CraftingMenuMixin",
 		"LoomMenuMixin",
