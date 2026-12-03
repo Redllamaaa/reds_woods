@@ -2,6 +2,7 @@
 
 ## 1.6.68+26.3 - 2026-12-03
 
+- Increased Crow health to 8.0 instead of 5.0.
 - Updated duck textures from Eam to fix missing texture under neck.
 
 ## 1.6.67+26.3 - 2026-12-03

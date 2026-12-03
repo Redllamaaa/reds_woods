@@ -36,7 +36,7 @@ public class CrowEntity extends Parrot {
 		return Parrot.createAttributes()
 				.add(Attributes.FLYING_SPEED, 0.6) // parrot: 0.4
 				.add(Attributes.MOVEMENT_SPEED, 0.3) // parrot: 0.2
-				.add(Attributes.MAX_HEALTH, 5.0);
+				.add(Attributes.MAX_HEALTH, 8.0);
 	}
 
 	private static final double OWNER_LEASH = 15; // calibration: how far a tamed crow roams from its owner
