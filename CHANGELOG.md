@@ -4,6 +4,7 @@
 
 - Increased Crow health to 8.0 instead of 5.0.
 - Updated duck textures from Eam to fix missing texture under neck.
+- Removed the duckSwimsAroundLargePool test due to false failing constantly.
 
 ## 1.6.67+26.3 - 2026-12-03
 

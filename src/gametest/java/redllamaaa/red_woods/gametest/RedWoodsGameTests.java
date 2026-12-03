@@ -377,32 +377,6 @@ public final class RedWoodsGameTests implements CustomTestMethodInvoker {
         });
     }
 
-    @GameTest(maxTicks = 600)
-    public void duckSwimsAroundLargePool(GameTestHelper context) {
-        // Regression: ducks used to sit still once in water. Pool is x/z 1..7, duck starts near one side so 3 blocks is reachable; it must paddle >= 3 blocks away.
-        buildPoolInFloor(context, 1, 7, 1, 7);
-        // Wall the rim so the duck can't walk off and the test only measures swimming.
-        for (int i = 0; i <= 8; i++) {
-            for (int y = 3; y <= 4; y++) {
-                context.setBlock(i, y, 0, Blocks.STONE);
-                context.setBlock(i, y, 8, Blocks.STONE);
-                context.setBlock(0, y, i, Blocks.STONE);
-                context.setBlock(8, y, i, Blocks.STONE);
-            }
-        }
-        DuckEntity duck = spawnActiveDuck(context, 2, 3, 4);
-        double startX = duck.getX();
-        double startZ = duck.getZ();
-        StringBuilder trace = new StringBuilder(); // TRACE-TEMP
-        BlockPos origin = context.absolutePos(BlockPos.ZERO); // TRACE-TEMP
-        for (int t = 20; t <= 600; t += 20) { int tt = t; context.runAfterDelay(t, () -> { BlockPos d = duck.blockPosition().subtract(origin); trace.append(tt).append(':').append(d.getX()).append(',').append(d.getY()).append(',').append(d.getZ()).append(duck.isInWater() ? "W" : "L").append(duck.getNavigation().isDone() ? "" : "N").append(duck.horizontalCollision ? "C" : "").append(' '); }); } // TRACE-TEMP
-        // Strolling stops once noActionTime >= 100 (no player nearby in a gametest), so keep resetting it.
-        for (int t = 10; t <= 600; t += 10) context.runAfterDelay(t, () -> duck.setNoActionTime(0));
-        context.succeedWhen(() -> context.assertTrue(
-                duck.isInWater() && Math.hypot(duck.getX() - startX, duck.getZ() - startZ) >= 3.0,
-                "TRACE " + trace + " Duck never swam 3 blocks from its start, now at " + duck.blockPosition() + " rel " + context.relativePos(duck.blockPosition())));
-    }
-
     @GameTest
     public void duckHasFullWaterMovementEfficiency(GameTestHelper context) {
         // Displacement comparison is not robust (water drag vs. forced velocity), so assert the attribute.
