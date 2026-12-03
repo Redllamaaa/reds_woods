@@ -8,21 +8,7 @@
           "children": [
             {
               "type": "minecraft:item",
-              "condition": {
-                "type": "minecraft:match_tool",
-                "predicate": {
-                  "predicates": {
-                    "minecraft:enchantments": [
-                      {
-                        "enchantments": "minecraft:silk_touch",
-                        "levels": {
-                          "min": 1
-                        }
-                      }
-                    ]
-                  }
-                }
-              },
+              "condition": "minecraft:tool/can_silk_touch",
               "modifier": [
                 {
                   "type": "minecraft:copy_components",
@@ -43,9 +29,6 @@
             },
             {
               "type": "minecraft:item",
-              "condition": {
-                "type": "minecraft:survives_explosion"
-              },
               "name": "red_woods:bamboo_beehive"
             }
           ]
@@ -53,6 +36,5 @@
       ],
       "rolls": 1
     }
-  ],
-  "random_sequence": "red_woods:blocks/bamboo_beehive"
+  ]
 }

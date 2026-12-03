@@ -2,13 +2,12 @@ package redllamaaa.red_woods;
 
 import java.util.ArrayList;
 import java.util.List;
-
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.ChiseledBookShelfBlock;
-import net.minecraft.world.level.block.Blocks;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.Item;
+
 
 /** Bookshelves with the appearance of every non-oak wood. */
 public final class ModBookshelves {
@@ -23,8 +22,8 @@ public final class ModBookshelves {
 
     private ModBookshelves() {}
 
-    static Variant registerWoodFamily(String name, Block planks, Block slab) {
-        Block bookshelf = ModBlocks.registerWooden(name + "_bookshelf", planks, Block::new);
+    static Variant register(String name, Block planks, Block slab) {
+        Block bookshelf = ModBlocks.registerWooden(name + "_bookshelf", planks, Block::new, properties -> {}, true);
         Block chiseled = ModBlocks.registerFamilyBlock(name + "_chiseled_bookshelf", ChiseledBookShelfBlock::new);
         ModBlocks.registerFlammable(chiseled, 5, 20);
         Variant variant = new Variant(name, bookshelf, chiseled, planks, slab);
@@ -34,18 +33,11 @@ public final class ModBookshelves {
 
     /** Registers vanilla wood variants; custom wood families register from their constructor. */
     public static void registerVanillaVariants() {
-        registerWoodFamily("spruce", Blocks.SPRUCE_PLANKS, Blocks.SPRUCE_SLAB);
-        registerWoodFamily("birch", Blocks.BIRCH_PLANKS, Blocks.BIRCH_SLAB);
-        registerWoodFamily("jungle", Blocks.JUNGLE_PLANKS, Blocks.JUNGLE_SLAB);
-        registerWoodFamily("acacia", Blocks.ACACIA_PLANKS, Blocks.ACACIA_SLAB);
-        registerWoodFamily("dark_oak", Blocks.DARK_OAK_PLANKS, Blocks.DARK_OAK_SLAB);
-        registerWoodFamily("mangrove", Blocks.MANGROVE_PLANKS, Blocks.MANGROVE_SLAB);
-        registerWoodFamily("cherry", Blocks.CHERRY_PLANKS, Blocks.CHERRY_SLAB);
-        registerWoodFamily("bamboo", Blocks.BAMBOO_PLANKS, Blocks.BAMBOO_SLAB);
-        registerWoodFamily("crimson", Blocks.CRIMSON_PLANKS, Blocks.CRIMSON_SLAB);
-        registerWoodFamily("warped", Blocks.WARPED_PLANKS, Blocks.WARPED_SLAB);
-        registerWoodFamily("pale_oak", Blocks.PALE_OAK_PLANKS, Blocks.PALE_OAK_SLAB);
-        registerWoodFamily("poplar", Blocks.POPLAR_PLANKS, Blocks.POPLAR_SLAB);
+        for (String wood : ModWoods.VANILLA_WOODS) {
+            if (!wood.equals("oak")) {
+                register(wood, ModWoods.vanillaBlock(wood + "_planks"), ModWoods.vanillaBlock(wood + "_slab"));
+            }
+        }
     }
 
     public static List<Variant> all() {

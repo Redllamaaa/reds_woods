@@ -22,7 +22,7 @@ import net.minecraft.world.level.block.state.BlockBehaviour;
 
 /** Registers the two pre-designed, full-color banners. */
 public final class ModBanners {
-    public record Banner(String id, Block standing, Block wall, Item item) {}
+    public record Banner(Block standing, Block wall, Item item) {}
 
     private static final List<Banner> BANNERS = new ArrayList<>();
 
@@ -57,7 +57,7 @@ public final class ModBanners {
         Item item = Registry.register(BuiltInRegistries.ITEM, Red_woods.id(path),
                 new BannerItem(standing, wall, new Item.Properties().setId(itemKey)
                         .component(DataComponents.BANNER_PATTERNS, layers)));
-        BANNERS.add(new Banner(path, standing, wall, item));
+        BANNERS.add(new Banner(standing, wall, item));
     }
 
     public static List<Banner> all() {

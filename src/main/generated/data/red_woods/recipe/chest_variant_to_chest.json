@@ -1,9 +1,0 @@
-{
-  "type": "minecraft:crafting_shapeless",
-  "ingredients": [
-    "#red_woods:chest_variants"
-  ],
-  "result": {
-    "id": "minecraft:chest"
-  }
-}

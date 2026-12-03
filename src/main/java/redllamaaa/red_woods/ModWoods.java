@@ -2,6 +2,7 @@ package redllamaaa.red_woods;
 
 import java.util.Collection;
 import java.util.HashSet;
+import java.util.List;
 import java.util.Set;
 
 import net.fabricmc.fabric.api.object.builder.v1.block.entity.FabricBlockEntityType;
@@ -26,14 +27,16 @@ public final class ModWoods {
     public static Block FEVER_SAPLING;
     public static Block FEVER_SHELF;
 
-    private static boolean initialized;
+    /** Vanilla woods that get Red Woods chest, barrel, bookshelf, lectern, beehive and crafting-table variants. */
+    static final List<String> VANILLA_WOODS = List.of("oak", "spruce", "birch", "jungle", "acacia", "dark_oak",
+            "mangrove", "cherry", "bamboo", "crimson", "warped", "pale_oak", "poplar");
+
+    static Block vanillaBlock(String path) {
+        return BuiltInRegistries.BLOCK.getValue(Identifier.withDefaultNamespace(path));
+    }
 
     public static void init() {
-        if (initialized) {
-            return;
-        }
-
-        WILLOW = WoodFamily.create("willow");
+        WILLOW = new WoodFamily("willow");
         WILLOW_SAPLING = ModBlocks.register(
                 "willow_sapling", Blocks.OAK_SAPLING,
                 properties -> new StructureSaplingBlock(properties, Red_woods.id("willow_tree_one"),
@@ -42,17 +45,17 @@ public final class ModWoods {
                 "willow_leaves_speckled", Blocks.OAK_LEAVES,
                 properties -> new LeavesBlock(AmbientLeavesBlockSoundPlayer.noAmbientSound(), properties));
         DARK_OAK_PLANK_SHELF = ModBlocks.registerWooden(
-                "dark_oak_plank_shelf", Blocks.OAK_SHELF, ShelfBlock::new);
+                "dark_oak_plank_shelf", Blocks.OAK_SHELF, ShelfBlock::new, properties -> {}, true);
         WILLOW_SHELF = ModBlocks.registerWooden(
-                "willow_shelf", Blocks.OAK_SHELF, ShelfBlock::new);
+                "willow_shelf", Blocks.OAK_SHELF, ShelfBlock::new, properties -> {}, true);
 
-        FEVER = WoodFamily.create("fever");
+        FEVER = new WoodFamily("fever");
         FEVER_SAPLING = ModBlocks.register(
                 "fever_sapling", Blocks.OAK_SAPLING,
                 properties -> new StructureSaplingBlock(properties, Red_woods.id("yellow_fever_tree_one"),
                         new Vec3i(12, 10, 12), new Vec3i(5, 0, 4)));
         FEVER_SHELF = ModBlocks.registerWooden(
-                "fever_shelf", Blocks.OAK_SHELF, ShelfBlock::new);
+                "fever_shelf", Blocks.OAK_SHELF, ShelfBlock::new, properties -> {}, true);
 
         ModBookshelves.registerVanillaVariants();
         ModLecterns.registerVanillaVariants();
@@ -66,7 +69,6 @@ public final class ModWoods {
         Set<Block> chiseledBookshelves = new HashSet<>();
         for (WoodFamily family : WoodFamily.all()) {
             family.registerBehaviors();
-            chiseledBookshelves.add(family.chiseledBookshelf);
             signs.add(family.standingSign);
             signs.add(family.wallSign);
             hangingSigns.add(family.ceilingHangingSign);
@@ -85,7 +87,6 @@ public final class ModWoods {
         addValidBlocks("hanging_sign", hangingSigns);
         addValidBlocks("barrel", ModBarrels.blocks());
         addValidBlocks("banner", ModBanners.all().stream().flatMap(b -> java.util.stream.Stream.of(b.standing(), b.wall())).toList());
-        initialized = true;
     }
 
     private static void addValidBlocks(String typeId, Collection<? extends Block> addedBlocks) {

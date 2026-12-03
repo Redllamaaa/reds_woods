@@ -13,7 +13,7 @@ import net.minecraft.data.DataProvider;
 import redllamaaa.red_woods.ModLecterns;
 import redllamaaa.red_woods.Red_woods;
 
-/** Generates block assets and loot tables for every registered lectern variant. */
+/** Generates block assets for every registered lectern variant. */
 public final class RedWoodsLecternProvider implements DataProvider {
     private final FabricPackOutput output;
 
@@ -24,14 +24,12 @@ public final class RedWoodsLecternProvider implements DataProvider {
     @Override
     public CompletableFuture<?> run(CachedOutput cache) {
         Path assets = RedWoodsDataGen.modAssets(output);
-        Path lootTables = RedWoodsDataGen.blockLootTables(output);
         List<CompletableFuture<?>> writes = new ArrayList<>();
         for (ModLecterns.Variant variant : ModLecterns.all()) {
             String name = variant.name();
             writes.add(DataProvider.saveStable(cache, blockstate(name), assets.resolve("blockstates/" + name + "_lectern.json")));
             writes.add(DataProvider.saveStable(cache, model(variant), assets.resolve("models/block/" + name + "_lectern.json")));
             writes.add(DataProvider.saveStable(cache, RedWoodsDataGen.simpleItemModel("red_woods:block/" + name + "_lectern"), assets.resolve("items/" + name + "_lectern.json")));
-            writes.add(DataProvider.saveStable(cache, lootTable(name), lootTables.resolve(name + "_lectern.json")));
         }
         return CompletableFuture.allOf(writes.toArray(CompletableFuture[]::new));
     }
@@ -64,11 +62,6 @@ public final class RedWoodsLecternProvider implements DataProvider {
         root.addProperty("parent", "minecraft:block/lectern");
         root.add("textures", textures);
         return root;
-    }
-
-    private static JsonObject lootTable(String name) {
-        return RedWoodsDataGen.simpleBlockLootTable("red_woods:" + name + "_lectern",
-                "red_woods:blocks/" + name + "_lectern", null);
     }
 
     @Override

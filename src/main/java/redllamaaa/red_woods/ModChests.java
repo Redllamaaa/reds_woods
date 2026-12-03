@@ -1,9 +1,7 @@
 package redllamaaa.red_woods;
 
 import java.util.ArrayList;
-import java.util.LinkedHashMap;
 import java.util.List;
-import java.util.Map;
 import java.util.concurrent.atomic.AtomicReference;
 import java.util.function.Supplier;
 
@@ -26,8 +24,7 @@ public final class ModChests {
     public static final TagKey<Block> CHEST_BLOCKS = TagKey.create(Registries.BLOCK, Red_woods.id("chests"));
     public static final TagKey<Item> CHEST_ITEMS = TagKey.create(Registries.ITEM, Red_woods.id("chests"));
     public static final TagKey<Item> CHEST_VARIANTS = TagKey.create(Registries.ITEM, Red_woods.id("chest_variants"));
-    private static final Map<String, ChestVariant> CHESTS = new LinkedHashMap<>();
-    private static final List<ChestVariant> STANDALONE_CHESTS = new ArrayList<>();
+    private static final List<ChestVariant> CHESTS = new ArrayList<>();
 
     public record ChestVariant(String name, Block material, VariantChestBlock block,
                                BlockEntityType<VariantChestBlockEntity> blockEntityType) {}
@@ -36,38 +33,16 @@ public final class ModChests {
 
     /** Registers the previous mod's vanilla wood variants. */
     public static void registerVanillaVariants() {
-        registerStandalone("oak", Blocks.OAK_PLANKS);
-        registerStandalone("spruce", Blocks.SPRUCE_PLANKS);
-        registerStandalone("birch", Blocks.BIRCH_PLANKS);
-        registerStandalone("jungle", Blocks.JUNGLE_PLANKS);
-        registerStandalone("acacia", Blocks.ACACIA_PLANKS);
-        registerStandalone("dark_oak", Blocks.DARK_OAK_PLANKS);
-        registerStandalone("pale_oak", Blocks.PALE_OAK_PLANKS);
-        registerStandalone("poplar", Blocks.POPLAR_PLANKS);
-        registerStandalone("mangrove", Blocks.MANGROVE_PLANKS);
-        registerStandalone("cherry", Blocks.CHERRY_PLANKS);
-        registerStandalone("bamboo", Blocks.BAMBOO_PLANKS);
-        registerStandalone("crimson", Blocks.CRIMSON_PLANKS);
-        registerStandalone("warped", Blocks.WARPED_PLANKS);
+        for (String wood : ModWoods.VANILLA_WOODS) {
+            register(wood, ModWoods.vanillaBlock(wood + "_planks"), true);
+        }
     }
 
-    /** Registers a chest as part of a custom wood family. */
-    static ChestVariant registerFamilyChest(String name, Block material) {
-        return register(name, material, true);
-    }
-
-    private static void registerStandalone(String name, Block material) {
-        STANDALONE_CHESTS.add(register(name, material, false));
-    }
-
-    private static ChestVariant register(String name, Block material, boolean familyBlock) {
+    static ChestVariant register(String name, Block material, boolean standalone) {
         AtomicReference<BlockEntityType<VariantChestBlockEntity>> typeReference = new AtomicReference<>();
         Supplier<BlockEntityType<? extends ChestBlockEntity>> typeSupplier = typeReference::get;
-        VariantChestBlock block = familyBlock
-                ? ModBlocks.registerFamilyBlock(name + "_chest", Blocks.CHEST,
-                        properties -> new VariantChestBlock(properties, typeSupplier))
-                : ModBlocks.registerWooden(name + "_chest", Blocks.CHEST,
-                        properties -> new VariantChestBlock(properties, typeSupplier));
+        VariantChestBlock block = ModBlocks.registerWooden(name + "_chest", Blocks.CHEST,
+                properties -> new VariantChestBlock(properties, typeSupplier), properties -> {}, standalone);
 
         Identifier id = Red_woods.id(name + "_chest");
         BlockEntityType<VariantChestBlockEntity> type = FabricBlockEntityTypeBuilder
@@ -77,19 +52,15 @@ public final class ModChests {
         typeReference.set(type);
 
         ChestVariant variant = new ChestVariant(name, material, block, type);
-        CHESTS.put(name, variant);
+        CHESTS.add(variant);
         return variant;
     }
 
     public static List<ChestVariant> all() {
-        return List.copyOf(CHESTS.values());
-    }
-
-    public static List<ChestVariant> standalone() {
-        return List.copyOf(STANDALONE_CHESTS);
+        return List.copyOf(CHESTS);
     }
 
     public static List<Block> blocks() {
-        return CHESTS.values().stream().map(variant -> (Block) variant.block()).toList();
+        return CHESTS.stream().<Block>map(ChestVariant::block).toList();
     }
 }

@@ -54,23 +54,6 @@ public class RedWoodsRecipeProvider extends FabricRecipeProvider {
                         .unlockedBy("has_raw_bird", unlock).save(output, "cooked_bird_from_campfire_cooking");
                 addChestVariantVanillaRecipes();
                 for (WoodFamily f : WoodFamily.all()) {
-                    shaped(RecipeCategory.MISC, f.chest)
-                            .pattern("###")
-                            .pattern("# #")
-                            .pattern("###")
-                            .define('#', f.planks)
-                            .unlockedBy("has_" + f.name + "_planks", has(f.planks))
-                            .save(output);
-
-                    shaped(RecipeCategory.MISC, f.barrel)
-                            .pattern("#S#")
-                            .pattern("# #")
-                            .pattern("#S#")
-                            .define('#', f.planks)
-                            .define('S', f.slab)
-                            .unlockedBy("has_" + f.name + "_planks", has(f.planks))
-                            .save(output);
-
                     shapeless(RecipeCategory.BUILDING_BLOCKS, f.planks, 4)
                             .requires(Ingredient.of(f.log, f.strippedLog))
                             .unlockedBy("has_" + f.name + "_log", has(f.log))
@@ -196,7 +179,7 @@ public class RedWoodsRecipeProvider extends FabricRecipeProvider {
                         .define('#', ModWoods.WILLOW.strippedLog)
                         .unlockedBy("has_stripped_willow_log", has(ModWoods.WILLOW.strippedLog))
                         .save(output);
-                for (ModChests.ChestVariant chest : ModChests.standalone()) {
+                for (ModChests.ChestVariant chest : ModChests.all()) {
                     shaped(RecipeCategory.MISC, chest.block())
                             .pattern("###")
                             .pattern("# #")
@@ -205,14 +188,13 @@ public class RedWoodsRecipeProvider extends FabricRecipeProvider {
                             .unlockedBy("has_" + chest.name() + "_planks", has(chest.material()))
                             .save(output);
                 }
-                for (ModBarrels.BarrelVariant barrel : ModBarrels.standalone()) {
+                for (ModBarrels.BarrelVariant barrel : ModBarrels.all()) {
                     shaped(RecipeCategory.MISC, barrel.block())
                             .pattern("#S#")
                             .pattern("# #")
                             .pattern("#S#")
                             .define('#', barrel.material())
-                            .define('S', BuiltInRegistries.BLOCK.getValue(
-                                    Identifier.withDefaultNamespace(barrel.name() + "_slab")))
+                            .define('S', barrel.slab())
                             .unlockedBy("has_" + barrel.name() + "_planks", has(barrel.material()))
                             .save(output);
                 }
@@ -220,10 +202,6 @@ public class RedWoodsRecipeProvider extends FabricRecipeProvider {
                         .requires(ModBarrels.BARREL_VARIANTS)
                         .unlockedBy("has_barrel_variant", has(ModBarrels.BARREL_VARIANTS))
                         .save(output, ResourceKey.create(Registries.RECIPE, Red_woods.id("barrel_variant_to_barrel")));
-                shapeless(RecipeCategory.MISC, Items.CHEST)
-                        .requires(ModChests.CHEST_VARIANTS)
-                        .unlockedBy("has_chest_variant", has(ModChests.CHEST_VARIANTS))
-                        .save(output, ResourceKey.create(Registries.RECIPE, Red_woods.id("chest_variant_to_chest")));
                 shapeless(RecipeCategory.DECORATIONS, Items.BOOKSHELF)
                         .requires(ModBookshelves.BOOKSHELF_VARIANTS)
                         .unlockedBy("has_bookshelf_variant", has(ModBookshelves.BOOKSHELF_VARIANTS))
@@ -285,8 +263,7 @@ public class RedWoodsRecipeProvider extends FabricRecipeProvider {
                         .unlockedBy("has_stripped_fever_log", has(ModWoods.FEVER.strippedLog))
                         .save(output);
 
-                Item greenDye = BuiltInRegistries.ITEM.getValue(
-                        Identifier.withDefaultNamespace("green_dye"));
+                Item greenDye = Items.DYE.pick(DyeColor.GREEN);
                 shapeless(RecipeCategory.MISC, ModWoods.WILLOW_SAPLING)
                         .requires(ItemTags.SAPLINGS)
                         .requires(greenDye)
@@ -295,10 +272,8 @@ public class RedWoodsRecipeProvider extends FabricRecipeProvider {
                         .unlockedBy("has_green_dye", has(greenDye))
                         .unlockedBy("has_glow_berries", has(Items.GLOW_BERRIES))
                         .save(output);
-                Item yellowDye = BuiltInRegistries.ITEM.getValue(
-                        Identifier.withDefaultNamespace("yellow_dye"));
-                Item lightblueDye = BuiltInRegistries.ITEM.getValue(
-                        Identifier.withDefaultNamespace("light_blue_dye"));
+                Item yellowDye = Items.DYE.pick(DyeColor.YELLOW);
+                Item lightblueDye = Items.DYE.pick(DyeColor.LIGHT_BLUE);
                 shapeless(RecipeCategory.MISC, ModWoods.FEVER_SAPLING)
                         .requires(ItemTags.SAPLINGS)
                         .requires(yellowDye)
@@ -394,16 +369,16 @@ public class RedWoodsRecipeProvider extends FabricRecipeProvider {
             }
 
             private void addHydrangeaDyeRecipes() {
-                hydrangeaDyeRecipe("blue", ModHydrangeas.BLUE, "blue_dye");
-                hydrangeaDyeRecipe("green", ModHydrangeas.GREEN, "green_dye");
-                hydrangeaDyeRecipe("pink", ModHydrangeas.PINK, "pink_dye");
-                hydrangeaDyeRecipe("red", ModHydrangeas.RED, "red_dye");
-                hydrangeaDyeRecipe("violet", ModHydrangeas.VIOLET, "purple_dye");
-                hydrangeaDyeRecipe("white", ModHydrangeas.WHITE, "white_dye");
+                hydrangeaDyeRecipe("blue", ModHydrangeas.BLUE, DyeColor.BLUE);
+                hydrangeaDyeRecipe("green", ModHydrangeas.GREEN, DyeColor.GREEN);
+                hydrangeaDyeRecipe("pink", ModHydrangeas.PINK, DyeColor.PINK);
+                hydrangeaDyeRecipe("red", ModHydrangeas.RED, DyeColor.RED);
+                hydrangeaDyeRecipe("violet", ModHydrangeas.VIOLET, DyeColor.PURPLE);
+                hydrangeaDyeRecipe("white", ModHydrangeas.WHITE, DyeColor.WHITE);
             }
 
             private void addOrangeMossRecipes() {
-                Item orangeDye = BuiltInRegistries.ITEM.getValue(Identifier.withDefaultNamespace("orange_dye"));
+                Item orangeDye = Items.DYE.pick(DyeColor.ORANGE);
                 shaped(RecipeCategory.BUILDING_BLOCKS, ModBlocks.ORANGE_MOSS, 8)
                         .pattern("###").pattern("#D#").pattern("###")
                         .define('#', Blocks.MOSS_BLOCK)
@@ -419,8 +394,8 @@ public class RedWoodsRecipeProvider extends FabricRecipeProvider {
                         .save(output);
             }
 
-            private void hydrangeaDyeRecipe(String color, ItemLike flower, String dyePath) {
-                Item dye = BuiltInRegistries.ITEM.getValue(Identifier.withDefaultNamespace(dyePath));
+            private void hydrangeaDyeRecipe(String color, ItemLike flower, DyeColor dyeColor) {
+                Item dye = Items.DYE.pick(dyeColor);
                 shapeless(RecipeCategory.MISC, dye, 2)
                         .requires(flower)
                         .unlockedBy("has_" + color + "_hydrangea", has(flower))
@@ -453,8 +428,7 @@ public class RedWoodsRecipeProvider extends FabricRecipeProvider {
                     ModBlocks.StairSlabVariant dyed = byName.get(color.getName() + "_terracotta");
                     if (dyed == null) continue;
 
-                    Item dye = BuiltInRegistries.ITEM.getValue(
-                            Identifier.withDefaultNamespace(color.getName() + "_dye"));
+                    Item dye = Items.DYE.pick(color);
                     shapeless(RecipeCategory.BUILDING_BLOCKS, dyed.stairs())
                             .requires(ModBlocks.TERRACOTTA_STAIRS)
                             .requires(dye)
@@ -478,8 +452,7 @@ public class RedWoodsRecipeProvider extends FabricRecipeProvider {
                 for (DyeColor color : DyeColor.values()) {
                     ModBlocks.Variant dyedWall = wallsByName.get(color.getName() + "_terracotta");
                     if (dyedWall == null) continue;
-                    Item dye = BuiltInRegistries.ITEM.getValue(
-                            Identifier.withDefaultNamespace(color.getName() + "_dye"));
+                    Item dye = Items.DYE.pick(color);
                     shapeless(RecipeCategory.DECORATIONS, dyedWall.block())
                             .requires(ModBlocks.TERRACOTTA_WALLS)
                             .requires(dye)
@@ -492,8 +465,7 @@ public class RedWoodsRecipeProvider extends FabricRecipeProvider {
                 for (DyeColor color : DyeColor.values()) {
                     ModBlocks.Variant dyedWoolWall = wallsByName.get(color.getName() + "_wool");
                     if (dyedWoolWall == null) continue;
-                    Item dye = BuiltInRegistries.ITEM.getValue(
-                            Identifier.withDefaultNamespace(color.getName() + "_dye"));
+                    Item dye = Items.DYE.pick(color);
                     shapeless(RecipeCategory.DECORATIONS, dyedWoolWall.block())
                             .requires(whiteWoolWall.block())
                             .requires(dye)

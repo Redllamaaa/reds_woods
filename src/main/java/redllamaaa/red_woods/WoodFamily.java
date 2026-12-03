@@ -3,16 +3,10 @@ package redllamaaa.red_woods;
 import java.util.ArrayList;
 import java.util.List;
 
-import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.core.registries.Registries;
-import net.minecraft.resources.Identifier;
-import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.level.block.*;
 import net.minecraft.world.level.block.sounds.AmbientLeavesBlockSoundPlayer;
-import net.minecraft.world.level.block.entity.BlockEntityType;
 import redllamaaa.red_woods.block.VariantChestBlock;
-import redllamaaa.red_woods.block.VariantChestBlockEntity;
 import net.minecraft.world.level.block.state.properties.BlockSetType;
 import net.minecraft.world.level.block.state.properties.WoodType;
 import net.minecraft.world.item.Item;
@@ -56,8 +50,6 @@ public final class WoodFamily {
     public final Block ceilingHangingSign;
     public final Block wallHangingSign;
     public final Item hangingSignItem;
-    public final Block bookshelf;
-    public final Block chiseledBookshelf;
     public final Block lectern;
     public final Block beehive;
     public final EntityType<Boat> boatType;
@@ -65,11 +57,10 @@ public final class WoodFamily {
     public final EntityType<ChestBoat> chestBoatType;
     public final Item chestBoatItem;
     public final VariantChestBlock chest;
-    public final BlockEntityType<VariantChestBlockEntity> chestBlockEntityType;
     public final BarrelBlock barrel;
     public final Block craftingTable;
 
-    private WoodFamily(String name) {
+    public WoodFamily(String name) {
         this.name = name;
         this.blockSetType = BlockSetTypeBuilder.copyOf(BlockSetType.OAK)
                 .register(Red_woods.id(name));
@@ -81,8 +72,8 @@ public final class WoodFamily {
         this.strippedWood = ModBlocks.registerFamilyBlock("stripped_" + name + "_wood", RotatedPillarBlock::new);
         this.wood = ModBlocks.registerFamilyBlock(name + "_wood", properties ->
                 new StrippableLogBlock((RotatedPillarBlock) strippedWood, properties));
-        this.leaves = ModBlocks.registerFamilyBlock(name + "_leaves", Blocks.OAK_LEAVES, properties ->
-                new LeavesBlock(AmbientLeavesBlockSoundPlayer.noAmbientSound(), properties));
+        this.leaves = ModBlocks.register(name + "_leaves", Blocks.OAK_LEAVES, properties ->
+                new LeavesBlock(AmbientLeavesBlockSoundPlayer.noAmbientSound(), properties), properties -> {}, false);
         this.planks = ModBlocks.registerFamilyBlock(name + "_planks", Block::new);
         this.stairs = ModBlocks.registerFamilyBlock(name + "_stairs", properties -> new StairBlock(planks.defaultBlockState(), properties));
         this.slab = ModBlocks.registerFamilyBlock(name + "_slab", SlabBlock::new);
@@ -107,26 +98,21 @@ public final class WoodFamily {
                 properties -> new WallHangingSignBlock(woodType, properties.noCollision()));
         this.hangingSignItem = ModBlocks.registerItem(name + "_hanging_sign",
                 properties -> new HangingSignItem(ceilingHangingSign, wallHangingSign, properties));
-        ModBookshelves.Variant bookshelfVariant = ModBookshelves.registerWoodFamily(name, planks, slab);
-        this.bookshelf = bookshelfVariant.block();
-        this.chiseledBookshelf = bookshelfVariant.chiseledBlock();
-        this.lectern = ModLecterns.registerWoodFamily(name, planks, slab, bookshelf).block();
-        this.beehive = ModBeehives.registerWoodFamily(name, planks).block();
-        this.boatType = registerBoatType(name + "_boat",
+        Block bookshelf = ModBookshelves.register(name, planks, slab).block();
+        this.lectern = ModLecterns.register(name, planks, slab, bookshelf, false).block();
+        this.beehive = ModBeehives.register(name, planks, false).block();
+        this.boatType = ModEntities.register(name + "_boat", boat(
                 (type, level) -> new Boat(type, level,
-                        () -> BuiltInRegistries.ITEM.getValue(Red_woods.id(name + "_boat"))));
+                        () -> BuiltInRegistries.ITEM.getValue(Red_woods.id(name + "_boat")))));
         this.boatItem = ModBlocks.registerItem(name + "_boat", properties -> new BoatItem(boatType, properties));
-        this.chestBoatType = registerBoatType(name + "_chest_boat",
+        this.chestBoatType = ModEntities.register(name + "_chest_boat", boat(
                 (type, level) -> new ChestBoat(type, level,
-                        () -> BuiltInRegistries.ITEM.getValue(Red_woods.id(name + "_chest_boat"))));
+                        () -> BuiltInRegistries.ITEM.getValue(Red_woods.id(name + "_chest_boat")))));
         this.chestBoatItem = ModBlocks.registerItem(name + "_chest_boat",
                 properties -> new BoatItem(chestBoatType, properties));
-        ModChests.ChestVariant chestVariant = ModChests.registerFamilyChest(name, planks);
-        this.chest = chestVariant.block();
-        this.chestBlockEntityType = chestVariant.blockEntityType();
-        ModBarrels.BarrelVariant barrelVariant = ModBarrels.registerFamilyBarrel(name, planks);
-        this.barrel = barrelVariant.block();
-        this.craftingTable = ModCraftingTables.registerFamilyVariant(name, planks).block();
+        this.chest = ModChests.register(name, planks, false).block();
+        this.barrel = ModBarrels.register(name, planks, slab, false).block();
+        this.craftingTable = ModCraftingTables.register(name, planks, false).block();
         FAMILIES.add(this);
     }
 
@@ -141,10 +127,6 @@ public final class WoodFamily {
                 signItem, hangingSignItem, boatItem, chestBoatItem, chest, barrel, lectern, beehive, craftingTable);
     }
 
-    public static WoodFamily create(String name) {
-        return new WoodFamily(name);
-    }
-
     public void registerBehaviors() {
         ModBlocks.registerFlammable(log, 5, 5);
         ModBlocks.registerFlammable(strippedLog, 5, 5);
@@ -152,18 +134,12 @@ public final class WoodFamily {
         ModBlocks.registerFlammable(strippedWood, 5, 5);
         ModBlocks.registerFlammable(leaves, 30, 60);
         for (Block block : List.of(planks, stairs, slab, fence, fenceGate, door, trapdoor,
-                pressurePlate, button, standingSign, wallSign, ceilingHangingSign, wallHangingSign,
-                beehive, chest, barrel, craftingTable)) {
+                pressurePlate, button, standingSign, wallSign, ceilingHangingSign, wallHangingSign)) {
             ModBlocks.registerFlammable(block, 5, 20);
         }
     }
 
-    private static <T extends AbstractBoat> EntityType<T> registerBoatType(String path, EntityType.EntityFactory<T> factory) {
-        ResourceKey<EntityType<?>> key = ResourceKey.create(Registries.ENTITY_TYPE, Red_woods.id(path));
-        EntityType<T> type = EntityType.Builder.of(factory, MobCategory.MISC)
-                .sized(1.375F, 0.5625F)
-                .clientTrackingRange(10)
-                .build(key);
-        return Registry.register(BuiltInRegistries.ENTITY_TYPE, key, type);
+    private static <T extends AbstractBoat> EntityType.Builder<T> boat(EntityType.EntityFactory<T> factory) {
+        return EntityType.Builder.of(factory, MobCategory.MISC).sized(1.375F, 0.5625F).clientTrackingRange(10);
     }
 }

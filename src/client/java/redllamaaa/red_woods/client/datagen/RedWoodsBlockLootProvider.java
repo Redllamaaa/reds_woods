@@ -1,61 +1,49 @@
 package redllamaaa.red_woods.client.datagen;
 
-import java.nio.file.Path;
-import java.util.ArrayList;
-import java.util.List;
 import java.util.concurrent.CompletableFuture;
 
-import com.google.gson.JsonArray;
-import com.google.gson.JsonObject;
 import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
-import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.data.CachedOutput;
-import net.minecraft.data.DataProvider;
+import net.fabricmc.fabric.api.datagen.v1.provider.FabricBlockLootSubProvider;
+import net.minecraft.core.HolderLookup;
+import net.minecraft.world.level.block.AbstractBannerBlock;
+import net.minecraft.world.level.block.BarrelBlock;
+import net.minecraft.world.level.block.BeehiveBlock;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.ChestBlock;
-import net.minecraft.world.level.block.LeavesBlock;
 import net.minecraft.world.level.block.HangingMossBlock;
+import net.minecraft.world.level.block.LeavesBlock;
+import net.minecraft.world.level.block.SlabBlock;
+import redllamaaa.red_woods.ModBanners;
 import redllamaaa.red_woods.ModBlocks;
 
 /** Generates drop tables for blocks whose properties explicitly override their loot table. */
-public final class RedWoodsBlockLootProvider implements DataProvider {
-    private final FabricPackOutput output;
-
-    public RedWoodsBlockLootProvider(FabricPackOutput output) {
-        this.output = output;
+public final class RedWoodsBlockLootProvider extends FabricBlockLootSubProvider {
+    public RedWoodsBlockLootProvider(FabricPackOutput output, CompletableFuture<HolderLookup.Provider> registries) {
+        super(output, registries);
     }
 
     @Override
-    public CompletableFuture<?> run(CachedOutput cache) {
-        Path lootTables = RedWoodsDataGen.blockLootTables(output);
-        List<CompletableFuture<?>> writes = new ArrayList<>();
+    public void generate() {
         for (Block block : ModBlocks.lootTableBlocks()) {
-            String path = BuiltInRegistries.BLOCK.getKey(block).getPath();
-            // These providers also generate the block's special inventory or component-preserving table.
-            // Leaves have hand-authored Silk Touch, Fortune, sapling, and stick drops.
-            if (block instanceof LeavesBlock || block instanceof HangingMossBlock
-                    || path.endsWith("_barrel") || path.endsWith("_beehive")
-                    || path.endsWith("_lectern") || path.endsWith("yellow_grass") || path.equals("yellow_bush")) {
+            // Leaves, moss and yellow plants keep hand-authored shears, Silk Touch, Fortune and sapling drops.
+            if (block instanceof LeavesBlock || block instanceof HangingMossBlock || block instanceof AbstractBannerBlock
+                    || block == ModBlocks.SHORT_YELLOW_GRASS || block == ModBlocks.TALL_YELLOW_GRASS
+                    || block == ModBlocks.YELLOW_BUSH) {
                 continue;
             }
-            String itemPath = path.startsWith("wall_") ? path.substring("wall_".length()) : path;
-            JsonArray modifiers = new JsonArray();
-            if (block instanceof ChestBlock) {
-                JsonObject copyName = new JsonObject();
-                copyName.addProperty("type", "minecraft:copy_name");
-                copyName.addProperty("source", "block_entity");
-                modifiers.add(copyName);
+            if (block instanceof SlabBlock) {
+                add(block, createSlabItemTable(block));
+            } else if (block instanceof ChestBlock || block instanceof BarrelBlock) {
+                add(block, createNameableBlockEntityTable(block));
+            } else if (block instanceof BeehiveBlock) {
+                add(block, createBeeHiveDrop(block));
+            } else {
+                dropSelf(block);
             }
-            writes.add(DataProvider.saveStable(cache,
-                    RedWoodsDataGen.simpleBlockLootTable("red_woods:" + itemPath,
-                            "red_woods:blocks/" + path, modifiers),
-                    lootTables.resolve(path + ".json")));
         }
-        return CompletableFuture.allOf(writes.toArray(CompletableFuture[]::new));
-    }
-
-    @Override
-    public String getName() {
-        return "RedWoodsBlockLootProvider";
+        for (ModBanners.Banner banner : ModBanners.all()) {
+            add(banner.standing(), createBannerDrop(banner.standing()));
+            add(banner.wall(), createBannerDrop(banner.standing()));
+        }
     }
 }

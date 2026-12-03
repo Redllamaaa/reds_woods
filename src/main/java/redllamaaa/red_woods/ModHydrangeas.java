@@ -41,7 +41,7 @@ public final class ModHydrangeas {
     private static Block register(String id) {
         return ModBlocks.register(id, Blocks.POPPY,
                 HydrangeaBlock::new,
-                itemProperties -> itemProperties.compostable(ContextIntProviders.COMPOSTABLE_LOW));
+                itemProperties -> itemProperties.compostable(ContextIntProviders.COMPOSTABLE_LOW), true);
     }
 
     private static Block registerPotted(String id, Block flower) {

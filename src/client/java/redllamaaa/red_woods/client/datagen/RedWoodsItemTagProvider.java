@@ -9,6 +9,7 @@ import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricTagsProvider;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.resources.ResourceKey;
+import net.minecraft.tags.ItemTags;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
@@ -31,8 +32,8 @@ public final class RedWoodsItemTagProvider extends FabricTagsProvider.ItemTagsPr
 
     @Override
     protected void addTags(HolderLookup.Provider registries) {
-        builder(itemTag("moss_blocks")).add(key(ModBlocks.ORANGE_MOSS.asItem()));
-        builder(itemTag("meat")).add(key(ModFoods.RAW_BIRD), key(ModFoods.COOKED_BIRD));
+        builder(ItemTags.MOSS_BLOCKS).add(key(ModBlocks.ORANGE_MOSS.asItem()));
+        builder(ItemTags.MEAT).add(key(ModFoods.RAW_BIRD), key(ModFoods.COOKED_BIRD));
         builder(commonItemTag("foods/raw_meat")).add(key(ModFoods.RAW_BIRD));
         builder(commonItemTag("foods/cooked_meat")).add(key(ModFoods.COOKED_BIRD));
         var variants = builder(ModChests.CHEST_VARIANTS);
@@ -95,7 +96,7 @@ public final class RedWoodsItemTagProvider extends FabricTagsProvider.ItemTagsPr
                 concreteWalls.add(key(variant.block().asItem()));
             }
             if (Blocks.WOOL.asList().contains(variant.material())) {
-                builder(itemTag("wool")).add(key(variant.block().asItem()));
+                builder(ItemTags.WOOL).add(key(variant.block().asItem()));
             }
         }
         for (ModBlocks.Variant variant : ModBlocks.buttonVariants()) {
@@ -103,21 +104,19 @@ public final class RedWoodsItemTagProvider extends FabricTagsProvider.ItemTagsPr
         }
 
         for (WoodFamily family : WoodFamily.all()) {
-            builder(itemTag("logs")).add(key(family.log.asItem()), key(family.strippedLog.asItem()),
+            builder(ItemTags.LOGS_THAT_BURN).add(key(family.log.asItem()), key(family.strippedLog.asItem()),
                     key(family.wood.asItem()), key(family.strippedWood.asItem()));
-            builder(itemTag("logs_that_burn")).add(key(family.log.asItem()), key(family.strippedLog.asItem()),
-                    key(family.wood.asItem()), key(family.strippedWood.asItem()));
-            builder(itemTag("planks")).add(key(family.planks.asItem()));
-            builder(itemTag("wooden_stairs")).add(key(family.stairs.asItem()));
-            builder(itemTag("wooden_slabs")).add(key(family.slab.asItem()));
-            builder(itemTag("wooden_fences")).add(key(family.fence.asItem()));
-            builder(itemTag("fence_gates")).add(key(family.fenceGate.asItem()));
-            builder(itemTag("wooden_doors")).add(key(family.door.asItem()));
-            builder(itemTag("wooden_trapdoors")).add(key(family.trapdoor.asItem()));
-            builder(itemTag("wooden_pressure_plates")).add(key(family.pressurePlate.asItem()));
-            builder(itemTag("wooden_buttons")).add(key(family.button.asItem()));
-            builder(itemTag("signs")).add(key(family.signItem));
-            builder(itemTag("hanging_signs")).add(key(family.hangingSignItem));
+            builder(ItemTags.PLANKS).add(key(family.planks.asItem()));
+            builder(ItemTags.WOODEN_STAIRS).add(key(family.stairs.asItem()));
+            builder(ItemTags.WOODEN_SLABS).add(key(family.slab.asItem()));
+            builder(ItemTags.WOODEN_FENCES).add(key(family.fence.asItem()));
+            builder(ItemTags.FENCE_GATES).add(key(family.fenceGate.asItem()));
+            builder(ItemTags.WOODEN_DOORS).add(key(family.door.asItem()));
+            builder(ItemTags.WOODEN_TRAPDOORS).add(key(family.trapdoor.asItem()));
+            builder(ItemTags.WOODEN_PRESSURE_PLATES).add(key(family.pressurePlate.asItem()));
+            builder(ItemTags.WOODEN_BUTTONS).add(key(family.button.asItem()));
+            builder(ItemTags.SIGNS).add(key(family.signItem));
+            builder(ItemTags.HANGING_SIGNS).add(key(family.hangingSignItem));
         }
     }
 
@@ -134,7 +133,7 @@ public final class RedWoodsItemTagProvider extends FabricTagsProvider.ItemTagsPr
     }
 
     private static TagKey<Item> itemTag(String path) {
-        return RedWoodsDataGen.itemTag(path);
+        return TagKey.create(Registries.ITEM, Identifier.withDefaultNamespace(path));
     }
 
     private static TagKey<Item> commonItemTag(String path) {

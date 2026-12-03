@@ -8,17 +8,17 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "modifier": [
-            {
-              "type": "minecraft:copy_name",
-              "source": "block_entity"
-            }
-          ],
+          "modifier": {
+            "type": "minecraft:copy_components",
+            "include": [
+              "minecraft:custom_name"
+            ],
+            "source": "block_entity"
+          },
           "name": "red_woods:willow_chest"
         }
       ],
       "rolls": 1
     }
-  ],
-  "random_sequence": "red_woods:blocks/willow_chest"
+  ]
 }

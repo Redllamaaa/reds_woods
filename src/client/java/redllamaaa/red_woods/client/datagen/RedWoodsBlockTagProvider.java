@@ -2,6 +2,7 @@ package redllamaaa.red_woods.client.datagen;
 
 import net.minecraft.resources.Identifier;
 import net.minecraft.core.registries.Registries;
+import java.util.List;
 import java.util.concurrent.CompletableFuture;
 
 import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
@@ -60,22 +61,22 @@ public class RedWoodsBlockTagProvider extends FabricTagsProvider.BlockTagsProvid
             builder(BlockTags.WALLS).add(key(variant.block()));
             addMiningToolTags(variant.material(), variant.block());
         }
-        builder(RedWoodsDataGen.blockTag("saplings"))
+        builder(BlockTags.SAPLINGS)
                 .add(key(ModWoods.WILLOW_SAPLING), key(ModWoods.FEVER_SAPLING));
         builder(BlockTags.MINEABLE_WITH_HOE)
                 .add(key(ModBlocks.ORANGE_MOSS), key(ModBlocks.ORANGE_MOSS_CARPET));
-        builder(blockTag("washed_away_by_fluids")).add(key(ModBlocks.ORANGE_MOSS_CARPET),
+        builder(BlockTags.WASHED_AWAY_BY_FLUIDS).add(key(ModBlocks.ORANGE_MOSS_CARPET),
                 key(ModBlocks.HANGING_MOSS), key(ModBlocks.HANGING_PEAT_MOSS), key(ModBlocks.SHORT_YELLOW_GRASS),
                 key(ModBlocks.TALL_YELLOW_GRASS), key(ModBlocks.YELLOW_BUSH));
-        for (String tag : new String[] {"replaceable", "replaceable_by_trees", "replaceable_by_mushrooms"}) {
-            builder(blockTag(tag)).add(key(ModBlocks.SHORT_YELLOW_GRASS), key(ModBlocks.TALL_YELLOW_GRASS),
+        for (TagKey<Block> tag : List.of(BlockTags.REPLACEABLE, BlockTags.REPLACEABLE_BY_TREES, BlockTags.REPLACEABLE_BY_MUSHROOMS)) {
+            builder(tag).add(key(ModBlocks.SHORT_YELLOW_GRASS), key(ModBlocks.TALL_YELLOW_GRASS),
                     key(ModBlocks.YELLOW_BUSH));
         }
-        builder(blockTag("edible_for_sheep")).add(key(ModBlocks.SHORT_YELLOW_GRASS),
+        builder(BlockTags.EDIBLE_FOR_SHEEP).add(key(ModBlocks.SHORT_YELLOW_GRASS),
                 key(ModBlocks.TALL_YELLOW_GRASS));
-        builder(blockTag("moss_blocks")).add(key(ModBlocks.ORANGE_MOSS));
-        builder(blockTag("supports_small_dripleaf")).add(key(ModBlocks.ORANGE_MOSS));
-        builder(blockTag("leaves")).add(key(ModWoods.WILLOW.leaves), key(ModWoods.WILLOW_LEAVES_SPECKLED),
+        builder(BlockTags.MOSS_BLOCKS).add(key(ModBlocks.ORANGE_MOSS));
+        builder(BlockTags.SUPPORTS_SMALL_DRIPLEAF).add(key(ModBlocks.ORANGE_MOSS));
+        builder(BlockTags.LEAVES).add(key(ModWoods.WILLOW.leaves), key(ModWoods.WILLOW_LEAVES_SPECKLED),
                 key(ModWoods.FEVER.leaves));
         for (ModBookshelves.Variant bookshelf : ModBookshelves.all()) {
             builder(BlockTags.MINEABLE_WITH_AXE).add(key(bookshelf.block()));
@@ -125,31 +126,20 @@ public class RedWoodsBlockTagProvider extends FabricTagsProvider.BlockTagsProvid
                 builder(BlockTags.MINEABLE_WITH_AXE).add(key(block));
             }
             builder(BlockTags.MINEABLE_WITH_HOE).add(key(family.leaves));
-            builder(blockTag("logs")).add(key(family.log), key(family.strippedLog), key(family.wood), key(family.strippedWood));
             builder(blockTag("logs_that_burn")).add(key(family.log), key(family.strippedLog), key(family.wood), key(family.strippedWood));
-            builder(blockTag("planks")).add(key(family.planks));
-            builder(blockTag("stairs")).add(key(family.stairs));
-            builder(blockTag("slabs")).add(key(family.slab));
-            builder(blockTag("fences")).add(key(family.fence));
-            builder(blockTag("wooden_fences")).add(key(family.fence));
-            builder(blockTag("fence_gates")).add(key(family.fenceGate));
-            builder(blockTag("doors")).add(key(family.door));
-            builder(blockTag("trapdoors")).add(key(family.trapdoor));
-            builder(blockTag("pressure_plates")).add(key(family.pressurePlate));
-            builder(blockTag("buttons")).add(key(family.button));
-            builder(blockTag("wooden_stairs")).add(key(family.stairs));
-            builder(blockTag("wooden_slabs")).add(key(family.slab));
-            builder(blockTag("wooden_doors")).add(key(family.door));
-            builder(blockTag("wooden_trapdoors")).add(key(family.trapdoor));
-            builder(blockTag("wooden_pressure_plates")).add(key(family.pressurePlate));
-            builder(blockTag("wooden_buttons")).add(key(family.button));
-            builder(blockTag("standing_signs")).add(key(family.standingSign));
-            builder(blockTag("wall_signs")).add(key(family.wallSign));
-            builder(blockTag("signs")).add(key(family.standingSign), key(family.wallSign));
-            builder(blockTag("all_signs")).add(key(family.standingSign), key(family.wallSign));
-            builder(blockTag("ceiling_hanging_signs")).add(key(family.ceilingHangingSign));
-            builder(blockTag("wall_hanging_signs")).add(key(family.wallHangingSign));
-            builder(blockTag("all_hanging_signs")).add(key(family.ceilingHangingSign), key(family.wallHangingSign));
+            builder(BlockTags.PLANKS).add(key(family.planks));
+            builder(BlockTags.WOODEN_FENCES).add(key(family.fence));
+            builder(BlockTags.FENCE_GATES).add(key(family.fenceGate));
+            builder(BlockTags.WOODEN_STAIRS).add(key(family.stairs));
+            builder(BlockTags.WOODEN_SLABS).add(key(family.slab));
+            builder(BlockTags.WOODEN_DOORS).add(key(family.door));
+            builder(BlockTags.WOODEN_TRAPDOORS).add(key(family.trapdoor));
+            builder(BlockTags.WOODEN_PRESSURE_PLATES).add(key(family.pressurePlate));
+            builder(BlockTags.WOODEN_BUTTONS).add(key(family.button));
+            builder(BlockTags.STANDING_SIGNS).add(key(family.standingSign));
+            builder(BlockTags.WALL_SIGNS).add(key(family.wallSign));
+            builder(BlockTags.CEILING_HANGING_SIGNS).add(key(family.ceilingHangingSign));
+            builder(BlockTags.WALL_HANGING_SIGNS).add(key(family.wallHangingSign));
         }
         builder(BlockTags.MINEABLE_WITH_AXE).add(key(ModWoods.DARK_OAK_PLANK_SHELF));
         builder(BlockTags.WOODEN_SHELVES).add(key(ModWoods.DARK_OAK_PLANK_SHELF));
@@ -164,7 +154,7 @@ public class RedWoodsBlockTagProvider extends FabricTagsProvider.BlockTagsProvid
     }
 
     private static TagKey<Block> blockTag(String path) {
-        return RedWoodsDataGen.blockTag(path);
+        return TagKey.create(Registries.BLOCK, Identifier.withDefaultNamespace(path));
     }
 
     private static TagKey<Block> commonBlockTag(String path) {
@@ -199,7 +189,7 @@ public class RedWoodsBlockTagProvider extends FabricTagsProvider.BlockTagsProvid
             builder(BlockTags.MINEABLE_WITH_AXE).add(key(variant));
         }
         if (Blocks.WOOL.asList().contains(material)) {
-            builder(blockTag("sword_efficient")).add(key(variant));
+            builder(BlockTags.SWORD_EFFICIENT).add(key(variant));
         }
     }
 }

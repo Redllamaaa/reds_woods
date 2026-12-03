@@ -49,10 +49,11 @@ public final class StructureSaplingBlock extends SaplingBlock {
             if (!tree.getSize().equals(treeSize)) {
                 return false;
             }
-            return hasRoomForTree(serverLevel, tree, treeSize, templateOrigin(pos));
+            return hasRoomForTree(serverLevel, templateAirPositions(tree), treeSize, templateOrigin(pos));
         }
 
-        return hasRoomForTreeBounds(level, treeSize, templateOrigin(pos));
+        // Clients cannot read the template, so they require every position in its bounds to be free.
+        return hasRoomForTree(level, Set.of(), treeSize, templateOrigin(pos));
     }
 
     @Override
@@ -72,7 +73,7 @@ public final class StructureSaplingBlock extends SaplingBlock {
         StructurePlaceSettings settings = new StructurePlaceSettings()
                 .setIgnoreEntities(true)
                 .addProcessor(IGNORE_EMPTY);
-        if (!hasRoomForTree(level, tree, size, origin)) {
+        if (!hasRoomForTree(level, templateAirPositions(tree), size, origin)) {
             return;
         }
 
@@ -92,13 +93,12 @@ public final class StructureSaplingBlock extends SaplingBlock {
         return saplingPos.offset(-stumpPosition.getX(), -stumpPosition.getY(), -stumpPosition.getZ());
     }
 
-    private boolean hasRoomForTree(LevelReader level, StructureTemplate tree, Vec3i size, BlockPos origin) {
+    private boolean hasRoomForTree(LevelReader level, Set<Vec3i> templateAir, Vec3i size, BlockPos origin) {
         BlockPos top = origin.offset(size.getX() - 1, size.getY() - 1, size.getZ() - 1);
         if (!level.isInsideBuildHeight(top)) {
             return false;
         }
 
-        Set<Vec3i> templateAir = templateAirPositions(tree);
         for (int x = 0; x < size.getX(); x++) {
             for (int y = 0; y < size.getY(); y++) {
                 for (int z = 0; z < size.getZ(); z++) {
@@ -112,26 +112,6 @@ public final class StructureSaplingBlock extends SaplingBlock {
                         continue;
                     }
                     return false;
-                }
-            }
-        }
-        return true;
-    }
-
-    private boolean hasRoomForTreeBounds(LevelReader level, Vec3i size, BlockPos origin) {
-        BlockPos top = origin.offset(size.getX() - 1, size.getY() - 1, size.getZ() - 1);
-        if (!level.isInsideBuildHeight(top)) {
-            return false;
-        }
-
-        for (int x = 0; x < size.getX(); x++) {
-            for (int y = 0; y < size.getY(); y++) {
-                for (int z = 0; z < size.getZ(); z++) {
-                    BlockState existing = level.getBlockState(origin.offset(x, y, z));
-                    if (!(existing.is(this) || existing.is(BlockTags.LEAVES) || existing.canBeReplaced())
-                            || !existing.getFluidState().isEmpty()) {
-                        return false;
-                    }
                 }
             }
         }
