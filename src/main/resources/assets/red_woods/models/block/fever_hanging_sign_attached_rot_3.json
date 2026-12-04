@@ -1,7 +1,0 @@
-{
-  "parent": "minecraft:block/template_attached_hanging_sign_rot_3",
-  "textures": {
-    "all": "red_woods:block/fever_hanging_sign",
-    "particle": "red_woods:block/stripped_fever_log"
-  }
-}

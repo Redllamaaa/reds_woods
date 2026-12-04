@@ -29,6 +29,7 @@ import redllamaaa.red_woods.ModBlocks;
 import redllamaaa.red_woods.ModChests;
 import redllamaaa.red_woods.ModCraftingTables;
 import redllamaaa.red_woods.ModWoods;
+import redllamaaa.red_woods.ModBeehives;
 import redllamaaa.red_woods.ModBookshelves;
 import redllamaaa.red_woods.ModEntities;
 import redllamaaa.red_woods.ModFoods;
@@ -64,6 +65,9 @@ public class RedWoodsModelProvider extends FabricModelProvider {
             BlockModelGenerators.BlockFamilyProvider family = gen.family(f.planks)
                     .generateFor(new BlockFamily.Builder(f.planks).sign(f.standingSign, f.wallSign).getFamily());
             families.put(f.planks, family);
+            // Hanging signs take their particle from the stripped log, so they get a family of their own.
+            family.generateFor(new BlockFamily.Builder(f.strippedLog)
+                    .customHangingSign(f.ceilingHangingSign, f.wallHangingSign).getFamily());
             family
                     .fence(f.fence)
                     .fenceGate(f.fenceGate)
@@ -130,6 +134,13 @@ public class RedWoodsModelProvider extends FabricModelProvider {
             gen.registerSimpleItemModel(chest.block(), CHEST_ITEM.create(chest.block(),
                     new TextureMapping().put(CHEST, TextureMapping.getBlockTexture(chest.block())), gen.modelOutput));
         }
+        for (ModBeehives.Variant beehive : ModBeehives.all()) {
+            gen.createBeeNest(beehive.block(), block -> new TextureMapping()
+                    .put(TextureSlot.TOP, TextureMapping.getBlockTexture(block, "_end"))
+                    .put(TextureSlot.BOTTOM, TextureMapping.getBlockTexture(block, "_end"))
+                    .put(TextureSlot.SIDE, TextureMapping.getBlockTexture(block, "_side"))
+                    .put(TextureSlot.FRONT, TextureMapping.getBlockTexture(block, "_front")));
+        }
         for (ModCraftingTables.CraftingTableVariant table : ModCraftingTables.all()) {
             gen.createCraftingTableLike(table.block(), table.material(), TextureMapping::craftingTable);
             gen.registerSimpleItemModel(table.block(), ModelLocationUtils.getModelLocation(table.block()));
@@ -143,8 +154,6 @@ public class RedWoodsModelProvider extends FabricModelProvider {
             gen.generateFlatItem(item, ModelTemplates.FLAT_ITEM);
         }
         for (WoodFamily f : WoodFamily.all()) {
-            gen.generateFlatItem(f.hangingSignItem,
-                    Red_woods.id("item/" + f.name + "_hanging_sign"), ModelTemplates.FLAT_ITEM);
             gen.generateFlatItem(f.boatItem,
                     Red_woods.id("item/" + f.name + "_boat"), ModelTemplates.FLAT_ITEM);
             gen.generateFlatItem(f.chestBoatItem,

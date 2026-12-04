@@ -51,7 +51,7 @@ public final class RedWoodsItemTagProvider extends FabricTagsProvider.ItemTagsPr
         for (ModBarrels.BarrelVariant variant : ModBarrels.all()) {
             barrelVariants.add(key(variant.block().asItem()));
         }
-        builder(ModBarrels.BARRELS).add(key(net.minecraft.world.item.Items.BARREL)).addTag(ModBarrels.BARREL_VARIANTS);
+        builder(ModBarrels.BARRELS).add(key(Items.BARREL)).addTag(ModBarrels.BARREL_VARIANTS);
         builder(commonItemTag("barrels"))
                 .addTag(ModBarrels.BARRELS);
         builder(commonItemTag("wooden_barrels"))

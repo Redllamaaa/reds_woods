@@ -1,5 +1,6 @@
 package redllamaaa.red_woods.client.datagen;
 
+import java.util.List;
 import java.util.concurrent.CompletableFuture;
 
 import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
@@ -10,11 +11,15 @@ import net.minecraft.world.level.block.BarrelBlock;
 import net.minecraft.world.level.block.BeehiveBlock;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.ChestBlock;
+import net.minecraft.world.level.block.FlowerPotBlock;
 import net.minecraft.world.level.block.HangingMossBlock;
 import net.minecraft.world.level.block.LeavesBlock;
 import net.minecraft.world.level.block.SlabBlock;
 import redllamaaa.red_woods.ModBanners;
 import redllamaaa.red_woods.ModBlocks;
+import redllamaaa.red_woods.ModBookshelves;
+import redllamaaa.red_woods.ModHydrangeas;
+import redllamaaa.red_woods.WoodFamily;
 
 /** Generates drop tables for blocks whose properties explicitly override their loot table. */
 public final class RedWoodsBlockLootProvider extends FabricBlockLootSubProvider {
@@ -40,6 +45,26 @@ public final class RedWoodsBlockLootProvider extends FabricBlockLootSubProvider 
             } else {
                 dropSelf(block);
             }
+        }
+        for (WoodFamily f : WoodFamily.all()) {
+            // Leaves keep their hand-authored drop tables; everything else in a family is a plain drop.
+            for (Block block : List.of(f.log, f.strippedLog, f.wood, f.strippedWood, f.planks, f.stairs, f.fence,
+                    f.fenceGate, f.trapdoor, f.pressurePlate, f.button)) {
+                dropSelf(block);
+            }
+            add(f.slab, createSlabItemTable(f.slab));
+            add(f.door, createDoorTable(f.door));
+            add(f.standingSign, createSingleItemTable(f.signItem));
+            add(f.wallSign, createSingleItemTable(f.signItem));
+            add(f.ceilingHangingSign, createSingleItemTable(f.hangingSignItem));
+            add(f.wallHangingSign, createSingleItemTable(f.hangingSignItem));
+        }
+        for (ModBookshelves.Variant bookshelf : ModBookshelves.all()) {
+            add(bookshelf.chiseledBlock(), createSilkTouchOnlyTable(bookshelf.chiseledBlock()));
+        }
+        for (Block potted : List.of(ModHydrangeas.POTTED_BLUE, ModHydrangeas.POTTED_GREEN, ModHydrangeas.POTTED_PINK,
+                ModHydrangeas.POTTED_RED, ModHydrangeas.POTTED_VIOLET, ModHydrangeas.POTTED_WHITE)) {
+            add(potted, createPotFlowerItemTable(((FlowerPotBlock) potted).getPotted()));
         }
         for (ModBanners.Banner banner : ModBanners.all()) {
             add(banner.standing(), createBannerDrop(banner.standing()));
