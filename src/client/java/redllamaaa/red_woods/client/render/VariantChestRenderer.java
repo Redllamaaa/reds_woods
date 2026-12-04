@@ -1,7 +1,6 @@
 package redllamaaa.red_woods.client.render;
 
 import com.mojang.blaze3d.vertex.PoseStack;
-import java.util.Locale;
 
 import net.fabricmc.api.EnvType;
 import net.fabricmc.api.Environment;
@@ -95,6 +94,6 @@ public final class VariantChestRenderer
             default -> "_chest";
         };
         return new SpriteId(Sheets.CHEST_SHEET,
-                Red_woods.id("entity/chest/" + name.toLowerCase(Locale.ROOT) + suffix));
+                Red_woods.id("entity/chest/" + name + suffix));
     }
 }

@@ -1,9 +1,11 @@
 package redllamaaa.red_woods;
 
 import java.util.List;
+import java.util.stream.Stream;
 import net.fabricmc.api.ModInitializer;
 
 import net.minecraft.resources.Identifier;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 
 import org.slf4j.Logger;
@@ -21,31 +23,22 @@ public class Red_woods implements ModInitializer {
 		ModEntities.init();
 		ModFoods.init();
 		ModHydrangeas.init();
-		List<ModBlocks.BlockMaterial> mushrooms = List.of(
-				new ModBlocks.BlockMaterial("red_mushroom", Blocks.RED_MUSHROOM_BLOCK),
-				new ModBlocks.BlockMaterial("brown_mushroom", Blocks.BROWN_MUSHROOM_BLOCK),
-				new ModBlocks.BlockMaterial("mushroom_stem", Blocks.MUSHROOM_STEM));
-		ModBlocks.registerDefaultStairSlabVariants();
-		ModBlocks.registerStairSlabVariants(mushrooms);
+		// Mushroom variants are named after the mushroom, not its "_block" registry ID.
+		String[] mushroomNames = {"red_mushroom", "brown_mushroom", "mushroom_stem"};
+		Block[] mushrooms = {Blocks.RED_MUSHROOM_BLOCK, Blocks.BROWN_MUSHROOM_BLOCK, Blocks.MUSHROOM_STEM};
+		List<Block> terracotta = Stream.concat(Stream.of(Blocks.TERRACOTTA), Blocks.DYED_TERRACOTTA.asList().stream()).toList();
+		ModBlocks.registerStairSlabVariants(terracotta);
+		for (int i = 0; i < mushrooms.length; i++) ModBlocks.registerStairSlabVariant(mushroomNames[i], mushrooms[i]);
 		ModBlocks.registerStairVariant("smooth_stone", Blocks.SMOOTH_STONE);
 		ModBlocks.registerStairVariant("cut_sandstone", Blocks.CUT_SANDSTONE);
 		ModBlocks.registerStairVariant("cut_red_sandstone", Blocks.CUT_RED_SANDSTONE);
 		ModBlocks.registerFenceVariant("red_nether_brick", Blocks.RED_NETHER_BRICKS);
-		ModBlocks.registerDefaultWallVariants();
-		ModBlocks.registerWallVariantsFromMaterials(List.of(
-				new ModBlocks.BlockMaterial("smooth_stone", Blocks.SMOOTH_STONE),
-				new ModBlocks.BlockMaterial("stone", Blocks.STONE),
-				new ModBlocks.BlockMaterial("polished_diorite", Blocks.POLISHED_DIORITE),
-				new ModBlocks.BlockMaterial("polished_granite", Blocks.POLISHED_GRANITE),
-				new ModBlocks.BlockMaterial("polished_andesite", Blocks.POLISHED_ANDESITE),
-				new ModBlocks.BlockMaterial("smooth_sandstone", Blocks.SMOOTH_SANDSTONE),
-				new ModBlocks.BlockMaterial("cut_sandstone", Blocks.CUT_SANDSTONE),
-				new ModBlocks.BlockMaterial("smooth_red_sandstone", Blocks.SMOOTH_RED_SANDSTONE),
-				new ModBlocks.BlockMaterial("cut_red_sandstone", Blocks.CUT_RED_SANDSTONE),
-				new ModBlocks.BlockMaterial("prismarine_bricks", Blocks.PRISMARINE_BRICKS),
-				new ModBlocks.BlockMaterial("dark_prismarine", Blocks.DARK_PRISMARINE)
-		));
-		ModBlocks.registerWallVariantsFromMaterials(mushrooms);
+		ModBlocks.registerWallVariants(terracotta);
+		ModBlocks.registerWallVariants(Blocks.CONCRETE.asList());
+		ModBlocks.registerWallVariants(List.of(Blocks.SMOOTH_STONE, Blocks.STONE, Blocks.POLISHED_DIORITE,
+				Blocks.POLISHED_GRANITE, Blocks.POLISHED_ANDESITE, Blocks.SMOOTH_SANDSTONE, Blocks.CUT_SANDSTONE,
+				Blocks.SMOOTH_RED_SANDSTONE, Blocks.CUT_RED_SANDSTONE, Blocks.PRISMARINE_BRICKS, Blocks.DARK_PRISMARINE));
+		for (int i = 0; i < mushrooms.length; i++) ModBlocks.registerWallVariant(mushroomNames[i], mushrooms[i]);
 		ModBlocks.registerButtonVariant("deepslate", Blocks.DEEPSLATE);
 		ModBlocks.registerButtonVariant("tuff", Blocks.TUFF);
 		ModBlocks.registerPressurePlateVariant("deepslate", Blocks.DEEPSLATE);
@@ -56,7 +49,7 @@ public class Red_woods implements ModInitializer {
 		ModCraftingTables.registerVanillaVariants();
 		ModBanners.register();
 		ModWoods.init();
-		for (var plant : new net.minecraft.world.level.block.Block[] {ModBlocks.SHORT_YELLOW_GRASS,
+		for (var plant : new Block[] {ModBlocks.SHORT_YELLOW_GRASS,
 				ModBlocks.TALL_YELLOW_GRASS, ModBlocks.YELLOW_BUSH}) {
 			ModBlocks.registerFlammable(plant, 60, 100);
 		}

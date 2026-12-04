@@ -69,7 +69,7 @@ public class DuckEntity extends Animal {
 		goalSelector.addGoal(0, new FloatGoal(this));
 		goalSelector.addGoal(1, new PanicGoal(this, 0.375));
 		goalSelector.addGoal(2, new BreedGoal(this, 0.25));
-		goalSelector.addGoal(3, new TemptGoal(this, 0.25, stack -> stack.is(Items.WHEAT_SEEDS), false));
+		goalSelector.addGoal(3, new TemptGoal(this, 0.25, this::isFood, false));
 		goalSelector.addGoal(4, new FollowParentGoal(this, 0.25));
 		goalSelector.addGoal(5, new SeekWaterGoal(this));
 		goalSelector.addGoal(6, new RandomStrollGoal(this, 0.25, 60) {

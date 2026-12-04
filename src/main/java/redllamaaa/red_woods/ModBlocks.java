@@ -69,31 +69,10 @@ public final class ModBlocks {
     public static final Block YELLOW_BUSH = register("yellow_bush", Blocks.BUSH,
             YellowBushBlock::new, itemProperties -> itemProperties.compostable(ContextIntProviders.COMPOSTABLE_LOW), true);
 
-    private static List<BlockMaterial> defaultTerracottaMaterials() {
-        List<BlockMaterial> materials = new ArrayList<>();
-        materials.add(new BlockMaterial("terracotta", Blocks.TERRACOTTA));
-        for (Block material : Blocks.DYED_TERRACOTTA.asList()) {
-            materials.add(new BlockMaterial(BuiltInRegistries.BLOCK.getKey(material).getPath(), material));
-        }
-        return materials;
-    }
-
-    public record BlockMaterial(String name, Block material) {}
     public record Variant(String name, String unlockName, Block material, Block block) {}
     public record StairSlabVariant(String name, String unlockName, Block material, Block stairs, Block slab) {}
 
     private ModBlocks() {}
-
-    /** Registers the built-in terracotta stairs and slabs during mod initialization. */
-    public static void registerDefaultStairSlabVariants() {
-        registerStairSlabVariants(defaultTerracottaMaterials());
-    }
-
-    /** Registers the built-in terracotta walls during mod initialization. */
-    public static void registerDefaultWallVariants() {
-        registerWallVariantsFromMaterials(defaultTerracottaMaterials());
-        registerWallVariants(Blocks.CONCRETE.asList());
-    }
 
     /** Registers a creative-tab block and BlockItem, copying physical properties from an existing block. */
     public static <T extends Block> T register(String path, Block copyPropertiesFrom,
@@ -172,80 +151,65 @@ public final class ModBlocks {
         FlammableBlockRegistry.getDefaultInstance().add(block, flammability, spreadChance);
     }
 
-    /** Registers stair and slab pairs for a collection of named material blocks. */
-    public static List<StairSlabVariant> registerStairSlabVariants(Collection<BlockMaterial> materials) {
-        return materials.stream().map(m -> registerStairSlabVariant(m.name(), m.material())).toList();
+    /** Registers stair and slab pairs for material blocks, naming each pair after its block ID. */
+    public static void registerStairSlabVariants(Collection<? extends Block> materials) {
+        materials.forEach(material -> registerStairSlabVariant(path(material), material));
     }
 
-    /** Registers walls for a collection of material blocks, deriving each wall name from its block ID. */
-    public static List<Variant> registerWallVariants(Collection<? extends Block> materials) {
-        return registerWallVariantsFromMaterials(materials.stream()
-                .map(m -> new BlockMaterial(BuiltInRegistries.BLOCK.getKey(m).getPath(), m)).toList());
-    }
-
-    /** Registers walls for a collection of explicitly named material blocks. */
-    public static List<Variant> registerWallVariantsFromMaterials(Collection<BlockMaterial> materials) {
-        return materials.stream().map(m -> registerWallVariant(m.name(), m.material())).toList();
+    /** Registers walls for material blocks, naming each wall after its block ID. */
+    public static void registerWallVariants(Collection<? extends Block> materials) {
+        materials.forEach(material -> registerWallVariant(path(material), material));
     }
 
     /** Registers one wall using an existing block as its material. */
-    public static Variant registerWallVariant(String name, Block material) {
-        Variant variant = variant(name, material, register(name + "_wall", material, WallBlock::new));
-        WALL_VARIANTS.add(variant);
-        return variant;
+    public static void registerWallVariant(String name, Block material) {
+        WALL_VARIANTS.add(variant(name, material, register(name + "_wall", material, WallBlock::new)));
     }
 
     /** Registers one stair block using an existing block as its material. */
-    public static Variant registerStairVariant(String name, Block material) {
-        Variant variant = variant(name, material, register(name + "_stairs", material,
-                properties -> new StairBlock(material.defaultBlockState(), properties)));
-        STAIR_VARIANTS.add(variant);
-        return variant;
+    public static void registerStairVariant(String name, Block material) {
+        STAIR_VARIANTS.add(variant(name, material, register(name + "_stairs", material,
+                properties -> new StairBlock(material.defaultBlockState(), properties))));
     }
 
     /** Registers one fence block using an existing block as its material. */
-    public static Variant registerFenceVariant(String name, Block material) {
-        Variant variant = variant(name, material, register(name + "_fence", material, FenceBlock::new));
-        FENCE_VARIANTS.add(variant);
-        return variant;
+    public static void registerFenceVariant(String name, Block material) {
+        FENCE_VARIANTS.add(variant(name, material, register(name + "_fence", material, FenceBlock::new)));
     }
 
     /** Registers one stone-style button using an existing block as its material. */
-    public static Variant registerButtonVariant(String name, Block material) {
-        Variant variant = variant(name, material, register(name + "_button", Blocks.STONE_BUTTON, properties ->
+    public static void registerButtonVariant(String name, Block material) {
+        BUTTON_VARIANTS.add(variant(name, material, register(name + "_button", Blocks.STONE_BUTTON, properties ->
                 new ButtonBlock(BlockSetType.STONE, 20,
-                        properties.sound(material.defaultBlockState().getSoundType()))));
-        BUTTON_VARIANTS.add(variant);
-        return variant;
+                        properties.sound(material.defaultBlockState().getSoundType())))));
     }
 
     /** Registers one stone-style pressure plate using an existing block as its material. */
-    public static Variant registerPressurePlateVariant(String name, Block material) {
-        Variant variant = variant(name, material, register(name + "_pressure_plate", Blocks.STONE_PRESSURE_PLATE,
+    public static void registerPressurePlateVariant(String name, Block material) {
+        PRESSURE_PLATE_VARIANTS.add(variant(name, material, register(name + "_pressure_plate", Blocks.STONE_PRESSURE_PLATE,
                 properties -> new PressurePlateBlock(BlockSetType.STONE,
-                        properties.sound(material.defaultBlockState().getSoundType()))));
-        PRESSURE_PLATE_VARIANTS.add(variant);
-        return variant;
+                        properties.sound(material.defaultBlockState().getSoundType())))));
     }
 
     /** Registers a standalone stair and slab pair using an existing block as their material. */
-    public static StairSlabVariant registerStairSlabVariant(String name, Block material) {
+    public static void registerStairSlabVariant(String name, Block material) {
         Block stairs = register(name + "_stairs", material,
                 properties -> new StairBlock(material.defaultBlockState(), properties));
         Block slab = register(name + "_slab", material, SlabBlock::new);
-        return trackStairSlabVariant(name, material, stairs, slab);
+        trackStairSlabVariant(name, material, stairs, slab);
     }
 
     /** Adds existing registered stairs and slabs to shared model and recipe generation. */
-    public static StairSlabVariant trackStairSlabVariant(String name, Block material, Block stairs, Block slab) {
-        StairSlabVariant variant = new StairSlabVariant(name,
-                BuiltInRegistries.BLOCK.getKey(material).getPath(), material, stairs, slab);
-        STAIR_SLAB_VARIANTS.add(variant);
-        return variant;
+    public static void trackStairSlabVariant(String name, Block material, Block stairs, Block slab) {
+        STAIR_SLAB_VARIANTS.add(new StairSlabVariant(name, path(material), material, stairs, slab));
     }
 
     private static Variant variant(String name, Block material, Block block) {
-        return new Variant(name, BuiltInRegistries.BLOCK.getKey(material).getPath(), material, block);
+        return new Variant(name, path(material), material, block);
+    }
+
+    private static String path(Block block) {
+        return BuiltInRegistries.BLOCK.getKey(block).getPath();
     }
 
     public static List<StairSlabVariant> stairSlabVariants() {

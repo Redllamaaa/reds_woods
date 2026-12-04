@@ -8,6 +8,7 @@
 - Internal: block loot tables now come from Fabric's block loot provider instead of hand-written JSON, removing 99 hand-written loot tables that were shadowed by generated ones.
 - Internal: one shared vanilla wood list for chest, barrel, bookshelf, lectern, beehive and crafting table variants; collapsed ModBlocks register overloads; merged duplicate recipe loops; merged the cave and weeping vine mixins into HangingVinesSupportMixin.
 - Internal: removed redundant parent-tag entries (vanilla tags already include the wooden_* sub-tags), the duplicate red_woods:chest_variant_to_chest recipe, and unused maven-publish setup and template comments from build.gradle.
+- Internal: dropped the BlockMaterial record and single-caller variant helpers (variant names now come from block IDs, except mushrooms), made the variant registrars return void, merged the terracotta/wool dyeing recipe loops, and minor cleanups in DuckRenderer, DuckEntity and VariantChestRenderer.
 
 ## 1.6.68+26.3 - 2026-12-03
 
