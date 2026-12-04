@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/chiseled_bookshelf_inventory",
+  "textures": {
+    "front": "red_woods:block/mangrove_chiseled_bookshelf_empty",
+    "side": "red_woods:block/mangrove_chiseled_bookshelf_side",
+    "top": "red_woods:block/mangrove_chiseled_bookshelf_top"
+  }
+}

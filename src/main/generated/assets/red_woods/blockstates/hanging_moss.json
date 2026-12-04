@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "tip=false": {
+      "model": "red_woods:block/hanging_moss"
+    },
+    "tip=true": {
+      "model": "red_woods:block/hanging_moss_tip"
+    }
+  }
+}

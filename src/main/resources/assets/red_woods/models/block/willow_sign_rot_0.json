@@ -1,7 +1,0 @@
-{
-  "parent": "minecraft:block/template_sign_rot_0",
-  "textures": {
-    "all": "red_woods:block/willow_sign",
-    "particle": "red_woods:block/willow_planks"
-  }
-}
