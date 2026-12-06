@@ -2,6 +2,7 @@ package redllamaaa.red_woods.mixin;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.tags.BlockTags;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.DryVegetationBlock;
@@ -18,7 +19,7 @@ abstract class RedShrubSupportMixin {
     @Inject(method = "mayPlaceOn", at = @At("HEAD"), cancellable = true)
     private void red_woods$allowRedShrubOnSturdyBlocks(BlockState state, BlockGetter level, BlockPos pos,
                                                    CallbackInfoReturnable<Boolean> cir) {
-        if ((Object) this == Blocks.RED_SHRUB && state.isFaceSturdy(level, pos, Direction.UP)) {
+        if ((Object) this == Blocks.RED_SHRUB && (state.isFaceSturdy(level, pos, Direction.UP) || state.is(BlockTags.LEAVES))) {
             cir.setReturnValue(true);
         }
         // dry grass, golden dandelion and bushes (vanilla + yellow): anything but air / fluid
