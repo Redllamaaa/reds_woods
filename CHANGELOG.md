@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.6.72+26.3 - 2026-12-07
+
+- Added Healing Sulfur: like potent sulfur, but while underwater it gives nearby entities in water Regeneration (no geyser or nausea). Crafted from 8 sulfur and a glistering melon slice.
+
 ## 1.6.69+26.3 - 2026-12-03
 
 - Double slabs of the mod's vanilla-material stairs and slab sets (terracotta, mushroom) now drop 2 slabs.

@@ -44,6 +44,11 @@ public class RedWoodsRecipeProvider extends FabricRecipeProvider {
                 addVariantRecipes();
                 addHydrangeaDyeRecipes();
                 addOrangeMossRecipes();
+                shapeless(RecipeCategory.BUILDING_BLOCKS, ModBlocks.HEALING_SULFUR)
+                        .requires(Items.SULFUR, 8)
+                        .requires(Items.GLISTERING_MELON_SLICE)
+                        .unlockedBy("has_sulfur", has(Items.SULFUR))
+                        .save(output);
                 var raw = Ingredient.of(ModFoods.RAW_BIRD);
                 var unlock = has(ModFoods.RAW_BIRD);
                 SimpleCookingRecipeBuilder.smelting(raw, RecipeCategory.FOOD, CookingBookCategory.FOOD, ModFoods.COOKED_BIRD, 0.35F, 200)

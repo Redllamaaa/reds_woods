@@ -29,6 +29,7 @@ import net.minecraft.world.level.block.StairBlock;
 import net.minecraft.world.level.block.WallBlock;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.ButtonBlock;
+import redllamaaa.red_woods.block.HealingSulfurBlock;
 import redllamaaa.red_woods.block.YellowBushBlock;
 import redllamaaa.red_woods.block.YellowGrassBlock;
 import redllamaaa.red_woods.block.YellowTallGrassBlock;
@@ -68,6 +69,9 @@ public final class ModBlocks {
             YellowTallGrassBlock::new, itemProperties -> itemProperties.compostable(ContextIntProviders.COMPOSTABLE_LOW), true);
     public static final Block YELLOW_BUSH = register("yellow_bush", Blocks.BUSH,
             YellowBushBlock::new, itemProperties -> itemProperties.compostable(ContextIntProviders.COMPOSTABLE_LOW), true);
+
+    public static final Block HEALING_SULFUR = register("healing_sulfur", Blocks.POTENT_SULFUR,
+            HealingSulfurBlock::new);
 
     public record Variant(String name, String unlockName, Block material, Block block) {}
     public record StairSlabVariant(String name, String unlockName, Block material, Block stairs, Block slab) {}

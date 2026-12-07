@@ -94,6 +94,7 @@ public class RedWoodsModelProvider extends FabricModelProvider {
                 ModBlocks.TALL_YELLOW_GRASS, ModBlocks.YELLOW_BUSH)) {
             gen.createCrossBlockWithDefaultItem(plant, BlockModelGenerators.PlantType.NOT_TINTED);
         }
+        gen.createTrivialCube(ModBlocks.HEALING_SULFUR);
         gen.createHangingMoss(ModBlocks.HANGING_MOSS);
         gen.createHangingMoss(ModBlocks.HANGING_PEAT_MOSS);
         gen.createFullAndCarpetBlocks(ModBlocks.ORANGE_MOSS, ModBlocks.ORANGE_MOSS_CARPET);
