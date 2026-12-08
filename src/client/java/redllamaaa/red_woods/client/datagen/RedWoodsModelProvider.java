@@ -101,6 +101,13 @@ public class RedWoodsModelProvider extends FabricModelProvider {
         gen.createShelf(ModWoods.WILLOW_SHELF, ModWoods.WILLOW.strippedLog);
         gen.createShelf(ModWoods.FEVER_SHELF, ModWoods.FEVER.strippedLog);
         gen.createShelf(ModWoods.DARK_OAK_PLANK_SHELF, Blocks.DARK_OAK_PLANKS);
+        // Basalt blocks have no plain texture: basalt -> top, polished basalt -> side (smooth_basalt exists).
+        for (var e : Map.of(Blocks.BASALT, "_top", Blocks.POLISHED_BASALT, "_side").entrySet()) {
+            var tex = TextureMapping.getBlockTexture(e.getKey(), e.getValue());
+            var mapping = new TextureMapping().put(TextureSlot.ALL, tex).put(TextureSlot.TOP, tex)
+                    .put(TextureSlot.BOTTOM, tex).put(TextureSlot.SIDE, tex).put(TextureSlot.WALL, tex);
+            families.put(e.getKey(), gen.new BlockFamilyProvider(mapping).fullBlock(e.getKey(), ModelTemplates.CUBE_ALL));
+        }
         for (ModBlocks.StairSlabVariant variant : ModBlocks.stairSlabVariants()) {
             BlockModelGenerators.BlockFamilyProvider family = families.computeIfAbsent(variant.material(), gen::family);
             family
@@ -113,6 +120,10 @@ public class RedWoodsModelProvider extends FabricModelProvider {
                 texture = TextureMapping.getBlockTexture(Blocks.SANDSTONE, "_top");
             } else if (variant.material() == Blocks.SMOOTH_RED_SANDSTONE) {
                 texture = TextureMapping.getBlockTexture(Blocks.RED_SANDSTONE, "_top");
+            } else if (variant.material() == Blocks.BASALT) {
+                texture = TextureMapping.getBlockTexture(Blocks.BASALT, "_top");
+            } else if (variant.material() == Blocks.POLISHED_BASALT) {
+                texture = TextureMapping.getBlockTexture(Blocks.POLISHED_BASALT, "_side");
             }
             gen.new BlockFamilyProvider(new TextureMapping()
                     .put(TextureSlot.WALL, texture))

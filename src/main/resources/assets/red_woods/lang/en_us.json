@@ -455,5 +455,20 @@
   "item.red_woods.tuff_button": "Tuff Button",
   "item.red_woods.deepslate_button": "Deepslate Button",
   "item.red_woods.tuff_pressure_plate": "Tuff Pressure Plate",
-  "item.red_woods.deepslate_pressure_plate": "Deepslate Pressure Plate"
+  "item.red_woods.deepslate_pressure_plate": "Deepslate Pressure Plate",
+  "item.red_woods.basalt_stairs": "Basalt Stairs",
+  "item.red_woods.basalt_slab": "Basalt Slab",
+  "item.red_woods.basalt_wall": "Basalt Wall",
+  "item.red_woods.basalt_button": "Basalt Button",
+  "item.red_woods.basalt_pressure_plate": "Basalt Pressure Plate",
+  "item.red_woods.smooth_basalt_stairs": "Smooth Basalt Stairs",
+  "item.red_woods.smooth_basalt_slab": "Smooth Basalt Slab",
+  "item.red_woods.smooth_basalt_wall": "Smooth Basalt Wall",
+  "item.red_woods.smooth_basalt_button": "Smooth Basalt Button",
+  "item.red_woods.smooth_basalt_pressure_plate": "Smooth Basalt Pressure Plate",
+  "item.red_woods.polished_basalt_stairs": "Polished Basalt Stairs",
+  "item.red_woods.polished_basalt_slab": "Polished Basalt Slab",
+  "item.red_woods.polished_basalt_wall": "Polished Basalt Wall",
+  "item.red_woods.polished_basalt_button": "Polished Basalt Button",
+  "item.red_woods.polished_basalt_pressure_plate": "Polished Basalt Pressure Plate"
 }
