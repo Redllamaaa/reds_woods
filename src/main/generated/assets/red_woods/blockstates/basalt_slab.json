@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "red_woods:block/basalt_slab"
+    },
+    "type=double": {
+      "model": "minecraft:block/basalt"
+    },
+    "type=top": {
+      "model": "red_woods:block/basalt_slab_top"
+    }
+  }
+}

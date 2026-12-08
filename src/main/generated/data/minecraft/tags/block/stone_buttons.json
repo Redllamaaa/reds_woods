@@ -1,6 +1,9 @@
 {
   "values": [
     "red_woods:deepslate_button",
-    "red_woods:tuff_button"
+    "red_woods:tuff_button",
+    "red_woods:basalt_button",
+    "red_woods:smooth_basalt_button",
+    "red_woods:polished_basalt_button"
   ]
 }

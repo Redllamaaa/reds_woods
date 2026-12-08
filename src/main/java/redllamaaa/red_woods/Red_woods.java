@@ -29,6 +29,9 @@ public class Red_woods implements ModInitializer {
 		List<Block> terracotta = Stream.concat(Stream.of(Blocks.TERRACOTTA), Blocks.DYED_TERRACOTTA.asList().stream()).toList();
 		ModBlocks.registerStairSlabVariants(terracotta);
 		for (int i = 0; i < mushrooms.length; i++) ModBlocks.registerStairSlabVariant(mushroomNames[i], mushrooms[i]);
+		ModBlocks.registerStairSlabVariant("basalt", Blocks.BASALT);
+		ModBlocks.registerStairSlabVariant("smooth_basalt", Blocks.SMOOTH_BASALT);
+		ModBlocks.registerStairSlabVariant("polished_basalt", Blocks.POLISHED_BASALT);
 		ModBlocks.registerStairVariant("smooth_stone", Blocks.SMOOTH_STONE);
 		ModBlocks.registerStairVariant("cut_sandstone", Blocks.CUT_SANDSTONE);
 		ModBlocks.registerStairVariant("cut_red_sandstone", Blocks.CUT_RED_SANDSTONE);
@@ -37,12 +40,18 @@ public class Red_woods implements ModInitializer {
 		ModBlocks.registerWallVariants(Blocks.CONCRETE.asList());
 		ModBlocks.registerWallVariants(List.of(Blocks.SMOOTH_STONE, Blocks.STONE, Blocks.POLISHED_DIORITE,
 				Blocks.POLISHED_GRANITE, Blocks.POLISHED_ANDESITE, Blocks.SMOOTH_SANDSTONE, Blocks.CUT_SANDSTONE,
-				Blocks.SMOOTH_RED_SANDSTONE, Blocks.CUT_RED_SANDSTONE, Blocks.PRISMARINE_BRICKS, Blocks.DARK_PRISMARINE));
+				Blocks.SMOOTH_RED_SANDSTONE, Blocks.CUT_RED_SANDSTONE, Blocks.PRISMARINE_BRICKS, Blocks.DARK_PRISMARINE, Blocks.BASALT, Blocks.SMOOTH_BASALT, Blocks.POLISHED_BASALT));
 		for (int i = 0; i < mushrooms.length; i++) ModBlocks.registerWallVariant(mushroomNames[i], mushrooms[i]);
 		ModBlocks.registerButtonVariant("deepslate", Blocks.DEEPSLATE);
 		ModBlocks.registerButtonVariant("tuff", Blocks.TUFF);
 		ModBlocks.registerPressurePlateVariant("deepslate", Blocks.DEEPSLATE);
 		ModBlocks.registerPressurePlateVariant("tuff", Blocks.TUFF);
+		ModBlocks.registerButtonVariant("basalt", Blocks.BASALT);
+		ModBlocks.registerButtonVariant("smooth_basalt", Blocks.SMOOTH_BASALT);
+		ModBlocks.registerButtonVariant("polished_basalt", Blocks.POLISHED_BASALT);
+		ModBlocks.registerPressurePlateVariant("basalt", Blocks.BASALT);
+		ModBlocks.registerPressurePlateVariant("smooth_basalt", Blocks.SMOOTH_BASALT);
+		ModBlocks.registerPressurePlateVariant("polished_basalt", Blocks.POLISHED_BASALT);
 		ModBlocks.registerWallVariants(Blocks.WOOL.asList());
 		ModChests.registerVanillaVariants();
 		ModBarrels.registerVanillaVariants();

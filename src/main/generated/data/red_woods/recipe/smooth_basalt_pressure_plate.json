@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "key": {
+    "#": "minecraft:smooth_basalt"
+  },
+  "pattern": [
+    "##"
+  ],
+  "result": {
+    "id": "red_woods:smooth_basalt_pressure_plate"
+  }
+}

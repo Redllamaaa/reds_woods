@@ -1,6 +1,9 @@
 {
   "values": [
     "red_woods:deepslate_pressure_plate",
-    "red_woods:tuff_pressure_plate"
+    "red_woods:tuff_pressure_plate",
+    "red_woods:basalt_pressure_plate",
+    "red_woods:smooth_basalt_pressure_plate",
+    "red_woods:polished_basalt_pressure_plate"
   ]
 }

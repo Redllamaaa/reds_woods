@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "condition": {
+        "type": "minecraft:survives_explosion"
+      },
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "red_woods:basalt_pressure_plate"
+        }
+      ],
+      "rolls": 1
+    }
+  ]
+}
