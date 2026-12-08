@@ -151,7 +151,7 @@ public class RedWoodsModelProvider extends FabricModelProvider {
     @Override
     public void generateItemModels(ItemModelGenerators gen) {
         // Block items are handled by the block helpers above.
-        for (var item : List.of(ModFoods.RAW_BIRD, ModFoods.COOKED_BIRD, ModEntities.DUCK_SPAWN_EGG, ModEntities.CROW_SPAWN_EGG)) {
+        for (var item : List.of(ModFoods.RAW_BIRD, ModFoods.COOKED_BIRD, ModFoods.CROW_FEATHER, ModEntities.DUCK_SPAWN_EGG, ModEntities.CROW_SPAWN_EGG)) {
             gen.generateFlatItem(item, ModelTemplates.FLAT_ITEM);
         }
         for (WoodFamily f : WoodFamily.all()) {
