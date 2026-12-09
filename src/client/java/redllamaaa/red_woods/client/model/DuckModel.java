@@ -92,8 +92,8 @@ public class DuckModel extends EntityModel<DuckRenderState> {
 		super.setupAnim(state);
 
 		float pos = state.walkAnimationPos;
-		float speed = state.swimming ? 0f : Mth.clamp(state.walkAnimationSpeed * 3.0f, 0.0f, 1.0f);
-		float idle = 1.0f - Mth.clamp(speed * 2.0f, 0.0f, 1.0f); // fades idle out while walking
+		float speed = state.swimming ? 0f : Math.clamp(state.walkAnimationSpeed * 3.0f, 0.0f, 1.0f);
+		float idle = 1.0f - Math.clamp(speed * 2.0f, 0.0f, 1.0f); // fades idle out while walking
 		float t = state.ageInTicks;
 
 		// ---- head: look direction + idle sway ----

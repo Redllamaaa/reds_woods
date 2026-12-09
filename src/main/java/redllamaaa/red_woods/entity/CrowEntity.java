@@ -403,7 +403,7 @@ public class CrowEntity extends Parrot {
 			double wx = crow.getX() + dx * scale, wz = crow.getZ() + dz * scale;
 			BlockPos ahead = BlockPos.containing(wx, crow.getY(), wz);
 			if (!crow.level().hasChunkAt(ahead)) { ticks = maxTicks; return; } // flew to the edge of the loaded world
-			double glide = Mth.clamp((dist - 4) / 12, 0, 1); // over the last 12 blocks, glide down and land moving instead of fluttering down from cruise height
+			double glide = Math.clamp((dist - 4) / 12, 0, 1); // over the last 12 blocks, glide down and land moving instead of fluttering down from cruise height
 			double wy = crow.level().getHeight(Heightmap.Types.MOTION_BLOCKING, ahead.getX(), ahead.getZ()) + cruiseHeight * glide;
 			steer(crow, wx, wy, wz, speed * (0.4 + 0.6 * glide)); // and ease off the speed while gliding in
 		}

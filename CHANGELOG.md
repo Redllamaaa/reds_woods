@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.6.78+26.4 - 2026-12-09
+
+- Updated to Minecraft 26.4 (Fabric API 0.169.3+26.4): ported to the new sound, boat/spawn-egg item, leaves, block-set/wood-type builder, renderer registration, command permission/argument/suggestion and structure template APIs.
+
 ## 1.6.77+26.3 - 2026-12-09
 
 - Bundled flowers are now placeable blocks (cross model, drop themselves when broken) instead of plain items.

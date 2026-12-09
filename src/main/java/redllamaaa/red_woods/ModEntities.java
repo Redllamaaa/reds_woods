@@ -31,11 +31,11 @@ public final class ModEntities {
 	public static final EntityType<DuckEntity> DUCK = register("duck",
 			EntityType.Builder.of(DuckEntity::new, MobCategory.CREATURE).sized(0.6F, 0.7F).clientTrackingRange(8));
 	public static final SpawnEggItem DUCK_SPAWN_EGG = ModBlocks.registerItem("duck_spawn_egg",
-			properties -> new SpawnEggItem(properties.spawnEgg(DUCK)));
+			properties -> new SpawnEggItem(properties.spawns(DUCK)));
 	public static final EntityType<CrowEntity> CROW = register("crow",
 			EntityType.Builder.of(CrowEntity::new, MobCategory.CREATURE).sized(0.5F, 0.8F).clientTrackingRange(8));
 	public static final SpawnEggItem CROW_SPAWN_EGG = ModBlocks.registerItem("crow_spawn_egg",
-			properties -> new SpawnEggItem(properties.spawnEgg(CROW)));
+			properties -> new SpawnEggItem(properties.spawns(CROW)));
 	public static final Item CROW_FEATHER = ModBlocks.registerItem("crow_feather", Item::new);
 	public static final Item CROW_EGG = ModBlocks.registerItem("crow_egg", CrowEggItem::new);
 	public static final EntityType<ThrownCrowEgg> THROWN_CROW_EGG = register("crow_egg",

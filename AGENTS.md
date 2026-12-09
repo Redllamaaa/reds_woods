@@ -1,11 +1,11 @@
 # AGENTS.md
 
-Guidance for AI coding agents (Codex etc.) working on this Fabric mod for **Minecraft 26.3**.
+Guidance for AI coding agents (Codex etc.) working on this Fabric mod for **Minecraft 26.4**.
 
 ## Project facts
 
 - Loader: Fabric (Fabric Loader `0.20.1`, Fabric Develop recommendation at update time)
-- Minecraft: 26.3 (unobfuscated, Mojang names)
+- Minecraft: 26.4 (unobfuscated, Mojang names)
 - Java: **25** (Gradle and Loom both need it to run)
 - Build: Gradle 9.x via the wrapper (`./gradlew`), Fabric Loom **no-remap** plugin
 - Read `gradle.properties` first. It is the source of truth for `minecraft_version`, `loader_version`, `fabric_api_version`, and `mod_version`.
@@ -16,9 +16,9 @@ Guidance for AI coding agents (Codex etc.) working on this Fabric mod for **Mine
 2. **Loom plugin id is `net.fabricmc.fabric-loom`**, not `fabric-loom`. Do not switch it.
 3. **No remapping configurations.** Use `implementation` / `compileOnly` / `runtimeOnly`, not `modImplementation` / `modApi` / `include` patterns from older Loom. If unsure, check the Fabric docs for the current no-remap setup.
 4. **Java 25 everywhere.** `options.release = 25`, mixin compatibility level `JAVA_25`, and `fabric.mod.json` depends on `"java": ">=25"`.
-5. **Do not copy code from 1.21.x examples or old tutorials.** Class names, registries, and rendering APIs changed. Verify against the actual 26.3 jar or the current Fabric docs before using any API.
-6. **Do not guess version pins.** Fabric API, Loader, and Loom versions are per Minecraft version. Check the [Fabric develop page](https://fabricmc.net/develop/) and Modrinth for Fabric API before changing pins. The current 26.3 recommendations are Loader `0.20.1`, Fabric API `0.166.0+26.3`, and Loom `1.19-SNAPSHOT`; keep `gradle.properties` as the project source of truth.
-7. 26.3 may track snapshot changes. If a build breaks after a version bump, check the Fabric API changelog before rewriting code.
+5. **Do not copy code from 1.21.x examples or old tutorials.** Class names, registries, and rendering APIs changed. Verify against the actual 26.4 jar or the current Fabric docs before using any API.
+6. **Do not guess version pins.** Fabric API, Loader, and Loom versions are per Minecraft version. Check the [Fabric develop page](https://fabricmc.net/develop/) and Modrinth for Fabric API before changing pins. The current 26.4 recommendations are Loader `0.20.1`, Fabric API `0.169.3+26.4`, and Loom `1.19-SNAPSHOT`; keep `gradle.properties` as the project source of truth.
+7. 26.4 may track snapshot changes. If a build breaks after a version bump, check the Fabric API changelog before rewriting code.
 
 ## Commands
 
@@ -51,7 +51,7 @@ gradle.properties                 version pins and mod properties
 
 ## Coding conventions
 
-- Register everything (blocks, items, entities, etc.) during mod initialization using the current 26.3 registry APIs. Check how the game itself registers an equivalent object.
+- Register everything (blocks, items, entities, etc.) during mod initialization using the current 26.4 registry APIs. Check how the game itself registers an equivalent object.
 - Every registered block or item needs matching JSON assets (blockstate, model, item definition, lang entry, loot table where relevant). Add them in the same change as the Java.
 - Prefer Fabric API events over mixins. Use a mixin only when no event exists, keep it minimal, and prefer injecting over overwriting.
 - Mixin classes live in a `mixin` package and are listed in `<modid>.mixins.json`. Use the `client` array for client-only mixins.
@@ -61,7 +61,7 @@ gradle.properties                 version pins and mod properties
 
 ## Versioning and releases
 
-- Mod version format: `{mod_version}+{mc_version}`, for example `1.2.0+26.3`.
+- Mod version format: `{mod_version}+{mc_version}`, for example `1.2.0+26.4`.
 - For every major code or gameplay change (a new feature, user-visible behavior change, or substantial fix), increment the patch number in `gradle.properties` by one, for example `1.6.34` to `1.6.35`. Keep the Minecraft version suffix unchanged. Documentation-only changes and internal refactors do not require a version bump.
 - Add an entry to `CHANGELOG.md` for every repository change, including internal refactors and documentation-only changes. Put versioned work under a header matching `gradle.properties` (`{version}+{minecraft_version}`); reserve `Unreleased` for changes not yet assigned a version.
 - Never commit tokens. Publishing credentials (Modrinth, CurseForge) come from environment variables or CI secrets.
@@ -85,4 +85,4 @@ gradle.properties                 version pins and mod properties
 - Change Minecraft, Loom, Gradle, or Java versions unless asked.
 - Edit generated files, `build/`, `.gradle/`, or `run/`.
 - Add dependencies without saying why.
-- Invent API names. If you cannot confirm a class or method exists in 26.3, say so and look it up.
+- Invent API names. If you cannot confirm a class or method exists in 26.4, say so and look it up.

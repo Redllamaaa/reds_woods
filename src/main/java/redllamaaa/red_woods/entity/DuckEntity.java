@@ -47,7 +47,7 @@ public class DuckEntity extends Animal {
 		super.tick();
 		if (isInWater()) {
 			double h = getFluidHeight(FluidTags.WATER);
-			double vy = Mth.clamp((h - FLOAT_DEPTH) * 0.5, -0.1, 0.1);
+			double vy = Math.clamp((h - FLOAT_DEPTH) * 0.5, -0.1, 0.1);
 			// Pushing into a bank while walking somewhere: hop, since a floating duck can't step up onto land.
 			if (horizontalCollision && !getNavigation().isDone()) vy = 0.3;
 			setDeltaMovement(getDeltaMovement().x, vy, getDeltaMovement().z);

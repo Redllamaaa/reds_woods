@@ -94,7 +94,7 @@ public class CrowModel extends EntityModel<CrowModel.CrowRenderState> {
 		float f = state.flight; // every pose below blends from perched (0) to flying (1), so take-off and landing are smooth
 		float t = state.ageInTicks;
 		// Flying: wings spread out sideways and beat up/down in flap-flap-glide bursts; resting: folded.
-		float beat = Mth.clamp(1.5f * Mth.sin(t * 0.06f) + 0.8f, 0f, 1f); // 0 = glide
+		float beat = Math.clamp(1.5f * Mth.sin(t * 0.06f) + 0.8f, 0f, 1f); // 0 = glide
 		float wing = Mth.lerp(f, 0.1f, 1.3f + Mth.sin(t * 0.8f) * 0.8f * beat);
 		leftWing.zRot = wing;
 		rightWing.zRot = -wing;
@@ -110,7 +110,7 @@ public class CrowModel extends EntityModel<CrowModel.CrowRenderState> {
 		}
 		leftLeg.visible = rightLeg.visible = !sitting; // legs tuck under the feathers when perched
 		// head bobs forward and back twice per stride, like a strutting crow
-		head.z += (1 - f) * Mth.sin(state.walkAnimationPos * 1.3324f) * 0.8f * Mth.clamp(state.walkAnimationSpeed * 2f, 0f, 1f);
+		head.z += (1 - f) * Mth.sin(state.walkAnimationPos * 1.3324f) * 0.8f * Math.clamp(state.walkAnimationSpeed * 2f, 0f, 1f);
 
 		float swing = Mth.cos(state.walkAnimationPos * 0.6662f) * 1.4f * state.walkAnimationSpeed;
 		leftLeg.xRot = Mth.lerp(f, swing, 1.3f); // legs tucked back in flight
