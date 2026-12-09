@@ -284,7 +284,7 @@ public class RedWoodsRecipeProvider extends FabricRecipeProvider {
                 for (int i = 0; i < ModFlowers.NAMES.size(); i++) {
                     String name = ModFlowers.NAMES.get(i);
                     Item single = ModFlowers.SINGLES.get(i);
-                    Item bundle = ModFlowers.BUNDLES.get(i);
+                    ItemLike bundle = ModFlowers.BUNDLES.get(i);
                     shapeless(RecipeCategory.DECORATIONS, bundle)
                             .requires(single, 2)
                             .unlockedBy("has_" + name, has(single))

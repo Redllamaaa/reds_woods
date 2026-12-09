@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/cross",
+  "textures": {
+    "cross": "red_woods:item/bundled_lily_of_the_valleys"
+  }
+}

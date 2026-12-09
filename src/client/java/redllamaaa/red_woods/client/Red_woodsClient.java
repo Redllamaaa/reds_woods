@@ -8,6 +8,7 @@ import net.minecraft.client.model.object.boat.BoatModel;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderers;
 import net.minecraft.client.renderer.entity.BoatRenderer;
 import net.minecraft.client.renderer.entity.EntityRenderers;
+import net.minecraft.client.renderer.entity.ThrownItemRenderer;
 import redllamaaa.red_woods.Red_woods;
 import redllamaaa.red_woods.WoodFamily;
 import redllamaaa.red_woods.ModChests;
@@ -25,6 +26,7 @@ public class Red_woodsClient implements ClientModInitializer {
 		ModModelLayers.register();
 		EntityRenderers.register(ModEntities.DUCK, DuckRenderer::new);
 		EntityRenderers.register(ModEntities.CROW, CrowRenderer::new);
+		EntityRenderers.register(ModEntities.THROWN_CROW_EGG, ThrownItemRenderer::new);
 		LivingEntityRenderLayerRegistrationCallback.EVENT.register((type, renderer, helper, context) -> {
 			if (renderer instanceof AvatarRenderer<?> avatar) helper.register(new CrowOnShoulderLayer(avatar, context));
 		});

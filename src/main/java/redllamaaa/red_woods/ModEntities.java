@@ -22,6 +22,7 @@ import net.fabricmc.fabric.api.biome.v1.BiomeModifications;
 import net.fabricmc.fabric.api.biome.v1.BiomeSelectors;
 import redllamaaa.red_woods.entity.CrowEntity;
 import redllamaaa.red_woods.entity.DuckEntity;
+import redllamaaa.red_woods.entity.ThrownCrowEgg;
 
 public final class ModEntities {
 	private static final ResourceKey<Biome> DAPPLED_FOREST = ResourceKey.create(
@@ -36,7 +37,9 @@ public final class ModEntities {
 	public static final SpawnEggItem CROW_SPAWN_EGG = ModBlocks.registerItem("crow_spawn_egg",
 			properties -> new SpawnEggItem(properties.spawnEgg(CROW)));
 	public static final Item CROW_FEATHER = ModBlocks.registerItem("crow_feather", Item::new);
-	public static final Item CROW_EGG = ModBlocks.registerItem("crow_egg", Item::new);
+	public static final Item CROW_EGG = ModBlocks.registerItem("crow_egg", CrowEggItem::new);
+	public static final EntityType<ThrownCrowEgg> THROWN_CROW_EGG = register("crow_egg",
+			EntityType.Builder.<ThrownCrowEgg>of(ThrownCrowEgg::new, MobCategory.MISC).sized(0.25F, 0.25F).clientTrackingRange(4).updateInterval(10));
 	/**
 	 * Which shoulders hold a crow (bit 0 left, bit 1 right), synced to every client. Vanilla only syncs shoulder
 	 * parrots, as a parrot variant, so without this a crow on a shoulder is invisible.
