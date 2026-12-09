@@ -9,6 +9,7 @@ import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MobCategory;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.SpawnEggItem;
 import net.fabricmc.fabric.api.attachment.v1.AttachmentRegistry;
 import net.fabricmc.fabric.api.attachment.v1.AttachmentSyncPredicate;
@@ -34,6 +35,8 @@ public final class ModEntities {
 			EntityType.Builder.of(CrowEntity::new, MobCategory.CREATURE).sized(0.5F, 0.8F).clientTrackingRange(8));
 	public static final SpawnEggItem CROW_SPAWN_EGG = ModBlocks.registerItem("crow_spawn_egg",
 			properties -> new SpawnEggItem(properties.spawnEgg(CROW)));
+	public static final Item CROW_FEATHER = ModBlocks.registerItem("crow_feather", Item::new);
+	public static final Item CROW_EGG = ModBlocks.registerItem("crow_egg", Item::new);
 	/**
 	 * Which shoulders hold a crow (bit 0 left, bit 1 right), synced to every client. Vanilla only syncs shoulder
 	 * parrots, as a parrot variant, so without this a crow on a shoulder is invisible.

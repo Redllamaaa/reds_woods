@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_the_recipe": {
+      "conditions": {
+        "recipes": "red_woods:bundle_white_tulips"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    },
+    "has_white_tulips": {
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:white_tulip"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_white_tulips"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "red_woods:bundle_white_tulips"
+    ]
+  }
+}

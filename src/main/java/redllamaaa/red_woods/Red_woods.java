@@ -22,6 +22,7 @@ public class Red_woods implements ModInitializer {
 		ModSounds.init();
 		ModEntities.init();
 		ModFoods.init();
+		ModFlowers.init();
 		ModHydrangeas.init();
 		// Mushroom variants are named after the mushroom, not its "_block" registry ID.
 		String[] mushroomNames = {"red_mushroom", "brown_mushroom", "mushroom_stem"};

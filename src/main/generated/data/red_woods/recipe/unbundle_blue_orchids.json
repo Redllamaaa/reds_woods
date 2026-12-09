@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "red_woods:bundled_blue_orchids"
+  ],
+  "result": {
+    "count": 2,
+    "id": "minecraft:blue_orchid"
+  }
+}

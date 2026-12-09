@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_bundled_blue_orchids": {
+      "conditions": {
+        "items": [
+          {
+            "items": "red_woods:bundled_blue_orchids"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipes": "red_woods:unbundle_blue_orchids"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_bundled_blue_orchids"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "red_woods:unbundle_blue_orchids"
+    ]
+  }
+}

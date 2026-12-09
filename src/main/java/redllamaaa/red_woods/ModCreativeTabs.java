@@ -37,7 +37,9 @@ public final class ModCreativeTabs {
                 output.accept(ModEntities.CROW_SPAWN_EGG);
                 output.accept(ModFoods.RAW_BIRD);
                 output.accept(ModFoods.COOKED_BIRD);
-                output.accept(ModFoods.CROW_FEATHER);
+                output.accept(ModEntities.CROW_FEATHER);
+                output.accept(ModEntities.CROW_EGG);
+                ModFlowers.BUNDLES.forEach(output::accept);
             })
             .build();
 

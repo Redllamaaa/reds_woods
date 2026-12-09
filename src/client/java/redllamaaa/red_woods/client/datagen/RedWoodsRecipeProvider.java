@@ -58,6 +58,19 @@ public class RedWoodsRecipeProvider extends FabricRecipeProvider {
                 SimpleCookingRecipeBuilder.campfireCooking(raw, RecipeCategory.FOOD, ModFoods.COOKED_BIRD, 0.35F, 600)
                         .unlockedBy("has_raw_bird", unlock).save(output, "cooked_bird_from_campfire_cooking");
                 addChestVariantVanillaRecipes();
+                // crow feathers stand in for feathers in the vanilla recipes that take one
+                var crowUnlock = has(ModEntities.CROW_FEATHER);
+                shaped(RecipeCategory.COMBAT, Items.ARROW, 4)
+                        .pattern("X").pattern("#").pattern("Y")
+                        .define('X', Items.FLINT).define('#', Items.STICK).define('Y', ModEntities.CROW_FEATHER)
+                        .unlockedBy("has_crow_feather", crowUnlock).save(output, "arrow_from_crow_feather");
+                shaped(RecipeCategory.TOOLS, Items.BRUSH)
+                        .pattern("X").pattern("#").pattern("I")
+                        .define('X', ModEntities.CROW_FEATHER).define('#', Items.COPPER_INGOT).define('I', Items.STICK)
+                        .unlockedBy("has_crow_feather", crowUnlock).save(output, "brush_from_crow_feather");
+                shapeless(RecipeCategory.MISC, Items.WRITABLE_BOOK)
+                        .requires(Items.BOOK).requires(Items.INK_SAC).requires(ModEntities.CROW_FEATHER)
+                        .unlockedBy("has_crow_feather", crowUnlock).save(output, "writable_book_from_crow_feather");
                 for (WoodFamily f : WoodFamily.all()) {
                     shapeless(RecipeCategory.BUILDING_BLOCKS, f.planks, 4)
                             .requires(Ingredient.of(f.log, f.strippedLog))
@@ -267,6 +280,20 @@ public class RedWoodsRecipeProvider extends FabricRecipeProvider {
                         .define('#', ModWoods.FEVER.strippedLog)
                         .unlockedBy("has_stripped_fever_log", has(ModWoods.FEVER.strippedLog))
                         .save(output);
+
+                for (int i = 0; i < ModFlowers.NAMES.size(); i++) {
+                    String name = ModFlowers.NAMES.get(i);
+                    Item single = ModFlowers.SINGLES.get(i);
+                    Item bundle = ModFlowers.BUNDLES.get(i);
+                    shapeless(RecipeCategory.DECORATIONS, bundle)
+                            .requires(single, 2)
+                            .unlockedBy("has_" + name, has(single))
+                            .save(output, ResourceKey.create(Registries.RECIPE, Red_woods.id("bundle_" + name)));
+                    shapeless(RecipeCategory.DECORATIONS, single, 2)
+                            .requires(bundle)
+                            .unlockedBy("has_bundled_" + name, has(bundle))
+                            .save(output, ResourceKey.create(Registries.RECIPE, Red_woods.id("unbundle_" + name)));
+                }
 
                 Item greenDye = Items.DYE.pick(DyeColor.GREEN);
                 shapeless(RecipeCategory.MISC, ModWoods.WILLOW_SAPLING)

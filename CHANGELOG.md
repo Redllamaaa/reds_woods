@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.6.76+26.3 - 2026-12-09
+
+- Added the Crow Egg item (creative tab only for now).
+- Added 13 bundled flower items (alliums, blue orchids, cornflowers, dandelions, golden dandelions, lily of the valley, orange/pink/red/white tulips, oxeye daisies, poppies, wither roses). Craft 2 of a flower into 1 bundle, or 1 bundle back into 2 flowers.
+- Crow Feathers can now be used in place of feathers in the arrow, brush and writable book recipes (not firework stars, which are a special recipe).
+- Internal: moved the Crow Feather registration from ModFoods (it is not a food) to ModEntities next to the crow spawn egg.
+
 ## 1.6.72+26.3 - 2026-12-07
 
 - Added Healing Sulfur: like potent sulfur, but while underwater it gives nearby entities in water Regeneration (no geyser or nausea). Crafted from 8 sulfur and a glistering melon slice.

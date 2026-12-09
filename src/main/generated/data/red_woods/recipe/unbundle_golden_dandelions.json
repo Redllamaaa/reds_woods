@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "red_woods:bundled_golden_dandelions"
+  ],
+  "result": {
+    "count": 2,
+    "id": "minecraft:golden_dandelion"
+  }
+}

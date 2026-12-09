@@ -27,6 +27,7 @@ import net.minecraft.world.level.block.Blocks;
 import redllamaaa.red_woods.Red_woods;
 import redllamaaa.red_woods.ModBlocks;
 import redllamaaa.red_woods.ModChests;
+import redllamaaa.red_woods.ModFlowers;
 import redllamaaa.red_woods.ModCraftingTables;
 import redllamaaa.red_woods.ModWoods;
 import redllamaaa.red_woods.ModBeehives;
@@ -162,9 +163,10 @@ public class RedWoodsModelProvider extends FabricModelProvider {
     @Override
     public void generateItemModels(ItemModelGenerators gen) {
         // Block items are handled by the block helpers above.
-        for (var item : List.of(ModFoods.RAW_BIRD, ModFoods.COOKED_BIRD, ModFoods.CROW_FEATHER, ModEntities.DUCK_SPAWN_EGG, ModEntities.CROW_SPAWN_EGG)) {
+        for (var item : List.of(ModFoods.RAW_BIRD, ModFoods.COOKED_BIRD, ModEntities.CROW_FEATHER, ModEntities.CROW_EGG, ModEntities.DUCK_SPAWN_EGG, ModEntities.CROW_SPAWN_EGG)) {
             gen.generateFlatItem(item, ModelTemplates.FLAT_ITEM);
         }
+        ModFlowers.BUNDLES.forEach(i -> gen.generateFlatItem(i, ModelTemplates.FLAT_ITEM));
         for (WoodFamily f : WoodFamily.all()) {
             gen.generateFlatItem(f.boatItem,
                     Red_woods.id("item/" + f.name + "_boat"), ModelTemplates.FLAT_ITEM);
