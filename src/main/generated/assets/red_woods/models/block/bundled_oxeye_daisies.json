@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:block/cross",
   "textures": {
-    "cross": "red_woods:item/bundled_oxeye_daisies"
+    "cross": "red_woods:block/bundled_oxeye_daisies"
   }
 }

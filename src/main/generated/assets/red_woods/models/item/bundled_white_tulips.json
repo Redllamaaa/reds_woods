@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "red_woods:item/bundled_white_tulips"
+    "layer0": "red_woods:block/bundled_white_tulips"
   }
 }

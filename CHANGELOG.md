@@ -3,6 +3,7 @@
 ## 1.6.77+26.3 - 2026-12-09
 
 - Bundled flowers are now placeable blocks (cross model, drop themselves when broken) instead of plain items.
+- Fixed bundled flower blocks showing as missing-texture cubes: their textures now live in textures/block (block models cannot use item-atlas sprites).
 
 ## 1.6.76+26.3 - 2026-12-09
 

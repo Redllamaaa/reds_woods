@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:block/cross",
   "textures": {
-    "cross": "red_woods:item/bundled_orange_tulips"
+    "cross": "red_woods:block/bundled_orange_tulips"
   }
 }

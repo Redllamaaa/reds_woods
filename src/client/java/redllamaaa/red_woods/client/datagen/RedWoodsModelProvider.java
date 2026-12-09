@@ -95,10 +95,8 @@ public class RedWoodsModelProvider extends FabricModelProvider {
                 ModBlocks.TALL_YELLOW_GRASS, ModBlocks.YELLOW_BUSH)) {
             gen.createCrossBlockWithDefaultItem(plant, BlockModelGenerators.PlantType.NOT_TINTED);
         }
-        // Bundles reuse their item sprite as a cross model.
         for (Block bundle : ModFlowers.BUNDLES) {
-            gen.createCrossBlock(bundle, BlockModelGenerators.PlantType.NOT_TINTED,
-                    TextureMapping.cross(TextureMapping.getItemTexture(bundle.asItem())));
+            gen.createCrossBlockWithDefaultItem(bundle, BlockModelGenerators.PlantType.NOT_TINTED);
         }
         gen.createTrivialCube(ModBlocks.HEALING_SULFUR);
         gen.createHangingMoss(ModBlocks.HANGING_MOSS);
@@ -171,8 +169,6 @@ public class RedWoodsModelProvider extends FabricModelProvider {
         for (var item : List.of(ModFoods.RAW_BIRD, ModFoods.COOKED_BIRD, ModEntities.CROW_FEATHER, ModEntities.CROW_EGG, ModEntities.DUCK_SPAWN_EGG, ModEntities.CROW_SPAWN_EGG)) {
             gen.generateFlatItem(item, ModelTemplates.FLAT_ITEM);
         }
-        // Bundles are blocks; their item uses the flat sprite below.
-        ModFlowers.BUNDLES.forEach(b -> gen.generateFlatItem(b.asItem(), ModelTemplates.FLAT_ITEM));
         for (WoodFamily f : WoodFamily.all()) {
             gen.generateFlatItem(f.boatItem,
                     Red_woods.id("item/" + f.name + "_boat"), ModelTemplates.FLAT_ITEM);

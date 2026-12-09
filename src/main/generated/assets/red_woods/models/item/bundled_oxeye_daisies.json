@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "red_woods:item/bundled_oxeye_daisies"
+    "layer0": "red_woods:block/bundled_oxeye_daisies"
   }
 }
