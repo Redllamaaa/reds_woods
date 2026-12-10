@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.6.78+26.3 - 2026-12-10
+
+- CI: the build and release workflows now run only on pushes to main (no longer on other branches or pull requests).
+
 ## 1.6.77+26.3 - 2026-12-09
 
 - Bundled flowers are now placeable blocks (cross model, drop themselves when broken) instead of plain items.
