@@ -10,12 +10,17 @@ import net.minecraft.client.model.geom.builders.MeshDefinition;
 import net.minecraft.client.model.geom.builders.PartDefinition;
 import net.minecraft.client.renderer.entity.state.ParrotRenderState;
 import net.minecraft.util.Mth;
+import redllamaaa.red_woods.entity.CrowEntity;
 
 /** Converted from crow.bbmodel (box UV, 64x64). Reuses the parrot render state so the crow flies, sits and flaps like one. */
 public class CrowModel extends EntityModel<CrowModel.CrowRenderState> {
-	/** The parrot's render state plus how far into flight the crow is (0 perched, 1 flying), eased by the entity. */
+	/** The parrot's render state plus the crow's eased flight values and ground idle; see the fields on CrowEntity. */
 	public static class CrowRenderState extends ParrotRenderState {
-		public float flight;
+		public float flight; // 0 perched, 1 flying
+		public float climb; // blocks/tick, + up
+		public float bank; // roll into turns (rad), applied by the renderer
+		public int idleKind; // CrowEntity.IDLE_*
+		public float idleProgress; // 0..1 through it, 0 when idle (every idle curve is 0 there)
 	}
 
 	private static final float PITCH = 0.9f; // forward lean in flight (rad)
@@ -93,8 +98,10 @@ public class CrowModel extends EntityModel<CrowModel.CrowRenderState> {
 
 		float f = state.flight; // every pose below blends from perched (0) to flying (1), so take-off and landing are smooth
 		float t = state.ageInTicks;
-		// Flying: wings spread out sideways and beat up/down in flap-flap-glide bursts; resting: folded.
-		float beat = Mth.clamp(1.5f * Mth.sin(t * 0.06f) + 0.8f, 0f, 1f); // 0 = glide
+		// Flying: wings spread out sideways and beat; resting: folded. In level flight they beat in flap-flap-glide bursts;
+		// climbing (or lifting off) they beat hard throughout, and diving or coming in to land they hold still and glide.
+		float burst = Mth.clamp(1.5f * Mth.sin(t * 0.06f) + 0.8f, 0f, 1f);
+		float beat = Mth.clamp(burst + state.climb * 15f, 0f, 1f); // 0 = glide; calibration: climb rate that means full effort
 		float wing = Mth.lerp(f, 0.1f, 1.3f + Mth.sin(t * 0.8f) * 0.8f * beat);
 		leftWing.zRot = wing;
 		rightWing.zRot = -wing;
@@ -102,7 +109,8 @@ public class CrowModel extends EntityModel<CrowModel.CrowRenderState> {
 		tail.xRot = Mth.lerp(f, -0.48f, -0.15f + Mth.sin(t * 0.8f - 0.6f) * 0.1f * beat); // level and trailing in flight
 
 		boolean sitting = state.pose == ParrotModel.Pose.SITTING || state.pose == ParrotModel.Pose.ON_SHOULDER;
-		float pitch = PITCH * f;
+		// climbing tilts the nose up, diving tips it down
+		float pitch = f * Mth.clamp(PITCH - state.climb * 5f, 0.3f, 1.3f);
 		body.xRot = 0.3927f + pitch;
 		for (ModelPart part : new ModelPart[] {body, head, leftWing, rightWing, tail, leftLeg, rightLeg}) {
 			orbit(part, pitch); // swing every part's pivot around the body centre so the whole bird leans together
@@ -112,9 +120,30 @@ public class CrowModel extends EntityModel<CrowModel.CrowRenderState> {
 		// head bobs forward and back twice per stride, like a strutting crow
 		head.z += (1 - f) * Mth.sin(state.walkAnimationPos * 1.3324f) * 0.8f * Mth.clamp(state.walkAnimationSpeed * 2f, 0f, 1f);
 
+		idle(state);
+
 		float swing = Mth.cos(state.walkAnimationPos * 0.6662f) * 1.4f * state.walkAnimationSpeed;
 		leftLeg.xRot = Mth.lerp(f, swing, 1.3f); // legs tucked back in flight
 		rightLeg.xRot = Mth.lerp(f, -swing, 1.3f);
+	}
+
+	/** Ground idles, one smooth in-and-out over the idle's duration: a double peck, a head-cock, a tail flick. */
+	private void idle(CrowRenderState state) {
+		float p = state.idleProgress;
+		switch (state.idleKind) {
+			case CrowEntity.IDLE_PECK -> {
+				float dip = Math.abs(Mth.sin(p * Mth.TWO_PI)); // two pecks
+				head.xRot += dip * 1.1f;
+				head.y += dip * 1.5f;
+				head.z -= dip * 0.8f;
+				body.xRot += dip * 0.15f;
+			}
+			case CrowEntity.IDLE_TILT_LEFT, CrowEntity.IDLE_TILT_RIGHT -> {
+				float hold = Math.min(1f, Mth.sin(p * Mth.PI) * 2f); // tips over, holds, tips back
+				head.zRot = hold * (state.idleKind == CrowEntity.IDLE_TILT_LEFT ? 0.5f : -0.5f);
+			}
+			case CrowEntity.IDLE_TAIL_FLICK -> tail.xRot -= Mth.sin(p * Mth.PI) * 0.45f;
+		}
 	}
 
 	private static void orbit(ModelPart part, float pitch) {

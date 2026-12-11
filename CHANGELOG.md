@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.6.79+26.3 - 2026-12-11
+
+- Crow flight animation: wings beat hard while climbing or taking off and hold still to glide when diving or landing (level flight keeps the flap-flap-glide bursts); the body pitches nose-up when climbing and nose-down when diving, and the crow rolls into its turns.
+- Crow ground idles: standing crows now peck at the ground, cock their head to either side and flick their tail.
+- Crow movement: cruising crows turn through smooth arcs instead of snapping round, spring up on take-off, and break up their strutting with the odd hop.
+
 ## 1.6.78+26.3 - 2026-12-10
 
 - CI: the build and release workflows now run only on pushes to main (no longer on other branches or pull requests).

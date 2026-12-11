@@ -44,6 +44,11 @@ public class CrowEntity extends Parrot {
 	private Vec3 flockCall; // where another crow called this one to fly (y unused); null when not called
 	/** Client-side ease from perched (0) to flying (1), so the model blends take-offs and landings instead of snapping. */
 	public float flight, oFlight;
+	/** Client-side, eased: vertical speed (blocks/tick; drives flapping vs gliding and pitch) and roll into turns (rad). */
+	public float climb, oClimb, bank, oBank;
+	/** Client-side ground idle: which one ({@link #IDLE_PECK}, {@link #IDLE_TILT_LEFT}, ...) and ticks left in it. */
+	public int idleKind, idleTicks;
+	public static final int IDLE_PECK = 0, IDLE_TILT_LEFT = 1, IDLE_TILT_RIGHT = 2, IDLE_TAIL_FLICK = 3, IDLE_DURATION = 14;
 
 	public CrowEntity(EntityType<? extends Parrot> type, Level level) {
 		super(type, level);
@@ -84,7 +89,18 @@ public class CrowEntity extends Parrot {
 		super.tick();
 		if (level().isClientSide()) {
 			oFlight = flight;
+			oClimb = climb;
+			oBank = bank;
 			flight = Mth.approach(flight, isFlying() ? 1f : 0f, 0.25f); // calibration: ~4 ticks to spread or fold
+			climb = Mth.lerp(0.2f, climb, (float) (getY() - yo));
+			float turn = Mth.wrapDegrees(getYRot() - yRotO); // degrees this tick
+			bank = Mth.lerp(0.15f, bank, isFlying() ? Mth.clamp(turn * 0.06f, -0.7f, 0.7f) : 0f); // calibration: roll per degree of turn
+			if (!onGround()) idleTicks = 0; // no pecking mid-air
+			if (idleTicks > 0) idleTicks--;
+			else if (!isInSittingPose() && !walkAnimation.isMoving() && getRandom().nextInt(50) == 0) {
+				idleKind = getRandom().nextInt(4); // calibration: ~one peck, head-cock or tail flick every 2.5 s standing still
+				idleTicks = IDLE_DURATION;
+			}
 		}
 	}
 
@@ -207,7 +223,12 @@ public class CrowEntity extends Parrot {
 				walker.setWantedPosition(wantedX, wantedY, wantedZ, speedModifier);
 				walker.tick();
 			} else {
+				// arc instead of snapping round, but only when cruising (0.04: calibration) and over 3 blocks from the target
+				boolean cap = operation == Operation.MOVE_TO && mob.getDeltaMovement().horizontalDistanceSqr() > 0.04
+						&& Mth.lengthSquared(wantedX - mob.getX(), wantedZ - mob.getZ()) > 9;
+				float before = mob.getYRot();
 				super.tick();
+				if (cap) mob.setYRot(rotlerp(before, mob.getYRot(), 12f)); // calibration: max °/tick (vanilla: 90)
 			}
 		}
 	}
@@ -265,7 +286,7 @@ public class CrowEntity extends Parrot {
 	private static class ForageGoal extends Goal {
 		private final CrowEntity crow;
 		private double targetX, targetZ;
-		private int sessionTicks, pauseTicks, stepTicks;
+		private int sessionTicks, pauseTicks, stepTicks, hopTicks; // hopTicks: airborne grace, so a hop doesn't end the session
 
 		ForageGoal(CrowEntity crow) {
 			this.crow = crow;
@@ -282,7 +303,7 @@ public class CrowEntity extends Parrot {
 		public boolean canContinueToUse() {
 			// a tamed crow cuts its stroll short once its owner wanders off, so the vanilla follow-owner goal can take over
 			// a called crow drops its stroll to join the flock
-			return sessionTicks > 0 && crow.onGround() && !crow.isOrderedToSit() && crow.flockCall == null
+			return sessionTicks > 0 && (crow.onGround() || hopTicks > 0) && !crow.isOrderedToSit() && crow.flockCall == null
 					&& !(crow.getOwner() != null && crow.distanceToSqr(crow.getOwner()) > OWNER_LEASH * OWNER_LEASH);
 		}
 
@@ -311,12 +332,17 @@ public class CrowEntity extends Parrot {
 		@Override
 		public void tick() {
 			sessionTicks--;
+			if (hopTicks > 0) hopTicks--;
 			if (pauseTicks > 0) { pauseTicks--; return; }
 			if (++stepTicks > 100 || Mth.lengthSquared(targetX - crow.getX(), targetZ - crow.getZ()) < 0.25) {
 				nextStep(); // arrived, or stuck against something
 				return;
 			}
 			crow.walkTo(targetX, targetZ);
+			if (crow.onGround() && crow.getRandom().nextInt(30) == 0) { // calibration: crows break a strut with the odd hop
+				crow.getJumpControl().jump();
+				hopTicks = 15;
+			}
 		}
 	}
 
@@ -393,7 +419,8 @@ public class CrowEntity extends Parrot {
 
 		@Override
 		public void tick() {
-			ticks++;
+			// spring off the ground instead of lifting slowly; flying animals keep 0.91 of vertical speed a tick, so ~1.7 blocks
+			if (ticks++ == 0 && crow.onGround()) crow.setDeltaMovement(crow.getDeltaMovement().add(0, 0.15, 0)); // calibration
 			if (Mth.lengthSquared(destX - crow.getX(), destZ - crow.getZ()) <= 16) { // arrived over water: keep going
 				destX = crow.getX() + dirX * 8;
 				destZ = crow.getZ() + dirZ * 8;

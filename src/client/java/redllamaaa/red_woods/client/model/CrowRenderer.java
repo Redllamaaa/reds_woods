@@ -1,5 +1,7 @@
 package redllamaaa.red_woods.client.model;
 
+import com.mojang.blaze3d.vertex.PoseStack;
+import com.mojang.math.Axis;
 import net.minecraft.client.model.animal.parrot.ParrotModel;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.MobRenderer;
@@ -30,5 +32,16 @@ public class CrowRenderer extends MobRenderer<CrowEntity, CrowModel.CrowRenderSt
 		super.extractRenderState(crow, state, partialTick);
 		state.pose = ParrotModel.getPose(crow);
 		state.flight = Mth.lerp(partialTick, crow.oFlight, crow.flight);
+		state.climb = Mth.lerp(partialTick, crow.oClimb, crow.climb);
+		state.bank = Mth.lerp(partialTick, crow.oBank, crow.bank);
+		state.idleKind = crow.idleKind;
+		state.idleProgress = crow.idleTicks > 0 ? 1f - (crow.idleTicks - partialTick) / CrowEntity.IDLE_DURATION : 0f;
+	}
+
+	/** Rolls the whole bird into its turns, about the body centre. */
+	@Override
+	protected void setupRotations(CrowModel.CrowRenderState state, PoseStack poseStack, float bodyRot, float scale) {
+		super.setupRotations(state, poseStack, bodyRot, scale);
+		poseStack.rotateAround(Axis.ZP.rotation(state.bank), 0f, 0.3f, 0f); // calibration: flip the sign if it leans out of turns
 	}
 }
