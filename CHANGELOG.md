@@ -5,11 +5,15 @@
 - Updated to Minecraft 26.4 (Fabric API 0.169.3+26.4, Fabric Loader 0.20.1).
 - Internal: block sound sets now come from BlockSetType/BlockSoundSets, and wood types and block set types are built with the new WoodTypeBuilder/BlockSetTypeBuilder build APIs.
 - Internal: leaves use the Optional ambient sound constructor instead of AmbientLeavesBlockSoundPlayer.noAmbientSound().
-- Internal: boats and spawn eggs now set their entity type through Properties.spawns (boat items also stack to 1).
+- Internal: boats and spawn eggs now set their entity type through Properties.spawns.
+- Willow and fever boats (and chest boats) now stack to 1, like vanilla boats.
+- Duck and crow spawn eggs keep working in dispensers (26.4 dispenser behaviour is a data component, so the eggs now set the vanilla spawn-egg dispense behaviour).
+- Internal: structure saplings read templates with getOrEmpty (getOrCreate was removed).
 - Internal: clamp calls use Math.clamp instead of Mth.clamp.
 - Internal: client entity and block entity renderers are registered into BuiltInClientRegistries instead of EntityRenderers/BlockEntityRenderers.
 - Internal: the /villager variant command uses the new string argument, literal suggestion and permission check APIs, and reads the registry from the server.
 - Internal: the gametest fabric.mod.json is pinned to minecraft ~26.4.
+- Docs: AGENTS.md and CLAUDE.md now refer to Minecraft 26.4.
 
 ## 1.6.79+26.3 - 2026-12-11
 
