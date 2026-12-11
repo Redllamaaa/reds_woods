@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.6.80+26.4 - 2026-12-11
+
+- Updated to Minecraft 26.4 (Fabric API 0.169.3+26.4, Fabric Loader 0.20.1).
+- Internal: block sound sets now come from BlockSetType/BlockSoundSets, and wood types and block set types are built with the new WoodTypeBuilder/BlockSetTypeBuilder build APIs.
+- Internal: leaves use the Optional ambient sound constructor instead of AmbientLeavesBlockSoundPlayer.noAmbientSound().
+- Internal: boats and spawn eggs now set their entity type through Properties.spawns (boat items also stack to 1).
+- Internal: clamp calls use Math.clamp instead of Mth.clamp.
+- Internal: client entity and block entity renderers are registered into BuiltInClientRegistries instead of EntityRenderers/BlockEntityRenderers.
+- Internal: the /villager variant command uses the new string argument, literal suggestion and permission check APIs, and reads the registry from the server.
+- Internal: the gametest fabric.mod.json is pinned to minecraft ~26.4.
+
 ## 1.6.79+26.3 - 2026-12-11
 
 - Crow flight animation: wings beat hard while climbing or taking off and hold still to glide when diving or landing (level flight keeps the flap-flap-glide bursts); the body pitches nose-up when climbing and nose-down when diving, and the crow rolls into its turns.

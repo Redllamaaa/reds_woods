@@ -2,7 +2,7 @@
 
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
-`AGENTS.md` holds the project rules (Minecraft 26.3 / no mappings / Java 25 / no-remap Loom, versioning, changelog, commit conventions, "before you finish" checklist). Read it first; it is not repeated here.
+`AGENTS.md` holds the project rules (Minecraft 26.4 / no mappings / Java 25 / no-remap Loom, versioning, changelog, commit conventions, "before you finish" checklist). Read it first; it is not repeated here.
 
 ## Commands
 

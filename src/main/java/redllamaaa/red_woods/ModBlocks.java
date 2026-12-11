@@ -24,7 +24,7 @@ import net.minecraft.world.level.block.FenceBlock;
 import net.minecraft.world.level.block.HangingMossBlock;
 import net.minecraft.world.level.block.BonemealableFeaturePlacerBlock;
 import net.minecraft.world.level.block.SlabBlock;
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.StairBlock;
 import net.minecraft.world.level.block.WallBlock;
 import net.minecraft.world.level.block.state.BlockBehaviour;
@@ -126,7 +126,7 @@ public final class ModBlocks {
     /** Registers a wood-family block without a BlockItem, using standard wood properties. */
     static <T extends Block> T registerFamilyBlockOnly(String path,
                                                        Function<BlockBehaviour.Properties, T> factory) {
-        return registerBlock(path, BlockBehaviour.Properties.of().strength(2.0F).sound(SoundType.WOOD), factory);
+        return registerBlock(path, BlockBehaviour.Properties.of().strength(2.0F).sound(BlockSoundSets.WOOD), factory);
     }
 
     /** Registers an item with an ID in this mod's namespace. */
@@ -185,14 +185,14 @@ public final class ModBlocks {
     public static void registerButtonVariant(String name, Block material) {
         BUTTON_VARIANTS.add(variant(name, material, register(name + "_button", Blocks.STONE_BUTTON, properties ->
                 new ButtonBlock(BlockSetType.STONE, 20,
-                        properties.sound(material.defaultBlockState().getSoundType())))));
+                        material.defaultBlockState().getSounds().map(properties::sound).orElse(properties)))));
     }
 
     /** Registers one stone-style pressure plate using an existing block as its material. */
     public static void registerPressurePlateVariant(String name, Block material) {
         PRESSURE_PLATE_VARIANTS.add(variant(name, material, register(name + "_pressure_plate", Blocks.STONE_PRESSURE_PLATE,
                 properties -> new PressurePlateBlock(BlockSetType.STONE,
-                        properties.sound(material.defaultBlockState().getSoundType())))));
+                        material.defaultBlockState().getSounds().map(properties::sound).orElse(properties)))));
     }
 
     /** Registers a standalone stair and slab pair using an existing block as their material. */

@@ -100,8 +100,8 @@ public class CrowModel extends EntityModel<CrowModel.CrowRenderState> {
 		float t = state.ageInTicks;
 		// Flying: wings spread out sideways and beat; resting: folded. In level flight they beat in flap-flap-glide bursts;
 		// climbing (or lifting off) they beat hard throughout, and diving or coming in to land they hold still and glide.
-		float burst = Mth.clamp(1.5f * Mth.sin(t * 0.06f) + 0.8f, 0f, 1f);
-		float beat = Mth.clamp(burst + state.climb * 15f, 0f, 1f); // 0 = glide; calibration: climb rate that means full effort
+		float burst = Math.clamp(1.5f * Mth.sin(t * 0.06f) + 0.8f, 0f, 1f);
+		float beat = Math.clamp(burst + state.climb * 15f, 0f, 1f); // 0 = glide; calibration: climb rate that means full effort
 		float wing = Mth.lerp(f, 0.1f, 1.3f + Mth.sin(t * 0.8f) * 0.8f * beat);
 		leftWing.zRot = wing;
 		rightWing.zRot = -wing;
@@ -110,7 +110,7 @@ public class CrowModel extends EntityModel<CrowModel.CrowRenderState> {
 
 		boolean sitting = state.pose == ParrotModel.Pose.SITTING || state.pose == ParrotModel.Pose.ON_SHOULDER;
 		// climbing tilts the nose up, diving tips it down
-		float pitch = f * Mth.clamp(PITCH - state.climb * 5f, 0.3f, 1.3f);
+		float pitch = f * Math.clamp(PITCH - state.climb * 5f, 0.3f, 1.3f);
 		body.xRot = 0.3927f + pitch;
 		for (ModelPart part : new ModelPart[] {body, head, leftWing, rightWing, tail, leftLeg, rightLeg}) {
 			orbit(part, pitch); // swing every part's pivot around the body centre so the whole bird leans together
@@ -118,7 +118,7 @@ public class CrowModel extends EntityModel<CrowModel.CrowRenderState> {
 		}
 		leftLeg.visible = rightLeg.visible = !sitting; // legs tuck under the feathers when perched
 		// head bobs forward and back twice per stride, like a strutting crow
-		head.z += (1 - f) * Mth.sin(state.walkAnimationPos * 1.3324f) * 0.8f * Mth.clamp(state.walkAnimationSpeed * 2f, 0f, 1f);
+		head.z += (1 - f) * Mth.sin(state.walkAnimationPos * 1.3324f) * 0.8f * Math.clamp(state.walkAnimationSpeed * 2f, 0f, 1f);
 
 		idle(state);
 

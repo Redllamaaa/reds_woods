@@ -94,7 +94,7 @@ public class CrowEntity extends Parrot {
 			flight = Mth.approach(flight, isFlying() ? 1f : 0f, 0.25f); // calibration: ~4 ticks to spread or fold
 			climb = Mth.lerp(0.2f, climb, (float) (getY() - yo));
 			float turn = Mth.wrapDegrees(getYRot() - yRotO); // degrees this tick
-			bank = Mth.lerp(0.15f, bank, isFlying() ? Mth.clamp(turn * 0.06f, -0.7f, 0.7f) : 0f); // calibration: roll per degree of turn
+			bank = Mth.lerp(0.15f, bank, isFlying() ? Math.clamp(turn * 0.06f, -0.7f, 0.7f) : 0f); // calibration: roll per degree of turn
 			if (!onGround()) idleTicks = 0; // no pecking mid-air
 			if (idleTicks > 0) idleTicks--;
 			else if (!isInSittingPose() && !walkAnimation.isMoving() && getRandom().nextInt(50) == 0) {
@@ -430,7 +430,7 @@ public class CrowEntity extends Parrot {
 			double wx = crow.getX() + dx * scale, wz = crow.getZ() + dz * scale;
 			BlockPos ahead = BlockPos.containing(wx, crow.getY(), wz);
 			if (!crow.level().hasChunkAt(ahead)) { ticks = maxTicks; return; } // flew to the edge of the loaded world
-			double glide = Mth.clamp((dist - 4) / 12, 0, 1); // over the last 12 blocks, glide down and land moving instead of fluttering down from cruise height
+			double glide = Math.clamp((dist - 4) / 12, 0, 1); // over the last 12 blocks, glide down and land moving instead of fluttering down from cruise height
 			double wy = crow.level().getHeight(Heightmap.Types.MOTION_BLOCKING, ahead.getX(), ahead.getZ()) + cruiseHeight * glide;
 			steer(crow, wx, wy, wz, speed * (0.4 + 0.6 * glide)); // and ease off the speed while gliding in
 		}

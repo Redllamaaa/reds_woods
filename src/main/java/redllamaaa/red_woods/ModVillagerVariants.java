@@ -1,13 +1,13 @@
 package redllamaaa.red_woods;
 
-import com.mojang.brigadier.arguments.StringArgumentType;
+import net.minecraft.commands.arguments.StringArgument;
 import com.mojang.brigadier.context.CommandContext;
 import java.util.Collection;
 import java.util.Map;
 import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
-import net.minecraft.commands.SharedSuggestionProvider;
+import net.minecraft.commands.suggestions.SuggestLiteralString;
 import net.minecraft.commands.arguments.EntityArgument;
 import net.minecraft.core.HolderGetter;
 import net.minecraft.core.Registry;
@@ -15,6 +15,7 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceKey;
+import net.minecraft.server.permissions.PermissionCheck;
 import net.minecraft.server.permissions.Permissions;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.npc.villager.Villager;
@@ -44,11 +45,11 @@ public final class ModVillagerVariants {
         Registry.register(BuiltInRegistries.VILLAGER_TYPE, DWARVES, new VillagerType());
         CommandRegistrationCallback.EVENT.register((dispatcher, registryAccess, environment) -> {
             dispatcher.register(Commands.literal("villager")
-                    .requires(source -> source.permissions().hasPermission(Permissions.COMMANDS_GAMEMASTER))
+                    .requires(Commands.hasPermission(new PermissionCheck.Require(Permissions.COMMANDS_GAMEMASTER)))
                     .then(Commands.literal("variant")
                             .then(Commands.argument("targets", EntityArgument.entities())
-                                    .then(Commands.argument("type", StringArgumentType.word())
-                                            .suggests((context, builder) -> SharedSuggestionProvider.suggest(TYPES.keySet(), builder))
+                                    .then(Commands.argument("type", StringArgument.word())
+                                            .suggests(SuggestLiteralString.suggestLiteral(TYPES.keySet().toArray(String[]::new)))
                                             .executes(ModVillagerVariants::setVariant)))));
         });
     }
@@ -63,11 +64,11 @@ public final class ModVillagerVariants {
     }
 
     private static int setVariant(CommandContext<CommandSourceStack> context) throws com.mojang.brigadier.exceptions.CommandSyntaxException {
-        String variant = StringArgumentType.getString(context, "type");
+        String variant = StringArgument.getString(context, "type");
         int changed = 0;
         Collection<? extends Entity> targets = EntityArgument.getEntities(context, "targets");
         for (Entity target : targets) {
-            if (target instanceof Villager villager && setVariant(villager, context.getSource().registryAccess(), variant)) {
+            if (target instanceof Villager villager && setVariant(villager, context.getSource().getServer().registryAccess(), variant)) {
                 changed++;
             }
         }

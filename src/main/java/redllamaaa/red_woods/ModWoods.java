@@ -12,7 +12,7 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.LeavesBlock;
 import net.minecraft.world.level.block.ShelfBlock;
-import net.minecraft.world.level.block.sounds.AmbientLeavesBlockSoundPlayer;
+import java.util.Optional;
 import net.minecraft.core.Vec3i;
 import redllamaaa.red_woods.block.StructureSaplingBlock;
 
@@ -43,7 +43,7 @@ public final class ModWoods {
                         new Vec3i(9, 10, 9), new Vec3i(4, 0, 4)));
         WILLOW_LEAVES_SPECKLED = ModBlocks.register(
                 "willow_leaves_speckled", Blocks.OAK_LEAVES,
-                properties -> new LeavesBlock(AmbientLeavesBlockSoundPlayer.noAmbientSound(), properties));
+                properties -> new LeavesBlock(Optional.empty(), properties));
         DARK_OAK_PLANK_SHELF = ModBlocks.registerWooden(
                 "dark_oak_plank_shelf", Blocks.OAK_SHELF, ShelfBlock::new, properties -> {}, true);
         WILLOW_SHELF = ModBlocks.registerWooden(

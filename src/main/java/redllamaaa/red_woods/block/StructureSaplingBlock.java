@@ -86,7 +86,7 @@ public final class StructureSaplingBlock extends SaplingBlock {
     }
 
     private StructureTemplate getTree(ServerLevel level) {
-        return level.getServer().getStructureTemplateManager().getOrCreate(treeStructure);
+        return level.getServer().getStructureTemplateManager().getOrEmpty(treeStructure);
     }
 
     private BlockPos templateOrigin(BlockPos saplingPos) {

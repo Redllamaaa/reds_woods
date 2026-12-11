@@ -1,18 +1,27 @@
 package redllamaaa.red_woods.client;
 
+import java.util.Objects;
+
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.rendering.v1.LivingEntityRenderLayerRegistrationCallback;
 import net.fabricmc.fabric.api.client.rendering.v1.ModelLayerRegistry;
 import net.minecraft.client.model.geom.ModelLayerLocation;
 import net.minecraft.client.model.object.boat.BoatModel;
-import net.minecraft.client.renderer.blockentity.BlockEntityRenderers;
+import net.minecraft.client.core.registries.BuiltInClientRegistries;
+import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
+import net.minecraft.client.renderer.entity.EntityRendererProvider;
+import net.minecraft.core.Registry;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.EntityType;
 import net.minecraft.client.renderer.entity.BoatRenderer;
-import net.minecraft.client.renderer.entity.EntityRenderers;
 import net.minecraft.client.renderer.entity.ThrownItemRenderer;
 import redllamaaa.red_woods.Red_woods;
 import redllamaaa.red_woods.WoodFamily;
 import redllamaaa.red_woods.ModChests;
 import redllamaaa.red_woods.ModEntities;
+import redllamaaa.red_woods.block.VariantChestBlockEntity;
+import redllamaaa.red_woods.client.render.VariantChestRenderState;
 import redllamaaa.red_woods.client.render.VariantChestRenderer;
 import net.minecraft.client.renderer.entity.player.AvatarRenderer;
 import redllamaaa.red_woods.client.model.CrowOnShoulderLayer;
@@ -24,9 +33,9 @@ public class Red_woodsClient implements ClientModInitializer {
 	@Override
 	public void onInitializeClient() {
 		ModModelLayers.register();
-		EntityRenderers.register(ModEntities.DUCK, DuckRenderer::new);
-		EntityRenderers.register(ModEntities.CROW, CrowRenderer::new);
-		EntityRenderers.register(ModEntities.THROWN_CROW_EGG, ThrownItemRenderer::new);
+		registerRenderer(ModEntities.DUCK, DuckRenderer::new);
+		registerRenderer(ModEntities.CROW, CrowRenderer::new);
+		registerRenderer(ModEntities.THROWN_CROW_EGG, ThrownItemRenderer::new);
 		LivingEntityRenderLayerRegistrationCallback.EVENT.register((type, renderer, helper, context) -> {
 			if (renderer instanceof AvatarRenderer<?> avatar) helper.register(new CrowOnShoulderLayer(avatar, context));
 		});
@@ -35,11 +44,22 @@ public class Red_woodsClient implements ClientModInitializer {
 			ModelLayerLocation chestBoatLayer = new ModelLayerLocation(Red_woods.id("chest_boat/" + family.name), "main");
 			ModelLayerRegistry.registerModelLayer(boatLayer, BoatModel::createBoatModel);
 			ModelLayerRegistry.registerModelLayer(chestBoatLayer, BoatModel::createChestBoatModel);
-			EntityRenderers.register(family.boatType, context -> new BoatRenderer(context, boatLayer));
-			EntityRenderers.register(family.chestBoatType, context -> new BoatRenderer(context, chestBoatLayer));
+			registerRenderer(family.boatType, context -> new BoatRenderer(context, boatLayer));
+			registerRenderer(family.chestBoatType, context -> new BoatRenderer(context, chestBoatLayer));
 		}
 		for (ModChests.ChestVariant chest : ModChests.all()) {
-			BlockEntityRenderers.register(chest.blockEntityType(), VariantChestRenderer::new);
+			// the registry rejects duplicate values, so capture `chest` to get a fresh provider instance per variant
+			BlockEntityRendererProvider<VariantChestBlockEntity, VariantChestRenderState> provider =
+					context -> {
+						Objects.requireNonNull(chest);
+						return new VariantChestRenderer(context);
+					};
+			Registry.register(BuiltInClientRegistries.BLOCK_ENTITY_RENDERER,
+					BuiltInRegistries.BLOCK_ENTITY_TYPE.getKey(chest.blockEntityType()), provider);
 		}
+	}
+
+	private static <T extends Entity> void registerRenderer(EntityType<? extends T> type, EntityRendererProvider<T> provider) {
+		Registry.register(BuiltInClientRegistries.ENTITY_RENDERER, BuiltInRegistries.ENTITY_TYPE.getKey(type), provider);
 	}
 }

@@ -5,7 +5,7 @@ import java.util.List;
 
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.level.block.*;
-import net.minecraft.world.level.block.sounds.AmbientLeavesBlockSoundPlayer;
+import java.util.Optional;
 import redllamaaa.red_woods.block.VariantChestBlock;
 import net.minecraft.world.level.block.state.properties.BlockSetType;
 import net.minecraft.world.level.block.state.properties.WoodType;
@@ -62,10 +62,9 @@ public final class WoodFamily {
 
     public WoodFamily(String name) {
         this.name = name;
-        this.blockSetType = BlockSetTypeBuilder.copyOf(BlockSetType.OAK)
-                .register(Red_woods.id(name));
+        this.blockSetType = BlockSetTypeBuilder.copyOf(BlockSetType.DEFAULT_WOOD).build();
         this.woodType = WoodTypeBuilder.copyOf(WoodType.OAK)
-                .register(Red_woods.id(name), blockSetType);
+                .build(Red_woods.id(name), blockSetType);
         this.strippedLog = ModBlocks.registerFamilyBlock("stripped_" + name + "_log", RotatedPillarBlock::new);
         this.log = ModBlocks.registerFamilyBlock(name + "_log", properties ->
                 new StrippableLogBlock((RotatedPillarBlock) strippedLog, properties));
@@ -73,7 +72,7 @@ public final class WoodFamily {
         this.wood = ModBlocks.registerFamilyBlock(name + "_wood", properties ->
                 new StrippableLogBlock((RotatedPillarBlock) strippedWood, properties));
         this.leaves = ModBlocks.register(name + "_leaves", Blocks.OAK_LEAVES, properties ->
-                new LeavesBlock(AmbientLeavesBlockSoundPlayer.noAmbientSound(), properties), properties -> {}, false);
+                new LeavesBlock(Optional.empty(), properties), properties -> {}, false);
         this.planks = ModBlocks.registerFamilyBlock(name + "_planks", Block::new);
         this.stairs = ModBlocks.registerFamilyBlock(name + "_stairs", properties -> new StairBlock(planks.defaultBlockState(), properties));
         this.slab = ModBlocks.registerFamilyBlock(name + "_slab", SlabBlock::new);
@@ -104,12 +103,12 @@ public final class WoodFamily {
         this.boatType = ModEntities.register(name + "_boat", boat(
                 (type, level) -> new Boat(type, level,
                         () -> BuiltInRegistries.ITEM.getValue(Red_woods.id(name + "_boat")))));
-        this.boatItem = ModBlocks.registerItem(name + "_boat", properties -> new BoatItem(boatType, properties));
+        this.boatItem = ModBlocks.registerItem(name + "_boat", properties -> new BoatItem(properties.stacksTo(1).spawns(boatType)));
         this.chestBoatType = ModEntities.register(name + "_chest_boat", boat(
                 (type, level) -> new ChestBoat(type, level,
                         () -> BuiltInRegistries.ITEM.getValue(Red_woods.id(name + "_chest_boat")))));
         this.chestBoatItem = ModBlocks.registerItem(name + "_chest_boat",
-                properties -> new BoatItem(chestBoatType, properties));
+                properties -> new BoatItem(properties.stacksTo(1).spawns(chestBoatType)));
         this.chest = ModChests.register(name, planks, false).block();
         this.barrel = ModBarrels.register(name, planks, slab, false).block();
         this.craftingTable = ModCraftingTables.register(name, planks, false).block();

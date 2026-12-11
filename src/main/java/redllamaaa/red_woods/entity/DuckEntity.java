@@ -5,7 +5,6 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.tags.FluidTags;
-import net.minecraft.util.Mth;
 import net.minecraft.world.entity.AgeableMob;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.ai.goal.BreedGoal;
@@ -47,7 +46,7 @@ public class DuckEntity extends Animal {
 		super.tick();
 		if (isInWater()) {
 			double h = getFluidHeight(FluidTags.WATER);
-			double vy = Mth.clamp((h - FLOAT_DEPTH) * 0.5, -0.1, 0.1);
+			double vy = Math.clamp((h - FLOAT_DEPTH) * 0.5, -0.1, 0.1);
 			// Pushing into a bank while walking somewhere: hop, since a floating duck can't step up onto land.
 			if (horizontalCollision && !getNavigation().isDone()) vy = 0.3;
 			setDeltaMovement(getDeltaMovement().x, vy, getDeltaMovement().z);
