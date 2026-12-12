@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "#": "red_woods:pink_jacaranda_planks",
+    "S": "red_woods:pink_jacaranda_slab"
+  },
+  "pattern": [
+    "###",
+    "SSS",
+    "###"
+  ],
+  "result": {
+    "id": "red_woods:pink_jacaranda_chiseled_bookshelf"
+  }
+}

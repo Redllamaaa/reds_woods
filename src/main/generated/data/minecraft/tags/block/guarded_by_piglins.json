@@ -15,6 +15,7 @@
     "red_woods:poplar_chest",
     "red_woods:willow_chest",
     "red_woods:fever_chest",
+    "red_woods:pink_jacaranda_chest",
     "red_woods:oak_barrel",
     "red_woods:birch_barrel",
     "red_woods:jungle_barrel",
@@ -28,6 +29,7 @@
     "red_woods:pale_oak_barrel",
     "red_woods:poplar_barrel",
     "red_woods:willow_barrel",
-    "red_woods:fever_barrel"
+    "red_woods:fever_barrel",
+    "red_woods:pink_jacaranda_barrel"
   ]
 }

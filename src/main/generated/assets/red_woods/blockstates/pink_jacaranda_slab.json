@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "red_woods:block/pink_jacaranda_slab"
+    },
+    "type=double": {
+      "model": "red_woods:block/pink_jacaranda_planks"
+    },
+    "type=top": {
+      "model": "red_woods:block/pink_jacaranda_slab_top"
+    }
+  }
+}

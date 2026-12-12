@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    [
+      "red_woods:pink_jacaranda_log",
+      "red_woods:stripped_pink_jacaranda_log"
+    ]
+  ],
+  "result": {
+    "count": 4,
+    "id": "red_woods:pink_jacaranda_planks"
+  }
+}

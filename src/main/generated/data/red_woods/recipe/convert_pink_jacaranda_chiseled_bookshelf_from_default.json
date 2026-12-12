@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    "minecraft:chiseled_bookshelf",
+    "red_woods:pink_jacaranda_planks"
+  ],
+  "result": {
+    "id": "red_woods:pink_jacaranda_chiseled_bookshelf"
+  }
+}
