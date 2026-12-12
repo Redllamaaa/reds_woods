@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Crows: faster leg cycle and head bob when walking, so fast-moving crows no longer slide along the ground.
+
 ## 1.6.80+26.4 - 2026-12-11
 
 - Updated to Minecraft 26.4 (Fabric API 0.169.3+26.4, Fabric Loader 0.20.1).
