@@ -1,8 +1,12 @@
 # Changelog
 
+## 1.6.82+26.4 - 2026-12-12
+
+- Pink Jacaranda sapling now grows its own pink jacaranda tree structure instead of the yellow fever tree.
+
 ## 1.6.81+26.4 - 2026-12-12
 
-- Added the Pink Jacaranda wood family: log, stripped log, wood, planks, leaves, sapling (grows the yellow fever tree structure for now), stairs, slab, fence, fence gate, door, trapdoor, pressure plate, button, sign, hanging sign, boat, chest boat, shelf, chest, barrel, crafting table, bookshelf, chiseled bookshelf, lectern and beehive.
+- Added the Pink Jacaranda wood family: log, stripped log, wood, planks, leaves, sapling (grows its own pink jacaranda tree structure), stairs, slab, fence, fence gate, door, trapdoor, pressure plate, button, sign, hanging sign, boat, chest boat, shelf, chest, barrel, crafting table, bookshelf, chiseled bookshelf, lectern and beehive.
 - Pink Jacaranda sapling can be crafted from a sapling and pink dye.
 - Crows: faster leg cycle and head bob when walking, so fast-moving crows no longer slide along the ground.
 

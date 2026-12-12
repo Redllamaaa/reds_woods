@@ -64,8 +64,8 @@ public final class ModWoods {
         PINK_JACARANDA = new WoodFamily("pink_jacaranda");
         PINK_JACARANDA_SAPLING = ModBlocks.register(
                 "pink_jacaranda_sapling", Blocks.OAK_SAPLING,
-                properties -> new StructureSaplingBlock(properties, Red_woods.id("yellow_fever_tree_one"), // TODO: Make tree use own one.
-                        new Vec3i(12, 10, 12), new Vec3i(5, 0, 4)));
+                properties -> new StructureSaplingBlock(properties, Red_woods.id("pink_jacaranda_tree_one"),
+                        new Vec3i(9, 11, 11), new Vec3i(4, 0, 5)));
         PINK_JACARANDA_SHELF = ModBlocks.registerWooden(
                 "pink_jacaranda_shelf", Blocks.OAK_SHELF, ShelfBlock::new, properties -> {}, true);
 
