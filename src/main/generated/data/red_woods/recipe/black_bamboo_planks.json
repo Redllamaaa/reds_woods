@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    [
+      "red_woods:black_bamboo_block",
+      "red_woods:stripped_black_bamboo_block"
+    ]
+  ],
+  "result": {
+    "count": 2,
+    "id": "red_woods:black_bamboo_planks"
+  }
+}

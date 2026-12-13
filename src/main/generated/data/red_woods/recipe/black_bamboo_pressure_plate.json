@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "key": {
+    "#": "red_woods:black_bamboo_planks"
+  },
+  "pattern": [
+    "##"
+  ],
+  "result": {
+    "id": "red_woods:black_bamboo_pressure_plate"
+  }
+}

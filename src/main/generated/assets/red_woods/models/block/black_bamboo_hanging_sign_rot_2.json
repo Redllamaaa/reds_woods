@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/template_hanging_sign_rot_2",
+  "textures": {
+    "all": "red_woods:block/black_bamboo_hanging_sign",
+    "particle": "red_woods:block/stripped_black_bamboo_block"
+  }
+}

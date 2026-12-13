@@ -120,14 +120,19 @@ public class RedWoodsBlockTagProvider extends FabricTagsProvider.BlockTagsProvid
 
         for (WoodFamily family : WoodFamily.all()) {
             for (Block block : java.util.List.of(
-                    family.log, family.strippedLog, family.wood, family.strippedWood, family.planks,
+                    family.log, family.strippedLog, family.planks,
                     family.stairs, family.slab, family.fence, family.fenceGate, family.door, family.trapdoor,
                     family.pressurePlate, family.button, family.standingSign, family.wallSign,
                     family.ceilingHangingSign, family.wallHangingSign)) {
                 builder(BlockTags.MINEABLE_WITH_AXE).add(key(block));
             }
-            builder(BlockTags.MINEABLE_WITH_HOE).add(key(family.leaves));
-            builder(blockTag("logs_that_burn")).add(key(family.log), key(family.strippedLog), key(family.wood), key(family.strippedWood));
+            family.logBlocks().forEach(block -> {
+                builder(BlockTags.MINEABLE_WITH_AXE).add(key(block));
+                builder(blockTag("logs_that_burn")).add(key(block));
+            });
+            if (family.leaves != null) {
+                builder(BlockTags.MINEABLE_WITH_HOE).add(key(family.leaves));
+            }
             builder(BlockTags.PLANKS).add(key(family.planks));
             builder(BlockTags.WOODEN_FENCES).add(key(family.fence));
             builder(BlockTags.FENCE_GATES).add(key(family.fenceGate));
@@ -148,6 +153,20 @@ public class RedWoodsBlockTagProvider extends FabricTagsProvider.BlockTagsProvid
         builder(BlockTags.WOODEN_SHELVES).add(key(ModWoods.WILLOW_SHELF));
         builder(BlockTags.MINEABLE_WITH_AXE).add(key(ModWoods.FEVER_SHELF));
         builder(BlockTags.WOODEN_SHELVES).add(key(ModWoods.FEVER_SHELF));
+        builder(BlockTags.MINEABLE_WITH_AXE).add(key(ModWoods.BLACK_BAMBOO_SHELF));
+        builder(BlockTags.WOODEN_SHELVES).add(key(ModWoods.BLACK_BAMBOO_SHELF));
+        builder(BlockTags.MINEABLE_WITH_AXE).add(key(ModWoods.BLACK_BAMBOO_STALK));
+        // bamboo only survives on blocks in this tag, including its own sapling and stalks
+        builder(BlockTags.SUPPORTS_BAMBOO).add(key(ModWoods.BLACK_BAMBOO_STALK), key(ModWoods.BLACK_BAMBOO_SAPLING));
+        builder(BlockTags.MINEABLE_WITH_AXE).add(key(ModWoods.BLACK_BAMBOO_MOSAIC));
+        // mod blocks have no tags attached while datagen runs, so addMiningToolTags cannot see the mosaic's axe tag
+        for (ModBlocks.StairSlabVariant mosaic : ModBlocks.stairSlabVariants()) {
+            if (mosaic.material() == ModWoods.BLACK_BAMBOO_MOSAIC) {
+                builder(BlockTags.MINEABLE_WITH_AXE).add(key(mosaic.stairs()), key(mosaic.slab()));
+                builder(BlockTags.WOODEN_STAIRS).add(key(mosaic.stairs()));
+                builder(BlockTags.WOODEN_SLABS).add(key(mosaic.slab()));
+            }
+        }
         builder(BlockTags.MINEABLE_WITH_AXE).add(key(ModWoods.PINK_JACARANDA_SHELF));
         builder(BlockTags.WOODEN_SHELVES).add(key(ModWoods.PINK_JACARANDA_SHELF));
     }

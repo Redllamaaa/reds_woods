@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/slab",
+  "textures": {
+    "bottom": "red_woods:block/black_bamboo_mosaic",
+    "side": "red_woods:block/black_bamboo_mosaic",
+    "top": "red_woods:block/black_bamboo_mosaic"
+  }
+}

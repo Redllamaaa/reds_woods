@@ -72,23 +72,25 @@ public class RedWoodsRecipeProvider extends FabricRecipeProvider {
                         .requires(Items.BOOK).requires(Items.INK_SAC).requires(ModEntities.CROW_FEATHER)
                         .unlockedBy("has_crow_feather", crowUnlock).save(output, "writable_book_from_crow_feather");
                 for (WoodFamily f : WoodFamily.all()) {
-                    shapeless(RecipeCategory.BUILDING_BLOCKS, f.planks, 4)
+                    shapeless(RecipeCategory.BUILDING_BLOCKS, f.planks, f.bamboo ? 2 : 4)
                             .requires(Ingredient.of(f.log, f.strippedLog))
                             .unlockedBy("has_" + f.name + "_log", has(f.log))
                             .unlockedBy("has_stripped_" + f.name + "_log", has(f.strippedLog))
                             .save(output);
 
-                    shaped(RecipeCategory.BUILDING_BLOCKS, f.wood, 3)
-                            .pattern("##").pattern("##")
-                            .define('#', f.log)
-                            .unlockedBy("has_" + f.name + "_log", has(f.log))
-                            .save(output);
+                    if (!f.bamboo) {
+                        shaped(RecipeCategory.BUILDING_BLOCKS, f.wood, 3)
+                                .pattern("##").pattern("##")
+                                .define('#', f.log)
+                                .unlockedBy("has_" + f.name + "_log", has(f.log))
+                                .save(output);
 
-                    shaped(RecipeCategory.BUILDING_BLOCKS, f.strippedWood, 3)
-                            .pattern("##").pattern("##")
-                            .define('#', f.strippedLog)
-                            .unlockedBy("has_stripped_" + f.name + "_log", has(f.strippedLog))
-                            .save(output);
+                        shaped(RecipeCategory.BUILDING_BLOCKS, f.strippedWood, 3)
+                                .pattern("##").pattern("##")
+                                .define('#', f.strippedLog)
+                                .unlockedBy("has_stripped_" + f.name + "_log", has(f.strippedLog))
+                                .save(output);
+                    }
 
                     shaped(RecipeCategory.BUILDING_BLOCKS, f.fence, 3)
                             .pattern("#S#").pattern("#S#")
@@ -154,10 +156,30 @@ public class RedWoodsRecipeProvider extends FabricRecipeProvider {
                             .requires(ModChests.CHEST_VARIANTS)
                             .requires(f.boatItem)
                             .unlockedBy("has_chest_variant", has(ModChests.CHEST_VARIANTS))
-                            .unlockedBy("has_" + f.name + "_boat", has(f.boatItem))
+                            .unlockedBy("has_" + f.name + (f.bamboo ? "_raft" : "_boat"), has(f.boatItem))
                             .save(output);
 
                 }
+                shaped(RecipeCategory.BUILDING_BLOCKS, ModWoods.BLACK_BAMBOO.log)
+                        .pattern("###").pattern("###").pattern("###")
+                        .define('#', ModWoods.BLACK_BAMBOO_STALK)
+                        .unlockedBy("has_black_bamboo", has(ModWoods.BLACK_BAMBOO_STALK))
+                        .save(output);
+                shaped(RecipeCategory.MISC, Items.STICK)
+                        .pattern("#").pattern("#")
+                        .define('#', ModWoods.BLACK_BAMBOO_STALK)
+                        .unlockedBy("has_black_bamboo", has(ModWoods.BLACK_BAMBOO_STALK))
+                        .save(output, "stick_from_black_bamboo");
+                shaped(RecipeCategory.BUILDING_BLOCKS, ModWoods.BLACK_BAMBOO_MOSAIC)
+                        .pattern("#").pattern("#")
+                        .define('#', ModWoods.BLACK_BAMBOO.slab)
+                        .unlockedBy("has_black_bamboo_slab", has(ModWoods.BLACK_BAMBOO.slab))
+                        .save(output);
+                shaped(RecipeCategory.DECORATIONS, ModWoods.BLACK_BAMBOO_SHELF, 6)
+                        .pattern("###").pattern("   ").pattern("###")
+                        .define('#', ModWoods.BLACK_BAMBOO.strippedLog)
+                        .unlockedBy("has_stripped_black_bamboo_block", has(ModWoods.BLACK_BAMBOO.strippedLog))
+                        .save(output);
                 for (ModBookshelves.Variant bookshelf : ModBookshelves.all()) {
                     shaped(RecipeCategory.DECORATIONS, bookshelf.block(), 1)
                             .pattern("###").pattern("BBB").pattern("###")

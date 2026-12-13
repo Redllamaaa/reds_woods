@@ -19,6 +19,7 @@ import redllamaaa.red_woods.ModBanners;
 import redllamaaa.red_woods.ModBlocks;
 import redllamaaa.red_woods.ModBookshelves;
 import redllamaaa.red_woods.ModHydrangeas;
+import redllamaaa.red_woods.ModWoods;
 import redllamaaa.red_woods.WoodFamily;
 
 /** Generates drop tables for blocks whose properties explicitly override their loot table. */
@@ -48,10 +49,10 @@ public final class RedWoodsBlockLootProvider extends FabricBlockLootSubProvider 
         }
         for (WoodFamily f : WoodFamily.all()) {
             // Leaves keep their hand-authored drop tables; everything else in a family is a plain drop.
-            for (Block block : List.of(f.log, f.strippedLog, f.wood, f.strippedWood, f.planks, f.stairs, f.fence,
-                    f.fenceGate, f.trapdoor, f.pressurePlate, f.button)) {
+            for (Block block : List.of(f.planks, f.stairs, f.fence, f.fenceGate, f.trapdoor, f.pressurePlate, f.button)) {
                 dropSelf(block);
             }
+            f.logBlocks().forEach(this::dropSelf);
             add(f.slab, createSlabItemTable(f.slab));
             add(f.door, createDoorTable(f.door));
             add(f.standingSign, createSingleItemTable(f.signItem));
@@ -59,6 +60,8 @@ public final class RedWoodsBlockLootProvider extends FabricBlockLootSubProvider 
             add(f.ceilingHangingSign, createSingleItemTable(f.hangingSignItem));
             add(f.wallHangingSign, createSingleItemTable(f.hangingSignItem));
         }
+        // The sapling has no item of its own: it drops the black bamboo.
+        add(ModWoods.BLACK_BAMBOO_SAPLING, createSingleItemTable(ModWoods.BLACK_BAMBOO_STALK));
         for (ModBookshelves.Variant bookshelf : ModBookshelves.all()) {
             add(bookshelf.chiseledBlock(), createSilkTouchOnlyTable(bookshelf.chiseledBlock()));
         }

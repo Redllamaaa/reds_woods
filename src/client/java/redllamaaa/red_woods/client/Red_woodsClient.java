@@ -7,6 +7,7 @@ import net.fabricmc.fabric.api.client.rendering.v1.LivingEntityRenderLayerRegist
 import net.fabricmc.fabric.api.client.rendering.v1.ModelLayerRegistry;
 import net.minecraft.client.model.geom.ModelLayerLocation;
 import net.minecraft.client.model.object.boat.BoatModel;
+import net.minecraft.client.model.object.boat.RaftModel;
 import net.minecraft.client.core.registries.BuiltInClientRegistries;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
@@ -15,6 +16,7 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.client.renderer.entity.BoatRenderer;
+import net.minecraft.client.renderer.entity.RaftRenderer;
 import net.minecraft.client.renderer.entity.ThrownItemRenderer;
 import redllamaaa.red_woods.Red_woods;
 import redllamaaa.red_woods.WoodFamily;
@@ -42,10 +44,10 @@ public class Red_woodsClient implements ClientModInitializer {
 		for (WoodFamily family : WoodFamily.all()) {
 			ModelLayerLocation boatLayer = new ModelLayerLocation(Red_woods.id("boat/" + family.name), "main");
 			ModelLayerLocation chestBoatLayer = new ModelLayerLocation(Red_woods.id("chest_boat/" + family.name), "main");
-			ModelLayerRegistry.registerModelLayer(boatLayer, BoatModel::createBoatModel);
-			ModelLayerRegistry.registerModelLayer(chestBoatLayer, BoatModel::createChestBoatModel);
-			registerRenderer(family.boatType, context -> new BoatRenderer(context, boatLayer));
-			registerRenderer(family.chestBoatType, context -> new BoatRenderer(context, chestBoatLayer));
+			ModelLayerRegistry.registerModelLayer(boatLayer, family.bamboo ? RaftModel::createRaftModel : BoatModel::createBoatModel);
+			ModelLayerRegistry.registerModelLayer(chestBoatLayer, family.bamboo ? RaftModel::createChestRaftModel : BoatModel::createChestBoatModel);
+			registerRenderer(family.boatType, context -> family.bamboo ? new RaftRenderer(context, boatLayer) : new BoatRenderer(context, boatLayer));
+			registerRenderer(family.chestBoatType, context -> family.bamboo ? new RaftRenderer(context, chestBoatLayer) : new BoatRenderer(context, chestBoatLayer));
 		}
 		for (ModChests.ChestVariant chest : ModChests.all()) {
 			// the registry rejects duplicate values, so capture `chest` to get a fresh provider instance per variant

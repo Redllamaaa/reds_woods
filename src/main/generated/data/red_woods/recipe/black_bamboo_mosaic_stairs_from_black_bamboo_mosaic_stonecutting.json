@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "red_woods:black_bamboo_mosaic",
+  "result": {
+    "id": "red_woods:black_bamboo_mosaic_stairs"
+  }
+}

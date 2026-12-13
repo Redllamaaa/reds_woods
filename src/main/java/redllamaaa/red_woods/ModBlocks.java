@@ -102,6 +102,14 @@ public final class ModBlocks {
         return block;
     }
 
+    /** Registers a block with copied properties and its own loot table, but no BlockItem (the caller writes the loot table). */
+    static <T extends Block> T registerWithoutItem(String path, Block copyPropertiesFrom,
+                                                   Function<BlockBehaviour.Properties, T> factory) {
+        return registerBlock(path, BlockBehaviour.Properties.ofFullCopy(copyPropertiesFrom)
+                .overrideLootTable(Optional.of(ResourceKey.create(Registries.LOOT_TABLE, Red_woods.id("blocks/" + path)))),
+                factory);
+    }
+
     /** {@link #register(String, Block, Function, Consumer, boolean)} plus standard wood flammability. */
     static <T extends Block> T registerWooden(String path, Block copyPropertiesFrom,
                                               Function<BlockBehaviour.Properties, T> factory,

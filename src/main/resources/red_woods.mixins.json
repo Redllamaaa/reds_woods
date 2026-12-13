@@ -9,6 +9,8 @@
 		"CandleOnLeavesMixin",
 		"CraftingMenuMixin",
 		"LoomMenuMixin",
+		"BambooStalkBlockMixin",
+		"BambooSaplingBlockMixin",
 		"PoiTypesInvoker"
 	],
 	"injectors": {
