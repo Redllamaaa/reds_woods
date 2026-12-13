@@ -3,6 +3,7 @@
 ## 1.6.85+26.4 - 2026-12-13
 
 - Added the Palo Verde wood family: log, stripped log, wood, planks, leaves, sapling (grows the yellow fever tree structure for now, crafted from a sapling and yellow dye), stairs, slab, fence, fence gate, door, trapdoor, pressure plate, button, sign, hanging sign, boat, chest boat, shelf, chest, barrel, crafting table, bookshelf, chiseled bookshelf, lectern and beehive.
+- Added the Palo Verde sign gui texture.
 
 ## Unreleased
 
