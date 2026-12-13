@@ -30,5 +30,23 @@
         "pitch": 0.7
       }
     ]
+  },
+  "entity.pigeon.coo": {
+    "subtitle": "subtitles.red_woods.entity.pigeon.coo",
+    "sounds": [
+      "red_woods:entity/pigeon/coo"
+    ]
+  },
+  "entity.pigeon.hurt": {
+    "subtitle": "subtitles.red_woods.entity.pigeon.hurt",
+    "sounds": [
+      "red_woods:entity/pigeon/hurt"
+    ]
+  },
+  "entity.pigeon.death": {
+    "subtitle": "subtitles.red_woods.entity.pigeon.death",
+    "sounds": [
+      "red_woods:entity/pigeon/death"
+    ]
   }
 }

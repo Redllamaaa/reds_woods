@@ -177,7 +177,7 @@ public class RedWoodsModelProvider extends FabricModelProvider {
     @Override
     public void generateItemModels(ItemModelGenerators gen) {
         // Block items are handled by the block helpers above.
-        for (var item : List.of(ModFoods.RAW_BIRD, ModFoods.COOKED_BIRD, ModEntities.CROW_FEATHER, ModEntities.CROW_EGG, ModEntities.DUCK_SPAWN_EGG, ModEntities.CROW_SPAWN_EGG)) {
+        for (var item : List.of(ModFoods.RAW_BIRD, ModFoods.COOKED_BIRD, ModEntities.CROW_FEATHER, ModEntities.CROW_EGG, ModEntities.DUCK_SPAWN_EGG, ModEntities.CROW_SPAWN_EGG, ModEntities.PIGEON_SPAWN_EGG)) {
             gen.generateFlatItem(item, ModelTemplates.FLAT_ITEM);
         }
         gen.generateFlatItem(ModWoods.WISTERIA_VINES.asItem(), Red_woods.id("block/wisteria_vines"), ModelTemplates.FLAT_ITEM);

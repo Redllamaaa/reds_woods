@@ -20,6 +20,14 @@ import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.GameType;
 import redllamaaa.red_woods.entity.CrowEntity;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.util.ProblemReporter;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.level.storage.TagValueInput;
+import net.minecraft.world.level.storage.TagValueOutput;
+import net.minecraft.world.phys.Vec3;
+import redllamaaa.red_woods.entity.PigeonEntity;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.npc.villager.Villager;
 import net.minecraft.world.entity.npc.villager.VillagerType;
@@ -317,6 +325,311 @@ public final class RedWoodsGameTests implements CustomTestMethodInvoker {
         });
         context.runAfterDelay(160, () -> {
             context.assertTrue(duck.getY() > surfaceY, "Duck pushed down should float back up, y=" + duck.getY());
+            context.succeed();
+        });
+    }
+
+    // --- Pigeon ---
+    // Tests with free-will birds run at fixed midday (own batch): the world clock carries over between runs, and at night
+    // pigeons roost (stand still) instead of foraging, flying or flocking. The sprinting-player tests get their own
+    // batch (day_with_players) so their player can't scare birds in neighbouring tests, e.g. a stray flushed into the wall.
+
+    @GameTest
+    public void pigeonCanBeSpawned(GameTestHelper context) {
+        PigeonEntity p = context.spawn(ModEntities.PIGEON, 1, 1, 1);
+        context.assertTrue(p.isAlive() && p.getVariant() != null, "Pigeon should spawn alive with a variant");
+        context.succeed();
+    }
+
+    @GameTest
+    public void pigeonVariantSurvivesSaveLoad(GameTestHelper context) {
+        for (PigeonEntity.Variant v : PigeonEntity.Variant.values()) {
+            PigeonEntity p = context.spawnWithNoFreeWill(ModEntities.PIGEON, 1, 1, 1);
+            p.setVariant(v);
+            TagValueOutput out = TagValueOutput.createWithContext(ProblemReporter.DISCARDING, context.getLevel().registryAccess());
+            p.saveWithoutId(out);
+            CompoundTag tag = out.buildResult();
+            context.assertTrue(v.id().equals(tag.getString("variant").orElse("")), "Variant should be saved by id, got " + tag.get("variant"));
+            PigeonEntity loaded = context.spawnWithNoFreeWill(ModEntities.PIGEON, 3, 1, 1);
+            loaded.setVariant(v == PigeonEntity.Variant.BROWN ? PigeonEntity.Variant.BLUE_GREY : PigeonEntity.Variant.BROWN);
+            loaded.load(TagValueInput.create(ProblemReporter.DISCARDING, context.getLevel().registryAccess(), tag));
+            context.assertTrue(loaded.getVariant() == v, "Variant " + v + " should survive a save/load, got " + loaded.getVariant());
+        }
+        context.succeed();
+    }
+
+    @GameTest
+    public void pigeonUnknownVariantLoadsAsValid(GameTestHelper context) {
+        PigeonEntity p = context.spawnWithNoFreeWill(ModEntities.PIGEON, 1, 1, 1);
+        TagValueOutput out = TagValueOutput.createWithContext(ProblemReporter.DISCARDING, context.getLevel().registryAccess());
+        p.saveWithoutId(out);
+        CompoundTag unknown = out.buildResult().copy();
+        unknown.putString("variant", "no_such_colour");
+        CompoundTag missing = out.buildResult().copy();
+        missing.remove("variant");
+        for (CompoundTag tag : new CompoundTag[] {unknown, missing}) {
+            PigeonEntity loaded = context.spawnWithNoFreeWill(ModEntities.PIGEON, 3, 1, 1);
+            loaded.load(TagValueInput.create(ProblemReporter.DISCARDING, context.getLevel().registryAccess(), tag));
+            context.assertTrue(loaded.getVariant() != null, "Pigeon with a bad or missing variant should still get a valid one");
+        }
+        context.succeed();
+    }
+
+    @GameTest
+    public void pigeonCannotBeBredOrTamed(GameTestHelper context) {
+        PigeonEntity p = context.spawnWithNoFreeWill(ModEntities.PIGEON, 1, 1, 1);
+        for (var item : java.util.List.of(Items.WHEAT_SEEDS, Items.MELON_SEEDS, Items.PUMPKIN_SEEDS, Items.BEETROOT_SEEDS, Items.WHEAT)) {
+            context.assertFalse(p.isFood(new ItemStack(item)), item + " must not be pigeon food");
+        }
+        context.assertTrue(p.getBreedOffspring(context.getLevel(), p) == null, "Pigeons must not breed");
+        context.succeed();
+    }
+
+    @GameTest(maxTicks = 600, padding = 16, environment = "red_woods_test:day") // keeps other tests' sprinting players out of scare range
+    public void strayPigeonWalksBackToFlock(GameTestHelper context) {
+        buildFlightFloor(context, -4, 16, -4, 10, 1, 0, 0, 0);
+        for (int z = 1; z <= 5; z++) context.spawnWithNoFreeWill(ModEntities.PIGEON, 0, 2, z);
+        PigeonEntity stray = context.spawn(ModEntities.PIGEON, 12, 2, 3);
+        noOwnFlights(stray); // a hop away from the (non-following) flock would make the walk back unwinnable
+        context.onEachTick(() -> stray.setNoActionTime(0));
+        context.runAfterDelay(1, () -> context.assertTrue(stray.position().distanceTo(stray.flockCentre()) > 6,
+                "Test setup: stray should start more than 6 blocks from the flock"));
+        // the flock centre includes the stray itself, so it stops heading back once within ~6 of the centre; <7 leaves margin
+        context.succeedWhen(() -> context.assertTrue(stray.position().distanceTo(stray.flockCentre()) < 7,
+                "Stray should head back to the flock, now " + stray.position().distanceTo(stray.flockCentre()) + " away"));
+    }
+
+    @GameTest(maxTicks = 200, padding = 16, skyAccess = true, environment = "red_woods_test:day")
+    public void pigeonFlightCallsFlock(GameTestHelper context) {
+        PigeonEntity leader = context.spawnWithNoFreeWill(ModEntities.PIGEON, 1, 0, 1);
+        PigeonEntity follower = context.spawn(ModEntities.PIGEON, 0, 0, 0); // far corner: it must fly to reach the call
+        Vec3 target = context.absoluteVec(new Vec3(7, 1, 7));
+        boolean[] called = {false}, tookOff = {false};
+        context.runAfterDelay(2, () -> {
+            context.assertTrue(follower.onGround(), "Follower should be grounded when called");
+            leader.callFlock(target.x, target.z);
+            called[0] = true;
+        });
+        context.onEachTick(() -> tookOff[0] |= called[0] && !follower.onGround());
+        context.succeedWhen(() -> context.assertTrue(tookOff[0], "Called pigeon should take off to join the flock"));
+    }
+
+    private static Player sprintingPlayer(GameTestHelper context, boolean sprint) {
+        Player player = context.makeMockServerPlayerInLevel();
+        player.setPos(context.absoluteVec(new Vec3(1.5, 1, 1.5)));
+        player.setSprinting(sprint);
+        return player;
+    }
+
+    @GameTest(maxTicks = 200, padding = 16, environment = "red_woods_test:day_with_players")
+    public void sprintingPlayerFlushesPigeon(GameTestHelper context) {
+        sprintingPlayer(context, true);
+        PigeonEntity p = context.spawn(ModEntities.PIGEON, 3, 0, 1);
+        context.succeedWhen(() -> context.assertTrue(p.isFlushing(), "Pigeon should flush from a sprinting player"));
+    }
+
+    @GameTest(maxTicks = 100, padding = 16, environment = "red_woods_test:day_with_players")
+    public void walkingPlayerDoesNotFlushPigeon(GameTestHelper context) {
+        sprintingPlayer(context, false);
+        PigeonEntity p = context.spawn(ModEntities.PIGEON, 3, 0, 1);
+        context.runAtTickTime(80, () -> {
+            context.assertFalse(p.isFlushing(), "A walking player must not flush a pigeon");
+            context.succeed();
+        });
+    }
+
+    @GameTest(maxTicks = 200, padding = 16, environment = "red_woods_test:day")
+    public void hurtPigeonAlertsFlock(GameTestHelper context) {
+        PigeonEntity a = context.spawn(ModEntities.PIGEON, 1, 0, 1);
+        PigeonEntity b = context.spawn(ModEntities.PIGEON, 3, 0, 1);
+        PigeonEntity c = context.spawn(ModEntities.PIGEON, 5, 0, 1);
+        boolean[] seen = {false, false, false};
+        context.runAfterDelay(2, () -> a.hurtServer(context.getLevel(), context.getLevel().damageSources().generic(), 1f));
+        context.onEachTick(() -> {
+            seen[0] |= a.isFlushing();
+            seen[1] |= b.isFlushing();
+            seen[2] |= c.isFlushing();
+        });
+        context.succeedWhen(() -> context.assertTrue(seen[0] && seen[1] && seen[2], "Hurting one pigeon should flush the whole flock"));
+    }
+
+    @GameTest(maxTicks = 100, padding = 16, environment = "red_woods_test:day")
+    public void pigeonAlertDoesNotCascade(GameTestHelper context) {
+        PigeonEntity a = context.spawn(ModEntities.PIGEON, 1, 0, 1);
+        PigeonEntity b = context.spawn(ModEntities.PIGEON, 3, 0, 3);
+        context.runAfterDelay(2, () -> a.startle(a.position().add(-3, 0, 0), false));
+        context.runAtTickTime(20, () -> {
+            context.assertTrue(a.isFlushing(), "The startled pigeon should flush");
+            context.assertFalse(b.isFlushing(), "A non-alerting startle must not flush its neighbour");
+            context.succeed();
+        });
+    }
+
+    @GameTest(maxTicks = 400, padding = 16, environment = "red_woods_test:day")
+    public void ocelotHuntsPigeon(GameTestHelper context) {
+        var ocelot = context.spawn(EntityTypes.OCELOT, 1, 0, 1);
+        PigeonEntity p = context.spawnWithNoFreeWill(ModEntities.PIGEON, 5, 0, 1);
+        context.onEachTick(() -> ocelot.setNoActionTime(0));
+        context.succeedWhen(() -> context.assertTrue(ocelot.getTarget() == p, "Ocelot should target the pigeon"));
+    }
+
+    @GameTest(maxTicks = 600, padding = 16, environment = "red_woods_test:day")
+    public void foxHuntsPigeon(GameTestHelper context) {
+        var fox = context.spawn(EntityTypes.FOX, 1, 0, 1);
+        PigeonEntity p = context.spawnWithNoFreeWill(ModEntities.PIGEON, 5, 0, 1);
+        context.onEachTick(() -> fox.setNoActionTime(0));
+        context.succeedWhen(() -> context.assertTrue(fox.getTarget() == p, "Fox should target the pigeon"));
+    }
+
+    @GameTest(maxTicks = 200, padding = 16)
+    public void tamedCatIgnoresPigeon(GameTestHelper context) {
+        var cat = context.spawn(EntityTypes.CAT, 1, 0, 1);
+        cat.tame(context.makeMockPlayer(GameType.SURVIVAL));
+        PigeonEntity p = context.spawnWithNoFreeWill(ModEntities.PIGEON, 5, 0, 1);
+        context.runAtTickTime(180, () -> {
+            context.assertTrue(cat.getTarget() != p, "Tamed cat must not hunt pigeons");
+            context.succeed();
+        });
+    }
+
+    @GameTest(maxTicks = 300, padding = 16, environment = "red_woods_test:day")
+    public void pigeonNoticesPredatorAndFlees(GameTestHelper context) {
+        context.spawnWithNoFreeWill(EntityTypes.OCELOT, 1, 0, 1);
+        PigeonEntity p = context.spawn(ModEntities.PIGEON, 4, 0, 1);
+        boolean[] flushed = {false};
+        context.onEachTick(() -> flushed[0] |= p.isFlushing());
+        context.succeedWhen(() -> context.assertTrue(flushed[0], "Pigeon should notice the ocelot and flee"));
+    }
+
+    @GameTest(skyAccess = true, maxTicks = 600, padding = 16, environment = "red_woods_test:night") // own batch: night would otherwise send other tests' birds roosting
+    public void pigeonRoostsInTreeAtNight(GameTestHelper context) {
+        context.setBlock(4, 1, 4, Blocks.OAK_LOG);
+        context.setBlock(4, 2, 4, Blocks.OAK_LEAVES);
+        PigeonEntity p = context.spawn(ModEntities.PIGEON, 1, 0, 1);
+        double roostY = context.absolutePos(new BlockPos(4, 3, 4)).getY();
+        context.succeedWhen(() -> context.assertTrue(p.getY() >= roostY - 0.01
+                && Mth.lengthSquared(p.getX() - context.absolutePos(new BlockPos(4, 3, 4)).getX() - 0.5,
+                        p.getZ() - context.absolutePos(new BlockPos(4, 3, 4)).getZ() - 0.5) < 2,
+                "Pigeon should roost on the treetop, at " + context.relativePos(p.blockPosition())));
+    }
+
+    /** Stops a pigeon starting flights of its own (it still answers calls); flightCooldown is package-private. */
+    private static void noOwnFlights(PigeonEntity p) {
+        try {
+            var field = PigeonEntity.class.getDeclaredField("flightCooldown");
+            field.setAccessible(true);
+            field.setInt(p, Integer.MAX_VALUE);
+        } catch (ReflectiveOperationException e) {
+            throw new AssertionError(e);
+        }
+    }
+
+    /** Stone slab two thick (y 0-1, surface y=2) over [x0,x1] x [z0,z1], with a one-deep pond at y=1 over [px0,px1] x [pz0,pz1] (pass px0 > px1 for none). */
+    private static void buildFlightFloor(GameTestHelper context, int x0, int x1, int z0, int z1, int px0, int px1, int pz0, int pz1) {
+        for (int x = x0; x <= x1; x++) {
+            for (int z = z0; z <= z1; z++) {
+                context.setBlock(x, 0, z, Blocks.STONE);
+                boolean pond = x >= px0 && x <= px1 && z >= pz0 && z <= pz1;
+                context.setBlock(x, 1, z, pond ? Blocks.WATER : Blocks.STONE);
+            }
+        }
+    }
+
+    @GameTest(skyAccess = true, maxTicks = 600, padding = 16, environment = "red_woods_test:day")
+    public void pigeonFlushLandsOnDryGround(GameTestHelper context) {
+        buildFlightFloor(context, -12, 50, -40, 48, 18, 24, -24, 32); // pond strip across the flight path, dry ground either side
+        PigeonEntity p = context.spawn(ModEntities.PIGEON, 0, 2, 4);
+        boolean[] flushed = {false};
+        context.runAfterDelay(2, () -> p.startle(context.absoluteVec(new Vec3(-5, 2, 4)), false)); // flee toward +x (test frame; the structure may be rotated), toward the pond
+        context.onEachTick(() -> flushed[0] |= p.isFlushing());
+        context.succeedWhen(() -> context.assertTrue(flushed[0] && !p.isFlushing() && p.onGround() && !p.isInWater(),
+                "Pigeon should flush and land on dry ground, flushed=" + flushed[0] + " flushing=" + p.isFlushing()
+                        + " onGround=" + p.onGround() + " inWater=" + p.isInWater() + " at " + context.relativePos(p.blockPosition())));
+    }
+
+    @GameTest(skyAccess = true, maxTicks = 100, padding = 16, environment = "red_woods_test:day")
+    public void pigeonFlightStaysLevel(GameTestHelper context) {
+        buildFlightFloor(context, -12, 50, -40, 48, 1, 0, 0, 0);
+        PigeonEntity p = context.spawn(ModEntities.PIGEON, 0, 2, 4);
+        context.runAfterDelay(2, () -> p.startle(context.absoluteVec(new Vec3(-5, 2, 4)), false));
+        double[] lastY = {0};
+        double[] lastDir = {0};
+        int[] reversals = {0};
+        context.onEachTick(() -> {
+            long t = context.getTick() - 2; // ticks since the startle
+            if (t < 20 || t > 60) return;
+            double dy = p.getY() - lastY[0];
+            if (t > 20 && Math.abs(dy) >= 0.02) {
+                if (lastDir[0] != 0 && Math.signum(dy) != lastDir[0]) reversals[0]++;
+                lastDir[0] = Math.signum(dy);
+            }
+            lastY[0] = p.getY();
+            if (t == 60) {
+                context.assertTrue(p.isFlushing(), "Pigeon should still be flying at tick 60");
+                context.assertTrue(reversals[0] <= 4, "Flight should stay level, saw " + reversals[0] + " vertical reversals");
+                context.succeed();
+            }
+        });
+    }
+
+    @GameTest(skyAccess = true, maxTicks = 600, padding = 16, environment = "red_woods_test:day")
+    public void pigeonLandsWithoutCircling(GameTestHelper context) {
+        buildFlightFloor(context, -12, 50, -40, 48, 1, 0, 0, 0);
+        PigeonEntity p = context.spawn(ModEntities.PIGEON, 0, 2, 4);
+        context.runAfterDelay(2, () -> p.startle(context.absoluteVec(new Vec3(-5, 2, 4)), false));
+        java.util.ArrayList<Float> yaws = new java.util.ArrayList<>();
+        boolean[] flushed = {false};
+        context.onEachTick(() -> {
+            flushed[0] |= p.isFlushing();
+            yaws.add(p.getYRot());
+            if (flushed[0] && !p.isFlushing() && p.onGround()) {
+                float turned = 0;
+                for (int i = Math.max(1, yaws.size() - 20); i < yaws.size(); i++) turned += Math.abs(Mth.wrapDegrees(yaws.get(i) - yaws.get(i - 1)));
+                context.assertTrue(turned < 360, "Pigeon should land without circling, turned " + turned + " degrees in its last 20 ticks");
+                context.succeed();
+            }
+        });
+    }
+
+    @GameTest(skyAccess = true, maxTicks = 400, padding = 16, environment = "red_woods_test:day")
+    public void pigeonInWaterFliesOut(GameTestHelper context) {
+        buildFlightFloor(context, -24, 32, -24, 32, 2, 6, 2, 6); // 5x5 pool in the middle of a big dry floor
+        PigeonEntity p = context.spawn(ModEntities.PIGEON, 4, 1, 4);
+        context.onEachTick(() -> p.setNoActionTime(0));
+        boolean[] wasInWater = {false};
+        context.onEachTick(() -> wasInWater[0] |= p.isInWater());
+        context.succeedWhen(() -> context.assertTrue(wasInWater[0] && p.onGround() && !p.isInWater(),
+                "Pigeon should take off from the water and land on dry ground, wasInWater=" + wasInWater[0]
+                        + " onGround=" + p.onGround() + " inWater=" + p.isInWater() + " at " + context.relativePos(p.blockPosition())));
+    }
+
+    @GameTest(skyAccess = true, maxTicks = 1300, padding = 16, environment = "red_woods_test:day")
+    public void pigeonFlockMostlyGrounded(GameTestHelper context) {
+        buildFlightFloor(context, -1, 12, -1, 12, 1, 0, 0, 0);
+        for (int i = -1; i <= 12; i++) { // 12x12 pen: stone walls and a roof leave a 4-high room (y 2-5)
+            for (int y = 2; y <= 5; y++) {
+                context.setBlock(i, y, -1, Blocks.STONE);
+                context.setBlock(i, y, 12, Blocks.STONE);
+                context.setBlock(-1, y, i, Blocks.STONE);
+                context.setBlock(12, y, i, Blocks.STONE);
+            }
+            for (int z = -1; z <= 12; z++) context.setBlock(i, 6, z, Blocks.STONE);
+        }
+        java.util.List<PigeonEntity> flock = new java.util.ArrayList<>();
+        for (int i = 0; i < 8; i++) flock.add(context.spawn(ModEntities.PIGEON, 3 + i % 4, 2, 4 + i / 4 * 2));
+        context.onEachTick(() -> flock.forEach(p -> p.setNoActionTime(0)));
+        int[] grounded = {0}, samples = {0};
+        for (int t = 20; t <= 1200; t += 20) {
+            context.runAfterDelay(t, () -> {
+                for (PigeonEntity p : flock) {
+                    samples[0]++;
+                    if (p.onGround()) grounded[0]++;
+                }
+            });
+        }
+        context.runAfterDelay(1201, () -> {
+            double ratio = grounded[0] / (double) samples[0];
+            context.assertTrue(ratio >= 0.7, "Flock should be mostly on the ground, grounded ratio " + ratio + " (" + grounded[0] + "/" + samples[0] + ")");
             context.succeed();
         });
     }

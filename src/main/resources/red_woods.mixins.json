@@ -11,7 +11,8 @@
 		"LoomMenuMixin",
 		"BambooStalkBlockMixin",
 		"BambooSaplingBlockMixin",
-		"PoiTypesInvoker"
+		"PoiTypesInvoker",
+		"PredatorHuntsPigeonMixin"
 	],
 	"injectors": {
 		"defaultRequire": 1

@@ -11,6 +11,10 @@ public final class ModSounds {
 	public static final SoundEvent CROW_HURT = register("entity.crow.hurt");
 	public static final SoundEvent CROW_DEATH = register("entity.crow.death");
 
+	public static final SoundEvent PIGEON_COO = register("entity.pigeon.coo");
+	public static final SoundEvent PIGEON_HURT = register("entity.pigeon.hurt");
+	public static final SoundEvent PIGEON_DEATH = register("entity.pigeon.death");
+
 	private ModSounds() {}
 
 	private static SoundEvent register(String name) {

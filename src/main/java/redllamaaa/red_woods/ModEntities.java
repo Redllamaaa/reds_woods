@@ -7,6 +7,7 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.level.biome.Biome;
+import net.minecraft.world.level.biome.Biomes;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MobCategory;
 import net.minecraft.world.entity.Entity;
@@ -23,6 +24,7 @@ import net.fabricmc.fabric.api.biome.v1.BiomeModifications;
 import net.fabricmc.fabric.api.biome.v1.BiomeSelectors;
 import redllamaaa.red_woods.entity.CrowEntity;
 import redllamaaa.red_woods.entity.DuckEntity;
+import redllamaaa.red_woods.entity.PigeonEntity;
 import redllamaaa.red_woods.entity.ThrownCrowEgg;
 
 public final class ModEntities {
@@ -37,6 +39,10 @@ public final class ModEntities {
 			EntityType.Builder.of(CrowEntity::new, MobCategory.CREATURE).sized(0.5F, 0.8F).clientTrackingRange(8));
 	public static final SpawnEggItem CROW_SPAWN_EGG = ModBlocks.registerItem("crow_spawn_egg",
 			properties -> new SpawnEggItem(properties.spawns(CROW).dispensed(DispenseBehaviorIds.SPAWN_EGG)));
+	public static final EntityType<PigeonEntity> PIGEON = register("pigeon",
+			EntityType.Builder.of(PigeonEntity::new, MobCategory.CREATURE).sized(0.5F, 0.6F).clientTrackingRange(8));
+	public static final SpawnEggItem PIGEON_SPAWN_EGG = ModBlocks.registerItem("pigeon_spawn_egg",
+			properties -> new SpawnEggItem(properties.spawns(PIGEON).dispensed(DispenseBehaviorIds.SPAWN_EGG)));
 	public static final Item CROW_FEATHER = ModBlocks.registerItem("crow_feather", Item::new);
 	public static final Item CROW_EGG = ModBlocks.registerItem("crow_egg", CrowEggItem::new);
 	public static final EntityType<ThrownCrowEgg> THROWN_CROW_EGG = register("crow_egg",
@@ -62,6 +68,7 @@ public final class ModEntities {
 	public static void init() {
 		FabricDefaultAttributeRegistry.register(DUCK, DuckEntity.createAttributes());
 		FabricDefaultAttributeRegistry.register(CROW, CrowEntity.createAttributes());
+		FabricDefaultAttributeRegistry.register(PIGEON, PigeonEntity.createAttributes());
 		// ponytail: polls every player each tick (two tag reads); a mixin on ServerPlayer#setShoulderEntity* if it ever shows in a profiler
 		ServerTickEvents.END_LEVEL_TICK.register(level -> level.players().forEach(player -> {
 			int crows = (isCrow(player.getShoulderEntityLeft()) ? 1 : 0) | (isCrow(player.getShoulderEntityRight()) ? 2 : 0);
@@ -69,5 +76,7 @@ public final class ModEntities {
 		}));
 		BiomeModifications.addSpawn(BiomeSelectors.includeByKey(DAPPLED_FOREST), MobCategory.CREATURE, DUCK, 10, 1, 4);
 		BiomeModifications.addSpawn(BiomeSelectors.includeByKey(DAPPLED_FOREST), MobCategory.CREATURE, CROW, 10, 3, 5); // crows live in flocks
+		BiomeModifications.addSpawn(BiomeSelectors.includeByKey(Biomes.PLAINS, Biomes.SUNFLOWER_PLAINS, Biomes.MEADOW,
+				Biomes.FOREST, Biomes.BIRCH_FOREST, Biomes.SAVANNA), MobCategory.CREATURE, PIGEON, 8, 4, 8);
 	}
 }

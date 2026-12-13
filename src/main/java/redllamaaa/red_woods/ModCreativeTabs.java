@@ -35,6 +35,7 @@ public final class ModCreativeTabs {
                 }
                 output.accept(ModEntities.DUCK_SPAWN_EGG);
                 output.accept(ModEntities.CROW_SPAWN_EGG);
+                output.accept(ModEntities.PIGEON_SPAWN_EGG);
                 output.accept(ModFoods.RAW_BIRD);
                 output.accept(ModFoods.COOKED_BIRD);
                 output.accept(ModEntities.CROW_FEATHER);
@@ -50,6 +51,7 @@ public final class ModCreativeTabs {
                 .register(output -> {
                     output.accept(new ItemStack(ModEntities.DUCK_SPAWN_EGG));
                     output.accept(new ItemStack(ModEntities.CROW_SPAWN_EGG));
+                    output.accept(new ItemStack(ModEntities.PIGEON_SPAWN_EGG));
                 });
     }
 }
