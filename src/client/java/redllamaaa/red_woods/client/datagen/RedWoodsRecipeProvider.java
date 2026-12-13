@@ -323,6 +323,13 @@ public class RedWoodsRecipeProvider extends FabricRecipeProvider {
                         .define('#', ModWoods.PALO_VERDE.strippedLog)
                         .unlockedBy("has_stripped_palo_verde_log", has(ModWoods.PALO_VERDE.strippedLog))
                         .save(output);
+                shaped(RecipeCategory.DECORATIONS, ModWoods.WISTERIA_SHELF, 6)
+                        .pattern("###")
+                        .pattern("   ")
+                        .pattern("###")
+                        .define('#', ModWoods.WISTERIA.strippedLog)
+                        .unlockedBy("has_stripped_wisteria_log", has(ModWoods.WISTERIA.strippedLog))
+                        .save(output);
 
                 for (int i = 0; i < ModFlowers.NAMES.size(); i++) {
                     String name = ModFlowers.NAMES.get(i);
@@ -376,6 +383,13 @@ public class RedWoodsRecipeProvider extends FabricRecipeProvider {
                         .requires(yellowDye)
                         .unlockedBy("has_sapling", has(ItemTags.SAPLINGS))
                         .unlockedBy("has_yellow_dye", has(yellowDye))
+                        .save(output);
+                Item purpleDye = Items.DYE.pick(DyeColor.PURPLE);
+                shapeless(RecipeCategory.MISC, ModWoods.WISTERIA_SAPLING)
+                        .requires(ItemTags.SAPLINGS)
+                        .requires(purpleDye)
+                        .unlockedBy("has_sapling", has(ItemTags.SAPLINGS))
+                        .unlockedBy("has_purple_dye", has(purpleDye))
                         .save(output);
 
 

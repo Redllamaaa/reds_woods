@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "red_woods:wisteria_planks",
+  "result": {
+    "id": "red_woods:wisteria_stairs"
+  }
+}

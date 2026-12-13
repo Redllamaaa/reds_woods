@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    "minecraft:barrel",
+    "red_woods:wisteria_planks"
+  ],
+  "result": {
+    "id": "red_woods:wisteria_barrel"
+  }
+}

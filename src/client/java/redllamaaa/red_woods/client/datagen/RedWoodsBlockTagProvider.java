@@ -63,7 +63,7 @@ public class RedWoodsBlockTagProvider extends FabricTagsProvider.BlockTagsProvid
         }
         builder(BlockTags.SAPLINGS)
                 .add(key(ModWoods.WILLOW_SAPLING), key(ModWoods.FEVER_SAPLING),
-                        key(ModWoods.PINK_JACARANDA_SAPLING), key(ModWoods.BLUE_TIMBER_PINE_SAPLING), key(ModWoods.PALO_VERDE_SAPLING));
+                        key(ModWoods.PINK_JACARANDA_SAPLING), key(ModWoods.BLUE_TIMBER_PINE_SAPLING), key(ModWoods.PALO_VERDE_SAPLING), key(ModWoods.WISTERIA_SAPLING));
         builder(BlockTags.MINEABLE_WITH_HOE)
                 .add(key(ModBlocks.ORANGE_MOSS), key(ModBlocks.ORANGE_MOSS_CARPET));
         builder(BlockTags.WASHED_AWAY_BY_FLUIDS).add(key(ModBlocks.ORANGE_MOSS_CARPET),
@@ -79,7 +79,7 @@ public class RedWoodsBlockTagProvider extends FabricTagsProvider.BlockTagsProvid
         builder(BlockTags.SUPPORTS_SMALL_DRIPLEAF).add(key(ModBlocks.ORANGE_MOSS));
         builder(BlockTags.LEAVES).add(key(ModWoods.WILLOW.leaves), key(ModWoods.WILLOW_LEAVES_SPECKLED),
                 key(ModWoods.FEVER.leaves), key(ModWoods.PINK_JACARANDA.leaves),
-                key(ModWoods.BLUE_TIMBER_PINE.leaves), key(ModWoods.PALO_VERDE.leaves));
+                key(ModWoods.BLUE_TIMBER_PINE.leaves), key(ModWoods.PALO_VERDE.leaves), key(ModWoods.WISTERIA.leaves));
         for (ModBookshelves.Variant bookshelf : ModBookshelves.all()) {
             builder(BlockTags.MINEABLE_WITH_AXE).add(key(bookshelf.block()));
             builder(BlockTags.ENCHANTMENT_POWER_PROVIDER).add(key(bookshelf.block()));
@@ -174,6 +174,8 @@ public class RedWoodsBlockTagProvider extends FabricTagsProvider.BlockTagsProvid
         builder(BlockTags.WOODEN_SHELVES).add(key(ModWoods.BLUE_TIMBER_PINE_SHELF));
         builder(BlockTags.MINEABLE_WITH_AXE).add(key(ModWoods.PALO_VERDE_SHELF));
         builder(BlockTags.WOODEN_SHELVES).add(key(ModWoods.PALO_VERDE_SHELF));
+        builder(BlockTags.MINEABLE_WITH_AXE).add(key(ModWoods.WISTERIA_SHELF));
+        builder(BlockTags.WOODEN_SHELVES).add(key(ModWoods.WISTERIA_SHELF));
     }
 
     private static ResourceKey<Block> key(Block block) {
