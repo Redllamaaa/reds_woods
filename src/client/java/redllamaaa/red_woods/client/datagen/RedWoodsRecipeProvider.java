@@ -44,6 +44,10 @@ public class RedWoodsRecipeProvider extends FabricRecipeProvider {
                 addVariantRecipes();
                 addHydrangeaDyeRecipes();
                 addOrangeMossRecipes();
+                shaped(RecipeCategory.DECORATIONS, ModWoods.BLACK_BAMBOO_STALK, 8)
+                        .pattern("BBB").pattern("BDB").pattern("BBB")
+                        .define('B', Items.BAMBOO).define('D', Items.DYE.pick(DyeColor.BLACK))
+                        .unlockedBy("has_bamboo", has(Items.BAMBOO)).save(output);
                 shapeless(RecipeCategory.BUILDING_BLOCKS, ModBlocks.HEALING_SULFUR)
                         .requires(Items.SULFUR, 8)
                         .requires(Items.GLISTERING_MELON_SLICE)

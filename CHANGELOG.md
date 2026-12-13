@@ -3,6 +3,7 @@
 ## 1.6.87+26.4 - 2026-12-13
 
 - Added Wisteria Vines: a hanging vine that grows downward like cave vines (random ticks and bone meal) but has no berries and gives no light. Climbable; drops with shears or Silk Touch, or sometimes with Fortune, like weeping vines. They can hang from leaves, like glow berry and weeping vines.
+- Added a recipe for Black Bamboo: 8 bamboo around 1 black dye makes 8 black bamboo.
 
 ## 1.6.86+26.4 - 2026-12-13
 
