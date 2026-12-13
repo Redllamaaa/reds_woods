@@ -91,9 +91,7 @@ public final class ModBlocks {
     public static <T extends Block> T register(String path, Block copyPropertiesFrom,
                                                Function<BlockBehaviour.Properties, T> factory,
                                                Consumer<Item.Properties> configureItem, boolean standalone) {
-        T block = registerBlock(path, BlockBehaviour.Properties.ofFullCopy(copyPropertiesFrom)
-                .overrideLootTable(Optional.of(ResourceKey.create(Registries.LOOT_TABLE, Red_woods.id("blocks/" + path)))),
-                factory);
+        T block = registerWithoutItem(path, copyPropertiesFrom, factory);
         if (standalone) {
             BLOCKS.add(block);
         }

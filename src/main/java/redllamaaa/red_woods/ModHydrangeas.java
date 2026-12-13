@@ -4,6 +4,8 @@ import java.util.List;
 
 import net.fabricmc.fabric.api.biome.v1.BiomeModifications;
 import net.fabricmc.fabric.api.biome.v1.BiomeSelectors;
+import net.minecraft.core.Registry;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
@@ -47,9 +49,7 @@ public final class ModHydrangeas {
     private static Block registerPotted(String id, Block flower) {
         var key = ResourceKey.create(Registries.BLOCK, Red_woods.id(id));
         var properties = BlockBehaviour.Properties.ofFullCopy(Blocks.FLOWER_POT).setId(key);
-        return net.minecraft.core.Registry.register(
-                net.minecraft.core.registries.BuiltInRegistries.BLOCK,
-                Red_woods.id(id), new FlowerPotBlock(flower, properties));
+        return Registry.register(BuiltInRegistries.BLOCK, Red_woods.id(id), new FlowerPotBlock(flower, properties));
     }
 
     public static void init() {
@@ -62,5 +62,9 @@ public final class ModHydrangeas {
 
     public static List<Block> all() {
         return List.of(BLUE, GREEN, PINK, RED, VIOLET, WHITE);
+    }
+
+    public static List<Block> pottedAll() {
+        return List.of(POTTED_BLUE, POTTED_GREEN, POTTED_PINK, POTTED_RED, POTTED_VIOLET, POTTED_WHITE);
     }
 }
