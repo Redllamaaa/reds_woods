@@ -3,6 +3,7 @@
 ## 1.6.84+26.4 - 2026-12-13
 
 - Added the Blue Timber Pine wood family: log, stripped log, wood, planks, leaves, sapling (grows the yellow fever tree structure for now, crafted from a sapling and blue dye), stairs, slab, fence, fence gate, door, trapdoor, pressure plate, button, sign, hanging sign, boat, chest boat, shelf, chest, barrel, crafting table, bookshelf, chiseled bookshelf, lectern and beehive.
+- Added the Blue Timber Pine sign gui texture.
 
 ## 1.6.83+26.4 - 2026-12-13
 
