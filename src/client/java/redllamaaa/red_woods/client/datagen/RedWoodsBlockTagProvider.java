@@ -155,6 +155,8 @@ public class RedWoodsBlockTagProvider extends FabricTagsProvider.BlockTagsProvid
         builder(BlockTags.MINEABLE_WITH_AXE).add(key(ModWoods.BLACK_BAMBOO_SHELF));
         builder(BlockTags.WOODEN_SHELVES).add(key(ModWoods.BLACK_BAMBOO_SHELF));
         builder(BlockTags.MINEABLE_WITH_AXE).add(key(ModWoods.BLACK_BAMBOO_STALK));
+        // bamboo only survives on blocks in this tag, including its own sapling and stalks
+        builder(BlockTags.SUPPORTS_BAMBOO).add(key(ModWoods.BLACK_BAMBOO_STALK), key(ModWoods.BLACK_BAMBOO_SAPLING));
         builder(BlockTags.MINEABLE_WITH_AXE).add(key(ModWoods.BLACK_BAMBOO_MOSAIC));
         // mod blocks have no tags attached while datagen runs, so addMiningToolTags cannot see the mosaic's axe tag
         for (ModBlocks.StairSlabVariant mosaic : ModBlocks.stairSlabVariants()) {
