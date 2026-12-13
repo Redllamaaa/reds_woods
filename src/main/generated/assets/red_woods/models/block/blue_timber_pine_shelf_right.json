@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/template_shelf_right",
+  "textures": {
+    "all": "red_woods:block/blue_timber_pine_shelf",
+    "particle": "red_woods:block/stripped_blue_timber_pine_log"
+  }
+}

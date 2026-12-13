@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "red_woods:block/blue_timber_pine_slab"
+    },
+    "type=double": {
+      "model": "red_woods:block/blue_timber_pine_planks"
+    },
+    "type=top": {
+      "model": "red_woods:block/blue_timber_pine_slab_top"
+    }
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "powered=false": {
+      "model": "red_woods:block/blue_timber_pine_pressure_plate"
+    },
+    "powered=true": {
+      "model": "red_woods:block/blue_timber_pine_pressure_plate_down"
+    }
+  }
+}

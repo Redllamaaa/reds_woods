@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "#": "red_woods:blue_timber_pine_planks",
+    "S": "red_woods:blue_timber_pine_slab"
+  },
+  "pattern": [
+    "#S#",
+    "# #",
+    "#S#"
+  ],
+  "result": {
+    "id": "red_woods:blue_timber_pine_barrel"
+  }
+}

@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.6.84+26.4 - 2026-12-13
+
+- Added the Blue Timber Pine wood family: log, stripped log, wood, planks, leaves, sapling (grows the yellow fever tree structure for now, crafted from a sapling and blue dye), stairs, slab, fence, fence gate, door, trapdoor, pressure plate, button, sign, hanging sign, boat, chest boat, shelf, chest, barrel, crafting table, bookshelf, chiseled bookshelf, lectern and beehive.
+
 ## 1.6.83+26.4 - 2026-12-13
 
 - Added Black Bamboo, a bamboo-style wood: black bamboo (placeable plant that grows like bamboo, plus a sapling stage that drops it), black bamboo block and stripped block, mosaic with stairs and slab, planks and the usual planks set, shelf, chest, barrel, bookshelf, chiseled bookshelf, lectern, beehive, crafting table, signs, raft and chest raft. No wood, stripped wood or leaves blocks, like vanilla bamboo.

@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/door_top_right",
+  "textures": {
+    "bottom": "red_woods:block/blue_timber_pine_door_bottom",
+    "top": "red_woods:block/blue_timber_pine_door_top"
+  }
+}
