@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "red_woods:blue_timber_pine_planks",
+  "result": {
+    "id": "red_woods:blue_timber_pine_stairs"
+  }
+}

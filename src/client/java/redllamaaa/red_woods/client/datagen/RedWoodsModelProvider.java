@@ -96,7 +96,7 @@ public class RedWoodsModelProvider extends FabricModelProvider {
             createChiseledBookshelf(gen, bookshelf.chiseledBlock());
         }
         gen.createTrivialBlock(ModWoods.WILLOW_LEAVES_SPECKLED, TexturedModel.LEAVES);
-        for (Block plant : List.of(ModWoods.WILLOW_SAPLING, ModWoods.FEVER_SAPLING, ModWoods.PINK_JACARANDA_SAPLING, ModBlocks.SHORT_YELLOW_GRASS,
+        for (Block plant : List.of(ModWoods.WILLOW_SAPLING, ModWoods.FEVER_SAPLING, ModWoods.PINK_JACARANDA_SAPLING, ModWoods.BLUE_TIMBER_PINE_SAPLING, ModBlocks.SHORT_YELLOW_GRASS,
                 ModBlocks.TALL_YELLOW_GRASS, ModBlocks.YELLOW_BUSH)) {
             gen.createCrossBlockWithDefaultItem(plant, BlockModelGenerators.PlantType.NOT_TINTED);
         }
@@ -111,6 +111,7 @@ public class RedWoodsModelProvider extends FabricModelProvider {
         gen.createShelf(ModWoods.FEVER_SHELF, ModWoods.FEVER.strippedLog);
         gen.createShelf(ModWoods.BLACK_BAMBOO_SHELF, ModWoods.BLACK_BAMBOO.strippedLog);
         gen.createShelf(ModWoods.PINK_JACARANDA_SHELF, ModWoods.PINK_JACARANDA.strippedLog);
+        gen.createShelf(ModWoods.BLUE_TIMBER_PINE_SHELF, ModWoods.BLUE_TIMBER_PINE.strippedLog);
         gen.createShelf(ModWoods.DARK_OAK_PLANK_SHELF, Blocks.DARK_OAK_PLANKS);
         // Basalt blocks have no plain texture: basalt -> top, polished basalt -> side (smooth_basalt exists).
         for (var e : Map.of(Blocks.BASALT, "_top", Blocks.POLISHED_BASALT, "_side").entrySet()) {

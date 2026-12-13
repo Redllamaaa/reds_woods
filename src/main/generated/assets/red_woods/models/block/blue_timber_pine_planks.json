@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/cube_all",
+  "textures": {
+    "all": "red_woods:block/blue_timber_pine_planks"
+  }
+}
