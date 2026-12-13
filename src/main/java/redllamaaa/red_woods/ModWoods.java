@@ -8,6 +8,8 @@ import java.util.Set;
 import net.fabricmc.fabric.api.object.builder.v1.block.entity.FabricBlockEntityType;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.Identifier;
+import net.minecraft.world.level.block.BambooSaplingBlock;
+import net.minecraft.world.level.block.BambooStalkBlock;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.LeavesBlock;
@@ -20,12 +22,20 @@ public final class ModWoods {
     public static WoodFamily WILLOW;
     public static Block WILLOW_SAPLING;
     public static Block WILLOW_LEAVES_SPECKLED;
+
     public static Block DARK_OAK_PLANK_SHELF;
     public static Block WILLOW_SHELF;
 
     public static WoodFamily FEVER;
     public static Block FEVER_SAPLING;
     public static Block FEVER_SHELF;
+
+    public static WoodFamily BLACK_BAMBOO;
+    public static Block BLACK_BAMBOO_SHELF;
+    /** The growing plant; its item is the black bamboo that is placed and dropped. */
+    public static Block BLACK_BAMBOO_STALK;
+    public static Block BLACK_BAMBOO_SAPLING;
+    public static Block BLACK_BAMBOO_MOSAIC;
 
     /** Vanilla woods that get Red Woods chest, barrel, bookshelf, lectern, beehive and crafting-table variants. */
     static final List<String> VANILLA_WOODS = List.of("oak", "spruce", "birch", "jungle", "acacia", "dark_oak",
@@ -57,6 +67,16 @@ public final class ModWoods {
         FEVER_SHELF = ModBlocks.registerWooden(
                 "fever_shelf", Blocks.OAK_SHELF, ShelfBlock::new, properties -> {}, true);
 
+        BLACK_BAMBOO = new WoodFamily("black_bamboo", true);
+        BLACK_BAMBOO_SHELF = ModBlocks.registerWooden(
+                "black_bamboo_shelf", Blocks.OAK_SHELF, ShelfBlock::new, properties -> {}, true);
+        BLACK_BAMBOO_STALK = ModBlocks.register("black_bamboo", Blocks.BAMBOO, BambooStalkBlock::new);
+        BLACK_BAMBOO_SAPLING = ModBlocks.registerWithoutItem("black_bamboo_sapling", Blocks.BAMBOO_SAPLING,
+                BambooSaplingBlock::new);
+        BLACK_BAMBOO_MOSAIC = ModBlocks.registerWooden("black_bamboo_mosaic", Blocks.BAMBOO_MOSAIC, Block::new,
+                properties -> {}, true);
+        ModBlocks.registerStairSlabVariant("black_bamboo_mosaic", BLACK_BAMBOO_MOSAIC);
+
         ModBookshelves.registerVanillaVariants();
         ModLecterns.registerVanillaVariants();
         ModBeehives.registerVanillaVariants();
@@ -76,7 +96,7 @@ public final class ModWoods {
         }
 
         // These vanilla blocks create vanilla block entities which validate their block types.
-        addValidBlocks("shelf", Set.of(DARK_OAK_PLANK_SHELF, WILLOW_SHELF, FEVER_SHELF));
+        addValidBlocks("shelf", Set.of(DARK_OAK_PLANK_SHELF, WILLOW_SHELF, FEVER_SHELF, BLACK_BAMBOO_SHELF));
         addValidBlocks("lectern", ModLecterns.all().stream().map(ModLecterns.Variant::block).toList());
         addValidBlocks("beehive", ModBeehives.all().stream().map(ModBeehives.Variant::block).toList());
         for (ModBookshelves.Variant variant : ModBookshelves.all()) {

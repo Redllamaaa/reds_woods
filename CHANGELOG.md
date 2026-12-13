@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.6.81+26.4 - 2026-12-13
+
+- Added Black Bamboo, a bamboo-style wood: black bamboo (placeable plant that grows like bamboo, plus a sapling stage that drops it), black bamboo block and stripped block, mosaic with stairs and slab, planks and the usual planks set, shelf, chest, barrel, bookshelf, chiseled bookshelf, lectern, beehive, crafting table, signs, raft and chest raft. No wood, stripped wood or leaves blocks, like vanilla bamboo.
+- `WoodFamily` has a bamboo mode (`_block` logs, rafts, no wood or leaves) used by Black Bamboo.
+- Internal: mixins make vanilla's bamboo stalk and sapling logic place, grow and pick-block black bamboo instead of the green one.
+
 ## 1.6.80+26.4 - 2026-12-11
 
 - Updated to Minecraft 26.4 (Fabric API 0.169.3+26.4, Fabric Loader 0.20.1).

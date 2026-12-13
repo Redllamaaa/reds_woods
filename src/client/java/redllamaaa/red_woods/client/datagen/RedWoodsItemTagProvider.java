@@ -104,8 +104,7 @@ public final class RedWoodsItemTagProvider extends FabricTagsProvider.ItemTagsPr
         }
 
         for (WoodFamily family : WoodFamily.all()) {
-            builder(ItemTags.LOGS_THAT_BURN).add(key(family.log.asItem()), key(family.strippedLog.asItem()),
-                    key(family.wood.asItem()), key(family.strippedWood.asItem()));
+            family.logBlocks().forEach(block -> builder(ItemTags.LOGS_THAT_BURN).add(key(block.asItem())));
             builder(ItemTags.PLANKS).add(key(family.planks.asItem()));
             builder(ItemTags.WOODEN_STAIRS).add(key(family.stairs.asItem()));
             builder(ItemTags.WOODEN_SLABS).add(key(family.slab.asItem()));

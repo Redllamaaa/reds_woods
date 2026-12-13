@@ -76,9 +76,14 @@ public class RedWoodsModelProvider extends FabricModelProvider {
                     .pressurePlate(f.pressurePlate);
 
             // Logs: vertical + horizontal variants, and the all-bark "wood" block
-            gen.woodProvider(f.log).logWithHorizontal(f.log).wood(f.wood);
-            gen.woodProvider(f.strippedLog).logWithHorizontal(f.strippedLog).wood(f.strippedWood);
-            gen.createTrivialBlock(f.leaves, TexturedModel.LEAVES);
+            if (f.bamboo) {
+                gen.woodProvider(f.log).logWithHorizontal(f.log);
+                gen.woodProvider(f.strippedLog).logWithHorizontal(f.strippedLog);
+            } else {
+                gen.woodProvider(f.log).logWithHorizontal(f.log).wood(f.wood);
+                gen.woodProvider(f.strippedLog).logWithHorizontal(f.strippedLog).wood(f.strippedWood);
+                gen.createTrivialBlock(f.leaves, TexturedModel.LEAVES);
+            }
 
             gen.createDoor(f.door);
             gen.createTrapdoor(f.trapdoor);
@@ -104,6 +109,7 @@ public class RedWoodsModelProvider extends FabricModelProvider {
         gen.createFullAndCarpetBlocks(ModBlocks.ORANGE_MOSS, ModBlocks.ORANGE_MOSS_CARPET);
         gen.createShelf(ModWoods.WILLOW_SHELF, ModWoods.WILLOW.strippedLog);
         gen.createShelf(ModWoods.FEVER_SHELF, ModWoods.FEVER.strippedLog);
+        gen.createShelf(ModWoods.BLACK_BAMBOO_SHELF, ModWoods.BLACK_BAMBOO.strippedLog);
         gen.createShelf(ModWoods.DARK_OAK_PLANK_SHELF, Blocks.DARK_OAK_PLANKS);
         // Basalt blocks have no plain texture: basalt -> top, polished basalt -> side (smooth_basalt exists).
         for (var e : Map.of(Blocks.BASALT, "_top", Blocks.POLISHED_BASALT, "_side").entrySet()) {
@@ -170,10 +176,11 @@ public class RedWoodsModelProvider extends FabricModelProvider {
             gen.generateFlatItem(item, ModelTemplates.FLAT_ITEM);
         }
         for (WoodFamily f : WoodFamily.all()) {
+            String vessel = f.bamboo ? "_raft" : "_boat";
             gen.generateFlatItem(f.boatItem,
-                    Red_woods.id("item/" + f.name + "_boat"), ModelTemplates.FLAT_ITEM);
+                    Red_woods.id("item/" + f.name + vessel), ModelTemplates.FLAT_ITEM);
             gen.generateFlatItem(f.chestBoatItem,
-                    Red_woods.id("item/" + f.name + "_chest_boat"), ModelTemplates.FLAT_ITEM);
+                    Red_woods.id("item/" + f.name + "_chest" + vessel), ModelTemplates.FLAT_ITEM);
         }
     }
 
