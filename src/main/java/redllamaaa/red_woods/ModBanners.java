@@ -39,14 +39,12 @@ public final class ModBanners {
         Block standing = Registry.register(BuiltInRegistries.BLOCK, Red_woods.id(path),
                 new BannerBlock(DyeColor.WHITE, BlockBehaviour.Properties.of().noCollision()
                         .setId(standingKey)
-                        .overrideLootTable(java.util.Optional.of(ResourceKey.create(Registries.LOOT_TABLE,
-                                Red_woods.id("blocks/" + path))))));
+                        .overrideLootTable(lootTable(path))));
         ModBlocks.trackLootTableBlock(standing);
         Block wall = Registry.register(BuiltInRegistries.BLOCK, Red_woods.id("wall_" + path),
                 new WallBannerBlock(DyeColor.WHITE, BlockBehaviour.Properties.of().noCollision()
                         .setId(wallKey)
-                        .overrideLootTable(java.util.Optional.of(ResourceKey.create(Registries.LOOT_TABLE,
-                                Red_woods.id("blocks/wall_" + path))))));
+                        .overrideLootTable(lootTable("wall_" + path))));
         ModBlocks.trackLootTableBlock(wall);
 
         ResourceKey<Item> itemKey = ResourceKey.create(Registries.ITEM, Red_woods.id(path));
@@ -58,6 +56,10 @@ public final class ModBanners {
                 new BannerItem(standing, wall, new Item.Properties().setId(itemKey)
                         .component(DataComponents.BANNER_PATTERNS, layers)));
         BANNERS.add(new Banner(standing, wall, item));
+    }
+
+    private static java.util.Optional<ResourceKey<net.minecraft.world.level.storage.loot.LootTable>> lootTable(String path) {
+        return java.util.Optional.of(ResourceKey.create(Registries.LOOT_TABLE, Red_woods.id("blocks/" + path)));
     }
 
     public static List<Banner> all() {

@@ -65,8 +65,7 @@ public final class RedWoodsBlockLootProvider extends FabricBlockLootSubProvider 
         for (ModBookshelves.Variant bookshelf : ModBookshelves.all()) {
             add(bookshelf.chiseledBlock(), createSilkTouchOnlyTable(bookshelf.chiseledBlock()));
         }
-        for (Block potted : List.of(ModHydrangeas.POTTED_BLUE, ModHydrangeas.POTTED_GREEN, ModHydrangeas.POTTED_PINK,
-                ModHydrangeas.POTTED_RED, ModHydrangeas.POTTED_VIOLET, ModHydrangeas.POTTED_WHITE)) {
+        for (Block potted : ModHydrangeas.pottedAll()) {
             add(potted, createPotFlowerItemTable(((FlowerPotBlock) potted).getPotted()));
         }
         for (ModBanners.Banner banner : ModBanners.all()) {
