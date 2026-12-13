@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.6.87+26.4 - 2026-12-13
+
+- Added Wisteria Vines: a hanging vine that grows downward like cave vines (random ticks and bone meal) but has no berries and gives no light. Climbable; drops with shears or Silk Touch, or sometimes with Fortune, like weeping vines. They can hang from leaves, like glow berry and weeping vines.
+
 ## 1.6.86+26.4 - 2026-12-13
 
 - Added the Wisteria wood family: log, stripped log, wood, planks, leaves, sapling (grows the yellow fever tree structure for now, crafted from a sapling and purple dye), stairs, slab, fence, fence gate, door, trapdoor, pressure plate, button, sign, hanging sign, boat, chest boat, shelf, chest, barrel, crafting table, bookshelf, chiseled bookshelf, lectern and beehive.

@@ -61,6 +61,7 @@ public class RedWoodsBlockTagProvider extends FabricTagsProvider.BlockTagsProvid
             builder(BlockTags.WALLS).add(key(variant.block()));
             addMiningToolTags(variant.material(), variant.block());
         }
+        builder(BlockTags.CLIMBABLE).add(key(ModWoods.WISTERIA_VINES), key(ModWoods.WISTERIA_VINES_PLANT));
         builder(BlockTags.SAPLINGS)
                 .add(key(ModWoods.WILLOW_SAPLING), key(ModWoods.FEVER_SAPLING),
                         key(ModWoods.PINK_JACARANDA_SAPLING), key(ModWoods.BLUE_TIMBER_PINE_SAPLING), key(ModWoods.PALO_VERDE_SAPLING), key(ModWoods.WISTERIA_SAPLING));

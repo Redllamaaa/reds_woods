@@ -17,6 +17,8 @@ import net.minecraft.world.level.block.ShelfBlock;
 import java.util.Optional;
 import net.minecraft.core.Vec3i;
 import redllamaaa.red_woods.block.StructureSaplingBlock;
+import redllamaaa.red_woods.block.WisteriaVinesBlock;
+import redllamaaa.red_woods.block.WisteriaVinesPlantBlock;
 
 public final class ModWoods {
     public static WoodFamily WILLOW;
@@ -48,6 +50,9 @@ public final class ModWoods {
     public static WoodFamily WISTERIA;
     public static Block WISTERIA_SAPLING;
     public static Block WISTERIA_SHELF;
+    /** Hanging vine tip (has the item) and its stem. */
+    public static Block WISTERIA_VINES;
+    public static Block WISTERIA_VINES_PLANT;
 
     /** Vanilla woods that get Red Woods chest, barrel, bookshelf, lectern, beehive and crafting-table variants. */
     static final List<String> VANILLA_WOODS = List.of("oak", "spruce", "birch", "jungle", "acacia", "dark_oak",
@@ -107,6 +112,9 @@ public final class ModWoods {
                         new Vec3i(12, 10, 12), new Vec3i(5, 0, 4)));
         WISTERIA_SHELF = ModBlocks.registerWooden(
                 "wisteria_shelf", Blocks.OAK_SHELF, ShelfBlock::new, properties -> {}, true);
+        WISTERIA_VINES = ModBlocks.register("wisteria_vines", Blocks.WEEPING_VINES, WisteriaVinesBlock::new);
+        WISTERIA_VINES_PLANT = ModBlocks.registerWithoutItem("wisteria_vines_plant", Blocks.WEEPING_VINES_PLANT,
+                WisteriaVinesPlantBlock::new);
         BLACK_BAMBOO = new WoodFamily("black_bamboo", true);
         BLACK_BAMBOO_SHELF = ModBlocks.registerWooden(
                 "black_bamboo_shelf", Blocks.OAK_SHELF, ShelfBlock::new, properties -> {}, true);
@@ -127,6 +135,8 @@ public final class ModWoods {
         ModBlocks.registerFlammable(BLUE_TIMBER_PINE_SAPLING, 60, 100);
         ModBlocks.registerFlammable(PALO_VERDE_SAPLING, 60, 100);
         ModBlocks.registerFlammable(WISTERIA_SAPLING, 60, 100);
+        ModBlocks.registerFlammable(WISTERIA_VINES, 15, 100);
+        ModBlocks.registerFlammable(WISTERIA_VINES_PLANT, 15, 100);
         ModBlocks.registerFlammable(WILLOW_LEAVES_SPECKLED, 30, 60);
         Set<Block> signs = new HashSet<>();
         Set<Block> hangingSigns = new HashSet<>();

@@ -32,6 +32,9 @@ public final class RedWoodsBlockLootProvider extends FabricBlockLootSubProvider 
     public void generate() {
         for (Block block : ModBlocks.lootTableBlocks()) {
             // Leaves, moss and yellow plants keep hand-authored shears, Silk Touch, Fortune and sapling drops.
+            if (block == ModWoods.WISTERIA_VINES) {
+                continue;
+            }
             if (block instanceof LeavesBlock || block instanceof HangingMossBlock || block instanceof AbstractBannerBlock
                     || block == ModBlocks.SHORT_YELLOW_GRASS || block == ModBlocks.TALL_YELLOW_GRASS
                     || block == ModBlocks.YELLOW_BUSH) {
@@ -60,6 +63,7 @@ public final class RedWoodsBlockLootProvider extends FabricBlockLootSubProvider 
             add(f.ceilingHangingSign, createSingleItemTable(f.hangingSignItem));
             add(f.wallHangingSign, createSingleItemTable(f.hangingSignItem));
         }
+        addNetherVinesDropTable(ModWoods.WISTERIA_VINES, ModWoods.WISTERIA_VINES_PLANT);
         // The sapling has no item of its own: it drops the black bamboo.
         add(ModWoods.BLACK_BAMBOO_SAPLING, createSingleItemTable(ModWoods.BLACK_BAMBOO_STALK));
         for (ModBookshelves.Variant bookshelf : ModBookshelves.all()) {

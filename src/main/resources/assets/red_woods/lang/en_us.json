@@ -711,5 +711,8 @@
   "block.red_woods.wisteria_lectern": "Wisteria Lectern",
   "item.red_woods.wisteria_lectern": "Wisteria Lectern",
   "block.red_woods.wisteria_beehive": "Wisteria Beehive",
-  "item.red_woods.wisteria_beehive": "Wisteria Beehive"
+  "item.red_woods.wisteria_beehive": "Wisteria Beehive",
+  "block.red_woods.wisteria_vines": "Wisteria Vines",
+  "item.red_woods.wisteria_vines": "Wisteria Vines",
+  "block.red_woods.wisteria_vines_plant": "Wisteria Vines Plant"
 }

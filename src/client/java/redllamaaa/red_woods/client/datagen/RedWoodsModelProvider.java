@@ -104,6 +104,7 @@ public class RedWoodsModelProvider extends FabricModelProvider {
             gen.createCrossBlockWithDefaultItem(bundle, BlockModelGenerators.PlantType.NOT_TINTED);
         }
         gen.createTrivialCube(ModBlocks.HEALING_SULFUR);
+        gen.createGrowingPlant(ModWoods.WISTERIA_VINES, ModWoods.WISTERIA_VINES_PLANT, BlockModelGenerators.PlantType.NOT_TINTED);
         gen.createHangingMoss(ModBlocks.HANGING_MOSS);
         gen.createHangingMoss(ModBlocks.HANGING_PEAT_MOSS);
         gen.createFullAndCarpetBlocks(ModBlocks.ORANGE_MOSS, ModBlocks.ORANGE_MOSS_CARPET);
@@ -179,6 +180,7 @@ public class RedWoodsModelProvider extends FabricModelProvider {
         for (var item : List.of(ModFoods.RAW_BIRD, ModFoods.COOKED_BIRD, ModEntities.CROW_FEATHER, ModEntities.CROW_EGG, ModEntities.DUCK_SPAWN_EGG, ModEntities.CROW_SPAWN_EGG)) {
             gen.generateFlatItem(item, ModelTemplates.FLAT_ITEM);
         }
+        gen.generateFlatItem(ModWoods.WISTERIA_VINES.asItem(), Red_woods.id("block/wisteria_vines"), ModelTemplates.FLAT_ITEM);
         for (WoodFamily f : WoodFamily.all()) {
             String vessel = f.bamboo ? "_raft" : "_boat";
             gen.generateFlatItem(f.boatItem,
