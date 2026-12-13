@@ -24,6 +24,7 @@ public class CrowModel extends EntityModel<CrowModel.CrowRenderState> {
 	}
 
 	private static final float PITCH = 0.9f; // forward lean in flight (rad)
+	private static final float LEG_FREQ = 1.0f; // calibration: leg cycle rate per limb-swing unit (parrot 0.6662); raise if feet still slide when running
 	private static final float SIT_DROP = 2f; // body settles onto the perch when sitting (px)
 	private static final float PIVOT_Y = 17f, PIVOT_Z = -1.5f; // body centre
 
@@ -118,11 +119,11 @@ public class CrowModel extends EntityModel<CrowModel.CrowRenderState> {
 		}
 		leftLeg.visible = rightLeg.visible = !sitting; // legs tuck under the feathers when perched
 		// head bobs forward and back twice per stride, like a strutting crow
-		head.z += (1 - f) * Mth.sin(state.walkAnimationPos * 1.3324f) * 0.8f * Math.clamp(state.walkAnimationSpeed * 2f, 0f, 1f);
+		head.z += (1 - f) * Mth.sin(state.walkAnimationPos * LEG_FREQ * 2f) * 0.8f * Math.clamp(state.walkAnimationSpeed * 2f, 0f, 1f);
 
 		idle(state);
 
-		float swing = Mth.cos(state.walkAnimationPos * 0.6662f) * 1.4f * state.walkAnimationSpeed;
+		float swing = Mth.cos(state.walkAnimationPos * LEG_FREQ) * 1.4f * state.walkAnimationSpeed;
 		leftLeg.xRot = Mth.lerp(f, swing, 1.3f); // legs tucked back in flight
 		rightLeg.xRot = Mth.lerp(f, -swing, 1.3f);
 	}

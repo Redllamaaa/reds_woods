@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "red_woods:pink_jacaranda_planks",
+  "result": {
+    "id": "red_woods:pink_jacaranda_stairs"
+  }
+}

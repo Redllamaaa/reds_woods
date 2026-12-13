@@ -302,6 +302,13 @@ public class RedWoodsRecipeProvider extends FabricRecipeProvider {
                         .define('#', ModWoods.FEVER.strippedLog)
                         .unlockedBy("has_stripped_fever_log", has(ModWoods.FEVER.strippedLog))
                         .save(output);
+                shaped(RecipeCategory.DECORATIONS, ModWoods.PINK_JACARANDA_SHELF, 6)
+                        .pattern("###")
+                        .pattern("   ")
+                        .pattern("###")
+                        .define('#', ModWoods.PINK_JACARANDA.strippedLog)
+                        .unlockedBy("has_stripped_pink_jacaranda_log", has(ModWoods.PINK_JACARANDA.strippedLog))
+                        .save(output);
 
                 for (int i = 0; i < ModFlowers.NAMES.size(); i++) {
                     String name = ModFlowers.NAMES.get(i);
@@ -335,6 +342,13 @@ public class RedWoodsRecipeProvider extends FabricRecipeProvider {
                         .unlockedBy("has_sapling", has(ItemTags.SAPLINGS))
                         .unlockedBy("has_yellow_dye", has(yellowDye))
                         .unlockedBy("has_lightblue_dye", has(lightblueDye))
+                        .save(output);
+                Item pinkDye = Items.DYE.pick(DyeColor.PINK);
+                shapeless(RecipeCategory.MISC, ModWoods.PINK_JACARANDA_SAPLING)
+                        .requires(ItemTags.SAPLINGS)
+                        .requires(pinkDye)
+                        .unlockedBy("has_sapling", has(ItemTags.SAPLINGS))
+                        .unlockedBy("has_pink_dye", has(pinkDye))
                         .save(output);
 
 

@@ -36,6 +36,9 @@ public final class ModWoods {
     public static Block BLACK_BAMBOO_STALK;
     public static Block BLACK_BAMBOO_SAPLING;
     public static Block BLACK_BAMBOO_MOSAIC;
+    public static WoodFamily PINK_JACARANDA;
+    public static Block PINK_JACARANDA_SAPLING;
+    public static Block PINK_JACARANDA_SHELF;
 
     /** Vanilla woods that get Red Woods chest, barrel, bookshelf, lectern, beehive and crafting-table variants. */
     static final List<String> VANILLA_WOODS = List.of("oak", "spruce", "birch", "jungle", "acacia", "dark_oak",
@@ -67,6 +70,13 @@ public final class ModWoods {
         FEVER_SHELF = ModBlocks.registerWooden(
                 "fever_shelf", Blocks.OAK_SHELF, ShelfBlock::new, properties -> {}, true);
 
+        PINK_JACARANDA = new WoodFamily("pink_jacaranda");
+        PINK_JACARANDA_SAPLING = ModBlocks.register(
+                "pink_jacaranda_sapling", Blocks.OAK_SAPLING,
+                properties -> new StructureSaplingBlock(properties, Red_woods.id("pink_jacaranda_tree_one"),
+                        new Vec3i(9, 11, 11), new Vec3i(4, 0, 5)));
+        PINK_JACARANDA_SHELF = ModBlocks.registerWooden(
+                "pink_jacaranda_shelf", Blocks.OAK_SHELF, ShelfBlock::new, properties -> {}, true);
         BLACK_BAMBOO = new WoodFamily("black_bamboo", true);
         BLACK_BAMBOO_SHELF = ModBlocks.registerWooden(
                 "black_bamboo_shelf", Blocks.OAK_SHELF, ShelfBlock::new, properties -> {}, true);
@@ -83,6 +93,7 @@ public final class ModWoods {
         ModBeehives.registerBeeHomeStates();
         ModBlocks.registerFlammable(WILLOW_SAPLING, 60, 100);
         ModBlocks.registerFlammable(FEVER_SAPLING, 60, 100);
+        ModBlocks.registerFlammable(PINK_JACARANDA_SAPLING, 60, 100);
         ModBlocks.registerFlammable(WILLOW_LEAVES_SPECKLED, 30, 60);
         Set<Block> signs = new HashSet<>();
         Set<Block> hangingSigns = new HashSet<>();
@@ -96,7 +107,7 @@ public final class ModWoods {
         }
 
         // These vanilla blocks create vanilla block entities which validate their block types.
-        addValidBlocks("shelf", Set.of(DARK_OAK_PLANK_SHELF, WILLOW_SHELF, FEVER_SHELF, BLACK_BAMBOO_SHELF));
+        addValidBlocks("shelf", Set.of(DARK_OAK_PLANK_SHELF, WILLOW_SHELF, FEVER_SHELF, BLACK_BAMBOO_SHELF, PINK_JACARANDA_SHELF));
         addValidBlocks("lectern", ModLecterns.all().stream().map(ModLecterns.Variant::block).toList());
         addValidBlocks("beehive", ModBeehives.all().stream().map(ModBeehives.Variant::block).toList());
         for (ModBookshelves.Variant variant : ModBookshelves.all()) {
