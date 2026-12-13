@@ -1,0 +1,43 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_palo_verde_planks": {
+      "conditions": {
+        "items": [
+          {
+            "items": "red_woods:palo_verde_planks"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_palo_verde_slab": {
+      "conditions": {
+        "items": [
+          {
+            "items": "red_woods:palo_verde_slab"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipes": "red_woods:palo_verde_chiseled_bookshelf"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_palo_verde_planks",
+      "has_palo_verde_slab"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "red_woods:palo_verde_chiseled_bookshelf"
+    ]
+  }
+}

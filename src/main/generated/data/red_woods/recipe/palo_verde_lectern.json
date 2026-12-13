@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "key": {
+    "B": "red_woods:palo_verde_bookshelf",
+    "S": "red_woods:palo_verde_slab"
+  },
+  "pattern": [
+    "SSS",
+    " B ",
+    " S "
+  ],
+  "result": {
+    "id": "red_woods:palo_verde_lectern"
+  }
+}
