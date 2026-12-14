@@ -17,6 +17,7 @@
 ## Unreleased
 
 - Internal: small cleanups in banner, hydrangea and block registration and the block loot provider; no behaviour or generated output change.
+- Internal: the long pigeon flight gametests force-load the chunks under their flight floor, so a pigeon that flies past its test's own chunks keeps ticking instead of freezing mid-air (fixes an intermittent pigeonFlushLandsOnDryGround failure).
 - Internal: crows and pigeons share one flight controller, steering and roost search instead of two copies; no behaviour change.
 - Added the Pigeon: a wild bird in blue-grey, brown and pink-necked green that spawns in groups of 4-8 in Plains, Sunflower Plains, Meadow, Forest, Birch Forest and Savanna. Pigeons forage on the ground in flocks, take short 12-24 block hops the flock follows, and the whole flock flies 20-32 blocks off when a player sprints nearby, one is hurt, or it spots a fox, wild cat or ocelot. Foxes, wild cats and ocelots hunt them, and pigeons don't always get away. They roost in trees at night and drop feathers and raw bird. Has a spawn egg. Sounds are wired up but the sound files are not in yet.
 

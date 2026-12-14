@@ -527,8 +527,16 @@ public final class RedWoodsGameTests implements CustomTestMethodInvoker {
         }
     }
 
-    /** Stone slab two thick (y 0-1, surface y=2) over [x0,x1] x [z0,z1], with a one-deep pond at y=1 over [px0,px1] x [pz0,pz1] (pass px0 > px1 for none). */
+    /**
+     * Stone slab two thick (y 0-1, surface y=2) over [x0,x1] x [z0,z1], with a one-deep pond at y=1 over [px0,px1] x [pz0,pz1] (pass px0 > px1 for none).
+     * Also force-loads the floor's chunks: gametests only force-load their own bounds, and a bird that flies past them into a
+     * chunk without entity ticking freezes mid-air. The runner unforces every forced chunk when the batch ends.
+     */
     private static void buildFlightFloor(GameTestHelper context, int x0, int x1, int z0, int z1, int px0, int px1, int pz0, int pz1) {
+        BlockPos a = context.absolutePos(new BlockPos(x0, 0, z0)), b = context.absolutePos(new BlockPos(x1, 0, z1)); // the structure may be rotated
+        for (int cx = Math.min(a.getX(), b.getX()) >> 4; cx <= Math.max(a.getX(), b.getX()) >> 4; cx++) {
+            for (int cz = Math.min(a.getZ(), b.getZ()) >> 4; cz <= Math.max(a.getZ(), b.getZ()) >> 4; cz++) context.getLevel().setChunkForced(cx, cz, true);
+        }
         for (int x = x0; x <= x1; x++) {
             for (int z = z0; z <= z1; z++) {
                 context.setBlock(x, 0, z, Blocks.STONE);
