@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.6.88+26.4 - 2026-12-14
+
+- Added the Pigeon: a wild bird in blue-grey, brown and pink-necked green that spawns in groups of 4-8 in Plains, Sunflower Plains, Meadow, Forest, Birch Forest and Savanna. Pigeons forage on the ground in flocks, take short 12-24 block hops the flock follows, and the whole flock flies 20-32 blocks off when a player sprints nearby, one is hurt, or it spots a fox, wild cat or ocelot. Foxes, wild cats and ocelots hunt them, and pigeons don't always get away. They roost in trees at night and drop feathers and raw bird. Has a spawn egg. Sounds are wired up but the sound files are not in yet.
+- Internal: small cleanups in banner, hydrangea and block registration and the block loot provider; no behaviour or generated output change.
+- Internal: the long pigeon flight gametests force-load the chunks under their flight floor, so a pigeon that flies past its test's own chunks keeps ticking instead of freezing mid-air (fixes an intermittent pigeonFlushLandsOnDryGround failure).
+- Internal: crows and pigeons share one flight controller, steering and roost search instead of two copies; no behaviour change.
+
 ## 1.6.87+26.4 - 2026-12-13
 
 - Added Wisteria Vines: a hanging vine that grows downward like cave vines (random ticks and bone meal) but has no berries and gives no light. Climbable; drops with shears or Silk Touch, or sometimes with Fortune, like weeping vines. They can hang from leaves, like glow berry and weeping vines.
@@ -13,13 +20,6 @@
 
 - Added the Palo Verde wood family: log, stripped log, wood, planks, leaves, sapling (grows the yellow fever tree structure for now, crafted from a sapling and yellow dye), stairs, slab, fence, fence gate, door, trapdoor, pressure plate, button, sign, hanging sign, boat, chest boat, shelf, chest, barrel, crafting table, bookshelf, chiseled bookshelf, lectern and beehive.
 - Added the Palo Verde sign gui texture.
-
-## Unreleased
-
-- Internal: small cleanups in banner, hydrangea and block registration and the block loot provider; no behaviour or generated output change.
-- Internal: the long pigeon flight gametests force-load the chunks under their flight floor, so a pigeon that flies past its test's own chunks keeps ticking instead of freezing mid-air (fixes an intermittent pigeonFlushLandsOnDryGround failure).
-- Internal: crows and pigeons share one flight controller, steering and roost search instead of two copies; no behaviour change.
-- Added the Pigeon: a wild bird in blue-grey, brown and pink-necked green that spawns in groups of 4-8 in Plains, Sunflower Plains, Meadow, Forest, Birch Forest and Savanna. Pigeons forage on the ground in flocks, take short 12-24 block hops the flock follows, and the whole flock flies 20-32 blocks off when a player sprints nearby, one is hurt, or it spots a fox, wild cat or ocelot. Foxes, wild cats and ocelots hunt them, and pigeons don't always get away. They roost in trees at night and drop feathers and raw bird. Has a spawn egg. Sounds are wired up but the sound files are not in yet.
 
 ## 1.6.84+26.4 - 2026-12-13
 
