@@ -2,6 +2,7 @@
 
 ## 1.6.89+26.4 - 2026-12-14
 
+- Update Eams textures because he is a goose; Black Bamboo Door, Wisteria Shelf & Blue Timber Lecturn.
 - The Woods creative tab now groups each wood's items (planks, shelf, sapling, bookshelves, etc.) together instead of listing them by type.
 - Internal: CI builds each push to main once; the separate release workflow is folded into the build workflow, which publishes the release from the same build when the version is bumped.
 
