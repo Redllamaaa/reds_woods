@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Internal: CI builds each push to main once; the separate release workflow is folded into the build workflow, which publishes the release from the same build when the version is bumped.
+
 ## 1.6.88+26.4 - 2026-12-14
 
 - Added the Pigeon: a wild bird in blue-grey, brown and pink-necked green that spawns in groups of 4-8 in Plains, Sunflower Plains, Meadow, Forest, Birch Forest and Savanna. Pigeons forage on the ground in flocks, take short 12-24 block hops the flock follows, and the whole flock flies 20-32 blocks off when a player sprints nearby, one is hurt, or it spots a fox, wild cat or ocelot. Foxes, wild cats and ocelots hunt them, and pigeons don't always get away. They roost in trees at night and drop feathers and raw bird. Has a spawn egg. Sounds are wired up but the sound files are not in yet.

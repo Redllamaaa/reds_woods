@@ -30,7 +30,7 @@ Gametests are a separate source set (`src/gametest`); there is no unit-test sour
 ## Repo notes
 
 - `.agents/skills/` has local skills (`minecraft-modding`, `minecraft-world-generation`).
-- CI (`.github/workflows/build.yml`) just runs `./gradlew build` on JDK 25; `sync-wiki.yml` syncs the wiki.
+- CI (`.github/workflows/build.yml`) runs `./gradlew build` on JDK 25 for every push to `main`, and publishes the jar as a GitHub release when the push bumps `version` in `gradle.properties`; `sync-wiki.yml` syncs the wiki.
 - `run/`, `build/`, `.gradle/` are not to be edited.
 
 ## Code navigation
