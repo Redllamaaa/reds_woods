@@ -1,5 +1,9 @@
 package redllamaaa.red_woods;
 
+import java.util.ArrayList;
+import java.util.Comparator;
+import java.util.List;
+
 import net.fabricmc.fabric.api.creativetab.v1.FabricCreativeModeTab;
 import net.fabricmc.fabric.api.creativetab.v1.CreativeModeTabEvents;
 import net.minecraft.core.Registry;
@@ -9,7 +13,7 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.ItemLike;
 
 public final class ModCreativeTabs {
     private static final ResourceKey<CreativeModeTab> SPAWN_EGGS_KEY = ResourceKey.create(
@@ -21,15 +25,19 @@ public final class ModCreativeTabs {
             .icon(() -> new ItemStack(ModWoods.WILLOW.planks))
             .title(Component.translatable("creativeTab.red_woods.woods"))
             .displayItems((parameters, output) -> {
+                List<ItemLike> items = new ArrayList<>();
                 for (WoodFamily family : WoodFamily.all()) {
-                    family.creativeTabItems().forEach(output::accept);
+                    items.addAll(family.creativeTabItems());
                 }
                 for (ModBookshelves.Variant bookshelf : ModBookshelves.all()) {
-                    output.accept(bookshelf.chiseledBlock());
+                    items.add(bookshelf.chiseledBlock());
                 }
-                for (Block block : ModBlocks.all()) {
-                    output.accept(block);
-                }
+                items.addAll(ModBlocks.all());
+                // Stable sort: every item named after a wood (sapling, shelf, bookshelf...) joins that wood's group.
+                List<String> woods = new ArrayList<>(WoodFamily.all().stream().map(f -> f.name).toList());
+                woods.addAll(ModWoods.VANILLA_WOODS);
+                items.sort(Comparator.comparingInt(item -> woodIndex(woods, item)));
+                items.forEach(output::accept);
                 for (ModBanners.Banner banner : ModBanners.all()) {
                     output.accept(banner.item());
                 }
@@ -44,6 +52,20 @@ public final class ModCreativeTabs {
             .build();
 
     private ModCreativeTabs() {}
+
+    /** Index of the longest wood name prefixing the item's path (so black_bamboo beats bamboo), else last. */
+    private static int woodIndex(List<String> woods, ItemLike item) {
+        String path = BuiltInRegistries.ITEM.getKey(item.asItem()).getPath();
+        int best = -1;
+        for (int i = 0; i < woods.size(); i++) {
+            String wood = woods.get(i);
+            if ((path.equals(wood) || path.startsWith(wood + "_"))
+                    && (best < 0 || wood.length() > woods.get(best).length())) {
+                best = i;
+            }
+        }
+        return best < 0 ? Integer.MAX_VALUE : best;
+    }
 
     public static void init() {
         Registry.register(BuiltInRegistries.CREATIVE_MODE_TAB, RED_WOODS_KEY, RED_WOODS);
