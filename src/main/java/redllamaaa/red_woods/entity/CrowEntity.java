@@ -13,8 +13,6 @@ import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.entity.EntityType;
-import net.minecraft.world.entity.ai.control.FlyingMoveControl;
-import net.minecraft.world.entity.ai.control.MoveControl;
 import net.minecraft.world.entity.ai.goal.FollowOwnerGoal;
 import net.minecraft.world.entity.ai.goal.Goal;
 import net.minecraft.world.entity.ai.goal.TemptGoal;
@@ -40,7 +38,7 @@ public class CrowEntity extends Parrot {
 	}
 
 	private static final double OWNER_LEASH = 15; // calibration: how far a tamed crow roams from its owner
-	private final CrowMoveControl crowMoveControl;
+	private final BirdMoveControl<CrowEntity> crowMoveControl;
 	private Vec3 flockCall; // where another crow called this one to fly (y unused); null when not called
 	/** Client-side ease from perched (0) to flying (1), so the model blends take-offs and landings instead of snapping. */
 	public float flight, oFlight;
@@ -52,13 +50,12 @@ public class CrowEntity extends Parrot {
 
 	public CrowEntity(EntityType<? extends Parrot> type, Level level) {
 		super(type, level);
-		moveControl = crowMoveControl = new CrowMoveControl(this);
+		moveControl = crowMoveControl = new BirdMoveControl<>(this);
 	}
 
 	/** Walks (with gravity, stepping up blocks) toward x, z for this tick. Call every tick to keep walking. */
 	public void walkTo(double x, double z) {
-		crowMoveControl.walking = true;
-		crowMoveControl.setWantedPosition(x, getY(), z, 0.5); // calibration: strut speed, fraction of MOVEMENT_SPEED
+		crowMoveControl.walkTo(x, z, 0.5); // calibration: strut speed, fraction of MOVEMENT_SPEED
 	}
 
 	/** Natural spawns need a solid, non-leaf block underfoot and daylight; spawn eggs and spawners are unaffected. */
@@ -102,40 +99,6 @@ public class CrowEntity extends Parrot {
 				idleTicks = IDLE_DURATION;
 			}
 		}
-	}
-
-	/**
-	 * Flies toward (x, y, z) without ramming leaves, since flight steers straight at its target with no pathfinding.
-	 * Under a canopy the crow keeps just below the leaves and heads out from under them (away from a target overhead,
-	 * such as a roost in the same tree); in the open it rises straight up to a nearby perch, or climbs steeply toward a
-	 * distant target, so it doesn't clip treetops it is rising past.
-	 */
-	public static void steer(CrowEntity crow, double x, double y, double z, double speed) {
-		Level level = crow.level();
-		BlockPos here = crow.blockPosition();
-		double dx = x - crow.getX(), dz = z - crow.getZ(), dist = Math.sqrt(dx * dx + dz * dz);
-		Vec3 heading = Vec3.directionFromRotation(0, crow.getYRot());
-		int top = level.getHeight(Heightmap.Types.MOTION_BLOCKING, here.getX(), here.getZ());
-		if (top > here.getY() + 1) { // something overhead
-			int ceiling = here.getY() + 1;
-			while (ceiling < top && level.getBlockState(here.atY(ceiling)).isAir()) ceiling++;
-			if (dist < 4) { // target is above the canopy we're under: fly out from under it first
-				double ox = -dx, oz = -dz, len = Math.sqrt(ox * ox + oz * oz);
-				if (len < 0.1) { ox = heading.x; oz = heading.z; len = 1; }
-				x = crow.getX() + ox / len * 6;
-				z = crow.getZ() + oz / len * 6;
-			}
-			y = Math.min(y, ceiling - 1.0);
-		} else if (y > crow.getY() + 0.5 && dist < 10) {
-			// target up and nearby (a treetop): rise straight up, then step across, so it can't drift back under the canopy;
-			// the small step along its current heading keeps the controller from spinning it on the spot
-			x = crow.getX() + heading.x * 0.3;
-			z = crow.getZ() + heading.z * 0.3;
-		} else if (y > crow.getY() + 2 && dist > 1.5) { // open sky, distant target: climb steeply, edging forward only a little
-			x = crow.getX() + dx / dist * 1.5;
-			z = crow.getZ() + dz / dist * 1.5;
-		}
-		crow.getMoveControl().setWantedPosition(x, y, z, speed);
 	}
 
 	/** Top of the nearest tree within 12 blocks (a column topped by leaves or a log), or null if there's none. */
@@ -204,35 +167,6 @@ public class CrowEntity extends Parrot {
 		goalSelector.addGoal(2, new ForageGoal(this)); // same rank as flights, so neither cuts the other short
 	}
 
-	/** The parrot's flying controller, except a tick requested via {@link #walkTo} walks on the ground instead. */
-	private static class CrowMoveControl extends FlyingMoveControl<CrowEntity> {
-		private final MoveControl<CrowEntity> walker;
-		private boolean walking;
-
-		CrowMoveControl(CrowEntity crow) {
-			super(crow, 10, false); // same as Parrot
-			walker = new MoveControl<>(crow);
-		}
-
-		@Override
-		public void tick() {
-			if (walking && operation == Operation.MOVE_TO) {
-				walking = false;
-				operation = Operation.WAIT;
-				mob.setNoGravity(false);
-				walker.setWantedPosition(wantedX, wantedY, wantedZ, speedModifier);
-				walker.tick();
-			} else {
-				// arc instead of snapping round, but only when cruising (0.04: calibration) and over 3 blocks from the target
-				boolean cap = operation == Operation.MOVE_TO && mob.getDeltaMovement().horizontalDistanceSqr() > 0.04
-						&& Mth.lengthSquared(wantedX - mob.getX(), wantedZ - mob.getZ()) > 9;
-				float before = mob.getYRot();
-				super.tick();
-				if (cap) mob.setYRot(rotlerp(before, mob.getYRot(), 12f)); // calibration: max °/tick (vanilla: 90)
-			}
-		}
-	}
-
 	/** At night a wild crow flies to the nearest treetop (or stays put if there's none) and perches there until dawn. */
 	private static class RoostGoal extends Goal {
 		private final CrowEntity crow;
@@ -269,7 +203,7 @@ public class CrowEntity extends Parrot {
 			double dist = roost == null ? 0 : Math.sqrt(crow.position().distanceToSqr(Vec3.atBottomCenterOf(roost)));
 			if (dist > 1) {
 				crow.setInSittingPose(false);
-				steer(crow, roost.getX() + 0.5, roost.getY() + 0.5, roost.getZ() + 0.5, Math.min(1.0, 0.3 + dist / 6)); // ease in
+				BirdMoveControl.steer(crow, roost.getX() + 0.5, roost.getY() + 0.5, roost.getZ() + 0.5, Math.min(1.0, 0.3 + dist / 6), true); // ease in
 			} else {
 				crow.setDeltaMovement(crow.getDeltaMovement().multiply(0.5, 1, 0.5)); // brake over the perch so it doesn't slide off
 				crow.setInSittingPose(crow.onGround()); // no more steering: it drops onto the perch and tucks in
@@ -432,7 +366,7 @@ public class CrowEntity extends Parrot {
 			if (!crow.level().hasChunkAt(ahead)) { ticks = maxTicks; return; } // flew to the edge of the loaded world
 			double glide = Math.clamp((dist - 4) / 12, 0, 1); // over the last 12 blocks, glide down and land moving instead of fluttering down from cruise height
 			double wy = crow.level().getHeight(Heightmap.Types.MOTION_BLOCKING, ahead.getX(), ahead.getZ()) + cruiseHeight * glide;
-			steer(crow, wx, wy, wz, speed * (0.4 + 0.6 * glide)); // and ease off the speed while gliding in
+			BirdMoveControl.steer(crow, wx, wy, wz, speed * (0.4 + 0.6 * glide), true); // and ease off the speed while gliding in
 		}
 	}
 

@@ -202,7 +202,7 @@ public final class RedWoodsGameTests implements CustomTestMethodInvoker {
         for (int x = 0; x < 3; x++) for (int z = 0; z < 3; z++) context.setBlock(x, 4, z, Blocks.OAK_LEAVES);
         CrowEntity crow = context.spawnWithNoFreeWill(ModEntities.CROW, 1, 1, 1);
         var sky = context.absoluteVec(new net.minecraft.world.phys.Vec3(1.5, 20, 1.5)); // straight up through the leaves
-        CrowEntity.steer(crow, sky.x, sky.y, sky.z, 1.0);
+        redllamaaa.red_woods.entity.BirdMoveControl.steer(crow, sky.x, sky.y, sky.z, 1.0, true);
         context.assertTrue(crow.getMoveControl().getWantedY() <= context.absolutePos(new BlockPos(1, 4, 1)).getY() - 1,
                 "Under leaves the crow should stay below them, not fly into them");
         context.assertTrue(Mth.lengthSquared(crow.getMoveControl().getWantedX() - crow.getX(), crow.getMoveControl().getWantedZ() - crow.getZ()) > 9,
@@ -214,7 +214,7 @@ public final class RedWoodsGameTests implements CustomTestMethodInvoker {
     public void crowRisesStraightUpToNearbyPerch(GameTestHelper context) {
         CrowEntity crow = context.spawnWithNoFreeWill(ModEntities.CROW, 1, 1, 1);
         var perch = context.absoluteVec(new net.minecraft.world.phys.Vec3(4.5, 7, 1.5)); // 3 blocks across, 6 up
-        CrowEntity.steer(crow, perch.x, perch.y, perch.z, 1.0);
+        redllamaaa.red_woods.entity.BirdMoveControl.steer(crow, perch.x, perch.y, perch.z, 1.0, true);
         context.assertTrue(Mth.lengthSquared(crow.getMoveControl().getWantedX() - crow.getX(), crow.getMoveControl().getWantedZ() - crow.getZ()) < 0.25,
                 "Below a nearby perch the crow should rise straight up, not cut across toward it");
         context.succeed();

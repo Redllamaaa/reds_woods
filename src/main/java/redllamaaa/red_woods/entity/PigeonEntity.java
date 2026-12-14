@@ -21,8 +21,6 @@ import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.SpawnGroupData;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
-import net.minecraft.world.entity.ai.control.FlyingMoveControl;
-import net.minecraft.world.entity.ai.control.MoveControl;
 import net.minecraft.world.entity.ai.goal.FloatGoal;
 import net.minecraft.world.entity.ai.goal.Goal;
 import net.minecraft.world.entity.ai.goal.LookAtPlayerGoal;
@@ -82,7 +80,7 @@ public class PigeonEntity extends Animal {
 	/** calibration: chance per 10-tick check that a pigeon notices a predator in range (~0.5 per second). */
 	public static final float NOTICE_CHANCE = 0.25f;
 
-	private final PigeonMoveControl pigeonMoveControl;
+	private final BirdMoveControl<PigeonEntity> pigeonMoveControl;
 	/** Where another pigeon called this one to fly (y unused); null when not called. */
 	@Nullable Vec3 flightCall;
 	/** What startled this pigeon; picked up and cleared by FlushGoal. */
@@ -97,7 +95,7 @@ public class PigeonEntity extends Animal {
 
 	public PigeonEntity(EntityType<? extends Animal> type, Level level) {
 		super(type, level);
-		moveControl = pigeonMoveControl = new PigeonMoveControl(this);
+		moveControl = pigeonMoveControl = new BirdMoveControl<>(this);
 		setPathfindingMalus(PathType.FIRE_IN_NEIGHBOR, -1.0F);
 		setPathfindingMalus(PathType.FIRE, -1.0F);
 		setPathfindingMalus(PathType.AVOID_IN_AIR, -1.0F);
@@ -275,8 +273,7 @@ public class PigeonEntity extends Animal {
 
 	/** Walks (with gravity, stepping up blocks) toward x, z for this tick. Call every tick to keep walking. */
 	public void walkTo(double x, double z) {
-		pigeonMoveControl.walking = true;
-		pigeonMoveControl.setWantedPosition(x, getY(), z, 0.6); // calibration: walk speed, fraction of MOVEMENT_SPEED
+		pigeonMoveControl.walkTo(x, z, 0.6); // calibration: walk speed, fraction of MOVEMENT_SPEED
 	}
 
 	/** True when the top block of this column is water or lava, i.e. a pigeon that stops flying here would land in it. */
@@ -285,48 +282,6 @@ public class PigeonEntity extends Animal {
 		if (!level.hasChunkAt(column)) return false;
 		int top = level.getHeight(Heightmap.Types.MOTION_BLOCKING, column.getX(), column.getZ()) - 1;
 		return !level.getFluidState(column.atY(top)).isEmpty();
-	}
-
-	/**
-	 * Flies toward (x, y, z) without ramming leaves; see {@link CrowEntity#steer}. With {@code perch} (a treetop roost)
-	 * a nearby target above is reached by rising straight up then stepping across; travelling flights never do that,
-	 * or every climb toward cruise height becomes a vertical hop and the pigeon bobs.
-	 */
-	public static void steer(PigeonEntity p, double x, double y, double z, double speed, boolean perch) {
-		Level level = p.level();
-		BlockPos here = p.blockPosition();
-		double dx = x - p.getX(), dz = z - p.getZ(), dist = Math.sqrt(dx * dx + dz * dz);
-		Vec3 heading = Vec3.directionFromRotation(0, p.getYRot());
-		int top = level.getHeight(Heightmap.Types.MOTION_BLOCKING, here.getX(), here.getZ());
-		if (top > here.getY() + 1) { // something overhead
-			int ceiling = here.getY() + 1;
-			while (ceiling < top && level.getBlockState(here.atY(ceiling)).isAir()) ceiling++;
-			if (dist < 4) { // target is above the canopy we're under: fly out from under it first
-				double ox = -dx, oz = -dz, len = Math.sqrt(ox * ox + oz * oz);
-				if (len < 0.1) { ox = heading.x; oz = heading.z; len = 1; }
-				x = p.getX() + ox / len * 6;
-				z = p.getZ() + oz / len * 6;
-			}
-			y = Math.min(y, ceiling - 1.0);
-		} else if (perch && y > p.getY() + 0.5 && dist < 10) { // perch up and nearby: rise straight up, then step across
-			x = p.getX() + heading.x * 0.3;
-			z = p.getZ() + heading.z * 0.3;
-		} else if (y > p.getY() + 2 && dist > 1.5) { // open sky, distant target: climb steeply
-			x = p.getX() + dx / dist * 1.5;
-			z = p.getZ() + dz / dist * 1.5;
-		}
-		p.getMoveControl().setWantedPosition(x, y, z, speed);
-	}
-
-	/** Top of the nearest tree within 12 blocks (a column topped by leaves or a log), or null if there's none. */
-	static @Nullable BlockPos findRoost(Level level, BlockPos from) {
-		for (BlockPos column : BlockPos.spiralAround(from, 12, Direction.EAST, Direction.SOUTH)) { // nearest first
-			if (!level.hasChunkAt(column)) continue;
-			BlockPos top = level.getHeightmapPos(Heightmap.Types.MOTION_BLOCKING, column);
-			BlockState crown = level.getBlockState(top.below());
-			if (crown.is(BlockTags.LEAVES) || crown.is(BlockTags.LOGS)) return top.immutable();
-		}
-		return null;
 	}
 
 	/** Mean position of the pigeons within 16 blocks, this one included. */
@@ -354,35 +309,6 @@ public class PigeonEntity extends Animal {
 		goalSelector.addGoal(5, new ForageGoal(this));
 		goalSelector.addGoal(6, new LookAtPlayerGoal(this, Player.class, 6.0F));
 		goalSelector.addGoal(7, new RandomLookAroundGoal(this));
-	}
-
-	/** Flying controller, except a tick requested via {@link #walkTo} walks on the ground instead (as CrowMoveControl). */
-	private static class PigeonMoveControl extends FlyingMoveControl<PigeonEntity> {
-		private final MoveControl<PigeonEntity> walker;
-		private boolean walking;
-
-		PigeonMoveControl(PigeonEntity pigeon) {
-			super(pigeon, 10, false);
-			walker = new MoveControl<>(pigeon);
-		}
-
-		@Override
-		public void tick() {
-			if (walking && operation == Operation.MOVE_TO) {
-				walking = false;
-				operation = Operation.WAIT;
-				mob.setNoGravity(false);
-				walker.setWantedPosition(wantedX, wantedY, wantedZ, speedModifier);
-				walker.tick();
-			} else {
-				// arc instead of snapping round when cruising and over 3 blocks out (vanilla turns 90 deg/tick)
-				boolean cap = operation == Operation.MOVE_TO && mob.getDeltaMovement().horizontalDistanceSqr() > 0.04
-						&& Mth.lengthSquared(wantedX - mob.getX(), wantedZ - mob.getZ()) > 9;
-				float before = mob.getYRot();
-				super.tick();
-				if (cap) mob.setYRot(rotlerp(before, mob.getYRot(), 12f)); // calibration: max deg/tick
-			}
-		}
 	}
 
 	/** Mostly-on-the-ground life: strut 2-5 blocks, stand and peck a while, repeat; drift back if strayed from the flock. */
@@ -516,7 +442,7 @@ public class PigeonEntity extends Animal {
 			if (!pigeon.level().hasChunkAt(ahead)) { ticks = maxTicks; return; }
 			double glide = Math.clamp((dist - 2) / 6, 0, 1); // over the last 8 blocks, glide down to land
 			double wy = pigeon.level().getHeight(Heightmap.Types.MOTION_BLOCKING, ahead.getX(), ahead.getZ()) + cruiseHeight * glide;
-			steer(pigeon, wx, wy, wz, speed * (0.4 + 0.6 * glide), false);
+			BirdMoveControl.steer(pigeon, wx, wy, wz, speed * (0.4 + 0.6 * glide), false);
 		}
 	}
 
@@ -611,7 +537,7 @@ public class PigeonEntity extends Animal {
 
 		@Override
 		public void start() {
-			roost = findRoost(pigeon.level(), pigeon.blockPosition());
+			roost = CrowEntity.findRoost(pigeon.level(), pigeon.blockPosition());
 			pigeon.flightCall = null; // a call heard while roosting is stale by morning
 		}
 
@@ -624,7 +550,7 @@ public class PigeonEntity extends Animal {
 		public void tick() {
 			double dist = roost == null ? 0 : Math.sqrt(pigeon.position().distanceToSqr(Vec3.atBottomCenterOf(roost)));
 			if (dist > 1) {
-				steer(pigeon, roost.getX() + 0.5, roost.getY() + 0.5, roost.getZ() + 0.5, Math.min(1.0, 0.3 + dist / 6), true);
+				BirdMoveControl.steer(pigeon, roost.getX() + 0.5, roost.getY() + 0.5, roost.getZ() + 0.5, Math.min(1.0, 0.3 + dist / 6), true);
 			} else {
 				pigeon.setDeltaMovement(pigeon.getDeltaMovement().multiply(0.5, 1, 0.5)); // settle; no steering, so it drops onto the perch
 			}
