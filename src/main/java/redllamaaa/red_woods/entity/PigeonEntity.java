@@ -55,7 +55,8 @@ import redllamaaa.red_woods.ModSounds;
 public class PigeonEntity extends Animal {
 	public enum Variant {
 		BLUE_GREY("blue_grey"),
-		BROWN("brown");
+		BROWN("brown"),
+		PINK_NECKED_GREEN("pink_necked_green");
 
 		private final String id;
 
