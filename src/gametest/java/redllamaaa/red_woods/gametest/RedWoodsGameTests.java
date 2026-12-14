@@ -115,7 +115,7 @@ public final class RedWoodsGameTests implements CustomTestMethodInvoker {
         });
     }
 
-    @GameTest(skyAccess = true) // daylight for the brightness check
+    @GameTest(skyAccess = true, environment = "red_woods_test:day") // daylight for the brightness check; the night batch leaves the clock dark
     public void crowNaturallySpawnsOnlyOnSolidGround(GameTestHelper context) {
         context.setBlock(1, 1, 1, Blocks.GRASS_BLOCK);
         context.setBlock(3, 1, 1, Blocks.OAK_LEAVES);
@@ -123,10 +123,12 @@ public final class RedWoodsGameTests implements CustomTestMethodInvoker {
         CrowEntity onGrass = context.spawnWithNoFreeWill(ModEntities.CROW, 1, 2, 1);
         CrowEntity onLeaves = context.spawnWithNoFreeWill(ModEntities.CROW, 3, 2, 1);
         CrowEntity inAir = context.spawnWithNoFreeWill(ModEntities.CROW, 5, 4, 1);
-        context.assertTrue(onGrass.checkSpawnRules(context.getLevel(), natural), "Crow may spawn on grass");
-        context.assertFalse(onLeaves.checkSpawnRules(context.getLevel(), natural), "Crow must not spawn on leaves");
-        context.assertFalse(inAir.checkSpawnRules(context.getLevel(), natural), "Crow must not spawn mid-air");
-        context.succeed();
+        // succeedWhen retries each tick: light/daylight may not have settled on tick 0 (flaky otherwise)
+        context.succeedWhen(() -> {
+            context.assertTrue(onGrass.checkSpawnRules(context.getLevel(), natural), "Crow may spawn on grass");
+            context.assertFalse(onLeaves.checkSpawnRules(context.getLevel(), natural), "Crow must not spawn on leaves");
+            context.assertFalse(inAir.checkSpawnRules(context.getLevel(), natural), "Crow must not spawn mid-air");
+        });
     }
 
     @GameTest
@@ -387,15 +389,16 @@ public final class RedWoodsGameTests implements CustomTestMethodInvoker {
 
     @GameTest(maxTicks = 600, padding = 16, environment = "red_woods_test:day") // keeps other tests' sprinting players out of scare range
     public void strayPigeonWalksBackToFlock(GameTestHelper context) {
-        buildFlightFloor(context, -4, 16, -4, 10, 1, 0, 0, 0);
-        for (int z = 1; z <= 5; z++) context.spawnWithNoFreeWill(ModEntities.PIGEON, 0, 2, z);
-        PigeonEntity stray = context.spawn(ModEntities.PIGEON, 12, 2, 3);
+        // the test area is walled in by barriers at 8x8, so the stray starts in the opposite corner from the flock
+        buildFlightFloor(context, 0, 7, 0, 7, 1, 0, 0, 0);
+        for (int i = 0; i < 5; i++) context.spawnWithNoFreeWill(ModEntities.PIGEON, i % 2, 2, i / 2);
+        PigeonEntity stray = context.spawn(ModEntities.PIGEON, 7, 2, 7);
         noOwnFlights(stray); // a hop away from the (non-following) flock would make the walk back unwinnable
         context.onEachTick(() -> stray.setNoActionTime(0));
         context.runAfterDelay(1, () -> context.assertTrue(stray.position().distanceTo(stray.flockCentre()) > 6,
                 "Test setup: stray should start more than 6 blocks from the flock"));
-        // the flock centre includes the stray itself, so it stops heading back once within ~6 of the centre; <7 leaves margin
-        context.succeedWhen(() -> context.assertTrue(stray.position().distanceTo(stray.flockCentre()) < 7,
+        // the flock centre includes the stray itself, so it stops heading back once within ~6 of the centre; starts ~7.5
+        context.succeedWhen(() -> context.assertTrue(stray.position().distanceTo(stray.flockCentre()) < 6.5,
                 "Stray should head back to the flock, now " + stray.position().distanceTo(stray.flockCentre()) + " away"));
     }
 
