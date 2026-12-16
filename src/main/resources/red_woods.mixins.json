@@ -12,7 +12,8 @@
 		"BambooStalkBlockMixin",
 		"BambooSaplingBlockMixin",
 		"PoiTypesInvoker",
-		"PredatorHuntsPigeonMixin"
+		"PredatorHuntsPigeonMixin",
+		"WanderingTraderMixin"
 	],
 	"injectors": {
 		"defaultRequire": 1
