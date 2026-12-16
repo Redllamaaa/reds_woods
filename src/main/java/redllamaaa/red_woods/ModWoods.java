@@ -108,8 +108,8 @@ public final class ModWoods {
         WISTERIA = new WoodFamily("wisteria");
         WISTERIA_SAPLING = ModBlocks.register(
                 "wisteria_sapling", Blocks.OAK_SAPLING,
-                properties -> new StructureSaplingBlock(properties, Red_woods.id("yellow_fever_tree_one"), // TODO: own tree structure
-                        new Vec3i(12, 10, 12), new Vec3i(5, 0, 4)));
+                properties -> new StructureSaplingBlock(properties, Red_woods.id("wisteria_tree_one"),
+                        new Vec3i(16, 11, 14), new Vec3i(7, 0, 5), true));
         WISTERIA_SHELF = ModBlocks.registerWooden(
                 "wisteria_shelf", Blocks.OAK_SHELF, ShelfBlock::new, properties -> {}, true);
         WISTERIA_VINES = ModBlocks.register("wisteria_vines", Blocks.WEEPING_VINES, WisteriaVinesBlock::new);

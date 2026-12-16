@@ -29,13 +29,39 @@ public final class StructureSaplingBlock extends SaplingBlock {
     private final Identifier treeStructure;
     private final Vec3i treeSize;
     private final Vec3i stumpPosition;
+    private final boolean twoByTwo;
 
     public StructureSaplingBlock(BlockBehaviour.Properties properties, Identifier treeStructure,
                                  Vec3i treeSize, Vec3i stumpPosition) {
+        this(properties, treeStructure, treeSize, stumpPosition, false);
+    }
+
+    /** With {@code twoByTwo}, four saplings in a square are needed and stumpPosition is the trunk's min-x/min-z corner. */
+    public StructureSaplingBlock(BlockBehaviour.Properties properties, Identifier treeStructure,
+                                 Vec3i treeSize, Vec3i stumpPosition, boolean twoByTwo) {
         super(TreeGrower.OAK, properties);
         this.treeStructure = treeStructure;
         this.treeSize = treeSize;
         this.stumpPosition = stumpPosition;
+        this.twoByTwo = twoByTwo;
+    }
+
+    /** The position the stump aligns to: the sapling itself, or the min corner of its 2x2 square; null if incomplete. */
+    private BlockPos anchor(LevelReader level, BlockPos pos) {
+        if (!twoByTwo) {
+            return pos;
+        }
+        for (int dx = -1; dx <= 0; dx++) {
+            for (int dz = -1; dz <= 0; dz++) {
+                BlockPos corner = pos.offset(dx, 0, dz);
+                if (level.getBlockState(corner).is(this) && level.getBlockState(corner.east()).is(this)
+                        && level.getBlockState(corner.south()).is(this)
+                        && level.getBlockState(corner.east().south()).is(this)) {
+                    return corner;
+                }
+            }
+        }
+        return null;
     }
 
     @Override
@@ -44,16 +70,21 @@ public final class StructureSaplingBlock extends SaplingBlock {
             return false;
         }
 
+        BlockPos anchor = anchor(level, pos);
+        if (anchor == null) {
+            return false;
+        }
+
         if (level instanceof ServerLevel serverLevel) {
             StructureTemplate tree = getTree(serverLevel);
             if (!tree.getSize().equals(treeSize)) {
                 return false;
             }
-            return hasRoomForTree(serverLevel, templateAirPositions(tree), treeSize, templateOrigin(pos));
+            return hasRoomForTree(serverLevel, templateAirPositions(tree), treeSize, templateOrigin(anchor));
         }
 
         // Clients cannot read the template, so they require every position in its bounds to be free.
-        return hasRoomForTree(level, Set.of(), treeSize, templateOrigin(pos));
+        return hasRoomForTree(level, Set.of(), treeSize, templateOrigin(anchor));
     }
 
     @Override
@@ -63,13 +94,18 @@ public final class StructureSaplingBlock extends SaplingBlock {
             return;
         }
 
+        BlockPos anchor = anchor(level, pos);
+        if (anchor == null) {
+            return;
+        }
+
         StructureTemplate tree = getTree(level);
         Vec3i size = tree.getSize();
         if (size.getX() == 0 || size.getY() == 0 || size.getZ() == 0 || !size.equals(treeSize)) {
             return;
         }
 
-        BlockPos origin = templateOrigin(pos);
+        BlockPos origin = templateOrigin(anchor);
         StructurePlaceSettings settings = new StructurePlaceSettings()
                 .setIgnoreEntities(true)
                 .addProcessor(IGNORE_EMPTY);
@@ -77,11 +113,18 @@ public final class StructureSaplingBlock extends SaplingBlock {
             return;
         }
 
-        BlockState empty = level.getFluidState(pos).createLegacyBlock();
-        level.setBlock(pos, empty, 818);
+        List<BlockPos> saplings = twoByTwo
+                ? List.of(anchor, anchor.east(), anchor.south(), anchor.east().south())
+                : List.of(pos);
+        List<BlockState> saplingStates = saplings.stream().map(level::getBlockState).toList();
+        for (BlockPos sapling : saplings) {
+            level.setBlock(sapling, level.getFluidState(sapling).createLegacyBlock(), 818);
+        }
 
         if (!tree.placeInWorld(level, origin, origin, settings, random, 3)) {
-            level.setBlock(pos, state, 260);
+            for (int i = 0; i < saplings.size(); i++) {
+                level.setBlock(saplings.get(i), saplingStates.get(i), 260);
+            }
         }
     }
 
