@@ -29,6 +29,8 @@ import net.minecraft.world.level.block.StairBlock;
 import net.minecraft.world.level.block.WallBlock;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.ButtonBlock;
+import redllamaaa.red_woods.block.AxisSlabBlock;
+import redllamaaa.red_woods.block.AxisStairBlock;
 import redllamaaa.red_woods.block.HealingSulfurBlock;
 import redllamaaa.red_woods.block.YellowBushBlock;
 import redllamaaa.red_woods.block.YellowGrassBlock;
@@ -206,6 +208,14 @@ public final class ModBlocks {
         Block stairs = register(name + "_stairs", material,
                 properties -> new StairBlock(material.defaultBlockState(), properties));
         Block slab = register(name + "_slab", material, SlabBlock::new);
+        trackStairSlabVariant(name, material, stairs, slab);
+    }
+
+    /** Like {@link #registerStairSlabVariant} but the pair rotates its texture grain like a log; models are hand-written. */
+    public static void registerAxisStairSlabVariant(String name, Block material) {
+        Block stairs = register(name + "_stairs", material,
+                properties -> new AxisStairBlock(material.defaultBlockState(), properties));
+        Block slab = register(name + "_slab", material, AxisSlabBlock::new);
         trackStairSlabVariant(name, material, stairs, slab);
     }
 

@@ -30,9 +30,9 @@ public class Red_woods implements ModInitializer {
 		List<Block> terracotta = Stream.concat(Stream.of(Blocks.TERRACOTTA), Blocks.DYED_TERRACOTTA.asList().stream()).toList();
 		ModBlocks.registerStairSlabVariants(terracotta);
 		for (int i = 0; i < mushrooms.length; i++) ModBlocks.registerStairSlabVariant(mushroomNames[i], mushrooms[i]);
-		ModBlocks.registerStairSlabVariant("basalt", Blocks.BASALT);
+		ModBlocks.registerAxisStairSlabVariant("basalt", Blocks.BASALT);
 		ModBlocks.registerStairSlabVariant("smooth_basalt", Blocks.SMOOTH_BASALT);
-		ModBlocks.registerStairSlabVariant("polished_basalt", Blocks.POLISHED_BASALT);
+		ModBlocks.registerAxisStairSlabVariant("polished_basalt", Blocks.POLISHED_BASALT);
 		ModBlocks.registerStairVariant("smooth_stone", Blocks.SMOOTH_STONE);
 		ModBlocks.registerStairVariant("cut_sandstone", Blocks.CUT_SANDSTONE);
 		ModBlocks.registerStairVariant("cut_red_sandstone", Blocks.CUT_RED_SANDSTONE);

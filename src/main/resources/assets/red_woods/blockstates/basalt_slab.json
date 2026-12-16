@@ -1,0 +1,31 @@
+{
+  "variants": {
+    "axis=x,type=bottom": {
+      "model": "red_woods:block/basalt_slab_bottom_x"
+    },
+    "axis=x,type=top": {
+      "model": "red_woods:block/basalt_slab_top_x"
+    },
+    "axis=x,type=double": {
+      "model": "red_woods:block/basalt_double_x"
+    },
+    "axis=y,type=bottom": {
+      "model": "red_woods:block/basalt_slab_bottom_y"
+    },
+    "axis=y,type=top": {
+      "model": "red_woods:block/basalt_slab_top_y"
+    },
+    "axis=y,type=double": {
+      "model": "red_woods:block/basalt_double_y"
+    },
+    "axis=z,type=bottom": {
+      "model": "red_woods:block/basalt_slab_bottom_z"
+    },
+    "axis=z,type=top": {
+      "model": "red_woods:block/basalt_slab_top_z"
+    },
+    "axis=z,type=double": {
+      "model": "red_woods:block/basalt_double_z"
+    }
+  }
+}

@@ -124,6 +124,9 @@ public class RedWoodsModelProvider extends FabricModelProvider {
             families.put(e.getKey(), gen.new BlockFamilyProvider(mapping).fullBlock(e.getKey(), ModelTemplates.CUBE_ALL));
         }
         for (ModBlocks.StairSlabVariant variant : ModBlocks.stairSlabVariants()) {
+            if (variant.stairs() instanceof redllamaaa.red_woods.block.AxisStairBlock) {
+                continue; // hand-written axis models in src/main/resources (see tools/gen_basalt_axis.py)
+            }
             BlockModelGenerators.BlockFamilyProvider family = families.computeIfAbsent(variant.material(), gen::family);
             family
                     .stairs(variant.stairs())
