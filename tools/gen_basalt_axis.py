@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Writes axis-aware stair/slab models + blockstates for basalt and polished basalt into src/main/resources."""
+"""Writes axis-aware slab models + blockstates for basalt and polished basalt into src/main/resources."""
 import json, os, re, zipfile, glob
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
@@ -66,7 +66,7 @@ def faces(lo, hi, axis):
     return out
 
 def model(boxes, axis, tex):
-    return {"textures": {"particle": "#side", "end": f"minecraft:block/{tex}_top", "side": f"minecraft:block/{tex}_side"},
+    return {"textures": {"particle": "#side", "end": f"minecraft:block/{tex}_side", "side": f"minecraft:block/{tex}_side"},
             "elements": [{"from": lo, "to": hi, "faces": faces(lo, hi, axis)} for lo, hi in boxes]}
 
 def write(path, data):
@@ -83,15 +83,6 @@ for name, tex in (("basalt", "basalt"), ("polished_basalt", "polished_basalt")):
             write(f"{mdir}/{name}_slab_{half}_{axis}.json", model([box], axis, tex))
             slab[f"axis={axis},type={half}"] = {"model": f"red_woods:block/{name}_slab_{half}_{axis}"}
         slab[f"axis={axis},type=double"] = {"model": f"red_woods:block/{name}_double_{axis}"}
-        for facing in ("north", "east", "south", "west"):
-            for half in ("bottom", "top"):
-                for shape in ("straight", "inner_left", "inner_right", "outer_left", "outer_right"):
-                    kind, x, y = stair_rot(facing, half, shape)
-                    boxes = [rot_box((e["from"], e["to"]), x, y) for e in VANILLA[kind]]
-                    mid = f"{name}_stairs_{axis}_{facing}_{half}_{shape}"
-                    write(f"{mdir}/{mid}.json", model(boxes, axis, tex))
-                    stairs[f"axis={axis},facing={facing},half={half},shape={shape}"] = {"model": f"red_woods:block/{mid}"}
     write(f"{RES}/blockstates/{name}_slab.json", {"variants": slab})
-    write(f"{RES}/blockstates/{name}_stairs.json", {"variants": stairs})
-    for item, m in ((f"{name}_slab", f"{name}_slab_bottom_y"), (f"{name}_stairs", f"{name}_stairs_y_east_bottom_straight")):
+    for item, m in ((f"{name}_slab", f"{name}_slab_bottom_y"),):
         write(f"{RES}/items/{item}.json", {"model": {"type": "minecraft:model", "model": f"red_woods:block/{m}"}})
