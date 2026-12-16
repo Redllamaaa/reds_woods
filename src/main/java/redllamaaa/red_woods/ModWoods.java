@@ -94,8 +94,8 @@ public final class ModWoods {
         BLUE_TIMBER_PINE = new WoodFamily("blue_timber_pine");
         BLUE_TIMBER_PINE_SAPLING = ModBlocks.register(
                 "blue_timber_pine_sapling", Blocks.OAK_SAPLING,
-                properties -> new StructureSaplingBlock(properties, Red_woods.id("yellow_fever_tree_one"), // TODO: own tree structure
-                        new Vec3i(12, 10, 12), new Vec3i(5, 0, 4)));
+                properties -> new StructureSaplingBlock(properties, Red_woods.id("blue_timber_pine_one"),
+                        new Vec3i(9, 13, 9), new Vec3i(4, 0, 4)));
         BLUE_TIMBER_PINE_SHELF = ModBlocks.registerWooden(
                 "blue_timber_pine_shelf", Blocks.OAK_SHELF, ShelfBlock::new, properties -> {}, true);
         PALO_VERDE = new WoodFamily("palo_verde");

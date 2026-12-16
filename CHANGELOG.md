@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.6.96+26.4 - 2026-12-16
+
+- The blue timber pine sapling now grows its own tree (a new blue timber pine structure) instead of the yellow fever tree placeholder.
+
 ## 1.6.95+26.4 - 2026-12-16
 
 - Added the spawn egg for the mini-trader.
