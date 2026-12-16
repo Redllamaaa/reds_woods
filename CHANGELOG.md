@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.6.99+26.4 - 2026-12-16
+
+- Version bump.
+
 ## 1.6.98+26.4 - 2026-12-16
 
 - Reverted the axis-rotating basalt and polished basalt stairs back to the normal stairs (the grain textures looked wrong); the slabs keep the axis rotation but no longer use the ring (top) texture anywhere, only the side texture.
