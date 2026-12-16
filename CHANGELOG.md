@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.6.94+26.4 - 2026-12-16
+
+- Fixed bushes, dry grass, golden dandelion and yellow grass being placeable on top of other plants or replaceable blocks (such as grass and flowers); they now only place on a proper ground block.
+
 ## 1.6.93+26.4 - 2026-12-16
 
 - The wisteria sapling now grows its own tree (a new wisteria structure) instead of borrowing the yellow fever tree. It is a 2x2 tree: four saplings planted in a square are needed.

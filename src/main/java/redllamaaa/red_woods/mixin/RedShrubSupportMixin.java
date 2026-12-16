@@ -26,7 +26,9 @@ abstract class RedShrubSupportMixin {
         Object self = this;
         if ((self == Blocks.SHORT_DRY_GRASS || self == Blocks.TALL_DRY_GRASS || self == Blocks.GOLDEN_DANDELION
                 || self == Blocks.BUSH || self == ModBlocks.SHORT_YELLOW_GRASS || self == ModBlocks.TALL_YELLOW_GRASS
-                || self == ModBlocks.YELLOW_BUSH) && !state.isAir() && state.getFluidState().isEmpty()) {
+                || self == ModBlocks.YELLOW_BUSH) && !state.isAir() && state.getFluidState().isEmpty()
+                && !state.canBeReplaced() && !(state.getBlock() instanceof VegetationBlock)
+                && !(state.getBlock() instanceof DryVegetationBlock)) {
             cir.setReturnValue(true);
         }
     }
