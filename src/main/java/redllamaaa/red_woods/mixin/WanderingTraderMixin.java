@@ -22,6 +22,6 @@ public abstract class WanderingTraderMixin {
         BuiltInRegistries.ITEM.get(ItemTags.DECORATED_POT_SHERDS)
                 .flatMap(sherds -> sherds.getRandomElement(self.getRandom()))
                 .ifPresent(sherd -> self.getOffers().add(
-                        new MerchantOffer(new ItemCost(Items.EMERALD, 6), new ItemStack(sherd), 4, 1, 0.05f)));
+                        new MerchantOffer(new ItemCost(Items.EMERALD, 4), new ItemStack(sherd), 4, 1, 0.05f)));
     }
 }

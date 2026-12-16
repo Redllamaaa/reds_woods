@@ -2,7 +2,7 @@
 
 ## 1.6.90+26.4 - 2026-12-16
 
-- The Wandering Trader now also sells one random pottery sherd (any type) for 6 emeralds, up to 4 uses. It is added as an extra offer after vanilla's trades, so the existing trades and their odds are unchanged.
+- The Wandering Trader now also sells one random pottery sherd (any type) for 4 emeralds, up to 4 uses. It is added as an extra offer after vanilla's trades, so the existing trades and their odds are unchanged.
 
 ## 1.6.89+26.4 - 2026-12-14
 
