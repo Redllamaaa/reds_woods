@@ -101,8 +101,8 @@ public final class ModWoods {
         PALO_VERDE = new WoodFamily("palo_verde");
         PALO_VERDE_SAPLING = ModBlocks.register(
                 "palo_verde_sapling", Blocks.OAK_SAPLING,
-                properties -> new StructureSaplingBlock(properties, Red_woods.id("yellow_fever_tree_one"), // TODO: own tree structure
-                        new Vec3i(12, 10, 12), new Vec3i(5, 0, 4)));
+                properties -> new StructureSaplingBlock(properties, Red_woods.id("palo_verde_tree_one"),
+                        new Vec3i(13, 7, 13), new Vec3i(6, 0, 6)));
         PALO_VERDE_SHELF = ModBlocks.registerWooden(
                 "palo_verde_shelf", Blocks.OAK_SHELF, ShelfBlock::new, properties -> {}, true);
         WISTERIA = new WoodFamily("wisteria");
