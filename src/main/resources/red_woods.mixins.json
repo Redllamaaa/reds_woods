@@ -13,7 +13,8 @@
 		"BambooSaplingBlockMixin",
 		"PoiTypesInvoker",
 		"PredatorHuntsPigeonMixin",
-		"WanderingTraderMixin"
+		"WanderingTraderMixin",
+		"WanderingTraderSpawnerMixin"
 	],
 	"injectors": {
 		"defaultRequire": 1

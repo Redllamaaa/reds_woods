@@ -716,6 +716,8 @@
   "item.red_woods.wisteria_vines": "Wisteria Vines",
   "block.red_woods.wisteria_vines_plant": "Wisteria Vines Plant",
   "entity.red_woods.pigeon": "Pigeon",
+  "entity.red_woods.minihead_trader": "Minihead Trader",
+  "item.red_woods.minihead_trader_spawn_egg": "Minihead Trader Spawn Egg",
   "item.red_woods.pigeon_spawn_egg": "Pigeon Spawn Egg",
   "subtitles.red_woods.entity.pigeon.coo": "Pigeon coos",
   "subtitles.red_woods.entity.pigeon.hurt": "Pigeon hurts",

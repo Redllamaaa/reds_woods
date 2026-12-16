@@ -30,6 +30,7 @@ import redllamaaa.red_woods.client.model.CrowOnShoulderLayer;
 import redllamaaa.red_woods.client.model.CrowRenderer;
 import redllamaaa.red_woods.client.model.ModModelLayers;
 import redllamaaa.red_woods.client.model.DuckRenderer;
+import redllamaaa.red_woods.client.model.MiniheadTraderRenderer;
 import redllamaaa.red_woods.client.model.PigeonRenderer;
 
 public class Red_woodsClient implements ClientModInitializer {
@@ -39,6 +40,7 @@ public class Red_woodsClient implements ClientModInitializer {
 		registerRenderer(ModEntities.DUCK, DuckRenderer::new);
 		registerRenderer(ModEntities.CROW, CrowRenderer::new);
 		registerRenderer(ModEntities.PIGEON, PigeonRenderer::new);
+		registerRenderer(ModEntities.MINIHEAD_TRADER, MiniheadTraderRenderer::new);
 		registerRenderer(ModEntities.THROWN_CROW_EGG, ThrownItemRenderer::new);
 		LivingEntityRenderLayerRegistrationCallback.EVENT.register((type, renderer, helper, context) -> {
 			if (renderer instanceof AvatarRenderer<?> avatar) helper.register(new CrowOnShoulderLayer(avatar, context));

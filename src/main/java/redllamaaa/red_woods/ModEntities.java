@@ -11,6 +11,7 @@ import net.minecraft.world.level.biome.Biomes;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MobCategory;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.Mob;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.SpawnEggItem;
 import net.fabricmc.fabric.api.attachment.v1.AttachmentRegistry;
@@ -24,6 +25,7 @@ import net.fabricmc.fabric.api.biome.v1.BiomeModifications;
 import net.fabricmc.fabric.api.biome.v1.BiomeSelectors;
 import redllamaaa.red_woods.entity.CrowEntity;
 import redllamaaa.red_woods.entity.DuckEntity;
+import redllamaaa.red_woods.entity.MiniheadTrader;
 import redllamaaa.red_woods.entity.PigeonEntity;
 import redllamaaa.red_woods.entity.ThrownCrowEgg;
 
@@ -43,6 +45,10 @@ public final class ModEntities {
 			EntityType.Builder.of(PigeonEntity::new, MobCategory.CREATURE).sized(0.5F, 0.6F).clientTrackingRange(8));
 	public static final SpawnEggItem PIGEON_SPAWN_EGG = ModBlocks.registerItem("pigeon_spawn_egg",
 			properties -> new SpawnEggItem(properties.spawns(PIGEON).dispensed(DispenseBehaviorIds.SPAWN_EGG)));
+	public static final EntityType<MiniheadTrader> MINIHEAD_TRADER = register("minihead_trader",
+			EntityType.Builder.of(MiniheadTrader::new, MobCategory.CREATURE).sized(0.6F, 1.95F).eyeHeight(1.62F).clientTrackingRange(10));
+	public static final SpawnEggItem MINIHEAD_TRADER_SPAWN_EGG = ModBlocks.registerItem("minihead_trader_spawn_egg",
+			properties -> new SpawnEggItem(properties.spawns(MINIHEAD_TRADER).dispensed(DispenseBehaviorIds.SPAWN_EGG)));
 	public static final Item CROW_FEATHER = ModBlocks.registerItem("crow_feather", Item::new);
 	public static final Item CROW_EGG = ModBlocks.registerItem("crow_egg", CrowEggItem::new);
 	public static final EntityType<ThrownCrowEgg> THROWN_CROW_EGG = register("crow_egg",
@@ -69,6 +75,7 @@ public final class ModEntities {
 		FabricDefaultAttributeRegistry.register(DUCK, DuckEntity.createAttributes());
 		FabricDefaultAttributeRegistry.register(CROW, CrowEntity.createAttributes());
 		FabricDefaultAttributeRegistry.register(PIGEON, PigeonEntity.createAttributes());
+		FabricDefaultAttributeRegistry.register(MINIHEAD_TRADER, Mob.createMobAttributes());
 		// ponytail: polls every player each tick (two tag reads); a mixin on ServerPlayer#setShoulderEntity* if it ever shows in a profiler
 		ServerTickEvents.END_LEVEL_TICK.register(level -> level.players().forEach(player -> {
 			int crows = (isCrow(player.getShoulderEntityLeft()) ? 1 : 0) | (isCrow(player.getShoulderEntityRight()) ? 2 : 0);
