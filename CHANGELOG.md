@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.6.95+26.4 - 2026-12-16
+
+- Added the spawn egg for the mini-trader.
+
 ## 1.6.94+26.4 - 2026-12-16
 
 - Fixed bushes, dry grass, golden dandelion and yellow grass being placeable on top of other plants or replaceable blocks (such as grass and flowers); they now only place on a proper ground block.
@@ -10,7 +14,7 @@
 
 ## 1.6.92+26.4 - 2026-12-16
 
-- Added the Minihead Trader, a second wandering trader (own skin, spawn egg) that spawns next to every naturally spawned Wandering Trader like its llamas and sells 15-21 mini-block heads (8 heads for 1 emerald plus the block, 1 use each; 190 possible, from the Wandering Trades datapack catalogue, now built in so the datapack is no longer needed).
+- Added the Minihead Trader, a second wandering trader that spawns next to every naturally spawned Wandering Trader like its llamas and sells 15-21 mini-block heads (8 heads for 1 emerald plus the block, 1 use each; 190 possible, from the Wandering Trades datapack catalogue, now built in so the datapack is no longer needed).
 
 ## 1.6.91+26.4 - 2026-12-16
 
