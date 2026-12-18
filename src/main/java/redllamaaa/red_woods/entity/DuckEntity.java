@@ -25,6 +25,7 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.level.pathfinder.PathType;
 import net.minecraft.sounds.SoundEvent;
+import net.minecraft.world.level.storage.ValueOutput;
 import redllamaaa.red_woods.ModSounds;
 
 public class DuckEntity extends Animal {
@@ -112,8 +113,17 @@ public class DuckEntity extends Animal {
 		return new DuckEntity(redllamaaa.red_woods.ModEntities.DUCK, level);
 	}
 
+	private static final String[] VARIANT_IDS = {"white", "green", "teal"}; // same order as DuckRenderer.ADULT_TEXTURES
+
 	public int getTextureVariant() {
 		return Math.floorMod(getUUID().hashCode(), 3);
+	}
+
+	/** Write-only: lets loot tables match the colour via an nbt predicate; the colour itself still comes from the UUID. */
+	@Override
+	protected void addAdditionalSaveData(ValueOutput output) {
+		super.addAdditionalSaveData(output);
+		output.putString("variant", VARIANT_IDS[getTextureVariant()]);
 	}
 
 	private static class SeekWaterGoal extends Goal {

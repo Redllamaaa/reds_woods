@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.7.8+26.4 - 2026-12-18
+
+- Ducks (white, green, teal variants), pigeons (per variant), crows and minihead traders now have a 1% chance to drop their head when killed by a player (looting increases it). Duck saves now write a derived `variant` string so loot tables can match it. Most head textures are placeholders; only the crow and green duck are final.
+
 ## 1.7.7+26.4 - 2026-12-18
 
 - Custom painting titles and authors are now colored like vanilla (title yellow, author gray) in the painting tooltip.
