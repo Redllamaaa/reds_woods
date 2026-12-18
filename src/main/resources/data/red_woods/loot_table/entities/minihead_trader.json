@@ -4,15 +4,40 @@
     {
       "rolls": 1,
       "conditions": [
-        { "condition": "minecraft:killed_by_player" },
-        { "condition": "minecraft:random_chance_with_enchanted_bonus", "enchantment": "minecraft:looting", "unenchanted_chance": 0.01, "enchanted_chance": { "type": "minecraft:linear", "base": 0.011, "per_level_above_first": 0.001 } }
+        {
+          "condition": "minecraft:killed_by_player"
+        },
+        {
+          "condition": "minecraft:random_chance_with_enchanted_bonus",
+          "enchantment": "minecraft:looting",
+          "unenchanted_chance": 0.01,
+          "enchanted_chance": {
+            "type": "minecraft:linear",
+            "base": 0.011,
+            "per_level_above_first": 0.001
+          }
+        }
       ],
       "entries": [
         {
           "type": "minecraft:item",
           "name": "minecraft:player_head",
           "functions": [
-            { "function": "minecraft:set_components", "components": { "minecraft:note_block_sound": "minecraft:entity.wandering_trader.ambient", "minecraft:profile": { "properties": [ { "name": "textures", "value": "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNDFlZTc2ODFhZGYwMDA2N2YwNGJmNDI2MTFjOTc2NDEwNzVhNDRhZTJiMWMwMzgxZDVhYzZiMzI0NjIxMWJmZSJ9fX0=" } ] }, "minecraft:item_name": "Minihead Trader Head" } }
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "minecraft:note_block_sound": "minecraft:entity.wandering_trader.ambient",
+                "minecraft:profile": {
+                  "properties": [
+                    {
+                      "name": "textures",
+                      "value": "ewogICJ0aW1lc3RhbXAiIDogMTc5NzYxMTEwMDEzMywKICAicHJvZmlsZUlkIiA6ICIxN2Q0ODA1ZDRmMTA0YTA5OWRiYzJmNzYzMDNjYmRkZiIsCiAgInByb2ZpbGVOYW1lIiA6ICJnaWZ0bWV0b25uZXMiLAogICJzaWduYXR1cmVSZXF1aXJlZCIgOiB0cnVlLAogICJ0ZXh0dXJlcyIgOiB7CiAgICAiU0tJTiIgOiB7CiAgICAgICJ1cmwiIDogImh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNzM2NDRjZGQzNDQ2ODI1ZmY3MGRmZmM3YTBlNzYzNmZmMmQ4ZDk4M2M3OWFiZjU4MzEyMzNiN2RjMjRjMTEzMSIKICAgIH0KICB9Cn0="
+                    }
+                  ]
+                },
+                "minecraft:item_name": "Minihead Trader Head"
+              }
+            }
           ]
         }
       ]
