@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.7.13+26.4 - 2026-12-18
+
+- Wool walls are no longer in the `minecraft:wool` item tag and are added to `shears_major_breaking_speed`.
+- Wool, concrete and terracotta variants are added to the `c:dyed/<colour>` block and item tags.
+- Stone-type variants (basalt, stone, sandstone, prismarine walls, red nether brick fence) are now pickaxe-mineable and require the correct tool for drops.
+- Added Fabric `c:` convention tags: fences, fence gates, stripped logs/woods, wooden barrels/chests, bookshelves, crafting table workstations and flowers.
+- Hydrangeas are `bee_attractive` and potted hydrangeas are in `flower_pots`; wisteria vines are tagged as vine-like; black bamboo is in `bamboo_blocks` and `sword_instantly_mines`.
+
 ## 1.7.12+26.4 - 2026-12-18
 
 - Fixed leaves on the blue timber pine, palo verde, pink jacaranda and wisteria trees never decaying: their structure templates placed leaves with `persistent=true`, now `false` (willow and fever trees were already correct). Existing trees keep their persistent leaves.

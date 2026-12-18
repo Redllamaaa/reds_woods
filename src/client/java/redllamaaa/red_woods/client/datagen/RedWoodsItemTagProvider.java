@@ -22,6 +22,7 @@ import redllamaaa.red_woods.ModLecterns;
 import redllamaaa.red_woods.ModBeehives;
 import redllamaaa.red_woods.ModBlocks;
 import redllamaaa.red_woods.ModFoods;
+import redllamaaa.red_woods.ModHydrangeas;
 import redllamaaa.red_woods.ModPotteryPatterns;
 import redllamaaa.red_woods.WoodFamily;
 
@@ -60,17 +61,22 @@ public final class RedWoodsItemTagProvider extends FabricTagsProvider.ItemTagsPr
                 .addTag(ModBarrels.BARRELS);
         builder(commonItemTag("wooden_barrels"))
                 .addTag(ModBarrels.BARRELS);
+        builder(commonItemTag("barrels/wooden"))
+                .addTag(ModBarrels.BARRELS);
         var craftingTables = builder(ModCraftingTables.TABLE_ITEMS);
         for (var table : ModCraftingTables.all()) {
             craftingTables.add(key(table.block().asItem()));
         }
         builder(commonItemTag("crafting_tables"))
                 .add(key(Items.CRAFTING_TABLE)).addTag(ModCraftingTables.TABLE_ITEMS);
+        builder(commonItemTag("player_workstations/crafting_tables"))
+                .add(key(Items.CRAFTING_TABLE)).addTag(ModCraftingTables.TABLE_ITEMS);
 
         var bookshelfVariants = builder(ModBookshelves.BOOKSHELF_VARIANTS);
         var chiseledBookshelfVariants = builder(ModBookshelves.CHISELED_BOOKSHELF_VARIANTS);
         for (ModBookshelves.Variant variant : ModBookshelves.all()) {
             bookshelfVariants.add(key(variant.block().asItem()));
+            builder(commonItemTag("bookshelves")).add(key(variant.block().asItem()));
             chiseledBookshelfVariants.add(key(variant.chiseledBlock().asItem()));
         }
         var lecternVariants = builder(ModLecterns.LECTERN_VARIANTS);
@@ -91,6 +97,8 @@ public final class RedWoodsItemTagProvider extends FabricTagsProvider.ItemTagsPr
                 terracottaStairs.add(key(variant.stairs().asItem()));
                 terracottaSlabs.add(key(variant.slab().asItem()));
             }
+            addDyedTag(variant.material(), variant.stairs());
+            addDyedTag(variant.material(), variant.slab());
         }
         for (ModBlocks.Variant variant : ModBlocks.wallVariants()) {
             if (isTerracotta(variant.material())) {
@@ -99,9 +107,15 @@ public final class RedWoodsItemTagProvider extends FabricTagsProvider.ItemTagsPr
             if (isConcrete(variant.material())) {
                 concreteWalls.add(key(variant.block().asItem()));
             }
-            if (Blocks.WOOL.asList().contains(variant.material())) {
-                builder(ItemTags.WOOL).add(key(variant.block().asItem()));
-            }
+            addDyedTag(variant.material(), variant.block());
+        }
+        for (ModBlocks.Variant variant : ModBlocks.fenceVariants()) {
+            builder(commonItemTag("fences")).add(key(variant.block().asItem()));
+            builder(commonItemTag("fences/nether_brick")).add(key(variant.block().asItem()));
+        }
+        for (var flower : ModHydrangeas.all()) {
+            builder(commonItemTag("flowers")).add(key(flower.asItem()));
+            builder(commonItemTag("flowers/small")).add(key(flower.asItem()));
         }
         for (ModBlocks.Variant variant : ModBlocks.buttonVariants()) {
             builder(itemTag("stone_buttons")).add(key(variant.block().asItem()));
@@ -113,13 +127,28 @@ public final class RedWoodsItemTagProvider extends FabricTagsProvider.ItemTagsPr
             builder(ItemTags.WOODEN_STAIRS).add(key(family.stairs.asItem()));
             builder(ItemTags.WOODEN_SLABS).add(key(family.slab.asItem()));
             builder(ItemTags.WOODEN_FENCES).add(key(family.fence.asItem()));
+            builder(commonItemTag("fences")).add(key(family.fence.asItem()));
+            builder(commonItemTag("fences/wooden")).add(key(family.fence.asItem()));
             builder(ItemTags.FENCE_GATES).add(key(family.fenceGate.asItem()));
+            builder(commonItemTag("fence_gates")).add(key(family.fenceGate.asItem()));
+            builder(commonItemTag("fence_gates/wooden")).add(key(family.fenceGate.asItem()));
+            builder(commonItemTag("stripped_logs")).add(key(family.strippedLog.asItem()));
+            if (family.strippedWood != null) {
+                builder(commonItemTag("stripped_woods")).add(key(family.strippedWood.asItem()));
+            }
             builder(ItemTags.WOODEN_DOORS).add(key(family.door.asItem()));
             builder(ItemTags.WOODEN_TRAPDOORS).add(key(family.trapdoor.asItem()));
             builder(ItemTags.WOODEN_PRESSURE_PLATES).add(key(family.pressurePlate.asItem()));
             builder(ItemTags.WOODEN_BUTTONS).add(key(family.button.asItem()));
             builder(ItemTags.SIGNS).add(key(family.signItem));
             builder(ItemTags.HANGING_SIGNS).add(key(family.hangingSignItem));
+        }
+    }
+
+    private void addDyedTag(net.minecraft.world.level.block.Block material, net.minecraft.world.level.block.Block variant) {
+        String color = RedWoodsBlockTagProvider.dyeColor(material);
+        if (color != null) {
+            builder(commonItemTag("dyed/" + color)).add(key(variant.asItem()));
         }
     }
 

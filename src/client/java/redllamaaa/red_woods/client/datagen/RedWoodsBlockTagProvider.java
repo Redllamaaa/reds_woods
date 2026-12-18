@@ -38,6 +38,8 @@ public class RedWoodsBlockTagProvider extends FabricTagsProvider.BlockTagsProvid
             builder(BlockTags.SLABS).add(key(variant.slab()));
             addMiningToolTags(variant.material(), variant.stairs());
             addMiningToolTags(variant.material(), variant.slab());
+            addDyedTag(variant.material(), variant.stairs());
+            addDyedTag(variant.material(), variant.slab());
         }
         for (ModBlocks.Variant variant : ModBlocks.stairVariants()) {
             builder(BlockTags.STAIRS).add(key(variant.block()));
@@ -45,6 +47,8 @@ public class RedWoodsBlockTagProvider extends FabricTagsProvider.BlockTagsProvid
         }
         for (ModBlocks.Variant variant : ModBlocks.fenceVariants()) {
             builder(BlockTags.FENCES).add(key(variant.block()));
+            builder(commonBlockTag("fences")).add(key(variant.block()));
+            builder(commonBlockTag("fences/nether_brick")).add(key(variant.block()));
             addMiningToolTags(variant.material(), variant.block());
         }
         for (ModBlocks.Variant variant : ModBlocks.buttonVariants()) {
@@ -60,8 +64,16 @@ public class RedWoodsBlockTagProvider extends FabricTagsProvider.BlockTagsProvid
         for (ModBlocks.Variant variant : ModBlocks.wallVariants()) {
             builder(BlockTags.WALLS).add(key(variant.block()));
             addMiningToolTags(variant.material(), variant.block());
+            addDyedTag(variant.material(), variant.block());
+            if (Blocks.WOOL.asList().contains(variant.material())) {
+                builder(BlockTags.SHEARS_MAJOR_BREAKING_SPEED).add(key(variant.block()));
+            }
         }
         builder(BlockTags.CLIMBABLE).add(key(ModWoods.WISTERIA_VINES), key(ModWoods.WISTERIA_VINES_PLANT));
+        // wisteria vines behave like vanilla vines
+        builder(BlockTags.SWORD_EFFICIENT).add(key(ModWoods.WISTERIA_VINES), key(ModWoods.WISTERIA_VINES_PLANT));
+        builder(BlockTags.SHEARS_MINOR_BREAKING_SPEED).add(key(ModWoods.WISTERIA_VINES), key(ModWoods.WISTERIA_VINES_PLANT));
+        builder(BlockTags.CAN_GLIDE_THROUGH).add(key(ModWoods.WISTERIA_VINES), key(ModWoods.WISTERIA_VINES_PLANT));
         builder(BlockTags.SAPLINGS)
                 .add(key(ModWoods.WILLOW_SAPLING), key(ModWoods.FEVER_SAPLING),
                         key(ModWoods.PINK_JACARANDA_SAPLING), key(ModWoods.BLUE_TIMBER_PINE_SAPLING), key(ModWoods.PALO_VERDE_SAPLING), key(ModWoods.WISTERIA_SAPLING));
@@ -85,6 +97,7 @@ public class RedWoodsBlockTagProvider extends FabricTagsProvider.BlockTagsProvid
             builder(BlockTags.MINEABLE_WITH_AXE).add(key(bookshelf.block()));
             builder(BlockTags.ENCHANTMENT_POWER_PROVIDER).add(key(bookshelf.block()));
             builder(blockTag("wooden_bookshelves")).add(key(bookshelf.block()));
+            builder(commonBlockTag("bookshelves")).add(key(bookshelf.block()));
             builder(BlockTags.MINEABLE_WITH_AXE).add(key(bookshelf.chiseledBlock()));
         }
         for (Block chest : ModChests.blocks()) {
@@ -93,17 +106,20 @@ public class RedWoodsBlockTagProvider extends FabricTagsProvider.BlockTagsProvid
             builder(BlockTags.GUARDED_BY_PIGLINS).add(key(chest));
             builder(commonBlockTag("chests")).add(key(chest));
             builder(commonBlockTag("wooden_chests")).add(key(chest));
+            builder(commonBlockTag("chests/wooden")).add(key(chest));
         }
         for (Block barrel : ModBarrels.blocks()) {
             builder(BlockTags.MINEABLE_WITH_AXE).add(key(barrel));
             builder(BlockTags.GUARDED_BY_PIGLINS).add(key(barrel));
             builder(commonBlockTag("barrels")).add(key(barrel));
             builder(commonBlockTag("wooden_barrels")).add(key(barrel));
+            builder(commonBlockTag("barrels/wooden")).add(key(barrel));
         }
         for (Block table : ModCraftingTables.blocks()) {
             builder(ModCraftingTables.TABLE_BLOCKS).add(key(table));
             builder(BlockTags.MINEABLE_WITH_AXE).add(key(table));
             builder(commonBlockTag("crafting_tables")).add(key(table));
+            builder(commonBlockTag("player_workstations/crafting_tables")).add(key(table));
         }
         for (ModLecterns.Variant lectern : ModLecterns.all()) {
             builder(BlockTags.MINEABLE_WITH_AXE).add(key(lectern.block()));
@@ -118,6 +134,12 @@ public class RedWoodsBlockTagProvider extends FabricTagsProvider.BlockTagsProvid
         for (Block flower : ModHydrangeas.all()) {
             builder(BlockTags.FLOWERS).add(key(flower));
             builder(BlockTags.SMALL_FLOWERS).add(key(flower));
+            builder(BlockTags.BEE_ATTRACTIVE).add(key(flower));
+            builder(commonBlockTag("flowers")).add(key(flower));
+            builder(commonBlockTag("flowers/small")).add(key(flower));
+        }
+        for (Block pot : ModHydrangeas.pottedAll()) {
+            builder(BlockTags.FLOWER_POTS).add(key(pot));
         }
 
         for (WoodFamily family : WoodFamily.all()) {
@@ -137,7 +159,15 @@ public class RedWoodsBlockTagProvider extends FabricTagsProvider.BlockTagsProvid
             }
             builder(BlockTags.PLANKS).add(key(family.planks));
             builder(BlockTags.WOODEN_FENCES).add(key(family.fence));
+            builder(commonBlockTag("fences")).add(key(family.fence));
+            builder(commonBlockTag("fences/wooden")).add(key(family.fence));
             builder(BlockTags.FENCE_GATES).add(key(family.fenceGate));
+            builder(commonBlockTag("fence_gates")).add(key(family.fenceGate));
+            builder(commonBlockTag("fence_gates/wooden")).add(key(family.fenceGate));
+            builder(commonBlockTag("stripped_logs")).add(key(family.strippedLog));
+            if (family.strippedWood != null) {
+                builder(commonBlockTag("stripped_woods")).add(key(family.strippedWood));
+            }
             builder(BlockTags.WOODEN_STAIRS).add(key(family.stairs));
             builder(BlockTags.WOODEN_SLABS).add(key(family.slab));
             builder(BlockTags.WOODEN_DOORS).add(key(family.door));
@@ -159,6 +189,8 @@ public class RedWoodsBlockTagProvider extends FabricTagsProvider.BlockTagsProvid
         builder(BlockTags.WOODEN_SHELVES).add(key(ModWoods.BLACK_BAMBOO_SHELF));
         builder(BlockTags.MINEABLE_WITH_AXE).add(key(ModWoods.BLACK_BAMBOO_STALK));
         // bamboo only survives on blocks in this tag, including its own sapling and stalks
+        builder(BlockTags.SWORD_INSTANTLY_MINES).add(key(ModWoods.BLACK_BAMBOO_STALK), key(ModWoods.BLACK_BAMBOO_SAPLING));
+        builder(BlockTags.BAMBOO_BLOCKS).add(key(ModWoods.BLACK_BAMBOO.log), key(ModWoods.BLACK_BAMBOO.strippedLog));
         builder(BlockTags.SUPPORTS_BAMBOO).add(key(ModWoods.BLACK_BAMBOO_STALK), key(ModWoods.BLACK_BAMBOO_SAPLING));
         builder(BlockTags.MINEABLE_WITH_AXE).add(key(ModWoods.BLACK_BAMBOO_MOSAIC));
         // mod blocks have no tags attached while datagen runs, so addMiningToolTags cannot see the mosaic's axe tag
@@ -177,6 +209,24 @@ public class RedWoodsBlockTagProvider extends FabricTagsProvider.BlockTagsProvid
         builder(BlockTags.WOODEN_SHELVES).add(key(ModWoods.PALO_VERDE_SHELF));
         builder(BlockTags.MINEABLE_WITH_AXE).add(key(ModWoods.WISTERIA_SHELF));
         builder(BlockTags.WOODEN_SHELVES).add(key(ModWoods.WISTERIA_SHELF));
+    }
+
+    /** Colour of a dyed wool, concrete or terracotta material, or null (plain terracotta is undyed). */
+    static String dyeColor(Block material) {
+        String path = BuiltInRegistries.BLOCK.getKey(material).getPath();
+        for (String suffix : List.of("_wool", "_concrete", "_terracotta")) {
+            if (path.endsWith(suffix)) {
+                return path.substring(0, path.length() - suffix.length());
+            }
+        }
+        return null;
+    }
+
+    private void addDyedTag(Block material, Block variant) {
+        String color = dyeColor(material);
+        if (color != null) {
+            builder(commonBlockTag("dyed/" + color)).add(key(variant));
+        }
     }
 
     private static ResourceKey<Block> key(Block block) {
@@ -209,9 +259,8 @@ public class RedWoodsBlockTagProvider extends FabricTagsProvider.BlockTagsProvid
         // Vanilla tags are not attached to blocks while datagen providers are being evaluated,
         // so testing the material state above does not reliably identify terracotta here.
         // Terracotta and concrete variants must be pickaxe-mineable for normal speed and drops.
-        String materialPath = BuiltInRegistries.BLOCK.getKey(material).getPath();
-        if (material == Blocks.TERRACOTTA || materialPath.endsWith("_terracotta")
-                || Blocks.CONCRETE.asList().contains(material)) {
+        // Anything that needs the right tool to drop (terracotta, concrete, basalt, stone, brick...) is a pickaxe block.
+        if (materialState.requiresCorrectToolForDrops()) {
             builder(BlockTags.MINEABLE_WITH_PICKAXE).add(key(variant));
         }
         if (material == Blocks.RED_MUSHROOM_BLOCK || material == Blocks.BROWN_MUSHROOM_BLOCK
