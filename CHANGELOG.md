@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.7.6+26.4 - 2026-12-18
+
+- The 20 custom pottery sherds now also appear in the Ingredients creative tab, right after the Snort pottery sherd.
+
 ## 1.7.5+26.4 - 2026-12-18
 
 - Added 20 custom decorated pot patterns with sherd items: wildflower, treasure, amethyst, froglight, meadow, boar, companion, thorns, emberflower, blossom, tide, deepwater, rosebloom, withered, celebration, cornflower, rosehip, bluebell, mauve and sunridge (sherd and pot side textures, lang entries, generated data).

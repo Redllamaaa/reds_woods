@@ -13,11 +13,14 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.level.ItemLike;
 
 public final class ModCreativeTabs {
     private static final ResourceKey<CreativeModeTab> SPAWN_EGGS_KEY = ResourceKey.create(
             BuiltInRegistries.CREATIVE_MODE_TAB.key(), Identifier.withDefaultNamespace("spawn_eggs"));
+    private static final ResourceKey<CreativeModeTab> INGREDIENTS_KEY = ResourceKey.create(
+            BuiltInRegistries.CREATIVE_MODE_TAB.key(), Identifier.withDefaultNamespace("ingredients"));
     private static final ResourceKey<CreativeModeTab> RED_WOODS_KEY = ResourceKey.create(
             BuiltInRegistries.CREATIVE_MODE_TAB.key(), Red_woods.id("woods"));
 
@@ -73,6 +76,9 @@ public final class ModCreativeTabs {
 
     public static void init() {
         Registry.register(BuiltInRegistries.CREATIVE_MODE_TAB, RED_WOODS_KEY, RED_WOODS);
+        CreativeModeTabEvents.modifyOutputEvent(INGREDIENTS_KEY)
+                .register(output -> output.insertAfter(Items.SNORT_POTTERY_SHERD,
+                        ModPotteryPatterns.all().stream().map(p -> new ItemStack(p.sherd())).toList()));
         CreativeModeTabEvents.modifyOutputEvent(SPAWN_EGGS_KEY)
                 .register(output -> {
                     output.accept(new ItemStack(ModEntities.DUCK_SPAWN_EGG));
