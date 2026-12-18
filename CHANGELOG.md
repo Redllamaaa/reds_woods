@@ -9,6 +9,7 @@
 ## Unreleased
 
 - Test-only: made three flaky gametests reliable. The crow water check builds its column at y=40 and clears it afterwards, the wild crow flock-call test runs in day, and the pigeon flee test keeps the pigeon near its start until it flushes (failure message now includes its position).
+- Test-only: fixed a race in the wild crow flock-call gametest. The follower sometimes started its own flight before the call at tick 2, so it ignored the call; the call is now made synchronously at setup.
 
 ## 1.6.99+26.4 - 2026-12-16
 

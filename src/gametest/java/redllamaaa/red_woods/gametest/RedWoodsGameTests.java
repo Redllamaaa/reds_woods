@@ -169,13 +169,12 @@ public final class RedWoodsGameTests implements CustomTestMethodInvoker {
         pet.tame(owner);
         pet.setOrderedToSit(true);
         var target = context.absoluteVec(new net.minecraft.world.phys.Vec3(7, 1, 7)); // inside the arena: its barrier walls stop crows
-        boolean[] called = {false}, tookOff = {false};
-        context.runAfterDelay(2, () -> { // early, before the wild follower picks its own flight
-            context.assertTrue(follower.onGround(), "Follower should be grounded when called");
-            leader.callFlock(target.x, target.z);
-            called[0] = true;
-        });
-        context.onEachTick(() -> tookOff[0] |= called[0] && !follower.onGround());
+        boolean[] tookOff = {false};
+        follower.setOnGround(true); // call before the first tick: a wild crow picking its own flight first ignores the call (and the arena floats above terrain, so its cruise height can sit below the floor and keep it grounded)
+        leader.callFlock(target.x, target.z);
+        boolean[] settled = {false};
+        context.runAfterDelay(2, () -> settled[0] = true); // the first ticks still count as grounded-or-not noise
+        context.onEachTick(() -> tookOff[0] |= settled[0] && !follower.onGround());
         // called crows aim near (not at) the spot, so check they answered rather than where they landed
         context.succeedWhen(() -> {
             context.assertTrue(tookOff[0], "Called crow should take off to join the flock");
