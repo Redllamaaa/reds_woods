@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.7.12+26.4 - 2026-12-18
+
+- Fixed leaves on the blue timber pine, palo verde, pink jacaranda and wisteria trees never decaying: their structure templates placed leaves with `persistent=true`, now `false` (willow and fever trees were already correct). Existing trees keep their persistent leaves.
+
 ## 1.7.11+26.4 - 2026-12-18
 
 - Fixed duck, pigeon, crow and minihead trader head drops showing as a default player head: the skin payloads are now compact `{"textures":{"SKIN":{"url":...}}}` (same as the minihead trades), dropping the unsigned `signatureRequired` flag that made the client discard the texture.
