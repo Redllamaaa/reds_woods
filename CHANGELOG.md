@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.7.11+26.4 - 2026-12-18
+
+- Fixed duck, pigeon, crow and minihead trader head drops showing as a default player head: the skin payloads are now compact `{"textures":{"SKIN":{"url":...}}}` (same as the minihead trades), dropping the unsigned `signatureRequired` flag that made the client discard the texture.
+
 ## 1.7.10+26.4 - 2026-12-18
 
 - Fixed a server crash (NPE) in the pigeon scavenge goal: the target food was null on an extra tick after the pigeon ate it.

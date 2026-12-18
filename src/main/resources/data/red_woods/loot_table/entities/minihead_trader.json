@@ -31,7 +31,7 @@
                   "properties": [
                     {
                       "name": "textures",
-                      "value": "ewogICJ0aW1lc3RhbXAiIDogMTc5NzYxMTEwMDEzMywKICAicHJvZmlsZUlkIiA6ICIxN2Q0ODA1ZDRmMTA0YTA5OWRiYzJmNzYzMDNjYmRkZiIsCiAgInByb2ZpbGVOYW1lIiA6ICJnaWZ0bWV0b25uZXMiLAogICJzaWduYXR1cmVSZXF1aXJlZCIgOiB0cnVlLAogICJ0ZXh0dXJlcyIgOiB7CiAgICAiU0tJTiIgOiB7CiAgICAgICJ1cmwiIDogImh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNzM2NDRjZGQzNDQ2ODI1ZmY3MGRmZmM3YTBlNzYzNmZmMmQ4ZDk4M2M3OWFiZjU4MzEyMzNiN2RjMjRjMTEzMSIKICAgIH0KICB9Cn0="
+                      "value": "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNzM2NDRjZGQzNDQ2ODI1ZmY3MGRmZmM3YTBlNzYzNmZmMmQ4ZDk4M2M3OWFiZjU4MzEyMzNiN2RjMjRjMTEzMSJ9fX0="
                     }
                   ]
                 },
