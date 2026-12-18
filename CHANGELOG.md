@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.6.100+26.4 - 2026-12-18
+
+- Crows: a hit wild crow calls an alarm, so wild crows within 12 blocks fly away from the attacker. Wild crows also flee foxes, ocelots and untamed cats in sight, take off from water, never land in lava, no longer lose their forward speed when a flight is cut short mid-air, and no longer divide by zero when a flight target is on top of them.
+- Pigeons walk to and eat dropped seeds and bread within 8 blocks (one item at a time, on foot), and ignore predators that are behind walls.
+- Crows and pigeons clear stale flock calls after roosting, so a call heard at dusk is not followed by morning.
+
 ## Unreleased
 
 - Test-only: made three flaky gametests reliable. The crow water check builds its column at y=40 and clears it afterwards, the wild crow flock-call test runs in day, and the pigeon flee test keeps the pigeon near its start until it flushes (failure message now includes its position).

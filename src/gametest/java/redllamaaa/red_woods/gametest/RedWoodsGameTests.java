@@ -625,6 +625,61 @@ public final class RedWoodsGameTests implements CustomTestMethodInvoker {
                         + " onGround=" + p.onGround() + " inWater=" + p.isInWater() + " at " + context.relativePos(p.blockPosition())));
     }
 
+    @GameTest(maxTicks = 300, padding = 16, environment = "red_woods_test:day")
+    public void pigeonWalksToDroppedSeedsAndEatsThem(GameTestHelper context) {
+        PigeonEntity p = context.spawn(ModEntities.PIGEON, 1, 0, 1);
+        noOwnFlights(p);
+        Vec3 at = context.absoluteVec(new Vec3(6.5, 0, 1.5));
+        var seeds = new net.minecraft.world.entity.item.ItemEntity(context.getLevel(), at.x, at.y, at.z, new ItemStack(Items.WHEAT_SEEDS));
+        context.getLevel().addFreshEntity(seeds);
+        boolean[] airborne = {false};
+        context.onEachTick(() -> airborne[0] |= context.getTick() > 10 && !p.onGround() && p.isAlive()); // skip the settle after spawning
+        context.succeedWhen(() -> {
+            context.assertFalse(seeds.isAlive(), "Pigeon should walk to the dropped seeds and eat the single seed");
+            context.assertFalse(airborne[0], "Pigeon should walk to the seeds, not fly");
+        });
+    }
+
+    @GameTest(skyAccess = true, maxTicks = 200, padding = 16, environment = "red_woods_test:day") // flight floor so the fleeing crow stays over loaded ground
+    public void hurtCrowAlarmsNeighbour(GameTestHelper context) {
+        buildFlightFloor(context, -24, 32, -24, 32, 1, 0, 0, 0);
+        CrowEntity hurt = context.spawn(ModEntities.CROW, 3, 2, 3);
+        CrowEntity other = context.spawn(ModEntities.CROW, 7, 2, 3);
+        Player attacker = context.makeMockPlayer(GameType.SURVIVAL); // not in the level: only its position matters, and it is > 6 blocks from the neighbour
+        attacker.setPos(context.absoluteVec(new Vec3(-1, 2, 3)));
+        Vec3 from = attacker.position();
+        boolean[] fled = {false};
+        context.runAfterDelay(2, () -> hurt.hurtServer(context.getLevel(), context.getLevel().damageSources().playerAttack(attacker), 1f));
+        context.onEachTick(() -> fled[0] |= context.getTick() > 2 && context.getTick() < 20 && other.isFleeingPlayer());
+        context.runAtTickTime(120, () -> {
+            context.assertTrue(fled[0], "Neighbouring wild crow should flee when a crow is hurt");
+            context.assertTrue(Mth.lengthSquared(other.getX() - from.x, other.getZ() - from.z) >= 64,
+                    "Alarmed crow should end up >= 8 blocks from the attacker, at " + context.relativePos(other.blockPosition()));
+            context.succeed();
+        });
+    }
+
+    @GameTest(skyAccess = true, maxTicks = 100, padding = 16, environment = "red_woods_test:day")
+    public void crowFleesPredator(GameTestHelper context) {
+        buildFlightFloor(context, -24, 32, -24, 32, 1, 0, 0, 0);
+        context.spawnWithNoFreeWill(EntityTypes.OCELOT, 1, 2, 6);
+        CrowEntity crow = context.spawn(ModEntities.CROW, 6, 2, 6);
+        context.succeedWhen(() -> context.assertTrue(crow.isFleeingPlayer(), "Crow should flee an ocelot 5 blocks away in plain sight"));
+    }
+
+    @GameTest(skyAccess = true, maxTicks = 400, padding = 16, environment = "red_woods_test:day")
+    public void crowInWaterTakesOff(GameTestHelper context) {
+        buildFlightFloor(context, -24, 32, -24, 32, 2, 6, 2, 6); // 5x5 pool in the middle of a big dry floor
+        CrowEntity crow = context.spawn(ModEntities.CROW, 4, 1, 4);
+        boolean[] wasInWater = {false}, flew = {false};
+        context.onEachTick(() -> {
+            wasInWater[0] |= crow.isInWater();
+            flew[0] |= wasInWater[0] && !crow.onGround();
+        });
+        context.succeedWhen(() -> context.assertTrue(wasInWater[0] && flew[0] && !crow.isInWater(),
+                "Crow should take off from the water, wasInWater=" + wasInWater[0] + " flew=" + flew[0] + " at " + context.relativePos(crow.blockPosition())));
+    }
+
     @GameTest(skyAccess = true, maxTicks = 1300, padding = 16, environment = "red_woods_test:day")
     public void pigeonFlockMostlyGrounded(GameTestHelper context) {
         buildFlightFloor(context, -1, 12, -1, 12, 1, 0, 0, 0);

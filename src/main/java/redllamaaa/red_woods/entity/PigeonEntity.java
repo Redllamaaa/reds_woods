@@ -1,5 +1,6 @@
 package redllamaaa.red_woods.entity;
 
+import java.util.Comparator;
 import java.util.EnumSet;
 import java.util.List;
 import net.minecraft.core.BlockPos;
@@ -10,6 +11,7 @@ import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.tags.BlockTags;
+import net.minecraft.tags.ItemTags;
 import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.DifficultyInstance;
@@ -17,6 +19,7 @@ import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.AgeableMob;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntitySpawnReason;
+import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.SpawnGroupData;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
@@ -33,6 +36,7 @@ import net.minecraft.world.entity.animal.feline.Ocelot;
 import net.minecraft.world.entity.animal.fox.Fox;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.ServerLevelAccessor;
@@ -251,7 +255,7 @@ public class PigeonEntity extends Animal {
 			return;
 		}
 		List<Entity> predators = level().getEntities(this, getBoundingBox().inflate(PREDATOR_RADIUS),
-				e -> isPredator(e) && e.distanceToSqr(this) < PREDATOR_RADIUS * PREDATOR_RADIUS);
+				e -> isPredator(e) && e.distanceToSqr(this) < PREDATOR_RADIUS * PREDATOR_RADIUS && hasLineOfSight(e)); // not through walls
 		if (!predators.isEmpty() && getRandom().nextFloat() < NOTICE_CHANCE) startle(predators.getFirst().position(), true);
 	}
 
@@ -305,10 +309,74 @@ public class PigeonEntity extends Animal {
 		goalSelector.addGoal(0, new FloatGoal(this));
 		goalSelector.addGoal(1, new FlushGoal(this));
 		goalSelector.addGoal(2, new RoostGoal(this));
+		goalSelector.addGoal(3, new ScavengeGoal(this));
 		goalSelector.addGoal(4, new ShortFlightGoal(this));
 		goalSelector.addGoal(5, new ForageGoal(this));
 		goalSelector.addGoal(6, new LookAtPlayerGoal(this, Player.class, 6.0F));
 		goalSelector.addGoal(7, new RandomLookAroundGoal(this));
+	}
+
+	/** Walks to dropped seeds or bread within 8 blocks and eats one at a time, on foot (never flying to it). */
+	private static class ScavengeGoal extends Goal {
+		private static final double RANGE = 8.0; // calibration
+		private final PigeonEntity pigeon;
+		private @Nullable ItemEntity food;
+		private int ticks;
+
+		ScavengeGoal(PigeonEntity pigeon) {
+			this.pigeon = pigeon;
+			setFlags(EnumSet.of(Flag.MOVE));
+		}
+
+		private static boolean isPigeonFood(ItemStack stack) {
+			return stack.is(ItemTags.PARROT_FOOD) || stack.is(Items.BREAD);
+		}
+
+		@Override
+		public boolean canUse() {
+			if (!pigeon.onGround() || pigeon.isInWater() || pigeon.flightCall != null) return false;
+			food = pigeon.level().getEntitiesOfClass(ItemEntity.class, pigeon.getBoundingBox().inflate(RANGE),
+							i -> isPigeonFood(i.getItem()) && !isLiquidBelow(pigeon.level(), i.getX(), i.getZ()))
+					.stream().min(Comparator.comparingDouble(pigeon::distanceToSqr)).orElse(null);
+			// the random gate comes after the scan so an empty pen consumes no randomness (other goals' rolls stay unchanged)
+			if (food == null || pigeon.getRandom().nextInt(10) != 0) food = null;
+			return food != null;
+		}
+
+		@Override
+		public boolean canContinueToUse() {
+			return food != null && food.isAlive() && ticks < 200 && pigeon.onGround() && pigeon.flightCall == null;
+		}
+
+		@Override
+		public void start() {
+			ticks = 0;
+		}
+
+		@Override
+		public void stop() {
+			food = null;
+		}
+
+		@Override
+		public boolean requiresUpdateEveryTick() {
+			return true; // walking only lasts for the tick it was requested
+		}
+
+		@Override
+		public void tick() {
+			ticks++;
+			if (pigeon.distanceToSqr(food) > 1.0) {
+				pigeon.walkTo(food.getX(), food.getZ());
+				return;
+			}
+			ItemStack rest = food.getItem().copy(); // eat one: a flock needs several drops to clear a pile
+			rest.shrink(1);
+			if (rest.isEmpty()) food.discard();
+			else food.setItem(rest);
+			pigeon.playSound(ModSounds.PIGEON_COO, 1.0F, 1.0F);
+			food = null; // done: the goal ends, and the next peck is a fresh pick
+		}
 	}
 
 	/** Mostly-on-the-ground life: strut 2-5 blocks, stand and peck a while, repeat; drift back if strayed from the flock. */
@@ -539,6 +607,11 @@ public class PigeonEntity extends Animal {
 		public void start() {
 			roost = CrowEntity.findRoost(pigeon.level(), pigeon.blockPosition());
 			pigeon.flightCall = null; // a call heard while roosting is stale by morning
+		}
+
+		@Override
+		public void stop() {
+			pigeon.flightCall = null; // so is one that arrived while perched
 		}
 
 		@Override

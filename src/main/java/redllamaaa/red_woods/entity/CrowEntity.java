@@ -5,14 +5,15 @@ import java.util.EnumSet;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.tags.BlockTags;
-import net.minecraft.tags.FluidTags;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.util.Mth;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.ai.goal.FollowOwnerGoal;
 import net.minecraft.world.entity.ai.goal.Goal;
 import net.minecraft.world.entity.ai.goal.TemptGoal;
@@ -39,6 +40,8 @@ public class CrowEntity extends Parrot {
 
 	private static final double OWNER_LEASH = 15; // calibration: how far a tamed crow roams from its owner
 	private final BirdMoveControl<CrowEntity> crowMoveControl;
+	/** What a hit crow's alarm call is scaring this one from; picked up and cleared by AvoidPlayerGoal. */
+	private Vec3 alarmedBy;
 	private Vec3 flockCall; // where another crow called this one to fly (y unused); null when not called
 	/** Client-side ease from perched (0) to flying (1), so the model blends take-offs and landings instead of snapping. */
 	public float flight, oFlight;
@@ -68,12 +71,9 @@ public class CrowEntity extends Parrot {
 				&& !ground.is(BlockTags.LEAVES) && isBrightEnoughToSpawn(level, blockPosition()));
 	}
 
-	/** True when the top block of this column is water, i.e. a crow that stops flying here would land in it. */
+	/** True when the top block of this column is water or lava, i.e. a crow that stops flying here would land in it. */
 	public static boolean isWaterBelow(Level level, double x, double z) {
-		BlockPos column = BlockPos.containing(x, 0, z);
-		if (!level.hasChunkAt(column)) return false;
-		int top = level.getHeight(Heightmap.Types.MOTION_BLOCKING, column.getX(), column.getZ()) - 1;
-		return level.getFluidState(column.atY(top)).is(FluidTags.WATER);
+		return PigeonEntity.isLiquidBelow(level, x, z);
 	}
 
 	/** The seeds Parrot#mobInteract tames with; Parrot#isFood is always false because parrots can't breed. */
@@ -124,6 +124,21 @@ public class CrowEntity extends Parrot {
 	@Override
 	public boolean shouldTryTeleportToOwner() {
 		return getOwner() != null && distanceToSqr(getOwner()) >= 24 * 24;
+	}
+
+	/** A hit wild crow sends the wild crows within 12 blocks flying away from the attacker; they don't alarm in turn. */
+	@Override
+	public boolean hurtServer(ServerLevel level, DamageSource source, float damage) {
+		boolean hurt = super.hurtServer(level, source, damage);
+		if (hurt && isAlive() && !isTame()) {
+			Vec3 from = source.getEntity() != null ? source.getEntity().position() : source.getSourcePosition();
+			if (from != null) {
+				for (CrowEntity other : level().getEntitiesOfClass(CrowEntity.class, getBoundingBox().inflate(12), c -> c != this && !c.isTame())) {
+					other.alarmedBy = from;
+				}
+			}
+		}
+		return hurt;
 	}
 
 	@Override
@@ -191,6 +206,7 @@ public class CrowEntity extends Parrot {
 		@Override
 		public void start() {
 			roost = findRoost(crow.level(), crow.blockPosition());
+			crow.flockCall = null; // a call heard at dusk is stale by morning
 		}
 
 		@Override
@@ -213,6 +229,7 @@ public class CrowEntity extends Parrot {
 		@Override
 		public void stop() {
 			crow.setInSittingPose(false);
+			crow.flockCall = null; // calls heard while perched are stale by dawn
 		}
 	}
 
@@ -304,8 +321,8 @@ public class CrowEntity extends Parrot {
 		@Override
 		public boolean canUse() {
 			// tamed crows stay with their owner; for wild ones, same odds as ForageGoal, so ~every other ground session ends in a flight
-			return !crow.isTame() && !crow.isPassenger() && !crow.isInWater()
-					&& (crow.flockCall != null || crow.getRandom().nextInt(40) == 0);
+			return !crow.isTame() && !crow.isPassenger() // a crow in water always takes off, as pigeons do
+					&& (crow.isInWater() || crow.flockCall != null || crow.getRandom().nextInt(40) == 0);
 		}
 
 		@Override
@@ -317,7 +334,7 @@ public class CrowEntity extends Parrot {
 
 		@Override
 		public void start() {
-			if (crow.flockCall != null) { // answering another crow's call: follow it, but don't call others
+			if (crow.flockCall != null && !crow.isInWater()) { // answering another crow's call: follow it, but don't call others
 				double dx = crow.flockCall.x - crow.getX(), dz = crow.flockCall.z - crow.getZ();
 				double len = Math.max(1.0E-3, Math.sqrt(dx * dx + dz * dz));
 				aimDry(dx / len, dz / len, len);
@@ -328,12 +345,15 @@ public class CrowEntity extends Parrot {
 				double angle = crow.getRandom().nextDouble() * Mth.TWO_PI;
 				if (aimDry(Mth.cos(angle), Mth.sin(angle), 40 + crow.getRandom().nextInt(40))) break;
 			}
-			crow.callFlock(destX, destZ);
+			if (!crow.isInWater()) crow.callFlock(destX, destZ); // a crow escaping water goes alone
 		}
 
 		@Override
 		public void stop() {
-			crow.setDeltaMovement(crow.getDeltaMovement().multiply(0.1, 1, 0.1)); // flare: kill the forward slide on landing
+			// flare: kill the forward slide on landing, but not when a scare or roost call cut the flight short mid-air
+			if (crow.onGround() || Mth.lengthSquared(destX - crow.getX(), destZ - crow.getZ()) <= 16) {
+				crow.setDeltaMovement(crow.getDeltaMovement().multiply(0.1, 1, 0.1));
+			}
 		}
 
 		/** Heads along the unit direction (x, z) for the given distance; true if that spot is dry land. */
@@ -354,12 +374,12 @@ public class CrowEntity extends Parrot {
 		@Override
 		public void tick() {
 			// spring off the ground instead of lifting slowly; flying animals keep 0.91 of vertical speed a tick, so ~1.7 blocks
-			if (ticks++ == 0 && crow.onGround()) crow.setDeltaMovement(crow.getDeltaMovement().add(0, 0.15, 0)); // calibration
+			if (ticks++ == 0 && (crow.onGround() || crow.isInWater())) crow.setDeltaMovement(crow.getDeltaMovement().add(0, 0.15, 0)); // calibration
 			if (Mth.lengthSquared(destX - crow.getX(), destZ - crow.getZ()) <= 16) { // arrived over water: keep going
 				destX = crow.getX() + dirX * 8;
 				destZ = crow.getZ() + dirZ * 8;
 			}
-			double dx = destX - crow.getX(), dz = destZ - crow.getZ(), dist = Math.sqrt(dx * dx + dz * dz);
+			double dx = destX - crow.getX(), dz = destZ - crow.getZ(), dist = Math.max(1.0E-3, Math.sqrt(dx * dx + dz * dz));
 			double scale = Math.min(12, dist) / dist;
 			double wx = crow.getX() + dx * scale, wz = crow.getZ() + dz * scale;
 			BlockPos ahead = BlockPos.containing(wx, crow.getY(), wz);
@@ -370,11 +390,12 @@ public class CrowEntity extends Parrot {
 		}
 	}
 
-	/** Wild crows fly off when a player comes within 6 blocks (spectators excluded); tamed ones stay. */
+	/** Wild crows fly off when a player comes within 6 blocks (spectators excluded), a predator is in sight, or a neighbour calls an alarm; tamed ones stay. */
 	static class AvoidPlayerGoal extends LongFlightGoal {
 		private static final double SCARE_RADIUS = 6.0; // calibration
+		private static final double PREDATOR_RADIUS = 8.0; // calibration: crows are warier of foxes and cats than pigeons are
 		private static final double FLEE_DISTANCE = 14.0; // calibration: how far a scared crow flies
-		private Player threat;
+		private Vec3 threat;
 
 		AvoidPlayerGoal(CrowEntity crow) {
 			super(crow, 4, 1.4, 300);
@@ -383,16 +404,25 @@ public class CrowEntity extends Parrot {
 		@Override
 		public boolean canUse() {
 			if (crow.isTame()) return false;
-			threat = crow.level().getEntitiesOfClass(Player.class, crow.getBoundingBox().inflate(SCARE_RADIUS),
+			threat = null;
+			crow.level().getEntitiesOfClass(Player.class, crow.getBoundingBox().inflate(SCARE_RADIUS),
 							p -> !p.isSpectator() && p.distanceToSqr(crow) < SCARE_RADIUS * SCARE_RADIUS
 									&& (p.isSprinting() || !p.isHolding(CrowEntity::isCrowFood))) // seeds earn trust unless you sprint
-					.stream().min(Comparator.comparingDouble(p -> p.distanceToSqr(crow))).orElse(null);
+					.stream().min(Comparator.comparingDouble(p -> p.distanceToSqr(crow))).ifPresent(p -> threat = p.position());
+			if (threat == null) {
+				crow.level().getEntitiesOfClass(Mob.class, crow.getBoundingBox().inflate(PREDATOR_RADIUS),
+								m -> PigeonEntity.isPredator(m) && m.distanceToSqr(crow) < PREDATOR_RADIUS * PREDATOR_RADIUS && crow.hasLineOfSight(m))
+						.stream().min(Comparator.comparingDouble(m -> m.distanceToSqr(crow))).ifPresent(m -> threat = m.position());
+			}
+			if (threat == null) threat = crow.alarmedBy;
 			return threat != null;
 		}
 
 		@Override
 		public void start() {
-			Vec3 away = new Vec3(crow.getX() - threat.getX(), 0, crow.getZ() - threat.getZ());
+			crow.alarmedBy = null;
+			crow.flockCall = null; // the alarm overrides any call to a spot it is fleeing from
+			Vec3 away = new Vec3(crow.getX() - threat.x, 0, crow.getZ() - threat.z);
 			away = away.lengthSqr() < 1.0E-6 ? new Vec3(1, 0, 0) : away.normalize(); // standing on top of it: any direction
 			for (float turn : new float[] {0, 0.6f, -0.6f, 1.2f, -1.2f, 1.8f, -1.8f}) { // straight away first, then fan out to find dry land
 				Vec3 dir = away.yRot(turn);
