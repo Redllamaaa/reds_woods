@@ -1,10 +1,12 @@
 {
   "asset_id": "red_woods:memories",
   "author": {
+    "color": "gray",
     "translate": "painting.red_woods.memories.author"
   },
   "height": 1,
   "title": {
+    "color": "yellow",
     "translate": "painting.red_woods.memories.title"
   },
   "width": 1

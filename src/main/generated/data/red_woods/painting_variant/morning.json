@@ -1,10 +1,12 @@
 {
   "asset_id": "red_woods:morning",
   "author": {
+    "color": "gray",
     "translate": "painting.red_woods.morning.author"
   },
   "height": 1,
   "title": {
+    "color": "yellow",
     "translate": "painting.red_woods.morning.title"
   },
   "width": 1

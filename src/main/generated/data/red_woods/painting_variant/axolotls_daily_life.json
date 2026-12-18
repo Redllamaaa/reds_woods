@@ -1,10 +1,12 @@
 {
   "asset_id": "red_woods:axolotls_daily_life",
   "author": {
+    "color": "gray",
     "translate": "painting.red_woods.axolotls_daily_life.author"
   },
   "height": 2,
   "title": {
+    "color": "yellow",
     "translate": "painting.red_woods.axolotls_daily_life.title"
   },
   "width": 2

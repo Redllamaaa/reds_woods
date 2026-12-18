@@ -39,8 +39,8 @@ public final class RedWoodsPaintingProvider implements DataProvider {
             json.addProperty("asset_id", id);
             json.addProperty("width", painting.width());
             json.addProperty("height", painting.height());
-            json.add("title", translatable("painting." + Red_woods.MOD_ID + "." + painting.name() + ".title"));
-            json.add("author", translatable("painting." + Red_woods.MOD_ID + "." + painting.name() + ".author"));
+            json.add("title", translatable("painting." + Red_woods.MOD_ID + "." + painting.name() + ".title", "yellow"));
+            json.add("author", translatable("painting." + Red_woods.MOD_ID + "." + painting.name() + ".author", "gray"));
             writes.add(DataProvider.saveStable(cache, json,
                     data.resolve(Red_woods.MOD_ID + "/painting_variant/" + painting.name() + ".json")));
             placeable.add(id);
@@ -52,8 +52,9 @@ public final class RedWoodsPaintingProvider implements DataProvider {
         return CompletableFuture.allOf(writes.toArray(CompletableFuture[]::new));
     }
 
-    private static JsonObject translatable(String key) {
+    private static JsonObject translatable(String key, String color) {
         JsonObject component = new JsonObject();
+        component.addProperty("color", color);
         component.addProperty("translate", key);
         return component;
     }

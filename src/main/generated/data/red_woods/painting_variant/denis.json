@@ -1,10 +1,12 @@
 {
   "asset_id": "red_woods:denis",
   "author": {
+    "color": "gray",
     "translate": "painting.red_woods.denis.author"
   },
   "height": 2,
   "title": {
+    "color": "yellow",
     "translate": "painting.red_woods.denis.title"
   },
   "width": 2

@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.7.7+26.4 - 2026-12-18
+
+- Custom painting titles and authors are now colored like vanilla (title yellow, author gray) in the painting tooltip.
+
 ## 1.7.6+26.4 - 2026-12-18
 
 - The 20 custom pottery sherds now also appear in the Ingredients creative tab, right after the Snort pottery sherd.

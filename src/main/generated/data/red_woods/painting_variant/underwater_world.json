@@ -1,10 +1,12 @@
 {
   "asset_id": "red_woods:underwater_world",
   "author": {
+    "color": "gray",
     "translate": "painting.red_woods.underwater_world.author"
   },
   "height": 1,
   "title": {
+    "color": "yellow",
     "translate": "painting.red_woods.underwater_world.title"
   },
   "width": 1

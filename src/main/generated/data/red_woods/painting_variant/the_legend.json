@@ -1,10 +1,12 @@
 {
   "asset_id": "red_woods:the_legend",
   "author": {
+    "color": "gray",
     "translate": "painting.red_woods.the_legend.author"
   },
   "height": 4,
   "title": {
+    "color": "yellow",
     "translate": "painting.red_woods.the_legend.title"
   },
   "width": 4

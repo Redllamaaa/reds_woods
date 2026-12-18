@@ -1,10 +1,12 @@
 {
   "asset_id": "red_woods:eternal_wanderer",
   "author": {
+    "color": "gray",
     "translate": "painting.red_woods.eternal_wanderer.author"
   },
   "height": 2,
   "title": {
+    "color": "yellow",
     "translate": "painting.red_woods.eternal_wanderer.title"
   },
   "width": 4

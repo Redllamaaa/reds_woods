@@ -1,10 +1,12 @@
 {
   "asset_id": "red_woods:evening_by_the_fire",
   "author": {
+    "color": "gray",
     "translate": "painting.red_woods.evening_by_the_fire.author"
   },
   "height": 1,
   "title": {
+    "color": "yellow",
     "translate": "painting.red_woods.evening_by_the_fire.title"
   },
   "width": 1

@@ -1,10 +1,12 @@
 {
   "asset_id": "red_woods:nether_fruits",
   "author": {
+    "color": "gray",
     "translate": "painting.red_woods.nether_fruits.author"
   },
   "height": 2,
   "title": {
+    "color": "yellow",
     "translate": "painting.red_woods.nether_fruits.title"
   },
   "width": 2

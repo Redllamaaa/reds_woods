@@ -1,10 +1,12 @@
 {
   "asset_id": "red_woods:gathering",
   "author": {
+    "color": "gray",
     "translate": "painting.red_woods.gathering.author"
   },
   "height": 3,
   "title": {
+    "color": "yellow",
     "translate": "painting.red_woods.gathering.title"
   },
   "width": 4

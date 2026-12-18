@@ -1,10 +1,12 @@
 {
   "asset_id": "red_woods:dolphin",
   "author": {
+    "color": "gray",
     "translate": "painting.red_woods.dolphin.author"
   },
   "height": 3,
   "title": {
+    "color": "yellow",
     "translate": "painting.red_woods.dolphin.title"
   },
   "width": 3

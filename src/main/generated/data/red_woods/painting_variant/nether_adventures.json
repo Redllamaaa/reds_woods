@@ -1,10 +1,12 @@
 {
   "asset_id": "red_woods:nether_adventures",
   "author": {
+    "color": "gray",
     "translate": "painting.red_woods.nether_adventures.author"
   },
   "height": 3,
   "title": {
+    "color": "yellow",
     "translate": "painting.red_woods.nether_adventures.title"
   },
   "width": 3

@@ -1,10 +1,12 @@
 {
   "asset_id": "red_woods:sheep_in_a_flower_field",
   "author": {
+    "color": "gray",
     "translate": "painting.red_woods.sheep_in_a_flower_field.author"
   },
   "height": 1,
   "title": {
+    "color": "yellow",
     "translate": "painting.red_woods.sheep_in_a_flower_field.title"
   },
   "width": 1

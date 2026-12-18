@@ -1,10 +1,12 @@
 {
   "asset_id": "red_woods:mysterious_forest",
   "author": {
+    "color": "gray",
     "translate": "painting.red_woods.mysterious_forest.author"
   },
   "height": 4,
   "title": {
+    "color": "yellow",
     "translate": "painting.red_woods.mysterious_forest.title"
   },
   "width": 3

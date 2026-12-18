@@ -1,10 +1,12 @@
 {
   "asset_id": "red_woods:flower_paradise",
   "author": {
+    "color": "gray",
     "translate": "painting.red_woods.flower_paradise.author"
   },
   "height": 1,
   "title": {
+    "color": "yellow",
     "translate": "painting.red_woods.flower_paradise.title"
   },
   "width": 2

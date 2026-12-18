@@ -1,10 +1,12 @@
 {
   "asset_id": "red_woods:bee_symphony",
   "author": {
+    "color": "gray",
     "translate": "painting.red_woods.bee_symphony.author"
   },
   "height": 3,
   "title": {
+    "color": "yellow",
     "translate": "painting.red_woods.bee_symphony.title"
   },
   "width": 3

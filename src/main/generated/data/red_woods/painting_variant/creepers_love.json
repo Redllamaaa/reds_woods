@@ -1,10 +1,12 @@
 {
   "asset_id": "red_woods:creepers_love",
   "author": {
+    "color": "gray",
     "translate": "painting.red_woods.creepers_love.author"
   },
   "height": 2,
   "title": {
+    "color": "yellow",
     "translate": "painting.red_woods.creepers_love.title"
   },
   "width": 2

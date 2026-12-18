@@ -1,10 +1,12 @@
 {
   "asset_id": "red_woods:bonsai",
   "author": {
+    "color": "gray",
     "translate": "painting.red_woods.bonsai.author"
   },
   "height": 1,
   "title": {
+    "color": "yellow",
     "translate": "painting.red_woods.bonsai.title"
   },
   "width": 2

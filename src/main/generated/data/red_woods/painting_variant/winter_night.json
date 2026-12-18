@@ -1,10 +1,12 @@
 {
   "asset_id": "red_woods:winter_night",
   "author": {
+    "color": "gray",
     "translate": "painting.red_woods.winter_night.author"
   },
   "height": 2,
   "title": {
+    "color": "yellow",
     "translate": "painting.red_woods.winter_night.title"
   },
   "width": 1

@@ -1,10 +1,12 @@
 {
   "asset_id": "red_woods:final_boss",
   "author": {
+    "color": "gray",
     "translate": "painting.red_woods.final_boss.author"
   },
   "height": 4,
   "title": {
+    "color": "yellow",
     "translate": "painting.red_woods.final_boss.title"
   },
   "width": 4

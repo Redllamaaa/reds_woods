@@ -1,10 +1,12 @@
 {
   "asset_id": "red_woods:fox_with_berries",
   "author": {
+    "color": "gray",
     "translate": "painting.red_woods.fox_with_berries.author"
   },
   "height": 1,
   "title": {
+    "color": "yellow",
     "translate": "painting.red_woods.fox_with_berries.title"
   },
   "width": 1

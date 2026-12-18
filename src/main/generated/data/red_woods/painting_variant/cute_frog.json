@@ -1,10 +1,12 @@
 {
   "asset_id": "red_woods:cute_frog",
   "author": {
+    "color": "gray",
     "translate": "painting.red_woods.cute_frog.author"
   },
   "height": 3,
   "title": {
+    "color": "yellow",
     "translate": "painting.red_woods.cute_frog.title"
   },
   "width": 3

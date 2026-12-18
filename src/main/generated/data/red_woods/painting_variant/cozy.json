@@ -1,10 +1,12 @@
 {
   "asset_id": "red_woods:cozy",
   "author": {
+    "color": "gray",
     "translate": "painting.red_woods.cozy.author"
   },
   "height": 2,
   "title": {
+    "color": "yellow",
     "translate": "painting.red_woods.cozy.title"
   },
   "width": 1
