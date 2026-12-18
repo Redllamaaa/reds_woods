@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.7.10+26.4 - 2026-12-18
+
+- Fixed a server crash (NPE) in the pigeon scavenge goal: the target food was null on an extra tick after the pigeon ate it.
+
 ## 1.7.9+26.4 - 2026-12-18
 
 - Fixed basalt and polished basalt slab item icons rendering flat: the `_bottom_y` slab models now inherit `minecraft:block/block` so they get GUI display transforms.

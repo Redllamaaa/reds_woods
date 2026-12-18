@@ -365,6 +365,7 @@ public class PigeonEntity extends Animal {
 
 		@Override
 		public void tick() {
+			if (food == null) return; // ate/lost it last tick; the selector can tick once more before canContinueToUse ends us
 			ticks++;
 			if (pigeon.distanceToSqr(food) > 1.0) {
 				pigeon.walkTo(food.getX(), food.getZ());
