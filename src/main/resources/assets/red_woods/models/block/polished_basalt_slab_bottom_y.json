@@ -1,4 +1,5 @@
 {
+  "parent": "minecraft:block/block",
   "textures": {
     "particle": "#side",
     "end": "minecraft:block/polished_basalt_side",

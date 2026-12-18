@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.7.9+26.4 - 2026-12-18
+
+- Fixed basalt and polished basalt slab item icons rendering flat: the `_bottom_y` slab models now inherit `minecraft:block/block` so they get GUI display transforms.
+
 ## 1.7.8+26.4 - 2026-12-18
 
 - Ducks (white, green, teal variants), pigeons (per variant), crows and minihead traders now have a 1% chance to drop their head when killed by a player (looting increases it). Duck saves now write a derived `variant` string so loot tables can match it. Most head textures are placeholders; only the crow and green duck are final.
