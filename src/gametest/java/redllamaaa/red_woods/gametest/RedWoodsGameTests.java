@@ -65,12 +65,17 @@ public final class RedWoodsGameTests implements CustomTestMethodInvoker {
 
     @GameTest(skyAccess = true) // no barrier ceiling, so the water is the top block of its column
     public void crowSeesWaterBelow(GameTestHelper context) {
-        context.setBlock(1, 2, 1, Blocks.WATER);
-        context.setBlock(2, 2, 1, Blocks.STONE);
-        var wet = context.absolutePos(new BlockPos(1, 2, 1));
-        var dry = context.absolutePos(new BlockPos(2, 2, 1));
-        context.assertTrue(CrowEntity.isWaterBelow(context.getLevel(), wet.getX() + 0.5, wet.getZ() + 0.5), "Water column should count as water");
-        context.assertFalse(CrowEntity.isWaterBelow(context.getLevel(), dry.getX() + 0.5, dry.getZ() + 0.5), "Stone column should not count as water");
+        // Built 40 blocks up: neighbouring tests' big stone flight floors overlap this column and can top it (or overwrite the water), which flaked this test.
+        context.setBlock(1, 40, 1, Blocks.WATER);
+        context.setBlock(2, 40, 1, Blocks.STONE);
+        var wet = context.absolutePos(new BlockPos(1, 40, 1));
+        var dry = context.absolutePos(new BlockPos(2, 40, 1));
+        boolean sees = CrowEntity.isWaterBelow(context.getLevel(), wet.getX() + 0.5, wet.getZ() + 0.5);
+        boolean seesDry = CrowEntity.isWaterBelow(context.getLevel(), dry.getX() + 0.5, dry.getZ() + 0.5);
+        context.setBlock(1, 40, 1, Blocks.AIR); // don't leave a high column for other tests' flights
+        context.setBlock(2, 40, 1, Blocks.AIR);
+        context.assertTrue(sees, "Water column should count as water");
+        context.assertFalse(seesDry, "Stone column should not count as water");
         context.succeed();
     }
 
@@ -154,7 +159,7 @@ public final class RedWoodsGameTests implements CustomTestMethodInvoker {
         context.succeed();
     }
 
-    @GameTest(maxTicks = 200, padding = 16, skyAccess = true) // no barrier ceiling for the cruise height to hit
+    @GameTest(maxTicks = 200, padding = 16, skyAccess = true, environment = "red_woods_test:day") // no barrier ceiling for the cruise height to hit; day, since at night the roost goal outranks flights and the called crow never takes off
     public void wildCrowsAnswerFlockCall(GameTestHelper context) {
         CrowEntity leader = context.spawn(ModEntities.CROW, 1, 0, 1); // spawned standing on the floor
         CrowEntity follower = context.spawn(ModEntities.CROW, 0, 0, 0); // far corner: its flock spot is always > 4 blocks off, so it must fly
@@ -499,9 +504,15 @@ public final class RedWoodsGameTests implements CustomTestMethodInvoker {
     public void pigeonNoticesPredatorAndFlees(GameTestHelper context) {
         context.spawnWithNoFreeWill(EntityTypes.OCELOT, 1, 0, 1);
         PigeonEntity p = context.spawn(ModEntities.PIGEON, 4, 0, 1);
+        Vec3 start = p.position();
         boolean[] flushed = {false};
-        context.onEachTick(() -> flushed[0] |= p.isFlushing());
-        context.succeedWhen(() -> context.assertTrue(flushed[0], "Pigeon should notice the ocelot and flee"));
+        context.onEachTick(() -> {
+            flushed[0] |= p.isFlushing();
+            // the notice is a 25% roll per second and only in 5 blocks; a pigeon that strolls or is called away would miss it, so keep it in range until it flees
+            if (!flushed[0] && p.distanceToSqr(start) > 2 * 2) p.setPos(start);
+        });
+        context.succeedWhen(() -> context.assertTrue(flushed[0], "Pigeon should notice the ocelot and flee, pigeon at " + context.relativePos(p.blockPosition())
+                + " onGround=" + p.onGround() + " alive=" + p.isAlive()));
     }
 
     @GameTest(skyAccess = true, maxTicks = 600, padding = 16, environment = "red_woods_test:night") // own batch: night would otherwise send other tests' birds roosting

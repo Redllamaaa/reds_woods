@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Test-only: made three flaky gametests reliable. The crow water check builds its column at y=40 and clears it afterwards, the wild crow flock-call test runs in day, and the pigeon flee test keeps the pigeon near its start until it flushes (failure message now includes its position).
+
 ## 1.6.99+26.4 - 2026-12-16
 
 - Version bump.
