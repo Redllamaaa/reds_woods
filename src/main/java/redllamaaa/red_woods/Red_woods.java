@@ -58,6 +58,7 @@ public class Red_woods implements ModInitializer {
 		ModBarrels.registerVanillaVariants();
 		ModCraftingTables.registerVanillaVariants();
 		ModBanners.register();
+		ModPotteryPatterns.init();
 		ModWoods.init();
 		for (var plant : new Block[] {ModBlocks.SHORT_YELLOW_GRASS,
 				ModBlocks.TALL_YELLOW_GRASS, ModBlocks.YELLOW_BUSH}) {

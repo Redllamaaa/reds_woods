@@ -41,6 +41,9 @@ public final class ModCreativeTabs {
                 for (ModBanners.Banner banner : ModBanners.all()) {
                     output.accept(banner.item());
                 }
+                for (ModPotteryPatterns.Pattern pattern : ModPotteryPatterns.all()) {
+                    output.accept(pattern.sherd());
+                }
                 output.accept(ModEntities.DUCK_SPAWN_EGG);
                 output.accept(ModEntities.CROW_SPAWN_EGG);
                 output.accept(ModEntities.PIGEON_SPAWN_EGG);

@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.7.1+26.4 - 2026-12-18
+
+- Backend for custom decorated pot patterns: `ModPotteryPatterns` registers a `<name>_pottery_sherd` item per name in its `NAMES` list (currently empty, so nothing is added yet), and datagen derives the sherd model, the `decorated_pot_sherds` tag entry, the `decorated_pot_pattern` data JSON and the creative tab entry. Each pattern needs only a name, a sherd texture, a pot side texture and a lang entry.
+
 ## 1.6.100+26.4 - 2026-12-18
 
 - Crows: a hit wild crow calls an alarm, so wild crows within 12 blocks fly away from the attacker. Wild crows also flee foxes, ocelots and untamed cats in sight, take off from water, never land in lava, no longer lose their forward speed when a flight is cut short mid-air, and no longer divide by zero when a flight target is on top of them.

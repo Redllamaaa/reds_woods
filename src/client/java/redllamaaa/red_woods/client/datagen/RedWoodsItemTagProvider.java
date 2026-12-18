@@ -22,6 +22,7 @@ import redllamaaa.red_woods.ModLecterns;
 import redllamaaa.red_woods.ModBeehives;
 import redllamaaa.red_woods.ModBlocks;
 import redllamaaa.red_woods.ModFoods;
+import redllamaaa.red_woods.ModPotteryPatterns;
 import redllamaaa.red_woods.WoodFamily;
 
 public final class RedWoodsItemTagProvider extends FabricTagsProvider.ItemTagsProvider {
@@ -33,6 +34,9 @@ public final class RedWoodsItemTagProvider extends FabricTagsProvider.ItemTagsPr
     @Override
     protected void addTags(HolderLookup.Provider registries) {
         builder(ItemTags.MOSS_BLOCKS).add(key(ModBlocks.ORANGE_MOSS.asItem()));
+        for (var pattern : ModPotteryPatterns.all()) {
+            builder(ItemTags.DECORATED_POT_SHERDS).add(key(pattern.sherd()));
+        }
         builder(ItemTags.MEAT).add(key(ModFoods.RAW_BIRD), key(ModFoods.COOKED_BIRD));
         builder(commonItemTag("foods/raw_meat")).add(key(ModFoods.RAW_BIRD));
         builder(commonItemTag("foods/cooked_meat")).add(key(ModFoods.COOKED_BIRD));

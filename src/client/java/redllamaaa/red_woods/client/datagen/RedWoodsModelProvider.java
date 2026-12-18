@@ -34,6 +34,7 @@ import redllamaaa.red_woods.ModBeehives;
 import redllamaaa.red_woods.ModBookshelves;
 import redllamaaa.red_woods.ModEntities;
 import redllamaaa.red_woods.ModFoods;
+import redllamaaa.red_woods.ModPotteryPatterns;
 import redllamaaa.red_woods.WoodFamily;
 
 public class RedWoodsModelProvider extends FabricModelProvider {
@@ -180,6 +181,9 @@ public class RedWoodsModelProvider extends FabricModelProvider {
         // Block items are handled by the block helpers above.
         for (var item : List.of(ModFoods.RAW_BIRD, ModFoods.COOKED_BIRD, ModEntities.CROW_FEATHER, ModEntities.CROW_EGG, ModEntities.DUCK_SPAWN_EGG, ModEntities.CROW_SPAWN_EGG, ModEntities.PIGEON_SPAWN_EGG, ModEntities.MINIHEAD_TRADER_SPAWN_EGG)) {
             gen.generateFlatItem(item, ModelTemplates.FLAT_ITEM);
+        }
+        for (var pattern : ModPotteryPatterns.all()) {
+            gen.generateFlatItem(pattern.sherd(), ModelTemplates.FLAT_ITEM);
         }
         gen.generateFlatItem(ModWoods.WISTERIA_VINES.asItem(), Red_woods.id("block/wisteria_vines"), ModelTemplates.FLAT_ITEM);
         for (WoodFamily f : WoodFamily.all()) {

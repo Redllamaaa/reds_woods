@@ -8,6 +8,7 @@ import redllamaaa.red_woods.client.datagen.RedWoodsBlockTagProvider;
 import redllamaaa.red_woods.client.datagen.RedWoodsModelProvider;
 import redllamaaa.red_woods.client.datagen.RedWoodsRecipeProvider;
 import redllamaaa.red_woods.client.datagen.RedWoodsItemTagProvider;
+import redllamaaa.red_woods.client.datagen.RedWoodsPotPatternProvider;
 import redllamaaa.red_woods.client.datagen.RedWoodsBlockLootProvider;
 
 public class Red_woodsDataGenerator implements DataGeneratorEntrypoint {
@@ -22,5 +23,6 @@ public class Red_woodsDataGenerator implements DataGeneratorEntrypoint {
 		pack.addProvider(RedWoodsLecternProvider::new);
 		pack.addProvider(RedWoodsBlockTagProvider::new);
 		pack.addProvider(RedWoodsItemTagProvider::new);
+		pack.addProvider(RedWoodsPotPatternProvider::new);
 	}
 }
