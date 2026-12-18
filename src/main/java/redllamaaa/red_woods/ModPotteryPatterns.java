@@ -12,7 +12,27 @@ import net.minecraft.world.level.block.entity.DecoratedPotPattern;
 public final class ModPotteryPatterns {
     // To add a pattern: append its name, add textures item/<name>_pottery_sherd.png and
     // entity/decorated_pot/<name>_pottery_pattern.png plus a lang entry, then run datagen.
-    private static final List<String> NAMES = List.of();
+    private static final List<String> NAMES = List.of(
+            "wildflower",
+            "treasure",
+            "amethyst",
+            "froglight",
+            "meadow",
+            "boar",
+            "companion",
+            "thorns",
+            "emberflower",
+            "blossom",
+            "tide",
+            "deepwater",
+            "rosebloom",
+            "withered",
+            "celebration",
+            "cornflower",
+            "rosehip",
+            "bluebell",
+            "mauve",
+            "sunridge");
 
     public record Pattern(String name, Item sherd) {}
 

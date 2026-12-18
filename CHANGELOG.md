@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.7.5+26.4 - 2026-12-18
+
+- Added 20 custom decorated pot patterns with sherd items: wildflower, treasure, amethyst, froglight, meadow, boar, companion, thorns, emberflower, blossom, tide, deepwater, rosebloom, withered, celebration, cornflower, rosehip, bluebell, mauve and sunridge (sherd and pot side textures, lang entries, generated data).
+
 ## 1.7.4+26.4 - 2026-12-18
 
 - Added 51 custom paintings ported from the Cute Paintings resource pack by Barium56 (textures, titles and author), named after their titles (e.g. `evening_by_the_fire`). The pack's untitled `back` painting was not ported.

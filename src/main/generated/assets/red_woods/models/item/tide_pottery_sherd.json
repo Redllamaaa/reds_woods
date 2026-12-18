@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "red_woods:item/tide_pottery_sherd"
+  }
+}
