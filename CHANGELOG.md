@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.7.2+26.4 - 2026-12-18
+
+- Backend for custom paintings: `ModPaintings` lists them (currently empty, so nothing is added yet) and datagen derives each `painting_variant` JSON plus the `minecraft:painting_variant/placeable` tag. Each painting needs an entry, a `textures/painting/<name>.png` and `painting.red_woods.<name>.title` / `.author` entries in `en_us.json`.
+
 ## 1.7.1+26.4 - 2026-12-18
 
 - Backend for custom decorated pot patterns: `ModPotteryPatterns` registers a `<name>_pottery_sherd` item per name in its `NAMES` list (currently empty, so nothing is added yet), and datagen derives the sherd model, the `decorated_pot_sherds` tag entry, the `decorated_pot_pattern` data JSON and the creative tab entry. Each pattern needs only a name, a sherd texture, a pot side texture and a lang entry.
