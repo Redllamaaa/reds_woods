@@ -94,7 +94,7 @@
                   "properties": [
                     {
                       "name": "textures",
-                      "value": "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNDFlZTc2ODFhZGYwMDA2N2YwNGJmNDI2MTFjOTc2NDEwNzVhNDRhZTJiMWMwMzgxZDVhYzZiMzI0NjIxMWJmZSJ9fX0="
+                      "value": "ewogICJ0aW1lc3RhbXAiIDogMTc5NzYwNzYzMDQyNSwKICAicHJvZmlsZUlkIiA6ICJiM2RmN2VlNDRhNjc0MDUzYWVjOTliOTFkMGZhNjRmNiIsCiAgInByb2ZpbGVOYW1lIiA6ICJHZWxkRXplbCIsCiAgInNpZ25hdHVyZVJlcXVpcmVkIiA6IHRydWUsCiAgInRleHR1cmVzIiA6IHsKICAgICJTS0lOIiA6IHsKICAgICAgInVybCIgOiAiaHR0cDovL3RleHR1cmVzLm1pbmVjcmFmdC5uZXQvdGV4dHVyZS9kODBlN2RmZmIzNzFhM2YyNWEwNjE3OWI0ZGVhZDk1Mjk2NGVlMzFhZmRhYTFjNTU2YWQ3YzJjNmZmZDFiYjBhIgogICAgfQogIH0KfQ=="
                     }
                   ]
                 },
@@ -124,7 +124,7 @@
                   "properties": [
                     {
                       "name": "textures",
-                      "value": "ewogICJ0aW1lc3RhbXAiIDogMTc5NzYwNzQ1NTI0NiwKICAicHJvZmlsZUlkIiA6ICJlZGUyYzdhMGFjNjM0MTNiYjA5ZDNmMGJlZTllYzhlYyIsCiAgInByb2ZpbGVOYW1lIiA6ICJ0aGVEZXZKYWRlIiwKICAic2lnbmF0dXJlUmVxdWlyZWQiIDogdHJ1ZSwKICAidGV4dHVyZXMiIDogewogICAgIlNLSU4iIDogewogICAgICAidXJsIiA6ICJodHRwOi8vdGV4dHVyZXMubWluZWNyYWZ0Lm5ldC90ZXh0dXJlLzNiNzdhZjY2NmY5NWEzYWU3YjdkMTAwYTUxY2MyMzMyNjY2YWRkOTllNTc5Yzg5NWM0ZGU2MjM3YjhmZmExYmIiCiAgICB9CiAgfQp9"
+                      "value": "ewogICJ0aW1lc3RhbXAiIDogMTc5NzYwNzYyOTY5MCwKICAicHJvZmlsZUlkIiA6ICIyYTYyNjUyZjFlOTY0YTMyYjE0YWRjYjM1NzEwZjdkOSIsCiAgInByb2ZpbGVOYW1lIiA6ICJvazFlX19fIiwKICAic2lnbmF0dXJlUmVxdWlyZWQiIDogdHJ1ZSwKICAidGV4dHVyZXMiIDogewogICAgIlNLSU4iIDogewogICAgICAidXJsIiA6ICJodHRwOi8vdGV4dHVyZXMubWluZWNyYWZ0Lm5ldC90ZXh0dXJlL2M5ZTQ0ZjBhOTNkZjkyZDgwZWFjMWM0OWU4MWJmMDI5NTUzZDVmNjdiOWRkMTQ0YjJhYTNmYjJmMDEwZGU5NmEiCiAgICB9CiAgfQp9"
                     }
                   ]
                 },
@@ -154,7 +154,7 @@
                   "properties": [
                     {
                       "name": "textures",
-                      "value": "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNDFlZTc2ODFhZGYwMDA2N2YwNGJmNDI2MTFjOTc2NDEwNzVhNDRhZTJiMWMwMzgxZDVhYzZiMzI0NjIxMWJmZSJ9fX0="
+                      "value": "ewogICJ0aW1lc3RhbXAiIDogMTc5NzYwNzQ1NTI0NiwKICAicHJvZmlsZUlkIiA6ICJlZGUyYzdhMGFjNjM0MTNiYjA5ZDNmMGJlZTllYzhlYyIsCiAgInByb2ZpbGVOYW1lIiA6ICJ0aGVEZXZKYWRlIiwKICAic2lnbmF0dXJlUmVxdWlyZWQiIDogdHJ1ZSwKICAidGV4dHVyZXMiIDogewogICAgIlNLSU4iIDogewogICAgICAidXJsIiA6ICJodHRwOi8vdGV4dHVyZXMubWluZWNyYWZ0Lm5ldC90ZXh0dXJlLzNiNzdhZjY2NmY5NWEzYWU3YjdkMTAwYTUxY2MyMzMyNjY2YWRkOTllNTc5Yzg5NWM0ZGU2MjM3YjhmZmExYmIiCiAgICB9CiAgfQp9"
                     }
                   ]
                 },

@@ -3,6 +3,7 @@
 ## 1.7.9+26.4 - 2026-12-18
 
 - Fixed basalt and polished basalt slab item icons rendering flat: the `_bottom_y` slab models now inherit `minecraft:block/block` so they get GUI display transforms.
+- Replaced placeholder head textures for all three duck variants and all three pigeon variants with real skins.
 
 ## 1.7.8+26.4 - 2026-12-18
 
