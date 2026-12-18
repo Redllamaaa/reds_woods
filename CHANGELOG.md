@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.7.3+26.4 - 2026-12-18
+
+- Pigeons: a flight that is pinned against a wall for a second now ends and the pigeon flutters down, instead of hugging the wall until the flight times out (fixes `pigeon_flock_mostly_grounded`, broken since 1.6.100).
+
 ## 1.7.2+26.4 - 2026-12-18
 
 - Backend for custom paintings: `ModPaintings` lists them (currently empty, so nothing is added yet) and datagen derives each `painting_variant` JSON plus the `minecraft:painting_variant/placeable` tag. Each painting needs an entry, a `textures/painting/<name>.png` and `painting.red_woods.<name>.title` / `.author` entries in `en_us.json`.

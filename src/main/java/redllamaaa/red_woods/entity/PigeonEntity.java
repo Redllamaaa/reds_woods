@@ -452,6 +452,7 @@ public class PigeonEntity extends Animal {
 		private final int maxTicks;
 		protected double destX, destZ, dirX, dirZ;
 		protected int ticks;
+		private int blockedTicks;
 
 		FlightGoal(PigeonEntity pigeon, int cruiseHeight, double speed, int maxTicks) {
 			this.pigeon = pigeon;
@@ -465,6 +466,7 @@ public class PigeonEntity extends Animal {
 		protected boolean aimDry(double x, double z, double distance) {
 			dirX = x;
 			dirZ = z;
+			blockedTicks = 0;
 			destX = pigeon.getX() + x * distance;
 			destZ = pigeon.getZ() + z * distance;
 			ticks = 0;
@@ -491,6 +493,12 @@ public class PigeonEntity extends Animal {
 
 		@Override
 		public void tick() {
+			// pinned against a wall (e.g. an aviary): give up and flutter down instead of hugging it for the whole flight
+			blockedTicks = pigeon.horizontalCollision ? blockedTicks + 1 : 0;
+			if (blockedTicks >= 20) { // calibration
+				ticks = maxTicks;
+				return;
+			}
 			if (ticks++ == 0 && (pigeon.onGround() || pigeon.isInWater())) pigeon.setDeltaMovement(pigeon.getDeltaMovement().add(0, 0.2, 0)); // spring up
 			if (Mth.lengthSquared(destX - pigeon.getX(), destZ - pigeon.getZ()) <= 4) {
 				if (isLiquidBelow(pigeon.level(), pigeon.getX(), pigeon.getZ())) { // arrived over water: keep going
