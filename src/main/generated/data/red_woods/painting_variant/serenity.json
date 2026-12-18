@@ -1,0 +1,11 @@
+{
+  "asset_id": "red_woods:serenity",
+  "author": {
+    "translate": "painting.red_woods.serenity.author"
+  },
+  "height": 2,
+  "title": {
+    "translate": "painting.red_woods.serenity.title"
+  },
+  "width": 1
+}

@@ -1,0 +1,11 @@
+{
+  "asset_id": "red_woods:joy",
+  "author": {
+    "translate": "painting.red_woods.joy.author"
+  },
+  "height": 3,
+  "title": {
+    "translate": "painting.red_woods.joy.title"
+  },
+  "width": 3
+}

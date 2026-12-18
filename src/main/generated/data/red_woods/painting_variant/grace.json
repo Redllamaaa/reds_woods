@@ -1,0 +1,11 @@
+{
+  "asset_id": "red_woods:grace",
+  "author": {
+    "translate": "painting.red_woods.grace.author"
+  },
+  "height": 3,
+  "title": {
+    "translate": "painting.red_woods.grace.title"
+  },
+  "width": 3
+}

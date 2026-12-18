@@ -1,0 +1,11 @@
+{
+  "asset_id": "red_woods:mysterious_forest",
+  "author": {
+    "translate": "painting.red_woods.mysterious_forest.author"
+  },
+  "height": 4,
+  "title": {
+    "translate": "painting.red_woods.mysterious_forest.title"
+  },
+  "width": 3
+}

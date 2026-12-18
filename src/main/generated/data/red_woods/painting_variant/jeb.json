@@ -1,0 +1,11 @@
+{
+  "asset_id": "red_woods:jeb",
+  "author": {
+    "translate": "painting.red_woods.jeb.author"
+  },
+  "height": 4,
+  "title": {
+    "translate": "painting.red_woods.jeb.title"
+  },
+  "width": 4
+}

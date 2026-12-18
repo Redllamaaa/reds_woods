@@ -1,0 +1,11 @@
+{
+  "asset_id": "red_woods:nether_adventures",
+  "author": {
+    "translate": "painting.red_woods.nether_adventures.author"
+  },
+  "height": 3,
+  "title": {
+    "translate": "painting.red_woods.nether_adventures.title"
+  },
+  "width": 3
+}

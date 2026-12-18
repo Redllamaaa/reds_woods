@@ -1,0 +1,11 @@
+{
+  "asset_id": "red_woods:fire",
+  "author": {
+    "translate": "painting.red_woods.fire.author"
+  },
+  "height": 2,
+  "title": {
+    "translate": "painting.red_woods.fire.title"
+  },
+  "width": 2
+}

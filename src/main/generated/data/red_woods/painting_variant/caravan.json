@@ -1,0 +1,11 @@
+{
+  "asset_id": "red_woods:caravan",
+  "author": {
+    "translate": "painting.red_woods.caravan.author"
+  },
+  "height": 2,
+  "title": {
+    "translate": "painting.red_woods.caravan.title"
+  },
+  "width": 4
+}

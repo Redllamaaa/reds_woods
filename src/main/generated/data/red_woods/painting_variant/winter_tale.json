@@ -1,0 +1,11 @@
+{
+  "asset_id": "red_woods:winter_tale",
+  "author": {
+    "translate": "painting.red_woods.winter_tale.author"
+  },
+  "height": 4,
+  "title": {
+    "translate": "painting.red_woods.winter_tale.title"
+  },
+  "width": 4
+}

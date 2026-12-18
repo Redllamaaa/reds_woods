@@ -1,0 +1,11 @@
+{
+  "asset_id": "red_woods:water",
+  "author": {
+    "translate": "painting.red_woods.water.author"
+  },
+  "height": 2,
+  "title": {
+    "translate": "painting.red_woods.water.title"
+  },
+  "width": 2
+}

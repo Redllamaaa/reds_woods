@@ -1,0 +1,11 @@
+{
+  "asset_id": "red_woods:pufferfish",
+  "author": {
+    "translate": "painting.red_woods.pufferfish.author"
+  },
+  "height": 4,
+  "title": {
+    "translate": "painting.red_woods.pufferfish.title"
+  },
+  "width": 4
+}

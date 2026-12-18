@@ -1,0 +1,11 @@
+{
+  "asset_id": "red_woods:desert_mystery",
+  "author": {
+    "translate": "painting.red_woods.desert_mystery.author"
+  },
+  "height": 2,
+  "title": {
+    "translate": "painting.red_woods.desert_mystery.title"
+  },
+  "width": 4
+}

@@ -1,0 +1,11 @@
+{
+  "asset_id": "red_woods:denis",
+  "author": {
+    "translate": "painting.red_woods.denis.author"
+  },
+  "height": 2,
+  "title": {
+    "translate": "painting.red_woods.denis.title"
+  },
+  "width": 2
+}

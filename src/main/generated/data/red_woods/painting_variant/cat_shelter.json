@@ -1,0 +1,11 @@
+{
+  "asset_id": "red_woods:cat_shelter",
+  "author": {
+    "translate": "painting.red_woods.cat_shelter.author"
+  },
+  "height": 3,
+  "title": {
+    "translate": "painting.red_woods.cat_shelter.title"
+  },
+  "width": 4
+}

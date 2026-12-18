@@ -1,0 +1,11 @@
+{
+  "asset_id": "red_woods:glowing_octopus",
+  "author": {
+    "translate": "painting.red_woods.glowing_octopus.author"
+  },
+  "height": 2,
+  "title": {
+    "translate": "painting.red_woods.glowing_octopus.title"
+  },
+  "width": 2
+}

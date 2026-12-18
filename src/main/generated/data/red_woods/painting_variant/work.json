@@ -1,0 +1,11 @@
+{
+  "asset_id": "red_woods:work",
+  "author": {
+    "translate": "painting.red_woods.work.author"
+  },
+  "height": 1,
+  "title": {
+    "translate": "painting.red_woods.work.title"
+  },
+  "width": 2
+}

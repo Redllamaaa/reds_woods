@@ -1,0 +1,11 @@
+{
+  "asset_id": "red_woods:nether_fruits",
+  "author": {
+    "translate": "painting.red_woods.nether_fruits.author"
+  },
+  "height": 2,
+  "title": {
+    "translate": "painting.red_woods.nether_fruits.title"
+  },
+  "width": 2
+}

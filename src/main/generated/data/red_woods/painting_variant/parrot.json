@@ -1,0 +1,11 @@
+{
+  "asset_id": "red_woods:parrot",
+  "author": {
+    "translate": "painting.red_woods.parrot.author"
+  },
+  "height": 2,
+  "title": {
+    "translate": "painting.red_woods.parrot.title"
+  },
+  "width": 2
+}

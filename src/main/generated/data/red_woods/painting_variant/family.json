@@ -1,0 +1,11 @@
+{
+  "asset_id": "red_woods:family",
+  "author": {
+    "translate": "painting.red_woods.family.author"
+  },
+  "height": 3,
+  "title": {
+    "translate": "painting.red_woods.family.title"
+  },
+  "width": 3
+}

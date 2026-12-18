@@ -1,0 +1,11 @@
+{
+  "asset_id": "red_woods:enchanted_cave",
+  "author": {
+    "translate": "painting.red_woods.enchanted_cave.author"
+  },
+  "height": 2,
+  "title": {
+    "translate": "painting.red_woods.enchanted_cave.title"
+  },
+  "width": 4
+}

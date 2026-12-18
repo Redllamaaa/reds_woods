@@ -1,0 +1,11 @@
+{
+  "asset_id": "red_woods:village_cats",
+  "author": {
+    "translate": "painting.red_woods.village_cats.author"
+  },
+  "height": 3,
+  "title": {
+    "translate": "painting.red_woods.village_cats.title"
+  },
+  "width": 3
+}

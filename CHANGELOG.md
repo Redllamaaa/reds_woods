@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.7.4+26.4 - 2026-12-18
+
+- Added 51 custom paintings ported from the Cute Paintings resource pack by Barium56 (textures, titles and author), named after their titles (e.g. `evening_by_the_fire`). The pack's untitled `back` painting was not ported.
+
 ## 1.7.3+26.4 - 2026-12-18
 
 - Pigeons: a flight that is pinned against a wall for a second now ends and the pigeon flutters down, instead of hugging the wall until the flight times out (fixes `pigeon_flock_mostly_grounded`, broken since 1.6.100).

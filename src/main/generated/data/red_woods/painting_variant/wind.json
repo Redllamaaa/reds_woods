@@ -1,0 +1,11 @@
+{
+  "asset_id": "red_woods:wind",
+  "author": {
+    "translate": "painting.red_woods.wind.author"
+  },
+  "height": 2,
+  "title": {
+    "translate": "painting.red_woods.wind.title"
+  },
+  "width": 2
+}

@@ -1,0 +1,11 @@
+{
+  "asset_id": "red_woods:fortress",
+  "author": {
+    "translate": "painting.red_woods.fortress.author"
+  },
+  "height": 2,
+  "title": {
+    "translate": "painting.red_woods.fortress.title"
+  },
+  "width": 4
+}
