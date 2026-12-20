@@ -1,0 +1,13 @@
+{
+  "asset_id": "red_woods:snowy_reindeer",
+  "author": {
+    "color": "gray",
+    "translate": "painting.red_woods.snowy_reindeer.author"
+  },
+  "height": 1,
+  "title": {
+    "color": "yellow",
+    "translate": "painting.red_woods.snowy_reindeer.title"
+  },
+  "width": 2
+}

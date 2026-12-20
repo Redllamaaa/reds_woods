@@ -2,11 +2,38 @@ package redllamaaa.red_woods;
 
 import java.util.List;
 
-/** Custom paintings. Cute Paintings by Barium56 (assets ported from the resource pack). Pure data: variants are datapack registry entries, so nothing is registered in code. */
+/** Custom paintings. Cute Paintings by Barium56 and Christmas Paintings by FernGirlMC (assets ported from the resource packs). Pure data: variants are datapack registry entries, so nothing is registered in code. */
 public final class ModPaintings {
     // To add a painting: append an entry, add textures/painting/<name>.png (16px per block), add
     // painting.red_woods.<name>.title and .author to en_us.json, run datagen.
     private static final List<Painting> PAINTINGS = List.of(
+        // Christmas Paintings by FernGirlMC (animated ones ship a .png.mcmeta next to the texture).
+        new Painting("wreath", 1, 1),
+        new Painting("santa_hohoho", 1, 1),
+        new Painting("snowman", 1, 1),
+        new Painting("bauble", 1, 1),
+        new Painting("christmas_home", 4, 4),
+        new Painting("winter_xmas_tree", 2, 2),
+        new Painting("christmas_candles", 2, 1),
+        new Painting("merry_christmas", 2, 1),
+        new Painting("santas_sleigh", 4, 3),
+        new Painting("lone_reindeer", 4, 2),
+        new Painting("moonlight_tree", 1, 2),
+        new Painting("blinking_gingerbread", 1, 1),
+        new Painting("merry_christmas_lights", 2, 2),
+        new Painting("christmas_fireplace", 4, 4),
+        new Painting("presents", 1, 1),
+        new Painting("moonlight_home", 4, 4),
+        new Painting("christmas_lone_home", 2, 1),
+        new Painting("christmas_stockings", 2, 1),
+        new Painting("santa_over_the_moon", 4, 3),
+        new Painting("grand_tree_in_the_night", 2, 2),
+        new Painting("driving_home_for_christmas", 2, 2),
+        new Painting("snowy_reindeer", 2, 1),
+        new Painting("snowman_at_night", 2, 2),
+        new Painting("candy_cane", 1, 2),
+        new Painting("mistletoe", 1, 1),
+        new Painting("santas_cookies", 2, 2),
         new Painting("axolotl", 2, 1),
         new Painting("axolotls_daily_life", 2, 2),
         new Painting("bee_mayhem", 1, 1),

@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.7.14+26.4 - 2026-12-20
+
+- Added 26 Christmas paintings by FernGirlMC (7 animated).
+
 ## 1.7.13+26.4 - 2026-12-18
 
 - Wool walls are no longer in the `minecraft:wool` item tag and are added to `shears_major_breaking_speed`.

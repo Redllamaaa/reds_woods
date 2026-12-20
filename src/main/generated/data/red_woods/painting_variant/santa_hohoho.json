@@ -1,0 +1,13 @@
+{
+  "asset_id": "red_woods:santa_hohoho",
+  "author": {
+    "color": "gray",
+    "translate": "painting.red_woods.santa_hohoho.author"
+  },
+  "height": 1,
+  "title": {
+    "color": "yellow",
+    "translate": "painting.red_woods.santa_hohoho.title"
+  },
+  "width": 1
+}

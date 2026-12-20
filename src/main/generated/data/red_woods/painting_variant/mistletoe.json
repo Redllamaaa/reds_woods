@@ -1,0 +1,13 @@
+{
+  "asset_id": "red_woods:mistletoe",
+  "author": {
+    "color": "gray",
+    "translate": "painting.red_woods.mistletoe.author"
+  },
+  "height": 1,
+  "title": {
+    "color": "yellow",
+    "translate": "painting.red_woods.mistletoe.title"
+  },
+  "width": 1
+}

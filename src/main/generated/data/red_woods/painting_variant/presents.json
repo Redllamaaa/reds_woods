@@ -1,0 +1,13 @@
+{
+  "asset_id": "red_woods:presents",
+  "author": {
+    "color": "gray",
+    "translate": "painting.red_woods.presents.author"
+  },
+  "height": 1,
+  "title": {
+    "color": "yellow",
+    "translate": "painting.red_woods.presents.title"
+  },
+  "width": 1
+}

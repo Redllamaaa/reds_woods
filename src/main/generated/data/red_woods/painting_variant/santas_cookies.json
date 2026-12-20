@@ -1,0 +1,13 @@
+{
+  "asset_id": "red_woods:santas_cookies",
+  "author": {
+    "color": "gray",
+    "translate": "painting.red_woods.santas_cookies.author"
+  },
+  "height": 2,
+  "title": {
+    "color": "yellow",
+    "translate": "painting.red_woods.santas_cookies.title"
+  },
+  "width": 2
+}

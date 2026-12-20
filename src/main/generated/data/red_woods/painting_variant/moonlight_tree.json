@@ -1,0 +1,13 @@
+{
+  "asset_id": "red_woods:moonlight_tree",
+  "author": {
+    "color": "gray",
+    "translate": "painting.red_woods.moonlight_tree.author"
+  },
+  "height": 2,
+  "title": {
+    "color": "yellow",
+    "translate": "painting.red_woods.moonlight_tree.title"
+  },
+  "width": 1
+}

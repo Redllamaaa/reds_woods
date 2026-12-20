@@ -1,0 +1,13 @@
+{
+  "asset_id": "red_woods:christmas_lone_home",
+  "author": {
+    "color": "gray",
+    "translate": "painting.red_woods.christmas_lone_home.author"
+  },
+  "height": 1,
+  "title": {
+    "color": "yellow",
+    "translate": "painting.red_woods.christmas_lone_home.title"
+  },
+  "width": 2
+}

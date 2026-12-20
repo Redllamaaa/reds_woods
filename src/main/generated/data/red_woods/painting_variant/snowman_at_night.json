@@ -1,0 +1,13 @@
+{
+  "asset_id": "red_woods:snowman_at_night",
+  "author": {
+    "color": "gray",
+    "translate": "painting.red_woods.snowman_at_night.author"
+  },
+  "height": 2,
+  "title": {
+    "color": "yellow",
+    "translate": "painting.red_woods.snowman_at_night.title"
+  },
+  "width": 2
+}

@@ -1,0 +1,13 @@
+{
+  "asset_id": "red_woods:snowman",
+  "author": {
+    "color": "gray",
+    "translate": "painting.red_woods.snowman.author"
+  },
+  "height": 1,
+  "title": {
+    "color": "yellow",
+    "translate": "painting.red_woods.snowman.title"
+  },
+  "width": 1
+}

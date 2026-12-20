@@ -1,0 +1,13 @@
+{
+  "asset_id": "red_woods:christmas_fireplace",
+  "author": {
+    "color": "gray",
+    "translate": "painting.red_woods.christmas_fireplace.author"
+  },
+  "height": 4,
+  "title": {
+    "color": "yellow",
+    "translate": "painting.red_woods.christmas_fireplace.title"
+  },
+  "width": 4
+}

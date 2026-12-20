@@ -1,0 +1,13 @@
+{
+  "asset_id": "red_woods:moonlight_home",
+  "author": {
+    "color": "gray",
+    "translate": "painting.red_woods.moonlight_home.author"
+  },
+  "height": 4,
+  "title": {
+    "color": "yellow",
+    "translate": "painting.red_woods.moonlight_home.title"
+  },
+  "width": 4
+}

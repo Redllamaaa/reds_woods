@@ -1,0 +1,13 @@
+{
+  "asset_id": "red_woods:santa_over_the_moon",
+  "author": {
+    "color": "gray",
+    "translate": "painting.red_woods.santa_over_the_moon.author"
+  },
+  "height": 3,
+  "title": {
+    "color": "yellow",
+    "translate": "painting.red_woods.santa_over_the_moon.title"
+  },
+  "width": 4
+}

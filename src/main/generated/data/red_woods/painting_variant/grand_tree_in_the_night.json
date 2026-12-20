@@ -1,0 +1,13 @@
+{
+  "asset_id": "red_woods:grand_tree_in_the_night",
+  "author": {
+    "color": "gray",
+    "translate": "painting.red_woods.grand_tree_in_the_night.author"
+  },
+  "height": 2,
+  "title": {
+    "color": "yellow",
+    "translate": "painting.red_woods.grand_tree_in_the_night.title"
+  },
+  "width": 2
+}

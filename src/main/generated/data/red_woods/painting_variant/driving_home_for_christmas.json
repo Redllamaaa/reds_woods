@@ -1,0 +1,13 @@
+{
+  "asset_id": "red_woods:driving_home_for_christmas",
+  "author": {
+    "color": "gray",
+    "translate": "painting.red_woods.driving_home_for_christmas.author"
+  },
+  "height": 2,
+  "title": {
+    "color": "yellow",
+    "translate": "painting.red_woods.driving_home_for_christmas.title"
+  },
+  "width": 2
+}

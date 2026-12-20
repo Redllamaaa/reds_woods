@@ -1,0 +1,13 @@
+{
+  "asset_id": "red_woods:candy_cane",
+  "author": {
+    "color": "gray",
+    "translate": "painting.red_woods.candy_cane.author"
+  },
+  "height": 2,
+  "title": {
+    "color": "yellow",
+    "translate": "painting.red_woods.candy_cane.title"
+  },
+  "width": 1
+}

@@ -1,0 +1,13 @@
+{
+  "asset_id": "red_woods:blinking_gingerbread",
+  "author": {
+    "color": "gray",
+    "translate": "painting.red_woods.blinking_gingerbread.author"
+  },
+  "height": 1,
+  "title": {
+    "color": "yellow",
+    "translate": "painting.red_woods.blinking_gingerbread.title"
+  },
+  "width": 1
+}

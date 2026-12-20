@@ -1,0 +1,13 @@
+{
+  "asset_id": "red_woods:lone_reindeer",
+  "author": {
+    "color": "gray",
+    "translate": "painting.red_woods.lone_reindeer.author"
+  },
+  "height": 2,
+  "title": {
+    "color": "yellow",
+    "translate": "painting.red_woods.lone_reindeer.title"
+  },
+  "width": 4
+}

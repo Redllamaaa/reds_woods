@@ -1,0 +1,13 @@
+{
+  "asset_id": "red_woods:merry_christmas",
+  "author": {
+    "color": "gray",
+    "translate": "painting.red_woods.merry_christmas.author"
+  },
+  "height": 1,
+  "title": {
+    "color": "yellow",
+    "translate": "painting.red_woods.merry_christmas.title"
+  },
+  "width": 2
+}

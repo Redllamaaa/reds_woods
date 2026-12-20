@@ -1,0 +1,13 @@
+{
+  "asset_id": "red_woods:santas_sleigh",
+  "author": {
+    "color": "gray",
+    "translate": "painting.red_woods.santas_sleigh.author"
+  },
+  "height": 3,
+  "title": {
+    "color": "yellow",
+    "translate": "painting.red_woods.santas_sleigh.title"
+  },
+  "width": 4
+}
