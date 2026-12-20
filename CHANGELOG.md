@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.7.16+26.4 - 2026-12-20
+
+- Fixed duck, pigeon, crow and minihead trader head drops: the entity loot tables used the pre-26.4 JSON keys (`functions`, `conditions`, `function`), which 26.4 silently ignores, so every kill dropped a plain Player Head with no name, skin or sound. The tables now use `modifier`/`condition`/`type` and `minecraft:flags`/`minecraft:nbt`, which also restores the 1% looting-scaled chance, the variant matching, and the feather/raw bird functions.
+- Added a gametest that rolls each head loot table 20000 times and checks every head keeps its custom name, skin profile and note block sound.
+
 ## 1.7.15+26.4 - 2026-12-20
 
 - Fixed stripped logs and stripped wood sorting after the whole wood family instead of with their wood in the Red Woods creative tab.

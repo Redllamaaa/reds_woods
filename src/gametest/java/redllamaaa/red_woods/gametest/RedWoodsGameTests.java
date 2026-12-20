@@ -900,6 +900,41 @@ public final class RedWoodsGameTests implements CustomTestMethodInvoker {
                 plant.getName().getString() + (expected ? " should" : " should not") + " survive " + where);
     }
 
+    @GameTest(maxTicks = 100, padding = 16)
+    public void birdAndTraderHeadDropsKeepNameAndProfile(GameTestHelper context) {
+        var level = context.getLevel();
+        Player killer = context.makeMockPlayer(GameType.SURVIVAL);
+        java.util.List<net.minecraft.world.entity.LivingEntity> victims = java.util.List.of(
+                context.spawn(ModEntities.DUCK, 1, 1, 1), context.spawn(ModEntities.PIGEON, 2, 1, 1),
+                context.spawn(ModEntities.CROW, 3, 1, 1), context.spawn(ModEntities.MINIHEAD_TRADER, 4, 1, 1));
+        var bad = new StringBuilder();
+        for (var victim : victims) {
+            var key = victim.getLootTable().orElseThrow();
+            var table = level.getServer().reloadableRegistries().getLootTable(key);
+            var params = new net.minecraft.world.level.storage.loot.LootParams.Builder(level)
+                    .withParameter(net.minecraft.world.level.storage.loot.parameters.LootContextParams.THIS_ENTITY, victim)
+                    .withParameter(net.minecraft.world.level.storage.loot.parameters.LootContextParams.ORIGIN, victim.position())
+                    .withParameter(net.minecraft.world.level.storage.loot.parameters.LootContextParams.DAMAGE_SOURCE, level.damageSources().playerAttack(killer))
+                    .withParameter(net.minecraft.world.level.storage.loot.parameters.LootContextParams.LAST_DAMAGE_PLAYER, killer)
+                    .create(net.minecraft.world.level.storage.loot.parameters.LootContextParamSets.ENTITY);
+            int heads = 0;
+            for (int i = 0; i < 20000; i++) {
+                for (ItemStack stack : table.getRandomItems(params)) {
+                    if (!stack.is(Items.PLAYER_HEAD)) continue;
+                    heads++;
+                    if (stack.get(net.minecraft.core.component.DataComponents.PROFILE) == null
+                            || stack.get(net.minecraft.core.component.DataComponents.NOTE_BLOCK_SOUND) == null
+                            || stack.get(net.minecraft.core.component.DataComponents.ITEM_NAME).equals(stack.getItem().components().get(net.minecraft.core.component.DataComponents.ITEM_NAME))) {
+                        bad.append("\n").append(key).append(" head lacks custom item_name/profile/note_block_sound: ").append(stack.getComponentsPatch());
+                    }
+                }
+            }
+            if (heads == 0) bad.append("\n").append(key).append(" produced zero heads in 20000 rolls");
+        }
+        context.assertTrue(bad.length() == 0, "Head drops should keep item_name and profile:" + bad);
+        context.succeed();
+    }
+
     @Override
     public void invokeTestMethod(GameTestHelper context, Method method) throws ReflectiveOperationException {
         context.setBlock(0, 0, 0, Blocks.AIR);
