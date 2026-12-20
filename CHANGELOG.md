@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.7.15+26.4 - 2026-12-20
+
+- Fixed stripped logs and stripped wood sorting after the whole wood family instead of with their wood in the Red Woods creative tab.
+
 ## 1.7.14+26.4 - 2026-12-20
 
 - Added 26 Christmas paintings by FernGirlMC (7 animated).
