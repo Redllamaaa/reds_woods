@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.7.18+26.4 - 2026-12-21
+
+- The crow feather now also shows in the vanilla Ingredients creative tab (after Feather), and raw bird and cooked bird in the Food & Drinks tab (after Cooked Chicken). They stay in the Red Woods tab too.
+
 ## 1.7.17+26.4 - 2026-12-21
 
 - Raised the head drop chance when killed by a player (was 1% for all): minihead trader 100%, crow 40%, pigeon 40%, duck 10%. Looting adds 1% per level on top (minihead trader stays 100%).

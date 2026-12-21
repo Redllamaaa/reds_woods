@@ -21,6 +21,8 @@ public final class ModCreativeTabs {
             BuiltInRegistries.CREATIVE_MODE_TAB.key(), Identifier.withDefaultNamespace("spawn_eggs"));
     private static final ResourceKey<CreativeModeTab> INGREDIENTS_KEY = ResourceKey.create(
             BuiltInRegistries.CREATIVE_MODE_TAB.key(), Identifier.withDefaultNamespace("ingredients"));
+    private static final ResourceKey<CreativeModeTab> FOOD_AND_DRINKS_KEY = ResourceKey.create(
+            BuiltInRegistries.CREATIVE_MODE_TAB.key(), Identifier.withDefaultNamespace("food_and_drinks"));
     private static final ResourceKey<CreativeModeTab> RED_WOODS_KEY = ResourceKey.create(
             BuiltInRegistries.CREATIVE_MODE_TAB.key(), Red_woods.id("woods"));
 
@@ -77,8 +79,14 @@ public final class ModCreativeTabs {
     public static void init() {
         Registry.register(BuiltInRegistries.CREATIVE_MODE_TAB, RED_WOODS_KEY, RED_WOODS);
         CreativeModeTabEvents.modifyOutputEvent(INGREDIENTS_KEY)
-                .register(output -> output.insertAfter(Items.SNORT_POTTERY_SHERD,
-                        ModPotteryPatterns.all().stream().map(p -> new ItemStack(p.sherd())).toList()));
+                .register(output -> {
+                    output.insertAfter(Items.SNORT_POTTERY_SHERD,
+                            ModPotteryPatterns.all().stream().map(p -> new ItemStack(p.sherd())).toList());
+                    output.insertAfter(Items.FEATHER, List.of(new ItemStack(ModEntities.CROW_FEATHER)));
+                });
+        CreativeModeTabEvents.modifyOutputEvent(FOOD_AND_DRINKS_KEY)
+                .register(output -> output.insertAfter(Items.COOKED_CHICKEN,
+                        List.of(new ItemStack(ModFoods.RAW_BIRD), new ItemStack(ModFoods.COOKED_BIRD))));
         CreativeModeTabEvents.modifyOutputEvent(SPAWN_EGGS_KEY)
                 .register(output -> {
                     output.accept(new ItemStack(ModEntities.DUCK_SPAWN_EGG));
