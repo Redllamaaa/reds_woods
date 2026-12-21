@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.7.17+26.4 - 2026-12-21
+
+- Raised the head drop chance when killed by a player (was 1% for all): minihead trader 100%, crow 40%, pigeon 40%, duck 10%. Looting adds 1% per level on top (minihead trader stays 100%).
+
 ## 1.7.16+26.4 - 2026-12-20
 
 - Fixed duck, pigeon, crow and minihead trader head drops: the entity loot tables used the pre-26.4 JSON keys (`functions`, `conditions`, `function`), which 26.4 silently ignores, so every kill dropped a plain Player Head with no name, skin or sound. The tables now use `modifier`/`condition`/`type` and `minecraft:flags`/`minecraft:nbt`, which also restores the 1% looting-scaled chance, the variant matching, and the feather/raw bird functions.
