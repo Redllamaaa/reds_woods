@@ -33,7 +33,8 @@ public final class RedWoodsBlockLootProvider extends FabricBlockLootSubProvider 
     @Override
     public void generate() {
         for (Block block : ModBlocks.lootTableBlocks()) {
-            // Leaves are generated per family below; moss and yellow plants keep hand-authored tables.
+            // Family leaves are generated below; willow, fever and speckled willow leaves, moss and yellow plants
+            // keep hand-authored tables in src/main/resources.
             if (block == ModWoods.WISTERIA_VINES) {
                 continue;
             }
@@ -65,7 +66,8 @@ public final class RedWoodsBlockLootProvider extends FabricBlockLootSubProvider 
             add(f.ceilingHangingSign, createSingleItemTable(f.hangingSignItem));
             add(f.wallHangingSign, createSingleItemTable(f.hangingSignItem));
             if (f.leaves != null && f != ModWoods.WILLOW && f != ModWoods.FEVER) {
-                Block sapling = BuiltInRegistries.BLOCK.getOptional(Red_woods.id(f.name + "_sapling")).orElseThrow();
+                Block sapling = BuiltInRegistries.BLOCK.getOptional(Red_woods.id(f.name + "_sapling"))
+                        .orElseThrow(() -> new IllegalStateException("No red_woods:" + f.name + "_sapling for " + f.name + " leaves"));
                 add(f.leaves, createLeavesDrops(f.leaves, sapling, 0.025F, 0.03125F, 0.041666668F, 0.05F));
             }
         }
