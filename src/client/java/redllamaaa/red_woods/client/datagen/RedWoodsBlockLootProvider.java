@@ -1,6 +1,7 @@
 package redllamaaa.red_woods.client.datagen;
 
 import java.util.List;
+import java.util.Map;
 import java.util.concurrent.CompletableFuture;
 
 import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
@@ -63,6 +64,14 @@ public final class RedWoodsBlockLootProvider extends FabricBlockLootSubProvider 
             add(f.ceilingHangingSign, createSingleItemTable(f.hangingSignItem));
             add(f.wallHangingSign, createSingleItemTable(f.hangingSignItem));
         }
+        // Willow and fever leaves are hand-authored in src/main/resources; the rest use the same sapling chances.
+        Map<WoodFamily, Block> leafSaplings = Map.of(
+                ModWoods.PINK_JACARANDA, ModWoods.PINK_JACARANDA_SAPLING,
+                ModWoods.BLUE_TIMBER_PINE, ModWoods.BLUE_TIMBER_PINE_SAPLING,
+                ModWoods.PALO_VERDE, ModWoods.PALO_VERDE_SAPLING,
+                ModWoods.WISTERIA, ModWoods.WISTERIA_SAPLING);
+        leafSaplings.forEach((f, sapling) ->
+                add(f.leaves, createLeavesDrops(f.leaves, sapling, 0.025F, 0.03125F, 0.041666668F, 0.05F)));
         addNetherVinesDropTable(ModWoods.WISTERIA_VINES, ModWoods.WISTERIA_VINES_PLANT);
         // The sapling has no item of its own: it drops the black bamboo.
         add(ModWoods.BLACK_BAMBOO_SAPLING, createSingleItemTable(ModWoods.BLACK_BAMBOO_STALK));

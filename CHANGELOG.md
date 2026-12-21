@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.7.19+26.4 - 2026-12-21
+
+- Fixed wisteria, palo verde, blue timber pine and pink jacaranda leaves dropping nothing: they now have loot tables, so they drop themselves with shears or Silk Touch and otherwise drop saplings and sticks like other leaves.
+
 ## 1.7.18+26.4 - 2026-12-21
 
 - The crow feather now also shows in the vanilla Ingredients creative tab (after Feather), and raw bird and cooked bird in the Food & Drinks tab (after Cooked Chicken). They stay in the Red Woods tab too.
