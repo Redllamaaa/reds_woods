@@ -1,12 +1,12 @@
 package redllamaaa.red_woods.client.datagen;
 
 import java.util.List;
-import java.util.Map;
 import java.util.concurrent.CompletableFuture;
 
 import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricBlockLootSubProvider;
 import net.minecraft.core.HolderLookup;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.level.block.AbstractBannerBlock;
 import net.minecraft.world.level.block.BarrelBlock;
 import net.minecraft.world.level.block.BeehiveBlock;
@@ -21,6 +21,7 @@ import redllamaaa.red_woods.ModBlocks;
 import redllamaaa.red_woods.ModBookshelves;
 import redllamaaa.red_woods.ModHydrangeas;
 import redllamaaa.red_woods.ModWoods;
+import redllamaaa.red_woods.Red_woods;
 import redllamaaa.red_woods.WoodFamily;
 
 /** Generates drop tables for blocks whose properties explicitly override their loot table. */
@@ -32,7 +33,7 @@ public final class RedWoodsBlockLootProvider extends FabricBlockLootSubProvider 
     @Override
     public void generate() {
         for (Block block : ModBlocks.lootTableBlocks()) {
-            // Leaves, moss and yellow plants keep hand-authored shears, Silk Touch, Fortune and sapling drops.
+            // Leaves are generated per family below; moss and yellow plants keep hand-authored tables.
             if (block == ModWoods.WISTERIA_VINES) {
                 continue;
             }
@@ -52,7 +53,7 @@ public final class RedWoodsBlockLootProvider extends FabricBlockLootSubProvider 
             }
         }
         for (WoodFamily f : WoodFamily.all()) {
-            // Leaves keep their hand-authored drop tables; everything else in a family is a plain drop.
+            // Willow and fever leaves are hand-authored in src/main/resources; other leaves drop <name>_sapling.
             for (Block block : List.of(f.planks, f.stairs, f.fence, f.fenceGate, f.trapdoor, f.pressurePlate, f.button)) {
                 dropSelf(block);
             }
@@ -63,15 +64,11 @@ public final class RedWoodsBlockLootProvider extends FabricBlockLootSubProvider 
             add(f.wallSign, createSingleItemTable(f.signItem));
             add(f.ceilingHangingSign, createSingleItemTable(f.hangingSignItem));
             add(f.wallHangingSign, createSingleItemTable(f.hangingSignItem));
+            if (f.leaves != null && f != ModWoods.WILLOW && f != ModWoods.FEVER) {
+                Block sapling = BuiltInRegistries.BLOCK.getOptional(Red_woods.id(f.name + "_sapling")).orElseThrow();
+                add(f.leaves, createLeavesDrops(f.leaves, sapling, 0.025F, 0.03125F, 0.041666668F, 0.05F));
+            }
         }
-        // Willow and fever leaves are hand-authored in src/main/resources; the rest use the same sapling chances.
-        Map<WoodFamily, Block> leafSaplings = Map.of(
-                ModWoods.PINK_JACARANDA, ModWoods.PINK_JACARANDA_SAPLING,
-                ModWoods.BLUE_TIMBER_PINE, ModWoods.BLUE_TIMBER_PINE_SAPLING,
-                ModWoods.PALO_VERDE, ModWoods.PALO_VERDE_SAPLING,
-                ModWoods.WISTERIA, ModWoods.WISTERIA_SAPLING);
-        leafSaplings.forEach((f, sapling) ->
-                add(f.leaves, createLeavesDrops(f.leaves, sapling, 0.025F, 0.03125F, 0.041666668F, 0.05F)));
         addNetherVinesDropTable(ModWoods.WISTERIA_VINES, ModWoods.WISTERIA_VINES_PLANT);
         // The sapling has no item of its own: it drops the black bamboo.
         add(ModWoods.BLACK_BAMBOO_SAPLING, createSingleItemTable(ModWoods.BLACK_BAMBOO_STALK));

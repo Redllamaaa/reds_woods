@@ -3,6 +3,7 @@
 ## 1.7.19+26.4 - 2026-12-21
 
 - Fixed wisteria, palo verde, blue timber pine and pink jacaranda leaves dropping nothing: they now have loot tables, so they drop themselves with shears or Silk Touch and otherwise drop saplings and sticks like other leaves.
+- Internal: leaf loot tables are now generated for every wood family except willow and fever (sapling looked up as `<name>_sapling`; datagen fails if it is missing) instead of from a hand-kept list. No change to the generated files.
 
 ## 1.7.18+26.4 - 2026-12-21
 
