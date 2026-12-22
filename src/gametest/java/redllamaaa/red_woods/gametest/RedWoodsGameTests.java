@@ -935,6 +935,49 @@ public final class RedWoodsGameTests implements CustomTestMethodInvoker {
         context.succeed();
     }
 
+    /** Drives the real vanilla spawner: a Minihead Trader must come with the naturally spawned Wandering Traders. */
+    @GameTest(maxTicks = 100, padding = 16)
+    public void naturalWanderingTraderBringsMiniheadTrader(GameTestHelper context) throws ReflectiveOperationException {
+        var level = context.getLevel();
+        var player = context.makeMockServerPlayerInLevel();
+        BlockPos at = context.absolutePos(new BlockPos(2, 1, 2));
+        player.setPos(at.getX() + 0.5, at.getY(), at.getZ() + 0.5);
+        var spawner = new net.minecraft.world.entity.npc.wanderingtrader.WanderingTraderSpawner(level.getDataStorage());
+        Method spawn = spawner.getClass().getDeclaredMethod("spawn", net.minecraft.server.level.ServerLevel.class);
+        spawn.setAccessible(true);
+        int traders = 0;
+        int minis = 0;
+        for (int i = 0; i < 400; i++) { // spawn() only passes its own dice roll 1 time in 10
+            // the spawner may pick another test's mock player, so look level-wide but only at what this call added
+            var before = new java.util.HashSet<net.minecraft.world.entity.Entity>();
+            level.getAllEntities().forEach(before::add);
+            spawn.invoke(spawner, level);
+            var added = new java.util.ArrayList<net.minecraft.world.entity.Entity>();
+            level.getAllEntities().forEach(added::add);
+            added.removeAll(before);
+            BlockPos traderHome = null;
+            BlockPos miniHome = null;
+            for (var entity : added) {
+                if (entity instanceof redllamaaa.red_woods.entity.MiniheadTrader mini) {
+                    minis++;
+                    miniHome = mini.hasHome() ? mini.getHomePosition() : null;
+                } else if (entity instanceof net.minecraft.world.entity.npc.wanderingtrader.WanderingTrader trader) {
+                    traders++;
+                    traderHome = trader.getHomePosition();
+                }
+                entity.discard();
+            }
+            // without a shared home it stays at the spawn point, up to 48 blocks from where the main trader walks
+            context.assertTrue(java.util.Objects.equals(traderHome, miniHome),
+                    "Minihead trader should share the wandering trader's home " + traderHome + ", got " + miniHome);
+        }
+        level.getServer().getPlayerList().remove(player);
+        org.slf4j.LoggerFactory.getLogger("red_woods_test").info("Spawner made {} wandering traders, {} minihead traders", traders, minis);
+        context.assertTrue(traders > 0, "Spawner never produced a wandering trader");
+        context.assertTrue(minis == traders, "Expected a minihead trader per wandering trader, got " + minis + " for " + traders);
+        context.succeed();
+    }
+
     @Override
     public void invokeTestMethod(GameTestHelper context, Method method) throws ReflectiveOperationException {
         context.setBlock(0, 0, 0, Blocks.AIR);

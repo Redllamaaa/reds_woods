@@ -22,12 +22,18 @@ public abstract class WanderingTraderSpawnerMixin {
 
 	@ModifyExpressionValue(method = "spawn", at = @At(value = "INVOKE",
 			target = "Lnet/minecraft/world/entity/EntityType;spawn(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/entity/EntitySpawnReason;)Lnet/minecraft/world/entity/Entity;"))
-	private Entity red_woods$spawnMiniheadTrader(Entity trader, @Local(argsOnly = true) ServerLevel level) {
+	private Entity red_woods$spawnMiniheadTrader(Entity trader, @Local(argsOnly = true) ServerLevel level,
+			@Local(name = "referencePos") BlockPos referencePos) {
 		if (trader instanceof WanderingTrader main) {
 			BlockPos pos = findSpawnPositionNear(level, main.blockPosition(), 4);
 			if (pos != null) {
 				MiniheadTrader mini = ModEntities.MINIHEAD_TRADER.spawn(level, pos, EntitySpawnReason.EVENT);
-				if (mini != null) mini.setDespawnDelay(48000);
+				if (mini != null) {
+					mini.setDespawnDelay(48000);
+					// same as vanilla's trader: walk to the player/bell, otherwise it stays up to 48 blocks away
+					mini.setWanderTarget(referencePos);
+					mini.setHomeTo(referencePos, 16);
+				}
 			}
 		}
 		return trader;

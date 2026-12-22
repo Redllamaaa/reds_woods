@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.7.20+26.4 - 2026-12-22
+
+- Fixed the Minihead Trader seeming not to arrive with the Wandering Trader: it did spawn, but up to 48 blocks away, and stayed there while the Wandering Trader walked to the player. It now walks to the same player or village bell and stays within 16 blocks of it.
+- Added a gametest that runs the vanilla trader spawner and checks each Wandering Trader brings a Minihead Trader heading for the player.
+
 ## 1.7.19+26.4 - 2026-12-21
 
 - Fixed wisteria, palo verde, blue timber pine and pink jacaranda leaves dropping nothing: they now have loot tables, so they drop themselves with shears or Silk Touch and otherwise drop saplings and sticks like other leaves.
