@@ -1,6 +1,8 @@
 package redllamaaa.red_woods.client.datagen;
 
+import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
 import java.util.concurrent.CompletableFuture;
 
 import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
@@ -32,6 +34,7 @@ public final class RedWoodsBlockLootProvider extends FabricBlockLootSubProvider 
 
     @Override
     public void generate() {
+        Set<Block> generatedLeaves = new HashSet<>();
         for (Block block : ModBlocks.lootTableBlocks()) {
             // Family leaves are generated below; willow, fever and speckled willow leaves, moss and yellow plants
             // keep hand-authored tables in src/main/resources.
@@ -69,6 +72,16 @@ public final class RedWoodsBlockLootProvider extends FabricBlockLootSubProvider 
                 Block sapling = BuiltInRegistries.BLOCK.getOptional(Red_woods.id(f.name + "_sapling"))
                         .orElseThrow(() -> new IllegalStateException("No red_woods:" + f.name + "_sapling for " + f.name + " leaves"));
                 add(f.leaves, createLeavesDrops(f.leaves, sapling, 0.025F, 0.03125F, 0.041666668F, 0.05F));
+                generatedLeaves.add(f.leaves);
+            }
+        }
+        // Leaves skipped above drop nothing unless src/main/resources has their table: fail datagen instead.
+        for (Block block : ModBlocks.lootTableBlocks()) {
+            if (block instanceof LeavesBlock && !generatedLeaves.contains(block)) {
+                String table = "/data/red_woods/loot_table/blocks/" + BuiltInRegistries.BLOCK.getKey(block).getPath() + ".json";
+                if (RedWoodsBlockLootProvider.class.getResource(table) == null) {
+                    throw new IllegalStateException("Leaves have no loot table: add src/main/resources" + table);
+                }
             }
         }
         addNetherVinesDropTable(ModWoods.WISTERIA_VINES, ModWoods.WISTERIA_VINES_PLANT);
