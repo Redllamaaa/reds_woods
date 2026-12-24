@@ -38,10 +38,16 @@ public class CrowRenderer extends MobRenderer<CrowEntity, CrowModel.CrowRenderSt
 		state.idleProgress = crow.idleTicks > 0 ? 1f - (crow.idleTicks - partialTick) / CrowEntity.IDLE_DURATION : 0f;
 	}
 
+	/** There is no chick model: baby crows are small crows. */
+	@Override
+	protected void scale(CrowModel.CrowRenderState state, PoseStack poseStack) {
+		poseStack.scale(state.ageScale, state.ageScale, state.ageScale);
+	}
+
 	/** Rolls the whole bird into its turns, about the body centre. */
 	@Override
 	protected void setupRotations(CrowModel.CrowRenderState state, PoseStack poseStack, float bodyRot, float scale) {
 		super.setupRotations(state, poseStack, bodyRot, scale);
-		poseStack.rotateAround(Axis.ZP.rotation(state.bank), 0f, 0.3f, 0f); // calibration: flip the sign if it leans out of turns
+		poseStack.rotateAround(Axis.ZP.rotation(-state.bank), 0f, 0.3f, 0f); // negative: a right turn (yaw increasing) drops the right wing
 	}
 }

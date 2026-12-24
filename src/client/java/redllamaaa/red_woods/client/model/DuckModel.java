@@ -121,6 +121,10 @@ public class DuckModel extends EntityModel<DuckRenderState> {
 		this.leftWing.zRot = wingBase + breathe;
 		this.rightWing.zRot = -(wingBase + breathe);
 
-		this.leftLeg.visible = this.rightLeg.visible = !state.swimming;
+		if (state.swimming) { // the belly sits in the water: feet trail behind and paddle, harder when under way
+			float paddle = Mth.sin(t * 0.35f) * (0.2f + 0.5f * Math.clamp(state.walkAnimationSpeed * 3f, 0f, 1f)); // calibration
+			this.leftLeg.xRot = 0.5f + paddle;
+			this.rightLeg.xRot = 0.5f - paddle;
+		}
 	}
 }

@@ -35,6 +35,7 @@ public class PigeonRenderer extends MobRenderer<PigeonEntity, PigeonRenderState,
 		super.extractRenderState(pigeon, state, partialTick);
 		state.variant = pigeon.getVariant();
 		state.flight = Mth.lerp(partialTick, pigeon.oFlight, pigeon.flight);
+		state.climb = Mth.lerp(partialTick, pigeon.oClimb, pigeon.climb);
 		state.peck = pigeon.peckTicks > 0 ? 1f - (pigeon.peckTicks - partialTick) / PigeonEntity.PECK_DURATION : 0f;
 	}
 }

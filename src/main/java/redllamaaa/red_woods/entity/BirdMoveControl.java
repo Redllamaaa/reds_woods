@@ -8,9 +8,16 @@ import net.minecraft.world.entity.ai.control.MoveControl;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.phys.Vec3;
+import org.jspecify.annotations.Nullable;
 
 /** The parrot's flying controller for crows and pigeons, except a tick requested via {@link #walkTo} walks on the ground. */
 public class BirdMoveControl<T extends Mob> extends FlyingMoveControl<T> {
+	/**
+	 * Air acceleration of a fleeing bird (see LivingEntity#getFlyingSpeed; vanilla: a fixed 0.02). The game clips the speed
+	 * modifier's effect in the air, so without this a startled bird is slower than a walking player.
+	 */
+	public static final float FLEE_AIR_ACCELERATION = 0.04f; // calibration
+
 	private final MoveControl<T> walker;
 	private boolean walking;
 
@@ -33,14 +40,44 @@ public class BirdMoveControl<T extends Mob> extends FlyingMoveControl<T> {
 			mob.setNoGravity(false);
 			walker.setWantedPosition(wantedX, wantedY, wantedZ, speedModifier);
 			walker.tick();
+			if (mob.onGround() && mob.horizontalCollision && canStepUp()) mob.getJumpControl().jump();
 		} else {
-			// arc instead of snapping round, but only when cruising (0.04: calibration) and over 3 blocks from the target
-			boolean cap = operation == Operation.MOVE_TO && mob.getDeltaMovement().horizontalDistanceSqr() > 0.04
+			// arc instead of snapping round, but only when cruising (0.008: calibration; cruising is ~0.015) and over 3 blocks from the target
+			boolean steering = operation == Operation.MOVE_TO;
+			boolean cap = steering && mob.getDeltaMovement().horizontalDistanceSqr() > 0.008
 					&& Mth.lengthSquared(wantedX - mob.getX(), wantedZ - mob.getZ()) > 9;
 			float before = mob.getYRot();
 			super.tick();
 			if (cap) mob.setYRot(rotlerp(before, mob.getYRot(), 12f)); // calibration: max deg/tick (vanilla: 90)
+			// vanilla always pushes fully up or down, which bobs around the wanted height; ease off by how far it is after
+			// coasting (at 0.91 drag a tick, ~10x its vertical speed)
+			if (steering) mob.setYya(mob.getSpeed() * (float) Math.clamp(wantedY - mob.getY() - 10 * mob.getDeltaMovement().y, -1, 1));
 		}
+	}
+
+	/** True if there's room to stand one block up and just ahead, so a walking bird hops onto steps but not at walls or fences. */
+	private boolean canStepUp() {
+		Vec3 ahead = Vec3.directionFromRotation(0, mob.getYRot()).scale(0.3);
+		return mob.level().noCollision(mob, mob.getBoundingBox().move(ahead.x, 1.0, ahead.z));
+	}
+
+	/**
+	 * Flies to a treetop {@code roost} and settles on it; with none (null) settles where it is. Call every tick.
+	 * True once it has arrived: standing on the perch, or right above it and dropping onto it.
+	 */
+	public static boolean settle(Mob bird, @Nullable BlockPos roost) {
+		if (roost != null) {
+			double x = roost.getX() + 0.5, y = roost.getY(), z = roost.getZ() + 0.5;
+			double across = Math.sqrt(Mth.lengthSquared(x - bird.getX(), z - bird.getZ()));
+			// beside or below the perch isn't there yet; 0.6: near enough to drop and land on that block even when flockmates
+			// nudge it off centre; a standing bird may be further off, as a flock shares one perch
+			if (bird.getY() < y - 0.1 || across > (bird.onGround() ? 1.5 : 0.6)) {
+				steer(bird, x, y + 0.5, z, Math.min(1.0, 0.3 + bird.position().distanceTo(new Vec3(x, y, z)) / 6), true); // ease in
+				return false;
+			}
+		}
+		bird.setDeltaMovement(bird.getDeltaMovement().multiply(0.5, 1, 0.5)); // brake over the perch so it doesn't slide off
+		return true;
 	}
 
 	/**

@@ -29,7 +29,7 @@ import net.minecraft.world.level.storage.ValueOutput;
 import redllamaaa.red_woods.ModSounds;
 
 public class DuckEntity extends Animal {
-	private static final double FLOAT_DEPTH = 0.05; // calibration: raise to sit lower, lower to sit higher
+	private static final double FLOAT_DEPTH = 0.2; // calibration: raise to sit lower, lower to sit higher
 
 	public static AttributeSupplier.Builder createAttributes() {
 		return Animal.createAnimalAttributes()
@@ -52,6 +52,14 @@ public class DuckEntity extends Animal {
 			if (horizontalCollision && !getNavigation().isDone()) vy = 0.3;
 			setDeltaMovement(getDeltaMovement().x, vy, getDeltaMovement().z);
 		}
+	}
+
+	/** Flutters down like a chicken; fall damage is off through the fall_damage_immune tag. */
+	@Override
+	public void aiStep() {
+		super.aiStep();
+		Vec3 movement = getDeltaMovement();
+		if (!onGround() && movement.y < 0.0) setDeltaMovement(movement.multiply(1.0, 0.6, 1.0));
 	}
 
 	@Override

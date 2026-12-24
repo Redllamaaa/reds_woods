@@ -61,6 +61,10 @@ public class DuckBabyModel extends EntityModel<DuckRenderState> {
 		leftWing.zRot = -0.05F - swing * 0.08F;
 		rightWing.zRot = 0.05F + swing * 0.08F;
 
-		leftLeg.visible = rightLeg.visible = !state.swimming;
+		if (state.swimming) { // paddles like the adult; see DuckModel
+			float paddle = Mth.sin(state.ageInTicks * 0.45f) * (0.2f + 0.5f * Math.clamp(state.walkAnimationSpeed * 3f, 0f, 1f));
+			leftLeg.xRot = 0.5f + paddle;
+			rightLeg.xRot = 0.5f - paddle;
+		}
 	}
 }

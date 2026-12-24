@@ -114,7 +114,7 @@ public class CrowModel extends EntityModel<CrowModel.CrowRenderState> {
 		float pitch = f * Math.clamp(PITCH - state.climb * 5f, 0.3f, 1.3f);
 		body.xRot = 0.3927f + pitch;
 		for (ModelPart part : new ModelPart[] {body, head, leftWing, rightWing, tail, leftLeg, rightLeg}) {
-			orbit(part, pitch); // swing every part's pivot around the body centre so the whole bird leans together
+			orbit(part, pitch, PIVOT_Y, PIVOT_Z); // swing every part's pivot around the body centre so the whole bird leans together
 			part.y += sitting ? SIT_DROP : 0f;
 		}
 		leftLeg.visible = rightLeg.visible = !sitting; // legs tuck under the feathers when perched
@@ -147,10 +147,11 @@ public class CrowModel extends EntityModel<CrowModel.CrowRenderState> {
 		}
 	}
 
-	private static void orbit(ModelPart part, float pitch) {
-		float dy = part.getInitialPose().y() - PIVOT_Y;
-		float dz = part.getInitialPose().z() - PIVOT_Z;
-		part.y = PIVOT_Y + dy * Mth.cos(pitch) - dz * Mth.sin(pitch);
-		part.z = PIVOT_Z + dy * Mth.sin(pitch) + dz * Mth.cos(pitch);
+	/** Swings a part's joint around the body centre (pivotY, pivotZ); the part's own rotation is left alone. */
+	static void orbit(ModelPart part, float pitch, float pivotY, float pivotZ) {
+		float dy = part.getInitialPose().y() - pivotY;
+		float dz = part.getInitialPose().z() - pivotZ;
+		part.y = pivotY + dy * Mth.cos(pitch) - dz * Mth.sin(pitch);
+		part.z = pivotZ + dy * Mth.sin(pitch) + dz * Mth.cos(pitch);
 	}
 }

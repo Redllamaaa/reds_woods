@@ -94,6 +94,8 @@ public class PigeonEntity extends Animal {
 	int flightCooldown;
 	/** Client-side ease from ground (0) to flying (1), and the ground peck: ticks left in it. */
 	public float flight, oFlight;
+	/** Client-side, eased vertical speed (blocks/tick): drives flapping vs gliding and the body's pitch. */
+	public float climb, oClimb;
 	public int peckTicks;
 	public static final int PECK_DURATION = 14;
 
@@ -171,8 +173,25 @@ public class PigeonEntity extends Animal {
 	protected void checkFallDamage(boolean onGround, BlockState onState, BlockPos pos) {
 	}
 
+	/** Wild pigeons don't breed, and there is no chick model, so none spawn as babies. */
+	@Override
+	public boolean canBeABaby() {
+		return false;
+	}
+
 	public boolean isFlying() {
 		return !onGround();
+	}
+
+	/** Same drag up and down as sideways, like the parrot; without it a pigeon shoots far past its cruise height. */
+	@Override
+	protected boolean omnidirectionalAirMover() {
+		return true;
+	}
+
+	@Override
+	protected float getFlyingSpeed() {
+		return flushing ? BirdMoveControl.FLEE_AIR_ACCELERATION : super.getFlyingSpeed();
 	}
 
 	/** Natural spawns need a solid, non-leaf block underfoot and daylight; spawn eggs and spawners are unaffected. */
@@ -246,7 +265,7 @@ public class PigeonEntity extends Animal {
 		super.aiStep();
 		// flutter down instead of dropping like a stone whenever nothing is flying it (as Parrot does, both sides)
 		Vec3 movement = getDeltaMovement();
-		if (!onGround() && movement.y < 0.0) setDeltaMovement(movement.multiply(1.0, 0.6, 1.0));
+		if (!onGround() && !isNoGravity() && movement.y < 0.0) setDeltaMovement(movement.multiply(1.0, 0.6, 1.0));
 		if (flightCooldown > 0) flightCooldown--;
 		if (level().isClientSide() || startledBy != null || flushing || tickCount % 10 != 0) return;
 		Player runner = level().getNearestPlayer(this, SPRINT_SCARE_RADIUS);
@@ -267,6 +286,8 @@ public class PigeonEntity extends Animal {
 		if (level().isClientSide()) {
 			oFlight = flight;
 			flight = Mth.approach(flight, isFlying() ? 1f : 0f, 0.25f); // ~4 ticks to spread or fold
+			oClimb = climb;
+			climb = Mth.lerp(0.2f, climb, (float) (getY() - yo));
 			if (!onGround()) peckTicks = 0;
 			if (peckTicks > 0) peckTicks--;
 			else if (!walkAnimation.isMoving() && getRandom().nextInt(50) == 0) peckTicks = PECK_DURATION; // calibration
@@ -321,7 +342,7 @@ public class PigeonEntity extends Animal {
 		private static final double RANGE = 8.0; // calibration
 		private final PigeonEntity pigeon;
 		private @Nullable ItemEntity food;
-		private int ticks;
+		private int ticks, airTicks; // airTicks: grace for a step up or down
 
 		ScavengeGoal(PigeonEntity pigeon) {
 			this.pigeon = pigeon;
@@ -345,12 +366,13 @@ public class PigeonEntity extends Animal {
 
 		@Override
 		public boolean canContinueToUse() {
-			return food != null && food.isAlive() && ticks < 200 && pigeon.onGround() && pigeon.flightCall == null;
+			return food != null && food.isAlive() && ticks < 200 && airTicks < 20 && pigeon.flightCall == null;
 		}
 
 		@Override
 		public void start() {
 			ticks = 0;
+			airTicks = 0;
 		}
 
 		@Override
@@ -367,6 +389,7 @@ public class PigeonEntity extends Animal {
 		public void tick() {
 			if (food == null) return; // ate/lost it last tick; the selector can tick once more before canContinueToUse ends us
 			ticks++;
+			airTicks = pigeon.onGround() ? 0 : airTicks + 1;
 			if (pigeon.distanceToSqr(food) > 1.0) {
 				pigeon.walkTo(food.getX(), food.getZ());
 				return;
@@ -385,7 +408,7 @@ public class PigeonEntity extends Animal {
 		private static final double FLOCK_RADIUS = 6.0; // calibration: how far a pigeon strays before heading back
 		private final PigeonEntity pigeon;
 		private double targetX, targetZ;
-		private int sessionTicks, pauseTicks, stepTicks, airTicks; // airTicks: grace for a step-up hop, so it doesn't end the session
+		private int sessionTicks, pauseTicks, stepTicks, airTicks; // airTicks: grace for a step up or down, so it doesn't end the session
 
 		ForageGoal(PigeonEntity pigeon) {
 			this.pigeon = pigeon;
@@ -399,7 +422,7 @@ public class PigeonEntity extends Animal {
 
 		@Override
 		public boolean canContinueToUse() {
-			return sessionTicks > 0 && airTicks < 10 && pigeon.flightCall == null;
+			return sessionTicks > 0 && airTicks < 20 && pigeon.flightCall == null;
 		}
 
 		@Override
@@ -604,17 +627,18 @@ public class PigeonEntity extends Animal {
 
 		@Override
 		public boolean canUse() {
-			return !pigeon.isPassenger() && pigeon.level().isDarkOutside() && pigeon.getRandom().nextInt(20) == 0;
+			if (pigeon.isPassenger() || !pigeon.level().isDarkOutside() || pigeon.getRandom().nextInt(20) != 0) return false;
+			roost = CrowEntity.findRoost(pigeon.level(), pigeon.blockPosition());
+			return roost != null || !isLiquidBelow(pigeon.level(), pigeon.getX(), pigeon.getZ()); // over open water: keep flying to land first
 		}
 
 		@Override
 		public boolean canContinueToUse() {
-			return pigeon.level().isDarkOutside();
+			return pigeon.level().isDarkOutside() && (roost != null || !pigeon.isInWater());
 		}
 
 		@Override
 		public void start() {
-			roost = CrowEntity.findRoost(pigeon.level(), pigeon.blockPosition());
 			pigeon.flightCall = null; // a call heard while roosting is stale by morning
 		}
 
@@ -630,12 +654,9 @@ public class PigeonEntity extends Animal {
 
 		@Override
 		public void tick() {
-			double dist = roost == null ? 0 : Math.sqrt(pigeon.position().distanceToSqr(Vec3.atBottomCenterOf(roost)));
-			if (dist > 1) {
-				BirdMoveControl.steer(pigeon, roost.getX() + 0.5, roost.getY() + 0.5, roost.getZ() + 0.5, Math.min(1.0, 0.3 + dist / 6), true);
-			} else {
-				pigeon.setDeltaMovement(pigeon.getDeltaMovement().multiply(0.5, 1, 0.5)); // settle; no steering, so it drops onto the perch
-			}
+			// the tree may not have been loaded at nightfall: look again every ~5 s
+			if (roost == null && pigeon.getRandom().nextInt(100) == 0) roost = CrowEntity.findRoost(pigeon.level(), pigeon.blockPosition());
+			BirdMoveControl.settle(pigeon, roost);
 		}
 	}
 }

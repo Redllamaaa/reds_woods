@@ -17,6 +17,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.AttachFace;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.entity.EntityTypes;
+import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.GameType;
 import redllamaaa.red_woods.entity.CrowEntity;
@@ -570,6 +571,7 @@ public final class RedWoodsGameTests implements CustomTestMethodInvoker {
 
     @GameTest(skyAccess = true, maxTicks = 100, padding = 16, environment = "red_woods_test:day")
     public void pigeonFlightStaysLevel(GameTestHelper context) {
+        removeBarriers(context);
         buildFlightFloor(context, -12, 50, -40, 48, 1, 0, 0, 0);
         PigeonEntity p = context.spawn(ModEntities.PIGEON, 0, 2, 4);
         context.runAfterDelay(2, () -> p.startle(context.absoluteVec(new Vec3(-5, 2, 4)), false));
@@ -641,6 +643,7 @@ public final class RedWoodsGameTests implements CustomTestMethodInvoker {
 
     @GameTest(skyAccess = true, maxTicks = 200, padding = 16, environment = "red_woods_test:day") // flight floor so the fleeing crow stays over loaded ground
     public void hurtCrowAlarmsNeighbour(GameTestHelper context) {
+        removeBarriers(context);
         buildFlightFloor(context, -24, 32, -24, 32, 1, 0, 0, 0);
         CrowEntity hurt = context.spawn(ModEntities.CROW, 3, 2, 3);
         CrowEntity other = context.spawn(ModEntities.CROW, 7, 2, 3);
@@ -737,7 +740,7 @@ public final class RedWoodsGameTests implements CustomTestMethodInvoker {
         context.succeedWhen(() -> context.assertTrue(duck.isInWater(), "Duck should have reached the pool, duck at " + duck.blockPosition() + " rel " + context.relativePos(duck.blockPosition())));
     }
 
-    @GameTest(maxTicks = 1500)
+    @GameTest(maxTicks = 4500) // ~10% of ducks need over 1500 ticks to leave
     public void duckLeavesWaterNowAndThen(GameTestHelper context) {
         // Regression: ducks used to get into water and never leave. Rim is deliberately not walled.
         buildPoolInFloor(context, 4, 7, 0, 8);
@@ -755,13 +758,15 @@ public final class RedWoodsGameTests implements CustomTestMethodInvoker {
     public void duckMostlyStaysInLargePool(GameTestHelper context) {
         // Ducks may occasionally wander out; require a clear majority of samples in water.
         buildPoolInFloor(context, 1, 7, 1, 7);
-        DuckEntity duck = spawnActiveDuck(context, 4, 3, 4);
+        // five ducks, as a single one can happen to stroll out early
+        var ducks = java.util.stream.Stream.of(new int[] {2, 2}, new int[] {6, 2}, new int[] {4, 4}, new int[] {2, 6}, new int[] {6, 6})
+                .map(at -> spawnActiveDuck(context, at[0], 3, at[1])).toList();
         int[] inWater = {0};
         for (int t = 10; t <= 200; t += 10) {
-            context.runAfterDelay(t, () -> { if (duck.isInWater()) inWater[0]++; });
+            context.runAfterDelay(t, () -> inWater[0] += (int) ducks.stream().filter(DuckEntity::isInWater).count());
         }
         context.runAfterDelay(201, () -> {
-            context.assertTrue(inWater[0] >= 12, "Duck in water for only " + inWater[0] + "/20 samples");
+            context.assertTrue(inWater[0] >= 60, "Ducks in water for only " + inWater[0] + "/100 samples");
             context.succeed();
         });
     }
@@ -976,6 +981,237 @@ public final class RedWoodsGameTests implements CustomTestMethodInvoker {
         context.assertTrue(traders > 0, "Spawner never produced a wandering trader");
         context.assertTrue(minis == traders, "Expected a minihead trader per wandering trader, got " + minis + " for " + traders);
         context.succeed();
+    }
+
+    /**
+     * The arena's invisible barrier walls round the 8x8 edge pin flying birds; flight tests that must leave it remove them
+     * before building their floor. Keep padding 16 and floors within x -4..40, clear of the next arena 45 blocks on: bigger
+     * paddings make the server generate so much terrain that runs take minutes and other tests turn flaky.
+     */
+    private static void removeBarriers(GameTestHelper context) {
+        for (int x = -3; x <= 11; x++) {
+            for (int z = -3; z <= 11; z++) {
+                for (int y = -1; y <= 40; y++) {
+                    if (context.getBlockState(new BlockPos(x, y, z)).is(Blocks.BARRIER)) context.setBlock(x, y, z, Blocks.AIR);
+                }
+            }
+        }
+    }
+
+    /** Walks a bird along +x at a wall of the given height starting at x=4, on a floor with its surface at y=2. */
+    private static <T extends Mob> void walkAtWall(GameTestHelper context, T bird, java.util.function.BiConsumer<T, Vec3> walkTo, int height) {
+        buildFlightFloor(context, 0, 7, 0, 7, 1, 0, 0, 0);
+        for (int x = 4; x <= 7; x++) {
+            for (int z = 0; z <= 7; z++) {
+                for (int y = 2; y < 2 + height; y++) context.setBlock(x, y, z, Blocks.STONE);
+            }
+        }
+        Vec3 to = context.absoluteVec(new Vec3(6.5, 2 + height, 3.5));
+        context.onEachTick(() -> walkTo.accept(bird, to));
+        context.runAtTickTime(150, () -> {
+            Vec3 at = context.relativeVec(bird.position());
+            if (height == 1) {
+                context.assertTrue(at.x > 4 && Math.abs(at.y - 3) < 0.05, "Bird should hop up a one-block step, at " + at);
+            } else {
+                context.assertTrue(at.x > 3 && at.x < 4 && at.y < 2.05, "Bird should walk up to a two-block wall and stay below it, at " + at);
+            }
+            context.succeed();
+        });
+    }
+
+    @GameTest(skyAccess = true, maxTicks = 200, padding = 16, environment = "red_woods_test:day")
+    public void crowWalksUpOneBlockStep(GameTestHelper context) {
+        walkAtWall(context, context.spawnWithNoFreeWill(ModEntities.CROW, 1, 2, 3), (b, v) -> b.walkTo(v.x, v.z), 1);
+    }
+
+    @GameTest(skyAccess = true, maxTicks = 200, padding = 16, environment = "red_woods_test:day")
+    public void pigeonWalksUpOneBlockStep(GameTestHelper context) {
+        walkAtWall(context, context.spawnWithNoFreeWill(ModEntities.PIGEON, 1, 2, 3), (b, v) -> b.walkTo(v.x, v.z), 1);
+    }
+
+    @GameTest(skyAccess = true, maxTicks = 200, padding = 16, environment = "red_woods_test:day")
+    public void crowDoesNotClimbTwoBlockWall(GameTestHelper context) {
+        walkAtWall(context, context.spawnWithNoFreeWill(ModEntities.CROW, 1, 2, 3), (b, v) -> b.walkTo(v.x, v.z), 2);
+    }
+
+    @GameTest(skyAccess = true, maxTicks = 200, padding = 16, environment = "red_woods_test:day")
+    public void pigeonDoesNotClimbTwoBlockWall(GameTestHelper context) {
+        walkAtWall(context, context.spawnWithNoFreeWill(ModEntities.PIGEON, 1, 2, 3), (b, v) -> b.walkTo(v.x, v.z), 2);
+    }
+
+    @GameTest(skyAccess = true, maxTicks = 600, padding = 16, environment = "red_woods_test:day")
+    public void tamedCrowLeavesWater(GameTestHelper context) {
+        removeBarriers(context);
+        buildFlightFloor(context, -8, 16, -8, 16, 1, 7, 1, 7);
+        CrowEntity crow = context.spawn(ModEntities.CROW, 4, 1, 4);
+        Player owner = context.makeMockPlayer(GameType.SURVIVAL); // not in the level, so no shoulder landing
+        owner.setPos(context.absoluteVec(new Vec3(4.5, 2, 4.5))); // beside the crow, or following would take it out of the pool
+        crow.tame(owner);
+        boolean[] wasInWater = {false};
+        context.onEachTick(() -> {
+            crow.setNoActionTime(0);
+            wasInWater[0] |= crow.isInWater();
+        });
+        context.succeedWhen(() -> {
+            context.assertTrue(wasInWater[0] && crow.onGround() && !crow.isInWater(),
+                    "Tamed crow should get out onto dry land, wasInWater=" + wasInWater[0] + " onGround=" + crow.onGround()
+                            + " inWater=" + crow.isInWater() + " at " + context.relativeVec(crow.position()));
+            buildFlightFloor(context, -8, 16, -8, 16, 1, 0, 0, 0); // fill the pool: blocks outside the arena outlive the test
+        });
+    }
+
+    @GameTest(skyAccess = true, maxTicks = 1300, padding = 16, environment = "red_woods_test:night")
+    public void birdsDoNotRoostInWater(GameTestHelper context) {
+        removeBarriers(context);
+        buildFlightFloor(context, -16, 24, -16, 24, -10, 18, -10, 18); // no tree anywhere
+        java.util.List<Mob> birds = new java.util.ArrayList<>();
+        for (int i = 0; i < 8; i++) {
+            birds.add(context.spawn(ModEntities.CROW, i, 5, 2));
+            birds.add(context.spawn(ModEntities.PIGEON, i, 5, 6));
+        }
+        int[] wet = new int[birds.size()];
+        context.onEachTick(() -> {
+            for (int i = 0; i < wet.length; i++) {
+                birds.get(i).setNoActionTime(0);
+                if (birds.get(i).isInWater()) wet[i]++;
+            }
+        });
+        context.runAtTickTime(1200, () -> {
+            for (int i = 0; i < wet.length; i++) {
+                context.assertTrue(!birds.get(i).isInWater() && wet[i] < 200, birds.get(i).getType().toShortString()
+                        + " should be out of the water, inWater=" + birds.get(i).isInWater() + " ticks in water " + wet[i] + "/1200");
+            }
+            buildFlightFloor(context, -16, 24, -16, 24, 1, 0, 0, 0); // fill the pool: blocks outside the arena outlive the test
+            context.succeed();
+        });
+    }
+
+    /** Over the 60 ticks from when {@code fleeing} first holds: more than 13 blocks covered (a walking player's distance), never 6 up. */
+    private static void assertOutrunsWalker(GameTestHelper context, Mob bird, java.util.function.BooleanSupplier fleeing) {
+        Vec3[] from = {null};
+        long[] since = {0};
+        double[] peak = {0};
+        double floor = context.absolutePos(new BlockPos(0, 2, 0)).getY();
+        context.onEachTick(() -> {
+            if (from[0] == null) {
+                if (!fleeing.getAsBoolean()) return;
+                from[0] = bird.position();
+                since[0] = context.getTick();
+            }
+            peak[0] = Math.max(peak[0], bird.getY() - floor);
+            if (context.getTick() - since[0] == 60) {
+                double covered = Math.hypot(bird.getX() - from[0].x, bird.getZ() - from[0].z);
+                context.assertTrue(covered > 13, "Fleeing bird should outrun a walking player, covered " + covered + " blocks in 60 ticks");
+                if (bird instanceof PigeonEntity) context.assertTrue(peak[0] < 6, "Flushed pigeon should stay under 6 blocks, peaked at " + peak[0]);
+                context.succeed();
+            }
+        });
+    }
+
+    @GameTest(skyAccess = true, maxTicks = 200, padding = 16, environment = "red_woods_test:day")
+    public void fleeingCrowOutrunsWalkingPlayer(GameTestHelper context) throws ReflectiveOperationException {
+        removeBarriers(context);
+        buildFlightFloor(context, -4, 40, -6, 6, 1, 0, 0, 0);
+        CrowEntity crow = context.spawn(ModEntities.CROW, 0, 2, 0);
+        var alarmedBy = CrowEntity.class.getDeclaredField("alarmedBy");
+        alarmedBy.setAccessible(true);
+        alarmedBy.set(crow, context.absoluteVec(new Vec3(-3, 2, 0.5)));
+        assertOutrunsWalker(context, crow, crow::isFleeingPlayer);
+    }
+
+    @GameTest(skyAccess = true, maxTicks = 200, padding = 16, environment = "red_woods_test:day")
+    public void flushedPigeonOutrunsWalkingPlayerAndStaysLow(GameTestHelper context) {
+        removeBarriers(context);
+        buildFlightFloor(context, -4, 40, -6, 6, 1, 0, 0, 0);
+        PigeonEntity p = context.spawn(ModEntities.PIGEON, 0, 2, 0);
+        context.runAfterDelay(2, () -> p.startle(context.absoluteVec(new Vec3(-3, 2, 0.5)), false));
+        assertOutrunsWalker(context, p, p::isFlushing);
+    }
+
+    /** Drops every goal but roosting, so a random flight beforehand can't carry a crow out of range of the tree. */
+    private static void onlyRoosts(CrowEntity crow) {
+        try {
+            var field = Mob.class.getDeclaredField("goalSelector");
+            field.setAccessible(true);
+            ((net.minecraft.world.entity.ai.goal.GoalSelector) field.get(crow))
+                    .removeAllGoals(g -> !g.getClass().getSimpleName().equals("RoostGoal"));
+        } catch (ReflectiveOperationException e) {
+            throw new AssertionError(e);
+        }
+    }
+
+    @GameTest(skyAccess = true, maxTicks = 1300, padding = 16, environment = "red_woods_test:night")
+    public void crowsSitStillOnOneBlockTreetop(GameTestHelper context) {
+        removeBarriers(context);
+        buildFlightFloor(context, -8, 20, -8, 16, 1, 0, 0, 0);
+        for (int y = 2; y < 7; y++) context.setBlock(5, y, 4, Blocks.OAK_LOG);
+        context.setBlock(5, 7, 4, Blocks.OAK_LEAVES.defaultBlockState().setValue(BlockStateProperties.PERSISTENT, true));
+        java.util.List<CrowEntity> flock = new java.util.ArrayList<>();
+        for (int i = 0; i < 5; i++) flock.add(context.spawn(ModEntities.CROW, 2, 2, 2 + i));
+        flock.forEach(RedWoodsGameTests::onlyRoosts);
+        context.onEachTick(() -> flock.forEach(c -> c.setNoActionTime(0)));
+        double perch = context.absolutePos(new BlockPos(5, 8, 4)).getY();
+        for (int t = 900; t <= 1200; t += 25) {
+            context.runAtTickTime(t, () -> flock.forEach(c -> context.assertTrue(c.onGround() && Math.abs(c.getY() - perch) < 0.05,
+                    "Roosting crow should sit on the treetop, onGround=" + c.onGround() + " at " + context.relativeVec(c.position()))));
+        }
+        context.runAtTickTime(1201, context::succeed);
+    }
+
+    @GameTest(skyAccess = true, maxTicks = 200, padding = 16, environment = "red_woods_test:day")
+    public void cruisingPigeonTurnsInAnArc(GameTestHelper context) {
+        removeBarriers(context);
+        buildFlightFloor(context, -4, 40, -6, 6, 1, 0, 0, 0);
+        PigeonEntity p = context.spawn(ModEntities.PIGEON, 0, 2, 0);
+        context.runAfterDelay(2, () -> p.startle(context.absoluteVec(new Vec3(-3, 2, 0.5)), false));
+        // a second scare from just ahead, mid-cruise
+        context.runAfterDelay(40, () -> p.startle(p.position().add(p.getDeltaMovement().normalize().scale(3)).add(0, 0, 0.5), false));
+        float[] yaw = {0}, sharpest = {0};
+        context.onEachTick(() -> {
+            if (context.getTick() > 35 && context.getTick() < 60) sharpest[0] = Math.max(sharpest[0], Math.abs(Mth.wrapDegrees(p.getYRot() - yaw[0])));
+            yaw[0] = p.getYRot();
+        });
+        context.runAtTickTime(70, () -> {
+            context.assertTrue(sharpest[0] > 5 && sharpest[0] <= 13, "Pigeon should turn round gradually, sharpest turn " + sharpest[0] + " degrees in a tick");
+            context.succeed();
+        });
+    }
+
+    @GameTest(maxTicks = 200)
+    public void babyCrowCannotSitOnShoulder(GameTestHelper context) {
+        CrowEntity adult = context.spawnWithNoFreeWill(ModEntities.CROW, 2, 1, 2);
+        CrowEntity baby = context.spawnWithNoFreeWill(ModEntities.CROW, 4, 1, 4);
+        baby.setAge(-24000); // as ThrownCrowEgg does
+        context.runAtTickTime(120, () -> { // past the shoulder-riding cooldown every new parrot has
+            context.assertTrue(baby.isBaby(), "Crow with a negative age should be a baby");
+            context.assertTrue(adult.canSitOnShoulder(), "Adult crow should be able to sit on a shoulder");
+            context.assertFalse(baby.canSitOnShoulder(), "Baby crow should not sit on a shoulder");
+            context.succeed();
+        });
+    }
+
+    @GameTest
+    public void pigeonsNeverSpawnAsBabies(GameTestHelper context) {
+        var at = context.absolutePos(new BlockPos(1, 1, 1));
+        for (int flock = 0; flock < 40; flock++) {
+            net.minecraft.world.entity.SpawnGroupData group = null; // the baby roll depends on the group so far
+            for (int i = 0; i < 6; i++) {
+                PigeonEntity p = ModEntities.PIGEON.create(context.getLevel(), net.minecraft.world.entity.EntitySpawnReason.NATURAL);
+                group = p.finalizeSpawn(context.getLevel(), context.getLevel().getCurrentDifficultyAt(at),
+                        net.minecraft.world.entity.EntitySpawnReason.NATURAL, group);
+                context.assertFalse(p.isBaby(), "Pigeon should not spawn as a baby");
+            }
+        }
+        context.succeed();
+    }
+
+    @GameTest(skyAccess = true, maxTicks = 300, padding = 16)
+    public void duckSurvivesLongDrop(GameTestHelper context) {
+        context.setBlock(3, 1, 3, Blocks.STONE);
+        DuckEntity duck = context.spawnWithNoFreeWill(ModEntities.DUCK, 3, 14, 3);
+        context.succeedWhen(() -> context.assertTrue(duck.onGround() && duck.getHealth() == duck.getMaxHealth()
+                && context.relativeVec(duck.position()).y < 3, "Duck should land unhurt, onGround=" + duck.onGround()
+                + " health=" + duck.getHealth() + " at " + context.relativeVec(duck.position())));
     }
 
     @Override

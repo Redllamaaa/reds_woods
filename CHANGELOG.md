@@ -1,5 +1,23 @@
 # Changelog
 
+## 1.7.21+26.4 - 2026-12-24
+
+- Crows and pigeons now hop up one-block steps while walking.
+- Fixed crows and pigeons getting stuck in water at night, and tamed crows now leave water.
+- Fleeing crows and flushed pigeons are now faster than a walking player, and scared crows fly 20 blocks away (was 14).
+- Crows now glide down and land instead of stopping mid-air.
+- Cruising birds turn in smooth arcs, and crows lean into their turns instead of away from them.
+- Pigeons now reach and hold their cruise height instead of overshooting it.
+- Crows now give up on a flight that is pinned against a wall.
+- Fixed roosting birds hovering beside their perch, and sleeping on the ground all night when their tree loaded a moment too late.
+- Fixed pigeons spawning as babies.
+- Crow eggs now hatch small baby crows, which can't sit on your shoulder until they grow up.
+- Ducks now flutter down and take no fall damage.
+- Fixed crows cutting their foraging short after stepping off a ledge.
+- Pigeons now bob their heads once per step, and glide and pitch in flight.
+- Ducks now sit in the water and paddle.
+- Added gametests for bird and duck movement and behaviour, and cleared the arena walls in the hurt crow alarm and level pigeon flight tests, which faster birds now reach, and made the two duck pool tests less flaky (longer time limit; five ducks instead of one).
+
 ## 1.7.20+26.4 - 2026-12-22
 
 - Fixed the Minihead Trader seeming not to arrive with the Wandering Trader: it did spawn, but up to 48 blocks away, and stayed there while the Wandering Trader walked to the player. It now walks to the same player or village bell and stays within 16 blocks of it.

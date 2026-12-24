@@ -17,6 +17,10 @@ import net.minecraft.util.Mth;
 public class PigeonModel extends EntityModel<PigeonRenderState> {
 	private static final float TILT = -15f * Mth.DEG_TO_RAD; // the artist's body and wing tilt
 
+	private static final float PITCH = 0.35f; // calibration: forward lean in level flight (rad); cancels TILT and a little more
+	private static final float PIVOT_Y = 19.85f, PIVOT_Z = -0.83f; // body centre
+
+	private final ModelPart body;
 	private final ModelPart head;
 	private final ModelPart tail;
 	private final ModelPart leftWing;
@@ -26,6 +30,7 @@ public class PigeonModel extends EntityModel<PigeonRenderState> {
 
 	public PigeonModel(ModelPart root) {
 		super(root);
+		body = root.getChild("body");
 		head = root.getChild("head");
 		tail = root.getChild("tail");
 		leftWing = root.getChild("left_wing");
@@ -67,18 +72,25 @@ public class PigeonModel extends EntityModel<PigeonRenderState> {
 		super.setupAnim(state);
 		float ground = 1f - state.flight;
 		float pos = state.walkAnimationPos, speed = state.walkAnimationSpeed * ground;
+		// the whole bird levels out in flight, nose up when climbing and down when diving
+		float pitch = state.flight * Math.clamp(PITCH - state.climb * 4f, -0.2f, 0.6f); // calibration
+		for (ModelPart part : new ModelPart[] {body, head, tail, leftWing, rightWing, leftLeg, rightLeg}) CrowModel.orbit(part, pitch, PIVOT_Y, PIVOT_Z);
+		body.xRot = leftWing.xRot = rightWing.xRot = TILT + pitch;
+		tail.xRot = pitch;
 		head.xRot = state.xRot * Mth.DEG_TO_RAD;
 		head.yRot = state.yRot * Mth.DEG_TO_RAD;
-		// the pigeon head-bob: thrust forward, hold, pull back, once per step (calibration: 1.0 rate, 1.2 px reach)
-		head.z -= Math.max(0f, Mth.sin(pos * 1.0f)) * 1.2f * Math.min(1f, speed * 2f);
+		// the pigeon head-bob: thrust forward, hold, pull back, once per step (calibration: 1.2 px reach); pos * 2 as the leg cycle is two steps
+		head.z -= Math.max(0f, Mth.sin(pos * 2f)) * 1.2f * Math.min(1f, speed * 2f);
 		float peck = Mth.sin(state.peck * Mth.PI);
 		head.xRot += peck * 1.1f; // calibration
 		head.z -= peck * 0.5f;
 		leftLeg.xRot = Mth.cos(pos * 1.0f) * 1.2f * speed + 0.9f * state.flight; // legs tuck back in flight
 		rightLeg.xRot = Mth.cos(pos * 1.0f + Mth.PI) * 1.2f * speed + 0.9f * state.flight;
-		float flap = state.flight * (0.6f + 0.6f * Mth.sin(state.ageInTicks * 1.4f)); // calibration: flap rate and spread
+		// flap-flap-glide in level flight, beating hard throughout when climbing and gliding when coming down, as the crow does
+		float burst = Math.clamp(1.5f * Mth.sin(state.ageInTicks * 0.08f) + 0.9f, 0f, 1f);
+		float beat = Math.clamp(burst + state.climb * 15f, 0f, 1f); // 0 = glide
+		float flap = state.flight * (1.3f + 0.8f * Mth.sin(state.ageInTicks * 1.4f) * beat); // calibration: flap rate and spread
 		leftWing.zRot = -flap;
 		rightWing.zRot = flap;
-		tail.xRot = 0.3f * state.flight; // fans up a little in the air
 	}
 }
