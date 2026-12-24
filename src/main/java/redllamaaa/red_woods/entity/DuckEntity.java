@@ -5,6 +5,8 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.tags.FluidTags;
+import net.minecraft.util.Mth;
+import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.AgeableMob;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.ai.goal.BreedGoal;
@@ -30,6 +32,8 @@ import redllamaaa.red_woods.ModSounds;
 
 public class DuckEntity extends Animal {
 	private static final double FLOAT_DEPTH = 0.2; // calibration: raise to sit lower, lower to sit higher
+	/** Client-side ease from folded wings (0) to flapping (1) while in the air. */
+	public float flap, oFlap;
 
 	public static AttributeSupplier.Builder createAttributes() {
 		return Animal.createAnimalAttributes()
@@ -45,6 +49,10 @@ public class DuckEntity extends Animal {
 	@Override
 	public void tick() {
 		super.tick();
+		if (level().isClientSide()) {
+			oFlap = flap;
+			flap = Mth.approach(flap, onGround() || isInWater() || isPassenger() ? 0f : 1f, 0.25f); // ~4 ticks to spread or fold
+		}
 		if (isInWater()) {
 			double h = getFluidHeight(FluidTags.WATER);
 			double vy = Math.clamp((h - FLOAT_DEPTH) * 0.5, -0.1, 0.1);
@@ -65,6 +73,16 @@ public class DuckEntity extends Animal {
 	@Override
 	protected SoundEvent getAmbientSound() {
 		return ModSounds.DUCK_QUACK;
+	}
+
+	@Override
+	protected SoundEvent getHurtSound(DamageSource source) {
+		return ModSounds.DUCK_HURT;
+	}
+
+	@Override
+	protected SoundEvent getDeathSound() {
+		return ModSounds.DUCK_DEATH;
 	}
 
 	@Override

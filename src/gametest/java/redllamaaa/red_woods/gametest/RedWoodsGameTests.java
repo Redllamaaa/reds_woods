@@ -34,6 +34,8 @@ import net.minecraft.world.entity.npc.villager.Villager;
 import net.minecraft.world.entity.npc.villager.VillagerType;
 import redllamaaa.red_woods.ModBlocks;
 import redllamaaa.red_woods.ModEntities;
+import redllamaaa.red_woods.ModSounds;
+import redllamaaa.red_woods.Red_woods;
 import redllamaaa.red_woods.ModVillagerVariants;
 import redllamaaa.red_woods.entity.DuckEntity;
 import redllamaaa.red_woods.ModWoods;
@@ -1086,22 +1088,26 @@ public final class RedWoodsGameTests implements CustomTestMethodInvoker {
         });
     }
 
-    /** Over the 60 ticks from when {@code fleeing} first holds: more than 13 blocks covered (a walking player's distance), never 6 up. */
-    private static void assertOutrunsWalker(GameTestHelper context, Mob bird, java.util.function.BooleanSupplier fleeing) {
+    /** Over the 60 ticks from when {@code fleeing} first holds: tops a walking player's speed, covers {@code minBlocks}, never 6 up. */
+    private static void assertOutrunsWalker(GameTestHelper context, Mob bird, java.util.function.BooleanSupplier fleeing, double minBlocks) {
         Vec3[] from = {null};
         long[] since = {0};
-        double[] peak = {0};
+        double[] peak = {0}, topSpeed = {0};
+        Vec3[] last = {null};
         double floor = context.absolutePos(new BlockPos(0, 2, 0)).getY();
         context.onEachTick(() -> {
             if (from[0] == null) {
                 if (!fleeing.getAsBoolean()) return;
-                from[0] = bird.position();
+                from[0] = last[0] = bird.position();
                 since[0] = context.getTick();
             }
+            topSpeed[0] = Math.max(topSpeed[0], Math.hypot(bird.getX() - last[0].x, bird.getZ() - last[0].z));
+            last[0] = bird.position();
             peak[0] = Math.max(peak[0], bird.getY() - floor);
             if (context.getTick() - since[0] == 60) {
                 double covered = Math.hypot(bird.getX() - from[0].x, bird.getZ() - from[0].z);
-                context.assertTrue(covered > 13, "Fleeing bird should outrun a walking player, covered " + covered + " blocks in 60 ticks");
+                context.assertTrue(topSpeed[0] > 4.317 / 20, "Fleeing bird should be faster than a walking player, top speed " + topSpeed[0] + " blocks/tick");
+                context.assertTrue(covered > minBlocks, "Fleeing bird should cover " + minBlocks + " blocks in 60 ticks, covered " + covered);
                 if (bird instanceof PigeonEntity) context.assertTrue(peak[0] < 6, "Flushed pigeon should stay under 6 blocks, peaked at " + peak[0]);
                 context.succeed();
             }
@@ -1116,7 +1122,7 @@ public final class RedWoodsGameTests implements CustomTestMethodInvoker {
         var alarmedBy = CrowEntity.class.getDeclaredField("alarmedBy");
         alarmedBy.setAccessible(true);
         alarmedBy.set(crow, context.absoluteVec(new Vec3(-3, 2, 0.5)));
-        assertOutrunsWalker(context, crow, crow::isFleeingPlayer);
+        assertOutrunsWalker(context, crow, crow::isFleeingPlayer, 13);
     }
 
     @GameTest(skyAccess = true, maxTicks = 200, padding = 16, environment = "red_woods_test:day")
@@ -1125,7 +1131,7 @@ public final class RedWoodsGameTests implements CustomTestMethodInvoker {
         buildFlightFloor(context, -4, 40, -6, 6, 1, 0, 0, 0);
         PigeonEntity p = context.spawn(ModEntities.PIGEON, 0, 2, 0);
         context.runAfterDelay(2, () -> p.startle(context.absoluteVec(new Vec3(-3, 2, 0.5)), false));
-        assertOutrunsWalker(context, p, p::isFlushing);
+        assertOutrunsWalker(context, p, p::isFlushing, 10); // slower than the crow so that cats and ocelots can catch one
     }
 
     /** Drops every goal but roosting, so a random flight beforehand can't carry a crow out of range of the tree. */
@@ -1212,6 +1218,113 @@ public final class RedWoodsGameTests implements CustomTestMethodInvoker {
         context.succeedWhen(() -> context.assertTrue(duck.onGround() && duck.getHealth() == duck.getMaxHealth()
                 && context.relativeVec(duck.position()).y < 3, "Duck should land unhurt, onGround=" + duck.onGround()
                 + " health=" + duck.getHealth() + " at " + context.relativeVec(duck.position())));
+    }
+
+    @GameTest(skyAccess = true, maxTicks = 2500, padding = 16, environment = "red_woods_test:day")
+    public void tamedCrowFliesUpToPerchNearOwner(GameTestHelper context) {
+        removeBarriers(context); // barriers would count as perches
+        buildFlightFloor(context, -4, 20, -12, 16, 1, 0, 0, 0);
+        for (int x = -4; x <= 20; x++) for (int z = -12; z <= 16; z++) context.setBlock(x, 1, z, Blocks.GRASS_BLOCK);
+        buildHouse(context, Blocks.OAK_PLANKS);
+        Player owner = context.makeMockPlayer(GameType.SURVIVAL); // not in the level, so no shoulder landing
+        owner.setPos(context.absoluteVec(new Vec3(2.5, 2, 2.5)));
+        java.util.List<CrowEntity> crows = new java.util.ArrayList<>();
+        for (BlockPos pos : new BlockPos[] {new BlockPos(1, 2, 1), new BlockPos(3, 2, 1), new BlockPos(1, 2, 3), new BlockPos(3, 2, 3), new BlockPos(2, 2, 4)}) {
+            CrowEntity crow = context.spawn(ModEntities.CROW, pos);
+            crow.tame(owner);
+            crows.add(crow);
+        }
+        CrowEntity sitter = crows.get(4);
+        sitter.setOrderedToSit(true);
+        double floorY = context.absolutePos(new BlockPos(0, 2, 0)).getY();
+        int[] perched = new int[4], best = new int[4];
+        boolean[] done = {false};
+        context.onEachTick(() -> {
+            if (done[0]) return;
+            crows.forEach(c -> c.setNoActionTime(0));
+            context.assertTrue(sitter.getY() <= floorY + 1, "Sitting crow must stay down, at " + context.relativeVec(sitter.position()));
+            for (int i = 0; i < 4; i++) {
+                CrowEntity c = crows.get(i);
+                perched[i] = c.onGround() && c.getY() >= floorY + 4 ? perched[i] + 1 : 0;
+                best[i] = Math.max(best[i], perched[i]);
+                if (perched[i] >= 40) {
+                    done[0] = true;
+                    buildHouse(context, Blocks.AIR); // blocks outside the arena outlive the test
+                    context.succeed();
+                    return;
+                }
+            }
+        });
+        context.runAtTickTime(2490, () -> {
+            StringBuilder state = new StringBuilder("No tamed crow sat up high for 40 ticks:");
+            for (int i = 0; i < 4; i++) state.append(" [at ").append(context.relativeVec(crows.get(i).position()))
+                    .append(" onGround=").append(crows.get(i).onGround()).append(" best=").append(best[i]).append(']');
+            context.assertTrue(done[0], state.toString());
+        });
+    }
+
+    @GameTest(skyAccess = true, maxTicks = 2500, padding = 16, environment = "red_woods_test:day")
+    public void strollingCrowsSurviveCactusField(GameTestHelper context) {
+        removeBarriers(context);
+        buildFlightFloor(context, -4, 20, -12, 16, 1, 0, 0, 0);
+        for (int x = -4; x <= 20; x++) for (int z = -12; z <= 16; z++) context.setBlock(x, 1, z, Blocks.GRASS_BLOCK);
+        for (int x = 0; x <= 8; x += 2) {
+            for (int z = 0; z <= 8; z += 2) {
+                context.setBlock(x, 1, z, Blocks.SAND); // the floor's stone at y=0 holds it up
+                context.setBlock(x, 2, z, Blocks.CACTUS);
+                context.setBlock(x, 3, z, Blocks.CACTUS);
+            }
+        }
+        Player owner = context.makeMockPlayer(GameType.SURVIVAL);
+        owner.setPos(context.absoluteVec(new Vec3(4.5, 2, 5.5)));
+        java.util.List<CrowEntity> crows = new java.util.ArrayList<>();
+        for (int x = 1; x <= 5; x += 2) {
+            CrowEntity crow = context.spawn(ModEntities.CROW, new BlockPos(x, 2, 3));
+            crow.tame(owner);
+            crows.add(crow);
+        }
+        context.onEachTick(() -> crows.forEach(c -> c.setNoActionTime(0)));
+        context.runAtTickTime(2400, () -> {
+            StringBuilder state = new StringBuilder("A crow died among the cacti:");
+            crows.forEach(c -> state.append(" [health=").append(c.getHealth()).append(" at ").append(context.relativeVec(c.position())).append(']'));
+            context.assertTrue(crows.stream().allMatch(CrowEntity::isAlive), state.toString());
+            for (int x = 0; x <= 8; x += 2) {
+                for (int z = 0; z <= 8; z += 2) {
+                    for (int y = 3; y >= 1; y--) context.setBlock(x, y, z, Blocks.AIR); // blocks outside the arena outlive the test
+                }
+            }
+            context.succeed();
+        });
+    }
+
+    /** Closed box over x 6..10, z 0..4: walls y 2..5 and a roof at y 6. */
+    private static void buildHouse(GameTestHelper context, Block block) {
+        for (int x = 6; x <= 10; x++) {
+            for (int z = 0; z <= 4; z++) {
+                for (int y = 2; y <= 5; y++) if (x == 6 || x == 10 || z == 0 || z == 4) context.setBlock(x, y, z, block);
+                context.setBlock(x, 6, z, block);
+            }
+        }
+    }
+
+    @GameTest
+    public void duckAndCrowSoundsHaveAudioFiles(GameTestHelper context) throws java.io.IOException {
+        com.google.gson.JsonObject sounds;
+        try (var in = Red_woods.class.getResourceAsStream("/assets/red_woods/sounds.json")) {
+            sounds = com.google.gson.JsonParser.parseString(new String(in.readAllBytes(), java.nio.charset.StandardCharsets.UTF_8)).getAsJsonObject();
+        }
+        for (var event : sounds.entrySet()) {
+            if (!event.getKey().startsWith("entity.duck.") && !event.getKey().startsWith("entity.crow.")) continue;
+            for (var sound : event.getValue().getAsJsonObject().getAsJsonArray("sounds")) {
+                String name = sound.isJsonObject() ? sound.getAsJsonObject().get("name").getAsString() : sound.getAsString();
+                String file = "/assets/red_woods/sounds/" + name.substring(name.indexOf(':') + 1) + ".ogg";
+                context.assertTrue(Red_woods.class.getResource(file) != null, event.getKey() + " lists a missing file " + file);
+            }
+        }
+        for (var sound : new net.minecraft.sounds.SoundEvent[] {ModSounds.DUCK_HURT, ModSounds.DUCK_DEATH}) {
+            context.assertTrue(sounds.has(sound.location().getPath()), "sounds.json has no entry for " + sound.location());
+        }
+        context.succeed();
     }
 
     @Override

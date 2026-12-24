@@ -13,6 +13,7 @@ import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.ai.goal.FollowOwnerGoal;
 import net.minecraft.world.entity.ai.goal.Goal;
@@ -24,6 +25,7 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelAccessor;
+import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.phys.Vec3;
@@ -205,6 +207,7 @@ public class CrowEntity extends Parrot {
 		goalSelector.addGoal(1, new RoostGoal(this)); // outranks strolls and flights; fleeing (0) still wakes it
 		goalSelector.addGoal(2, new LongFlightGoal(this));
 		goalSelector.addGoal(2, new LeaveWaterGoal(this));
+		goalSelector.addGoal(2, new PerchGoal(this));
 		goalSelector.addGoal(2, new ForageGoal(this)); // same rank as flights, so neither cuts the other short
 	}
 
@@ -439,6 +442,81 @@ public class CrowEntity extends Parrot {
 
 		@Override
 		public void start() {} // canUse already picked the spot
+	}
+
+	/** Now and then a tamed crow flies up to a rooftop, treetop or ledge near its owner and sits there 10-25 s. */
+	private static class PerchGoal extends Goal {
+		private static final int MIN_RISE = 2, MAX_RISE = 8; // calibration: perch height above the owner
+		private static final double START_RANGE = 10; // from the owner, so the flight stays near OWNER_LEASH
+		private final CrowEntity crow;
+		private BlockPos perch;
+		private int perchTicks, flyTicks;
+
+		PerchGoal(CrowEntity crow) {
+			this.crow = crow;
+			setFlags(EnumSet.of(Flag.MOVE));
+		}
+
+		@Override
+		public boolean canUse() {
+			// twice ForageGoal's odds, so most ground sessions end in a flight when there's a perch around
+			if (!crow.isTame() || crow.unableToMoveToOwner() || !crow.onGround() || crow.isInWater() || crow.getRandom().nextInt(20) != 0) return false;
+			LivingEntity owner = crow.getOwner();
+			Level level = crow.level();
+			if (owner == null || owner.level() != level || crow.distanceToSqr(owner) > START_RANGE * START_RANGE) return false;
+			// under a roof or a tree there's no straight way up
+			if (level.getHeight(Heightmap.Types.MOTION_BLOCKING, crow.getBlockX(), crow.getBlockZ()) > crow.getBlockY() + 1) return false;
+			for (int attempt = 0; attempt < 20; attempt++) {
+				// up to 8 blocks out and MAX_RISE up stays inside OWNER_LEASH
+				BlockPos column = owner.blockPosition().offset(crow.getRandom().nextInt(17) - 8, 0, crow.getRandom().nextInt(17) - 8);
+				if (!level.hasChunkAt(column)) continue;
+				BlockPos top = level.getHeightmapPos(Heightmap.Types.MOTION_BLOCKING, column);
+				int rise = top.getY() - owner.getBlockY();
+				if (rise >= MIN_RISE && rise <= MAX_RISE && Mth.lengthSquared(top.getX() - crow.getX(), top.getZ() - crow.getZ()) >= 9 && isPerch(level, top.below())) {
+					perch = top;
+					return true;
+				}
+			}
+			return false;
+		}
+
+		/** Leaves, logs and full solid tops; not cactus, campfires, magma or water. */
+		private static boolean isPerch(Level level, BlockPos pos) {
+			BlockState state = level.getBlockState(pos);
+			return state.is(BlockTags.LEAVES) || state.is(BlockTags.LOGS)
+					|| state.isFaceSturdy(level, pos, Direction.UP) && !state.is(Blocks.MAGMA_BLOCK);
+		}
+
+		@Override
+		public boolean canContinueToUse() {
+			// gives way to follow-owner past the leash, with some slack in the air as a climbing crow drifts the way it faces;
+			// most flights take 3-8 s, so by 15 s something is in the way
+			double leash = flyTicks > 0 ? OWNER_LEASH + 5 : OWNER_LEASH;
+			return perchTicks > 0 && flyTicks < 300 && !crow.unableToMoveToOwner()
+					&& crow.getOwner() != null && crow.distanceToSqr(crow.getOwner()) <= leash * leash;
+		}
+
+		@Override
+		public void start() {
+			perchTicks = 200 + crow.getRandom().nextInt(300); // calibration
+			flyTicks = 0;
+			crow.setDeltaMovement(crow.getDeltaMovement().add(0, 0.15, 0)); // spring up, as LongFlightGoal does
+		}
+
+		@Override
+		public boolean requiresUpdateEveryTick() {
+			return true; // the flying move control drops back to gravity on any tick without a target
+		}
+
+		@Override
+		public void tick() {
+			if (BirdMoveControl.settle(crow, perch)) {
+				perchTicks--;
+				flyTicks = 0;
+			} else {
+				flyTicks++;
+			}
+		}
 	}
 
 	/** Wild crows fly off when a player comes within 6 blocks (spectators excluded), a predator is in sight, or a neighbour calls an alarm; tamed ones stay. */

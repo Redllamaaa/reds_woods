@@ -7,13 +7,15 @@ import net.minecraft.world.entity.ai.control.FlyingMoveControl;
 import net.minecraft.world.entity.ai.control.MoveControl;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.levelgen.Heightmap;
+import net.minecraft.world.level.pathfinder.PathType;
+import net.minecraft.world.level.pathfinder.WalkNodeEvaluator;
 import net.minecraft.world.phys.Vec3;
 import org.jspecify.annotations.Nullable;
 
 /** The parrot's flying controller for crows and pigeons, except a tick requested via {@link #walkTo} walks on the ground. */
 public class BirdMoveControl<T extends Mob> extends FlyingMoveControl<T> {
 	/**
-	 * Air acceleration of a fleeing bird (see LivingEntity#getFlyingSpeed; vanilla: a fixed 0.02). The game clips the speed
+	 * Air acceleration of a fleeing crow; pigeons have their own, slower one (see LivingEntity#getFlyingSpeed; vanilla: a fixed 0.02). The game clips the speed
 	 * modifier's effect in the air, so without this a startled bird is slower than a walking player.
 	 */
 	public static final float FLEE_AIR_ACCELERATION = 0.04f; // calibration
@@ -34,11 +36,19 @@ public class BirdMoveControl<T extends Mob> extends FlyingMoveControl<T> {
 
 	@Override
 	public void tick() {
+		Vec3 touching = mob.onGround() && (walking || operation != Operation.MOVE_TO) ? hazard(Vec3.ZERO) : null;
+		if (touching != null) { // back off, whatever it was doing
+			Vec3 away = mob.position().subtract(touching);
+			if (away.horizontalDistanceSqr() < 0.01) away = Vec3.directionFromRotation(0, mob.getYRot()); // right on top of it
+			walkTo(mob.getX() + away.x * 2, mob.getZ() + away.z * 2, 0.6);
+		}
 		if (walking && operation == Operation.MOVE_TO) {
 			walking = false;
 			operation = Operation.WAIT;
 			mob.setNoGravity(false);
-			walker.setWantedPosition(wantedX, wantedY, wantedZ, speedModifier);
+			Vec3 step = new Vec3(wantedX - mob.getX(), 0, wantedZ - mob.getZ()).normalize().scale(0.5); // calibration: a hop's drift
+			if (touching != null || hazard(step) == null) walker.setWantedPosition(wantedX, wantedY, wantedZ, speedModifier);
+			else mob.setDeltaMovement(mob.getDeltaMovement().multiply(0.5, 1, 0.5)); // brake, and stand still without a target
 			walker.tick();
 			if (mob.onGround() && mob.horizontalCollision && canStepUp()) mob.getJumpControl().jump();
 		} else {
@@ -53,6 +63,15 @@ public class BirdMoveControl<T extends Mob> extends FlyingMoveControl<T> {
 			// coasting (at 0.91 drag a tick, ~10x its vertical speed)
 			if (steering) mob.setYya(mob.getSpeed() * (float) Math.clamp(wantedY - mob.getY() - 10 * mob.getDeltaMovement().y, -1, 1));
 		}
+	}
+
+	/** Centre of a cactus, fire, lava or the like that moving by {@code step} would touch, if any; walking has no pathfinder to steer round them. */
+	private @Nullable Vec3 hazard(Vec3 step) {
+		for (BlockPos pos : BlockPos.betweenClosed(mob.getBoundingBox().setMaxY(mob.getY()).expandTowards(step))) {
+			PathType type = WalkNodeEvaluator.getPathTypeStatic(mob, pos.immutable());
+			if (type == PathType.DAMAGING || type == PathType.FIRE || type == PathType.LAVA) return Vec3.atBottomCenterOf(pos);
+		}
+		return null;
 	}
 
 	/** True if there's room to stand one block up and just ahead, so a walking bird hops onto steps but not at walls or fences. */
@@ -72,7 +91,8 @@ public class BirdMoveControl<T extends Mob> extends FlyingMoveControl<T> {
 			// beside or below the perch isn't there yet; 0.6: near enough to drop and land on that block even when flockmates
 			// nudge it off centre; a standing bird may be further off, as a flock shares one perch
 			if (bird.getY() < y - 0.1 || across > (bird.onGround() ? 1.5 : 0.6)) {
-				steer(bird, x, y + 0.5, z, Math.min(1.0, 0.3 + bird.position().distanceTo(new Vec3(x, y, z)) / 6), true); // ease in
+				// bumped into something level with the perch, such as a higher leaf of the same tree: go over it
+				steer(bird, x, y + (bird.horizontalCollision ? 2 : 0.5), z, Math.min(1.0, 0.3 + bird.position().distanceTo(new Vec3(x, y, z)) / 6), true); // ease in
 				return false;
 			}
 		}

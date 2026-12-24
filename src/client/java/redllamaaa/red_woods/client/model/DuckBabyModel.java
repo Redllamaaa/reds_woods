@@ -58,8 +58,9 @@ public class DuckBabyModel extends EntityModel<DuckRenderState> {
 		float swing = Mth.cos(state.walkAnimationPos * 0.6662F) * state.walkAnimationSpeed;
 		leftLeg.xRot = swing;
 		rightLeg.xRot = -swing;
-		leftWing.zRot = -0.05F - swing * 0.08F;
-		rightWing.zRot = 0.05F + swing * 0.08F;
+		float wing = Mth.lerp(state.flap, 0.05F + swing * 0.08F, Mth.sin(state.ageInTicks * 1.9F) * 0.8F); // flat stubs: beat up and down in the air
+		leftWing.zRot = -wing;
+		rightWing.zRot = wing;
 
 		if (state.swimming) { // paddles like the adult; see DuckModel
 			float paddle = Mth.sin(state.ageInTicks * 0.45f) * (0.2f + 0.5f * Math.clamp(state.walkAnimationSpeed * 3f, 0f, 1f));

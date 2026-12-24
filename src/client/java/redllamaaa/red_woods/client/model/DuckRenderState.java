@@ -6,4 +6,5 @@ import net.minecraft.client.renderer.entity.state.LivingEntityRenderState;
 public class DuckRenderState extends LivingEntityRenderState {
 	public int variant;
 	public boolean swimming;
+	public float flap; // 0 wings folded, 1 flapping in the air
 }

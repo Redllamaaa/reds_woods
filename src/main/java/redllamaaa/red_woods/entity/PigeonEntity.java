@@ -83,6 +83,11 @@ public class PigeonEntity extends Animal {
 	private static final double ALERT_RADIUS = 12.0; // calibration: how far a startled pigeon's alarm carries
 	/** calibration: chance per 10-tick check that a pigeon notices a predator in range (~0.5 per second). */
 	public static final float NOTICE_CHANCE = 0.25f;
+	/**
+	 * calibration: air acceleration while flushing (crows: BirdMoveControl.FLEE_AIR_ACCELERATION). Just outpaces a walking
+	 * player; at 0.04 cats and ocelots hardly ever catch one.
+	 */
+	private static final float FLUSH_AIR_ACCELERATION = 0.03f;
 
 	private final BirdMoveControl<PigeonEntity> pigeonMoveControl;
 	/** Where another pigeon called this one to fly (y unused); null when not called. */
@@ -191,7 +196,7 @@ public class PigeonEntity extends Animal {
 
 	@Override
 	protected float getFlyingSpeed() {
-		return flushing ? BirdMoveControl.FLEE_AIR_ACCELERATION : super.getFlyingSpeed();
+		return flushing ? FLUSH_AIR_ACCELERATION : super.getFlyingSpeed();
 	}
 
 	/** Natural spawns need a solid, non-leaf block underfoot and daylight; spawn eggs and spawners are unaffected. */

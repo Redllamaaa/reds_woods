@@ -118,8 +118,9 @@ public class DuckModel extends EntityModel<DuckRenderState> {
 		// ---- wings: tuck while walking, gentle breathing in idle ----
 		float wingBase = 0.05f + swing * 0.08f * speed;
 		float breathe = Mth.sin(t * 0.1f) * 0.05f * idle;
-		this.leftWing.zRot = wingBase + breathe;
-		this.rightWing.zRot = -(wingBase + breathe);
+		float wing = Mth.lerp(state.flap, wingBase + breathe, 1.2f + Mth.sin(t * 1.6f) * 0.7f); // in the air: spread and beating (calibration)
+		this.leftWing.zRot = wing;
+		this.rightWing.zRot = -wing;
 
 		if (state.swimming) { // the belly sits in the water: feet trail behind and paddle, harder when under way
 			float paddle = Mth.sin(t * 0.35f) * (0.2f + 0.5f * Math.clamp(state.walkAnimationSpeed * 3f, 0f, 1f)); // calibration

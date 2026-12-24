@@ -6,6 +6,8 @@ import net.minecraft.sounds.SoundEvent;
 
 public final class ModSounds {
 	public static final SoundEvent DUCK_QUACK = register("entity.duck.quack");
+	public static final SoundEvent DUCK_HURT = register("entity.duck.hurt");
+	public static final SoundEvent DUCK_DEATH = register("entity.duck.death");
 
 	public static final SoundEvent CROW_CAW = register("entity.crow.caw");
 	public static final SoundEvent CROW_HURT = register("entity.crow.hurt");

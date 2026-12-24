@@ -37,6 +37,8 @@
   "block.red_woods.bundled_wither_roses": "Bundled Wither Roses",
   "item.red_woods.bundled_wither_roses": "Bundled Wither Roses",
   "subtitles.red_woods.entity.duck.quack": "Duck quacks",
+  "subtitles.red_woods.entity.duck.hurt": "Duck hurts",
+  "subtitles.red_woods.entity.duck.death": "Duck dies",
   "creativeTab.red_woods.woods": "Red's Additions",
   "block.red_woods.gay_pride_banner": "Gay Pride Banner",
   "block.red_woods.gay_pride_banner.white": "Gay Pride Banner",

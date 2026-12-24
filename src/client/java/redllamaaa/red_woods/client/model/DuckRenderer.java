@@ -6,6 +6,7 @@ import net.minecraft.client.model.EntityModel;
 import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.state.level.CameraRenderState;
 import net.minecraft.resources.Identifier;
+import net.minecraft.util.Mth;
 import com.mojang.blaze3d.vertex.PoseStack;
 import redllamaaa.red_woods.Red_woods;
 import redllamaaa.red_woods.entity.DuckEntity;
@@ -42,6 +43,7 @@ public class DuckRenderer extends MobRenderer<DuckEntity, DuckRenderState, Entit
 		super.extractRenderState(duck, state, partialTick);
 		state.variant = duck.getTextureVariant();
 		state.swimming = duck.isInWater();
+		state.flap = Mth.lerp(partialTick, duck.oFlap, duck.flap);
 	}
 
 	@Override

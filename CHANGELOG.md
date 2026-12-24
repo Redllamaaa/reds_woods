@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.7.22+26.4 - 2026-12-24
+
+- Startled pigeons now fly off a little slower, just faster than a walking player, so foxes, cats and ocelots can catch them again about as often as before 1.7.21. Crows are unchanged.
+- Tamed crows now and then fly up to a flat roof, treetop or ledge near their owner and sit there for a while.
+- Ducks now have hurt and death sounds.
+- Ducks and ducklings now flap their wings while they are in the air.
+- Crows and pigeons no longer walk into cacti, fire, lava or magma blocks, and step away if they touch one. Crows used to stand against a cactus until it killed them.
+- Test-only: the bird escape gametests now also compare top speed with a walking player's, and new gametests cover tamed crows perching, crows strolling among cacti, and the duck and crow sound files.
+
 ## 1.7.21+26.4 - 2026-12-24
 
 - Crows and pigeons now hop up one-block steps while walking.

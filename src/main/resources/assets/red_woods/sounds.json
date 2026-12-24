@@ -1,4 +1,22 @@
 {
+  "entity.duck.hurt": {
+    "subtitle": "subtitles.red_woods.entity.duck.hurt",
+    "sounds": [
+      {
+        "name": "red_woods:entity/duck/quack_short",
+        "pitch": 1.4
+      }
+    ]
+  },
+  "entity.duck.death": {
+    "subtitle": "subtitles.red_woods.entity.duck.death",
+    "sounds": [
+      {
+        "name": "red_woods:entity/duck/quack_short",
+        "pitch": 0.7
+      }
+    ]
+  },
   "entity.duck.quack": {
     "subtitle": "subtitles.red_woods.entity.duck.quack",
     "sounds": [
