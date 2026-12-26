@@ -1,10 +1,13 @@
 package redllamaaa.red_woods.client;
 
+import java.util.List;
 import java.util.Objects;
 
 import net.fabricmc.api.ClientModInitializer;
+import net.fabricmc.fabric.api.client.rendering.v1.BlockColorRegistry;
 import net.fabricmc.fabric.api.client.rendering.v1.LivingEntityRenderLayerRegistrationCallback;
 import net.fabricmc.fabric.api.client.rendering.v1.ModelLayerRegistry;
+import net.minecraft.client.color.block.BlockTintSources;
 import net.minecraft.client.model.geom.ModelLayerLocation;
 import net.minecraft.client.model.object.boat.BoatModel;
 import net.minecraft.client.model.object.boat.RaftModel;
@@ -20,6 +23,7 @@ import net.minecraft.client.renderer.entity.RaftRenderer;
 import net.minecraft.client.renderer.entity.ThrownItemRenderer;
 import redllamaaa.red_woods.Red_woods;
 import redllamaaa.red_woods.WoodFamily;
+import redllamaaa.red_woods.ModBlocks;
 import redllamaaa.red_woods.ModChests;
 import redllamaaa.red_woods.ModEntities;
 import redllamaaa.red_woods.block.VariantChestBlockEntity;
@@ -45,6 +49,9 @@ public class Red_woodsClient implements ClientModInitializer {
 		LivingEntityRenderLayerRegistrationCallback.EVENT.register((type, renderer, helper, context) -> {
 			if (renderer instanceof AvatarRenderer<?> avatar) helper.register(new CrowOnShoulderLayer(avatar, context));
 		});
+		for (ModBlocks.PureLeaves leaves : ModBlocks.pureLeaves()) {
+			BlockColorRegistry.register(List.of(BlockTintSources.constant(leaves.color())), leaves.block());
+		}
 		for (WoodFamily family : WoodFamily.all()) {
 			ModelLayerLocation boatLayer = new ModelLayerLocation(Red_woods.id("boat/" + family.name), "main");
 			ModelLayerLocation chestBoatLayer = new ModelLayerLocation(Red_woods.id("chest_boat/" + family.name), "main");

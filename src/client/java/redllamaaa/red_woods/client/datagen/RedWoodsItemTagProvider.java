@@ -34,6 +34,9 @@ public final class RedWoodsItemTagProvider extends FabricTagsProvider.ItemTagsPr
 
     @Override
     protected void addTags(HolderLookup.Provider registries) {
+        for (ModBlocks.PureLeaves leaves : ModBlocks.pureLeaves()) {
+            builder(ItemTags.LEAVES).add(key(leaves.block().asItem()));
+        }
         builder(ItemTags.MOSS_BLOCKS).add(key(ModBlocks.ORANGE_MOSS.asItem()));
         for (var pattern : ModPotteryPatterns.all()) {
             builder(ItemTags.DECORATED_POT_SHERDS).add(key(pattern.sherd()));

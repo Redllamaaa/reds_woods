@@ -13,6 +13,7 @@ import net.minecraft.world.level.block.AbstractBannerBlock;
 import net.minecraft.world.level.block.BarrelBlock;
 import net.minecraft.world.level.block.BeehiveBlock;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.ChestBlock;
 import net.minecraft.world.level.block.FlowerPotBlock;
 import net.minecraft.world.level.block.HangingMossBlock;
@@ -74,6 +75,25 @@ public final class RedWoodsBlockLootProvider extends FabricBlockLootSubProvider 
                 add(f.leaves, createLeavesDrops(f.leaves, sapling, 0.025F, 0.03125F, 0.041666668F, 0.05F));
                 generatedLeaves.add(f.leaves);
             }
+        }
+        // Pure leaves drop themselves to shears or silk touch, and otherwise what their vanilla leaves drop.
+        for (ModBlocks.PureLeaves leaves : ModBlocks.pureLeaves()) {
+            Block source = leaves.source();
+            Block block = leaves.block();
+            if (source == Blocks.OAK_LEAVES) {
+                add(block, createOakLeavesDrops(block, Blocks.OAK_SAPLING, NORMAL_LEAVES_SAPLING_CHANCES));
+            } else if (source == Blocks.DARK_OAK_LEAVES) {
+                add(block, createOakLeavesDrops(block, Blocks.DARK_OAK_SAPLING, NORMAL_LEAVES_SAPLING_CHANCES));
+            } else if (source == Blocks.ACACIA_LEAVES) {
+                add(block, createLeavesDrops(block, Blocks.ACACIA_SAPLING, NORMAL_LEAVES_SAPLING_CHANCES));
+            } else if (source == Blocks.JUNGLE_LEAVES) {
+                add(block, createLeavesDrops(block, Blocks.JUNGLE_SAPLING, 0.025F, 0.027777778F, 0.03125F, 0.041666668F, 0.1F));
+            } else if (source == Blocks.MANGROVE_LEAVES) {
+                add(block, createMangroveLeavesDrops(block));
+            } else {
+                throw new IllegalStateException("No drops defined for the pure copy of " + source);
+            }
+            generatedLeaves.add(block);
         }
         // Leaves skipped above drop nothing unless src/main/resources has their table: fail datagen instead.
         for (Block block : ModBlocks.lootTableBlocks()) {

@@ -17,11 +17,14 @@ import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.storage.loot.providers.number.ints.ContextIntProviders;
+import net.minecraft.world.level.FoliageColor;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.CarpetBlock;
 import net.minecraft.world.level.block.FenceBlock;
 import net.minecraft.world.level.block.HangingMossBlock;
+import net.minecraft.world.level.block.MangroveLeavesBlock;
+import net.minecraft.world.level.block.TintedParticleLeavesBlock;
 import net.minecraft.world.level.block.BonemealableFeaturePlacerBlock;
 import net.minecraft.world.level.block.SlabBlock;
 import net.minecraft.world.level.block.sounds.BlockSoundSets;
@@ -51,6 +54,7 @@ public final class ModBlocks {
     private static final List<Variant> WALL_VARIANTS = new ArrayList<>();
     private static final List<Variant> BUTTON_VARIANTS = new ArrayList<>();
     private static final List<Variant> PRESSURE_PLATE_VARIANTS = new ArrayList<>();
+    private static final List<PureLeaves> PURE_LEAVES = new ArrayList<>();
 
     public static final Block ORANGE_MOSS = register("orange_moss", Blocks.MOSS_BLOCK,
             properties -> new BonemealableFeaturePlacerBlock(
@@ -76,6 +80,9 @@ public final class ModBlocks {
 
     public record Variant(String name, String unlockName, Block material, Block block) {}
     public record StairSlabVariant(String name, String unlockName, Block material, Block stairs, Block slab) {}
+
+    /** Leaves that look like the biome-tinted {@code source} but always keep the one {@code color}. */
+    public record PureLeaves(Block source, Block block, int color) {}
 
     private ModBlocks() {}
 
@@ -202,6 +209,20 @@ public final class ModBlocks {
                         material.defaultBlockState().getSounds().map(properties::sound).orElse(properties)))));
     }
 
+    /** Registers a "pure" copy of each vanilla leaves block that is tinted by biome, fixed to its inventory color. */
+    public static void registerPureLeaves() {
+        for (Block source : List.of(Blocks.OAK_LEAVES, Blocks.JUNGLE_LEAVES, Blocks.ACACIA_LEAVES,
+                Blocks.DARK_OAK_LEAVES, Blocks.MANGROVE_LEAVES)) {
+            boolean mangrove = source == Blocks.MANGROVE_LEAVES;
+            Block block = register("pure_" + path(source), source,
+                    properties -> mangrove ? new MangroveLeavesBlock(0.01F, properties) : new TintedParticleLeavesBlock(0.01F, properties),
+                    itemProperties -> itemProperties.compostable(ContextIntProviders.COMPOSTABLE_LOW), true);
+            registerFlammable(block, 30, 60);
+            PURE_LEAVES.add(new PureLeaves(source, block,
+                    mangrove ? FoliageColor.FOLIAGE_MANGROVE : FoliageColor.FOLIAGE_DEFAULT));
+        }
+    }
+
     /** Registers a standalone stair and slab pair using an existing block as their material. */
     public static void registerStairSlabVariant(String name, Block material) {
         Block stairs = register(name + "_stairs", material,
@@ -253,6 +274,10 @@ public final class ModBlocks {
 
     public static List<Variant> pressurePlateVariants() {
         return List.copyOf(PRESSURE_PLATE_VARIANTS);
+    }
+
+    public static List<PureLeaves> pureLeaves() {
+        return List.copyOf(PURE_LEAVES);
     }
 
     public static List<Block> all() {

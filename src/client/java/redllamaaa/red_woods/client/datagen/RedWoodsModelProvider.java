@@ -11,6 +11,7 @@ import net.minecraft.client.data.models.BlockModelGenerators;
 import net.minecraft.client.data.models.BlockModelGenerators.BlockFamilyProvider;
 import net.minecraft.client.data.models.ItemModelGenerators;
 import net.minecraft.client.data.models.blockstates.MultiPartGenerator;
+import net.minecraft.client.data.models.model.ItemModelUtils;
 import net.minecraft.client.data.models.model.ModelTemplate;
 import net.minecraft.client.data.models.model.ModelTemplates;
 import net.minecraft.client.data.models.model.TexturedModel;
@@ -97,6 +98,11 @@ public class RedWoodsModelProvider extends FabricModelProvider {
             createChiseledBookshelf(gen, bookshelf.chiseledBlock());
         }
         gen.createTrivialBlock(ModWoods.WILLOW_LEAVES_SPECKLED, TexturedModel.LEAVES);
+        for (ModBlocks.PureLeaves leaves : ModBlocks.pureLeaves()) {
+            Identifier model = ModelLocationUtils.getModelLocation(leaves.source());
+            gen.blockStateOutput.accept(BlockModelGenerators.createSimpleBlock(leaves.block(), BlockModelGenerators.plainVariant(model)));
+            gen.registerSimpleTintedItemModel(leaves.block(), model, ItemModelUtils.constantTint(leaves.color()));
+        }
         for (Block plant : List.of(ModWoods.WILLOW_SAPLING, ModWoods.FEVER_SAPLING, ModWoods.PINK_JACARANDA_SAPLING, ModWoods.BLUE_TIMBER_PINE_SAPLING, ModWoods.PALO_VERDE_SAPLING, ModWoods.WISTERIA_SAPLING, ModBlocks.SHORT_YELLOW_GRASS,
                 ModBlocks.TALL_YELLOW_GRASS, ModBlocks.YELLOW_BUSH)) {
             gen.createCrossBlockWithDefaultItem(plant, BlockModelGenerators.PlantType.NOT_TINTED);

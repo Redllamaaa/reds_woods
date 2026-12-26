@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.7.23+26.4 - 2026-12-26
+
+- Added Pure Oak, Jungle, Acacia, Dark Oak and Mangrove Leaves. They look like the vanilla leaves but keep their inventory green in every biome. Craft one from one normal leaves block of the same type, or turn it back the same way.
+- Added a gametest for the pure leaves' recipes, tag and shears drop.
+
 ## 1.7.22+26.4 - 2026-12-24
 
 - Startled pigeons now fly off a little slower, just faster than a walking player, so foxes, cats and ocelots can catch them again about as often as before 1.7.21. Crows are unchanged.

@@ -1,12 +1,14 @@
 package redllamaaa.red_woods.gametest;
 
 import java.lang.reflect.Method;
+import java.util.List;
 import java.util.UUID;
 
 import net.fabricmc.fabric.api.gametest.v1.CustomTestMethodInvoker;
 import net.fabricmc.fabric.api.gametest.v1.GameTest;
 import net.minecraft.core.BlockPos;
 import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.tags.BlockTags;
 import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.block.Block;
@@ -25,6 +27,8 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.util.ProblemReporter;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.item.crafting.CraftingInput;
+import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.level.storage.TagValueInput;
 import net.minecraft.world.level.storage.TagValueOutput;
 import net.minecraft.world.phys.Vec3;
@@ -1325,6 +1329,29 @@ public final class RedWoodsGameTests implements CustomTestMethodInvoker {
             context.assertTrue(sounds.has(sound.location().getPath()), "sounds.json has no entry for " + sound.location());
         }
         context.succeed();
+    }
+
+    @GameTest
+    public void pureLeavesCraftBothWaysAndDropThemselves(GameTestHelper context) {
+        context.assertTrue(ModBlocks.pureLeaves().size() == 5, "Every biome-tinted vanilla leaves block needs a pure copy");
+        for (ModBlocks.PureLeaves leaves : ModBlocks.pureLeaves()) {
+            assertCraftsOneToOne(context, leaves.source(), leaves.block());
+            assertCraftsOneToOne(context, leaves.block(), leaves.source());
+            BlockState state = leaves.block().defaultBlockState();
+            context.assertTrue(state.is(BlockTags.LEAVES), leaves.block() + " should be tagged as leaves");
+            var drops = Block.getDrops(state, context.getLevel(), context.absolutePos(new BlockPos(1, 1, 1)), null, null,
+                    new ItemStack(Items.SHEARS));
+            context.assertTrue(drops.size() == 1 && drops.getFirst().is(leaves.block().asItem()),
+                    "Shears should drop " + leaves.block() + ", got " + drops);
+        }
+        context.succeed();
+    }
+
+    private static void assertCraftsOneToOne(GameTestHelper context, Block from, Block to) {
+        var input = CraftingInput.of(1, 1, List.of(new ItemStack(from)));
+        ItemStack result = context.getLevel().recipeAccess().getRecipeFor(RecipeType.CRAFTING, input, context.getLevel())
+                .map(recipe -> recipe.value().assemble(input)).orElse(ItemStack.EMPTY);
+        context.assertTrue(result.is(to.asItem()) && result.getCount() == 1, from + " should craft into one " + to + ", got " + result);
     }
 
     @Override

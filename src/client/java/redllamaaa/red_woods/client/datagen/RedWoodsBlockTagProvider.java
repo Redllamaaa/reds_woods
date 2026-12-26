@@ -93,6 +93,13 @@ public class RedWoodsBlockTagProvider extends FabricTagsProvider.BlockTagsProvid
         builder(BlockTags.LEAVES).add(key(ModWoods.WILLOW.leaves), key(ModWoods.WILLOW_LEAVES_SPECKLED),
                 key(ModWoods.FEVER.leaves), key(ModWoods.PINK_JACARANDA.leaves),
                 key(ModWoods.BLUE_TIMBER_PINE.leaves), key(ModWoods.PALO_VERDE.leaves), key(ModWoods.WISTERIA.leaves));
+        for (ModBlocks.PureLeaves leaves : ModBlocks.pureLeaves()) {
+            builder(BlockTags.LEAVES).add(key(leaves.block()));
+            if (leaves.source() == Blocks.MANGROVE_LEAVES) {
+                builder(BlockTags.SUPPORTS_HANGING_MANGROVE_PROPAGULE).add(key(leaves.block()));
+                builder(BlockTags.MANGROVE_LOGS_CAN_GROW_THROUGH).add(key(leaves.block()));
+            }
+        }
         for (ModBookshelves.Variant bookshelf : ModBookshelves.all()) {
             builder(BlockTags.MINEABLE_WITH_AXE).add(key(bookshelf.block()));
             builder(BlockTags.ENCHANTMENT_POWER_PROVIDER).add(key(bookshelf.block()));

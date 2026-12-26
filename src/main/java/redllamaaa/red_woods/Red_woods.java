@@ -60,6 +60,7 @@ public class Red_woods implements ModInitializer {
 		ModBanners.register();
 		ModPotteryPatterns.init();
 		ModWoods.init();
+		ModBlocks.registerPureLeaves();
 		for (var plant : new Block[] {ModBlocks.SHORT_YELLOW_GRASS,
 				ModBlocks.TALL_YELLOW_GRASS, ModBlocks.YELLOW_BUSH}) {
 			ModBlocks.registerFlammable(plant, 60, 100);

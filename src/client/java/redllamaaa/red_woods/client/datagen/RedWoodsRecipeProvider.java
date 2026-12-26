@@ -21,6 +21,7 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.level.ItemLike;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 
 import redllamaaa.red_woods.*;
@@ -44,6 +45,10 @@ public class RedWoodsRecipeProvider extends FabricRecipeProvider {
                 addVariantRecipes();
                 addHydrangeaDyeRecipes();
                 addOrangeMossRecipes();
+                for (ModBlocks.PureLeaves leaves : ModBlocks.pureLeaves()) {
+                    leavesConversion(leaves.source(), leaves.block());
+                    leavesConversion(leaves.block(), leaves.source());
+                }
                 shaped(RecipeCategory.DECORATIONS, ModWoods.BLACK_BAMBOO_STALK, 8)
                         .pattern("BBB").pattern("BDB").pattern("BBB")
                         .define('B', Items.BAMBOO).define('D', Items.DYE.pick(DyeColor.BLACK))
@@ -488,6 +493,15 @@ public class RedWoodsRecipeProvider extends FabricRecipeProvider {
                 hydrangeaDyeRecipe("red", ModHydrangeas.RED, DyeColor.RED);
                 hydrangeaDyeRecipe("violet", ModHydrangeas.VIOLET, DyeColor.PURPLE);
                 hydrangeaDyeRecipe("white", ModHydrangeas.WHITE, DyeColor.WHITE);
+            }
+
+            private void leavesConversion(Block from, Block to) {
+                String fromId = BuiltInRegistries.BLOCK.getKey(from).getPath();
+                shapeless(RecipeCategory.BUILDING_BLOCKS, to)
+                        .requires(from)
+                        .unlockedBy("has_" + fromId, has(from))
+                        .save(output, ResourceKey.create(Registries.RECIPE,
+                                Red_woods.id(BuiltInRegistries.BLOCK.getKey(to).getPath() + "_from_" + fromId)));
             }
 
             private void addOrangeMossRecipes() {

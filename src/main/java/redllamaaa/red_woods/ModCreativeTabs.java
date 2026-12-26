@@ -64,7 +64,7 @@ public final class ModCreativeTabs {
 
     /** Index of the longest wood name prefixing the item's path (so black_bamboo beats bamboo), else last. */
     private static int woodIndex(List<String> woods, ItemLike item) {
-        String path = BuiltInRegistries.ITEM.getKey(item.asItem()).getPath().replaceFirst("^stripped_", "");
+        String path = BuiltInRegistries.ITEM.getKey(item.asItem()).getPath().replaceFirst("^(stripped|pure)_", "");
         int best = -1;
         for (int i = 0; i < woods.size(); i++) {
             String wood = woods.get(i);
