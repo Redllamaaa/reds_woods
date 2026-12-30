@@ -66,5 +66,11 @@
     "sounds": [
       "red_woods:entity/pigeon/death"
     ]
+  },
+  "entity.pigeon.song": {
+    "subtitle": "subtitles.red_woods.entity.pigeon.song",
+    "sounds": [
+      "red_woods:entity/pigeon/song"
+    ]
   }
 }

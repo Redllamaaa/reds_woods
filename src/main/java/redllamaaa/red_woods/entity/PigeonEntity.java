@@ -213,7 +213,14 @@ public class PigeonEntity extends Animal {
 
 	@Override
 	protected SoundEvent getAmbientSound() {
-		return ModSounds.PIGEON_COO;
+		boolean sings = isEarlyMorning(level().getOverworldClockTime()) && random.nextInt(3) == 0;
+		return sings ? ModSounds.PIGEON_SONG : ModSounds.PIGEON_COO;
+	}
+
+	/** Dawn chorus: from an hour before sunrise (tick 0) to two hours after it. */
+	public static boolean isEarlyMorning(long clockTime) {
+		long time = Math.floorMod(clockTime, 24000L);
+		return time >= 23000 || time < 2000;
 	}
 
 	@Override

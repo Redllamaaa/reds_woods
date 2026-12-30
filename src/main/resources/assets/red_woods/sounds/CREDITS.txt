@@ -1,0 +1,4 @@
+entity/pigeon/song.ogg
+  Northern Cardinal (Cardinalis cardinalis) recorded by Jonathon Jongsma, 2011, via xeno-canto (https://xeno-canto.org).
+  Taken from Fowl Play (https://github.com/aqariio/Fowl-Play) and made louder.
+  Licensed CC BY-SA 3.0 (https://creativecommons.org/licenses/by-sa/3.0/). This file is not covered by the mod's CC0 license.

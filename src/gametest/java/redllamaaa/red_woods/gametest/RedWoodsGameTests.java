@@ -38,7 +38,6 @@ import net.minecraft.world.entity.npc.villager.Villager;
 import net.minecraft.world.entity.npc.villager.VillagerType;
 import redllamaaa.red_woods.ModBlocks;
 import redllamaaa.red_woods.ModEntities;
-import redllamaaa.red_woods.ModSounds;
 import redllamaaa.red_woods.Red_woods;
 import redllamaaa.red_woods.ModVillagerVariants;
 import redllamaaa.red_woods.entity.DuckEntity;
@@ -968,24 +967,78 @@ public final class RedWoodsGameTests implements CustomTestMethodInvoker {
             added.removeAll(before);
             BlockPos traderHome = null;
             BlockPos miniHome = null;
+            BlockPos traderPos = null;
+            BlockPos miniPos = null;
+            Object miniTarget = null;
             for (var entity : added) {
                 if (entity instanceof redllamaaa.red_woods.entity.MiniheadTrader mini) {
                     minis++;
                     miniHome = mini.hasHome() ? mini.getHomePosition() : null;
+                    miniPos = mini.blockPosition();
+                    miniTarget = wanderTarget(mini);
                 } else if (entity instanceof net.minecraft.world.entity.npc.wanderingtrader.WanderingTrader trader) {
                     traders++;
                     traderHome = trader.getHomePosition();
+                    traderPos = trader.blockPosition();
                 }
                 entity.discard();
             }
             // without a shared home it stays at the spawn point, up to 48 blocks from where the main trader walks
             context.assertTrue(java.util.Objects.equals(traderHome, miniHome),
                     "Minihead trader should share the wandering trader's home " + traderHome + ", got " + miniHome);
+            context.assertTrue(java.util.Objects.equals(traderHome, miniTarget),
+                    "Minihead trader should be walking to " + traderHome + ", got " + miniTarget);
+            if (traderPos != null && miniPos != null) {
+                context.assertTrue(Math.abs(traderPos.getX() - miniPos.getX()) <= 4 && Math.abs(traderPos.getZ() - miniPos.getZ()) <= 4,
+                        "Minihead trader spawned at " + miniPos + ", too far from the wandering trader at " + traderPos);
+            }
         }
         level.getServer().getPlayerList().remove(player);
         org.slf4j.LoggerFactory.getLogger("red_woods_test").info("Spawner made {} wandering traders, {} minihead traders", traders, minis);
         context.assertTrue(traders > 0, "Spawner never produced a wandering trader");
         context.assertTrue(minis == traders, "Expected a minihead trader per wandering trader, got " + minis + " for " + traders);
+        context.succeed();
+    }
+
+    private static Object wanderTarget(net.minecraft.world.entity.npc.wanderingtrader.WanderingTrader trader) throws ReflectiveOperationException {
+        var field = net.minecraft.world.entity.npc.wanderingtrader.WanderingTrader.class.getDeclaredField("wanderTarget");
+        field.setAccessible(true);
+        return field.get(trader);
+    }
+
+    @GameTest(maxTicks = 400, padding = 16)
+    public void miniheadTraderWalksToItsWanderTarget(GameTestHelper context) {
+        var mini = context.spawn(ModEntities.MINIHEAD_TRADER, 1, 1, 1);
+        BlockPos target = context.absolutePos(new BlockPos(6, 1, 6));
+        mini.setWanderTarget(target);
+        mini.setHomeTo(target, 16);
+        // the walk goal stops 2 blocks short
+        context.succeedWhen(() -> context.assertTrue(mini.blockPosition().closerThan(target, 3),
+                "Minihead trader is still at " + mini.blockPosition() + ", target " + target));
+    }
+
+    @GameTest
+    public void pigeonsOnlySingInTheEarlyMorning(GameTestHelper context) {
+        for (long time : new long[] {23000, 0, 1999, 24000 + 500}) {
+            context.assertTrue(redllamaaa.red_woods.entity.PigeonEntity.isEarlyMorning(time), "Should be early morning at " + time);
+        }
+        for (long time : new long[] {2000, 6000, 13000, 18000, 22999}) {
+            context.assertTrue(!redllamaaa.red_woods.entity.PigeonEntity.isEarlyMorning(time), "Should not be early morning at " + time);
+        }
+        context.succeed();
+    }
+
+    @GameTest
+    public void miniheadTraderSellsMiniHeads(GameTestHelper context) {
+        var offers = context.spawn(ModEntities.MINIHEAD_TRADER, 1, 1, 1).getOffers();
+        context.assertTrue(offers.size() >= 15 && offers.size() <= 21, "Expected 15-21 offers, got " + offers.size());
+        for (var offer : offers) {
+            ItemStack head = offer.getResult();
+            context.assertTrue(head.is(Items.PLAYER_HEAD) && head.has(net.minecraft.core.component.DataComponents.PROFILE),
+                    "Offer should sell a textured player head, got " + head);
+            context.assertTrue(offer.satisfiedBy(offer.getCostA().copy(), offer.getCostB().copy()), "Exact payment refused for " + head);
+            context.assertTrue(!offer.satisfiedBy(ItemStack.EMPTY, ItemStack.EMPTY), "Empty payment accepted for " + head);
+        }
         context.succeed();
     }
 
@@ -1312,21 +1365,21 @@ public final class RedWoodsGameTests implements CustomTestMethodInvoker {
     }
 
     @GameTest
-    public void duckAndCrowSoundsHaveAudioFiles(GameTestHelper context) throws java.io.IOException {
+    public void modSoundsHaveAudioFiles(GameTestHelper context) throws java.io.IOException {
         com.google.gson.JsonObject sounds;
         try (var in = Red_woods.class.getResourceAsStream("/assets/red_woods/sounds.json")) {
             sounds = com.google.gson.JsonParser.parseString(new String(in.readAllBytes(), java.nio.charset.StandardCharsets.UTF_8)).getAsJsonObject();
         }
         for (var event : sounds.entrySet()) {
-            if (!event.getKey().startsWith("entity.duck.") && !event.getKey().startsWith("entity.crow.")) continue;
             for (var sound : event.getValue().getAsJsonObject().getAsJsonArray("sounds")) {
                 String name = sound.isJsonObject() ? sound.getAsJsonObject().get("name").getAsString() : sound.getAsString();
                 String file = "/assets/red_woods/sounds/" + name.substring(name.indexOf(':') + 1) + ".ogg";
                 context.assertTrue(Red_woods.class.getResource(file) != null, event.getKey() + " lists a missing file " + file);
             }
         }
-        for (var sound : new net.minecraft.sounds.SoundEvent[] {ModSounds.DUCK_HURT, ModSounds.DUCK_DEATH}) {
-            context.assertTrue(sounds.has(sound.location().getPath()), "sounds.json has no entry for " + sound.location());
+        for (var id : net.minecraft.core.registries.BuiltInRegistries.SOUND_EVENT.keySet()) {
+            if (!id.getNamespace().equals("red_woods")) continue;
+            context.assertTrue(sounds.has(id.getPath()), "sounds.json has no entry for " + id);
         }
         context.succeed();
     }

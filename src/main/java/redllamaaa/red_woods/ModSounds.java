@@ -16,6 +16,7 @@ public final class ModSounds {
 	public static final SoundEvent PIGEON_COO = register("entity.pigeon.coo");
 	public static final SoundEvent PIGEON_HURT = register("entity.pigeon.hurt");
 	public static final SoundEvent PIGEON_DEATH = register("entity.pigeon.death");
+	public static final SoundEvent PIGEON_SONG = register("entity.pigeon.song");
 
 	private ModSounds() {}
 

@@ -26,14 +26,14 @@ public abstract class WanderingTraderSpawnerMixin {
 			@Local(name = "referencePos") BlockPos referencePos) {
 		if (trader instanceof WanderingTrader main) {
 			BlockPos pos = findSpawnPositionNear(level, main.blockPosition(), 4);
-			if (pos != null) {
-				MiniheadTrader mini = ModEntities.MINIHEAD_TRADER.spawn(level, pos, EntitySpawnReason.EVENT);
-				if (mini != null) {
-					mini.setDespawnDelay(48000);
-					// same as vanilla's trader: walk to the player/bell, otherwise it stays up to 48 blocks away
-					mini.setWanderTarget(referencePos);
-					mini.setHomeTo(referencePos, 16);
-				}
+			// the search is 10 random tries and can miss on rough ground; the trader's own spot is known to be good
+			if (pos == null) pos = main.blockPosition();
+			MiniheadTrader mini = ModEntities.MINIHEAD_TRADER.spawn(level, pos, EntitySpawnReason.EVENT);
+			if (mini != null) {
+				mini.setDespawnDelay(48000);
+				// same as vanilla's trader: walk to the player/bell, otherwise it stays up to 48 blocks away
+				mini.setWanderTarget(referencePos);
+				mini.setHomeTo(referencePos, 16);
 			}
 		}
 		return trader;
