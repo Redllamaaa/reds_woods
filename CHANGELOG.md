@@ -2,6 +2,7 @@
 
 ## 1.7.24+26.4 - 2026-12-30
 
+- Internal: simplified the Minihead Trader gametests.
 - Fixed pigeons being silent: added coo, hurt and death sounds (synthesized for this mod).
 - Pigeons now sometimes sing a bird song in the early morning. The recording is a Northern Cardinal by Jonathon Jongsma (xeno-canto, CC BY-SA 3.0), credited in `assets/red_woods/sounds/CREDITS.txt`.
 - Fixed a rare case where a Wandering Trader arrived without a Minihead Trader: if no free spot was found nearby, it now spawns where the Wandering Trader did.

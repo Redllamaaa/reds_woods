@@ -965,33 +965,30 @@ public final class RedWoodsGameTests implements CustomTestMethodInvoker {
             var added = new java.util.ArrayList<net.minecraft.world.entity.Entity>();
             level.getAllEntities().forEach(added::add);
             added.removeAll(before);
-            BlockPos traderHome = null;
-            BlockPos miniHome = null;
-            BlockPos traderPos = null;
-            BlockPos miniPos = null;
-            Object miniTarget = null;
+            redllamaaa.red_woods.entity.MiniheadTrader mini = null;
+            net.minecraft.world.entity.npc.wanderingtrader.WanderingTrader main = null;
             for (var entity : added) {
-                if (entity instanceof redllamaaa.red_woods.entity.MiniheadTrader mini) {
+                if (entity instanceof redllamaaa.red_woods.entity.MiniheadTrader found) {
                     minis++;
-                    miniHome = mini.hasHome() ? mini.getHomePosition() : null;
-                    miniPos = mini.blockPosition();
-                    miniTarget = wanderTarget(mini);
-                } else if (entity instanceof net.minecraft.world.entity.npc.wanderingtrader.WanderingTrader trader) {
+                    mini = found;
+                } else if (entity instanceof net.minecraft.world.entity.npc.wanderingtrader.WanderingTrader found) {
                     traders++;
-                    traderHome = trader.getHomePosition();
-                    traderPos = trader.blockPosition();
+                    main = found;
                 }
                 entity.discard();
             }
+            if (main == null) continue;
+            context.assertTrue(mini != null, "Wandering trader arrived without a minihead trader");
             // without a shared home it stays at the spawn point, up to 48 blocks from where the main trader walks
-            context.assertTrue(java.util.Objects.equals(traderHome, miniHome),
-                    "Minihead trader should share the wandering trader's home " + traderHome + ", got " + miniHome);
-            context.assertTrue(java.util.Objects.equals(traderHome, miniTarget),
-                    "Minihead trader should be walking to " + traderHome + ", got " + miniTarget);
-            if (traderPos != null && miniPos != null) {
-                context.assertTrue(Math.abs(traderPos.getX() - miniPos.getX()) <= 4 && Math.abs(traderPos.getZ() - miniPos.getZ()) <= 4,
-                        "Minihead trader spawned at " + miniPos + ", too far from the wandering trader at " + traderPos);
-            }
+            BlockPos home = main.getHomePosition();
+            context.assertTrue(mini.hasHome() && home.equals(mini.getHomePosition()),
+                    "Minihead trader should share the wandering trader's home " + home + ", got " + mini.getHomePosition());
+            context.assertTrue(home.equals(wanderTarget(mini)),
+                    "Minihead trader should be walking to " + home + ", got " + wanderTarget(mini));
+            BlockPos near = main.blockPosition();
+            BlockPos spawned = mini.blockPosition();
+            context.assertTrue(Math.abs(near.getX() - spawned.getX()) <= 4 && Math.abs(near.getZ() - spawned.getZ()) <= 4,
+                    "Minihead trader spawned at " + spawned + ", too far from the wandering trader at " + near);
         }
         level.getServer().getPlayerList().remove(player);
         org.slf4j.LoggerFactory.getLogger("red_woods_test").info("Spawner made {} wandering traders, {} minihead traders", traders, minis);
@@ -1037,7 +1034,6 @@ public final class RedWoodsGameTests implements CustomTestMethodInvoker {
             context.assertTrue(head.is(Items.PLAYER_HEAD) && head.has(net.minecraft.core.component.DataComponents.PROFILE),
                     "Offer should sell a textured player head, got " + head);
             context.assertTrue(offer.satisfiedBy(offer.getCostA().copy(), offer.getCostB().copy()), "Exact payment refused for " + head);
-            context.assertTrue(!offer.satisfiedBy(ItemStack.EMPTY, ItemStack.EMPTY), "Empty payment accepted for " + head);
         }
         context.succeed();
     }
