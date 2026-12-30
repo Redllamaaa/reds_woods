@@ -99,7 +99,8 @@ public class RedWoodsModelProvider extends FabricModelProvider {
         }
         gen.createTrivialBlock(ModWoods.WILLOW_LEAVES_SPECKLED, TexturedModel.LEAVES);
         for (ModBlocks.PureLeaves leaves : ModBlocks.pureLeaves()) {
-            Identifier model = ModelLocationUtils.getModelLocation(leaves.source());
+            // Own model on the vanilla texture: leaf resource packs may replace or break the vanilla block model.
+            Identifier model = ModelTemplates.LEAVES.create(leaves.block(), TextureMapping.cube(leaves.source()), gen.modelOutput);
             gen.blockStateOutput.accept(BlockModelGenerators.createSimpleBlock(leaves.block(), BlockModelGenerators.plainVariant(model)));
             gen.registerSimpleTintedItemModel(leaves.block(), model, ItemModelUtils.constantTint(leaves.color()));
         }

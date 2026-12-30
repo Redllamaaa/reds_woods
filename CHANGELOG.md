@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.7.26+26.4 - 2026-12-30
+
+- Fixed Pure Leaves showing the missing texture with resource packs that replace the vanilla leaves models, such as Fluffy Leaves.
+
 ## 1.7.25+26.4 - 2026-12-30
 
 - The Wandering Trader can now sell willow, fever, pink jacaranda, blue timber pine, palo verde and wisteria saplings, at the same price and stock as vanilla saplings.
