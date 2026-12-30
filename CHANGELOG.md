@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.7.25+26.4 - 2026-12-30
+
+- The Wandering Trader can now sell willow, fever, pink jacaranda, blue timber pine, palo verde and wisteria saplings, at the same price and stock as vanilla saplings.
+- Added a gametest for the new trades.
+
 ## 1.7.24+26.4 - 2026-12-30
 
 - Internal: simplified the Minihead Trader gametests.

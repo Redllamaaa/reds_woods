@@ -1026,6 +1026,21 @@ public final class RedWoodsGameTests implements CustomTestMethodInvoker {
     }
 
     @GameTest
+    public void wanderingTraderCanSellModSaplings(GameTestHelper context) {
+        var trades = context.getLevel().registryAccess().lookupOrThrow(net.minecraft.core.registries.Registries.VILLAGER_TRADE);
+        var common = net.minecraft.tags.TagKey.create(net.minecraft.core.registries.Registries.VILLAGER_TRADE,
+                net.minecraft.resources.Identifier.withDefaultNamespace("wandering_trader/common"));
+        var pool = new java.util.HashSet<String>();
+        trades.getOrThrow(common).forEach(trade -> pool.add(trade.unwrapKey().orElseThrow().identifier().toString()));
+        for (String name : new String[] {"willow", "fever", "pink_jacaranda", "blue_timber_pine", "palo_verde", "wisteria"}) {
+            String id = "red_woods:wandering_trader/emerald_" + name + "_sapling";
+            context.assertTrue(pool.contains(id), "Wandering trader pool is missing " + id);
+        }
+        context.assertTrue(pool.contains("minecraft:wandering_trader/emerald_oak_sapling"), "Vanilla trades were replaced");
+        context.succeed();
+    }
+
+    @GameTest
     public void miniheadTraderSellsMiniHeads(GameTestHelper context) {
         var offers = context.spawn(ModEntities.MINIHEAD_TRADER, 1, 1, 1).getOffers();
         context.assertTrue(offers.size() >= 15 && offers.size() <= 21, "Expected 15-21 offers, got " + offers.size());
