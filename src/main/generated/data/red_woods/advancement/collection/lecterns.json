@@ -1,0 +1,267 @@
+{
+  "parent": "red_woods:trees/root",
+  "criteria": {
+    "acacia_lectern": {
+      "conditions": {
+        "items": [
+          {
+            "items": "red_woods:acacia_lectern"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "bamboo_lectern": {
+      "conditions": {
+        "items": [
+          {
+            "items": "red_woods:bamboo_lectern"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "birch_lectern": {
+      "conditions": {
+        "items": [
+          {
+            "items": "red_woods:birch_lectern"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "black_bamboo_lectern": {
+      "conditions": {
+        "items": [
+          {
+            "items": "red_woods:black_bamboo_lectern"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "blue_timber_pine_lectern": {
+      "conditions": {
+        "items": [
+          {
+            "items": "red_woods:blue_timber_pine_lectern"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "cherry_lectern": {
+      "conditions": {
+        "items": [
+          {
+            "items": "red_woods:cherry_lectern"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "crimson_lectern": {
+      "conditions": {
+        "items": [
+          {
+            "items": "red_woods:crimson_lectern"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "dark_oak_lectern": {
+      "conditions": {
+        "items": [
+          {
+            "items": "red_woods:dark_oak_lectern"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "fever_lectern": {
+      "conditions": {
+        "items": [
+          {
+            "items": "red_woods:fever_lectern"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "jungle_lectern": {
+      "conditions": {
+        "items": [
+          {
+            "items": "red_woods:jungle_lectern"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "mangrove_lectern": {
+      "conditions": {
+        "items": [
+          {
+            "items": "red_woods:mangrove_lectern"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "pale_oak_lectern": {
+      "conditions": {
+        "items": [
+          {
+            "items": "red_woods:pale_oak_lectern"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "palo_verde_lectern": {
+      "conditions": {
+        "items": [
+          {
+            "items": "red_woods:palo_verde_lectern"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "pink_jacaranda_lectern": {
+      "conditions": {
+        "items": [
+          {
+            "items": "red_woods:pink_jacaranda_lectern"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "poplar_lectern": {
+      "conditions": {
+        "items": [
+          {
+            "items": "red_woods:poplar_lectern"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "spruce_lectern": {
+      "conditions": {
+        "items": [
+          {
+            "items": "red_woods:spruce_lectern"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "warped_lectern": {
+      "conditions": {
+        "items": [
+          {
+            "items": "red_woods:warped_lectern"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "willow_lectern": {
+      "conditions": {
+        "items": [
+          {
+            "items": "red_woods:willow_lectern"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "wisteria_lectern": {
+      "conditions": {
+        "items": [
+          {
+            "items": "red_woods:wisteria_lectern"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.red_woods.lecterns.description"
+    },
+    "frame": "challenge",
+    "icon": {
+      "id": "red_woods:willow_lectern"
+    },
+    "title": {
+      "translate": "advancements.red_woods.lecterns.title"
+    }
+  },
+  "requirements": [
+    [
+      "willow_lectern"
+    ],
+    [
+      "fever_lectern"
+    ],
+    [
+      "pink_jacaranda_lectern"
+    ],
+    [
+      "blue_timber_pine_lectern"
+    ],
+    [
+      "palo_verde_lectern"
+    ],
+    [
+      "wisteria_lectern"
+    ],
+    [
+      "black_bamboo_lectern"
+    ],
+    [
+      "spruce_lectern"
+    ],
+    [
+      "birch_lectern"
+    ],
+    [
+      "jungle_lectern"
+    ],
+    [
+      "acacia_lectern"
+    ],
+    [
+      "dark_oak_lectern"
+    ],
+    [
+      "mangrove_lectern"
+    ],
+    [
+      "cherry_lectern"
+    ],
+    [
+      "bamboo_lectern"
+    ],
+    [
+      "crimson_lectern"
+    ],
+    [
+      "warped_lectern"
+    ],
+    [
+      "pale_oak_lectern"
+    ],
+    [
+      "poplar_lectern"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

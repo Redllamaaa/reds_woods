@@ -1,0 +1,34 @@
+{
+  "parent": "red_woods:birds/watcher",
+  "criteria": {
+    "tamed": {
+      "conditions": {
+        "entity": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:entity_type": "red_woods:crow"
+          }
+        }
+      },
+      "trigger": "minecraft:tame_animal"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.red_woods.tame_crow.description"
+    },
+    "icon": {
+      "id": "red_woods:crow_spawn_egg"
+    },
+    "title": {
+      "translate": "advancements.red_woods.tame_crow.title"
+    }
+  },
+  "requirements": [
+    [
+      "tamed"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

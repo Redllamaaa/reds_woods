@@ -1,0 +1,267 @@
+{
+  "parent": "red_woods:trees/root",
+  "criteria": {
+    "acacia_chiseled_bookshelf": {
+      "conditions": {
+        "items": [
+          {
+            "items": "red_woods:acacia_chiseled_bookshelf"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "bamboo_chiseled_bookshelf": {
+      "conditions": {
+        "items": [
+          {
+            "items": "red_woods:bamboo_chiseled_bookshelf"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "birch_chiseled_bookshelf": {
+      "conditions": {
+        "items": [
+          {
+            "items": "red_woods:birch_chiseled_bookshelf"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "black_bamboo_chiseled_bookshelf": {
+      "conditions": {
+        "items": [
+          {
+            "items": "red_woods:black_bamboo_chiseled_bookshelf"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "blue_timber_pine_chiseled_bookshelf": {
+      "conditions": {
+        "items": [
+          {
+            "items": "red_woods:blue_timber_pine_chiseled_bookshelf"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "cherry_chiseled_bookshelf": {
+      "conditions": {
+        "items": [
+          {
+            "items": "red_woods:cherry_chiseled_bookshelf"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "crimson_chiseled_bookshelf": {
+      "conditions": {
+        "items": [
+          {
+            "items": "red_woods:crimson_chiseled_bookshelf"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "dark_oak_chiseled_bookshelf": {
+      "conditions": {
+        "items": [
+          {
+            "items": "red_woods:dark_oak_chiseled_bookshelf"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "fever_chiseled_bookshelf": {
+      "conditions": {
+        "items": [
+          {
+            "items": "red_woods:fever_chiseled_bookshelf"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "jungle_chiseled_bookshelf": {
+      "conditions": {
+        "items": [
+          {
+            "items": "red_woods:jungle_chiseled_bookshelf"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "mangrove_chiseled_bookshelf": {
+      "conditions": {
+        "items": [
+          {
+            "items": "red_woods:mangrove_chiseled_bookshelf"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "pale_oak_chiseled_bookshelf": {
+      "conditions": {
+        "items": [
+          {
+            "items": "red_woods:pale_oak_chiseled_bookshelf"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "palo_verde_chiseled_bookshelf": {
+      "conditions": {
+        "items": [
+          {
+            "items": "red_woods:palo_verde_chiseled_bookshelf"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "pink_jacaranda_chiseled_bookshelf": {
+      "conditions": {
+        "items": [
+          {
+            "items": "red_woods:pink_jacaranda_chiseled_bookshelf"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "poplar_chiseled_bookshelf": {
+      "conditions": {
+        "items": [
+          {
+            "items": "red_woods:poplar_chiseled_bookshelf"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "spruce_chiseled_bookshelf": {
+      "conditions": {
+        "items": [
+          {
+            "items": "red_woods:spruce_chiseled_bookshelf"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "warped_chiseled_bookshelf": {
+      "conditions": {
+        "items": [
+          {
+            "items": "red_woods:warped_chiseled_bookshelf"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "willow_chiseled_bookshelf": {
+      "conditions": {
+        "items": [
+          {
+            "items": "red_woods:willow_chiseled_bookshelf"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "wisteria_chiseled_bookshelf": {
+      "conditions": {
+        "items": [
+          {
+            "items": "red_woods:wisteria_chiseled_bookshelf"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.red_woods.chiseled_bookshelves.description"
+    },
+    "frame": "challenge",
+    "icon": {
+      "id": "red_woods:willow_chiseled_bookshelf"
+    },
+    "title": {
+      "translate": "advancements.red_woods.chiseled_bookshelves.title"
+    }
+  },
+  "requirements": [
+    [
+      "willow_chiseled_bookshelf"
+    ],
+    [
+      "fever_chiseled_bookshelf"
+    ],
+    [
+      "pink_jacaranda_chiseled_bookshelf"
+    ],
+    [
+      "blue_timber_pine_chiseled_bookshelf"
+    ],
+    [
+      "palo_verde_chiseled_bookshelf"
+    ],
+    [
+      "wisteria_chiseled_bookshelf"
+    ],
+    [
+      "black_bamboo_chiseled_bookshelf"
+    ],
+    [
+      "spruce_chiseled_bookshelf"
+    ],
+    [
+      "birch_chiseled_bookshelf"
+    ],
+    [
+      "jungle_chiseled_bookshelf"
+    ],
+    [
+      "acacia_chiseled_bookshelf"
+    ],
+    [
+      "dark_oak_chiseled_bookshelf"
+    ],
+    [
+      "mangrove_chiseled_bookshelf"
+    ],
+    [
+      "cherry_chiseled_bookshelf"
+    ],
+    [
+      "bamboo_chiseled_bookshelf"
+    ],
+    [
+      "crimson_chiseled_bookshelf"
+    ],
+    [
+      "warped_chiseled_bookshelf"
+    ],
+    [
+      "pale_oak_chiseled_bookshelf"
+    ],
+    [
+      "poplar_chiseled_bookshelf"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

@@ -1,0 +1,98 @@
+{
+  "parent": "red_woods:trees/put_down_roots",
+  "criteria": {
+    "blue_timber_pine_sapling": {
+      "conditions": {
+        "items": [
+          {
+            "items": "red_woods:blue_timber_pine_sapling"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "fever_sapling": {
+      "conditions": {
+        "items": [
+          {
+            "items": "red_woods:fever_sapling"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "palo_verde_sapling": {
+      "conditions": {
+        "items": [
+          {
+            "items": "red_woods:palo_verde_sapling"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "pink_jacaranda_sapling": {
+      "conditions": {
+        "items": [
+          {
+            "items": "red_woods:pink_jacaranda_sapling"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "willow_sapling": {
+      "conditions": {
+        "items": [
+          {
+            "items": "red_woods:willow_sapling"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "wisteria_sapling": {
+      "conditions": {
+        "items": [
+          {
+            "items": "red_woods:wisteria_sapling"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.red_woods.arborist.description"
+    },
+    "frame": "challenge",
+    "icon": {
+      "id": "red_woods:wisteria_sapling"
+    },
+    "title": {
+      "translate": "advancements.red_woods.arborist.title"
+    }
+  },
+  "requirements": [
+    [
+      "willow_sapling"
+    ],
+    [
+      "fever_sapling"
+    ],
+    [
+      "pink_jacaranda_sapling"
+    ],
+    [
+      "blue_timber_pine_sapling"
+    ],
+    [
+      "palo_verde_sapling"
+    ],
+    [
+      "wisteria_sapling"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

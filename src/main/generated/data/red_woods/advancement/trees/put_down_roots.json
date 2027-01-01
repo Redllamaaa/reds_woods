@@ -1,0 +1,81 @@
+{
+  "parent": "red_woods:trees/root",
+  "criteria": {
+    "blue_timber_pine_sapling": {
+      "conditions": {
+        "location": {
+          "type": "minecraft:match_block",
+          "blocks": "red_woods:blue_timber_pine_sapling"
+        }
+      },
+      "trigger": "minecraft:placed_block"
+    },
+    "fever_sapling": {
+      "conditions": {
+        "location": {
+          "type": "minecraft:match_block",
+          "blocks": "red_woods:fever_sapling"
+        }
+      },
+      "trigger": "minecraft:placed_block"
+    },
+    "palo_verde_sapling": {
+      "conditions": {
+        "location": {
+          "type": "minecraft:match_block",
+          "blocks": "red_woods:palo_verde_sapling"
+        }
+      },
+      "trigger": "minecraft:placed_block"
+    },
+    "pink_jacaranda_sapling": {
+      "conditions": {
+        "location": {
+          "type": "minecraft:match_block",
+          "blocks": "red_woods:pink_jacaranda_sapling"
+        }
+      },
+      "trigger": "minecraft:placed_block"
+    },
+    "willow_sapling": {
+      "conditions": {
+        "location": {
+          "type": "minecraft:match_block",
+          "blocks": "red_woods:willow_sapling"
+        }
+      },
+      "trigger": "minecraft:placed_block"
+    },
+    "wisteria_sapling": {
+      "conditions": {
+        "location": {
+          "type": "minecraft:match_block",
+          "blocks": "red_woods:wisteria_sapling"
+        }
+      },
+      "trigger": "minecraft:placed_block"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.red_woods.put_down_roots.description"
+    },
+    "icon": {
+      "id": "red_woods:fever_sapling"
+    },
+    "title": {
+      "translate": "advancements.red_woods.put_down_roots.title"
+    }
+  },
+  "requirements": [
+    [
+      "willow_sapling",
+      "fever_sapling",
+      "pink_jacaranda_sapling",
+      "blue_timber_pine_sapling",
+      "palo_verde_sapling",
+      "wisteria_sapling"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

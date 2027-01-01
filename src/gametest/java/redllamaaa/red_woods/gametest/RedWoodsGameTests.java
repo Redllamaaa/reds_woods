@@ -1411,6 +1411,45 @@ public final class RedWoodsGameTests implements CustomTestMethodInvoker {
         context.succeed();
     }
 
+    @GameTest
+    public void advancementsLoadAndAreGrantedInPlay(GameTestHelper context) {
+        var server = context.getLevel().getServer();
+        for (String id : List.of("trees/root", "trees/put_down_roots", "trees/arborist", "birds/watcher", "birds/tame_crow",
+                "birds/breed_ducks", "birds/eat_bird", "trade_minihead_trader", "in_bloom", "trees/willow_sapling", "trees/fever_sapling", "trees/pink_jacaranda_sapling",
+                "trees/blue_timber_pine_sapling", "trees/palo_verde_sapling", "trees/wisteria_sapling",
+                "collection/chests", "collection/barrels", "collection/crafting_tables", "collection/bookshelves",
+                "collection/chiseled_bookshelves", "collection/lecterns", "collection/beehives")) {
+            context.assertTrue(server.getAdvancements().get(Red_woods.id(id)) != null, "Advancement red_woods:" + id + " should load");
+        }
+        var advancement = server.getAdvancements().get(Red_woods.id("trees/willow_sapling"));
+        var roots = server.getAdvancements().get(Red_woods.id("trees/put_down_roots"));
+        var watcher = server.getAdvancements().get(Red_woods.id("birds/watcher"));
+        var player = context.makeMockServerPlayerInLevel();
+        player.setPos(context.absoluteVec(new Vec3(3.5, 2, 3.5)));
+        var duck = context.spawnWithNoFreeWill(ModEntities.DUCK, 5, 2, 5);
+        boolean watchedBefore = player.getAdvancements().getOrStartProgress(watcher).isDone();
+        net.fabricmc.fabric.api.event.player.UseEntityCallback.EVENT.invoker()
+                .interact(player, context.getLevel(), net.minecraft.world.InteractionHand.MAIN_HAND, duck, null);
+        boolean watchedAfter = player.getAdvancements().getOrStartProgress(watcher).isDone();
+        context.setBlock(1, 1, 1, Blocks.DIRT);
+        BlockPos soil = context.absolutePos(new BlockPos(1, 1, 1));
+        boolean before = player.getAdvancements().getOrStartProgress(advancement).isDone();
+        var stack = new ItemStack(ModWoods.WILLOW_SAPLING);
+        player.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, stack);
+        stack.useOn(new net.minecraft.world.item.context.UseOnContext(player, net.minecraft.world.InteractionHand.MAIN_HAND,
+                new net.minecraft.world.phys.BlockHitResult(Vec3.atCenterOf(soil), net.minecraft.core.Direction.UP, soil, false)));
+        boolean after = player.getAdvancements().getOrStartProgress(advancement).isDone();
+        boolean rootsAfter = player.getAdvancements().getOrStartProgress(roots).isDone();
+        server.getPlayerList().remove(player);
+        context.assertFalse(watchedBefore, "Bird Watcher should not be granted before clicking a bird");
+        context.assertTrue(watchedAfter, "Right-clicking a duck should grant red_woods:birds/watcher");
+        context.assertTrue(rootsAfter, "Planting a willow sapling should grant red_woods:trees/put_down_roots");
+        context.assertFalse(before, "Willow advancement should not be granted before planting");
+        context.assertTrue(context.getBlockState(new BlockPos(1, 2, 1)).is(ModWoods.WILLOW_SAPLING), "Using the item should place the sapling");
+        context.assertTrue(after, "Planting a willow sapling should grant red_woods:trees/willow_sapling");
+        context.succeed();
+    }
+
     private static void assertCraftsOneToOne(GameTestHelper context, Block from, Block to) {
         var input = CraftingInput.of(1, 1, List.of(new ItemStack(from)));
         ItemStack result = context.getLevel().recipeAccess().getRecipeFor(RecipeType.CRAFTING, input, context.getLevel())

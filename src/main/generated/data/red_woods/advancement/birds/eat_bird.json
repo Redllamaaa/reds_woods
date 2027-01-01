@@ -1,0 +1,30 @@
+{
+  "parent": "red_woods:birds/watcher",
+  "criteria": {
+    "eaten": {
+      "conditions": {
+        "item": {
+          "items": "red_woods:cooked_bird"
+        }
+      },
+      "trigger": "minecraft:consume_item"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.red_woods.eat_bird.description"
+    },
+    "icon": {
+      "id": "red_woods:cooked_bird"
+    },
+    "title": {
+      "translate": "advancements.red_woods.eat_bird.title"
+    }
+  },
+  "requirements": [
+    [
+      "eaten"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

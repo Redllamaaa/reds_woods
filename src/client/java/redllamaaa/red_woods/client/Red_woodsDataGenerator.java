@@ -2,6 +2,7 @@ package redllamaaa.red_woods.client;
 
 import net.fabricmc.fabric.api.datagen.v1.DataGeneratorEntrypoint;
 import net.fabricmc.fabric.api.datagen.v1.FabricDataGenerator;
+import redllamaaa.red_woods.client.datagen.RedWoodsAdvancementProvider;
 import redllamaaa.red_woods.client.datagen.RedWoodsBarrelProvider;
 import redllamaaa.red_woods.client.datagen.RedWoodsLecternProvider;
 import redllamaaa.red_woods.client.datagen.RedWoodsBlockTagProvider;
@@ -26,5 +27,6 @@ public class Red_woodsDataGenerator implements DataGeneratorEntrypoint {
 		pack.addProvider(RedWoodsItemTagProvider::new);
 		pack.addProvider(RedWoodsPotPatternProvider::new);
 		pack.addProvider(RedWoodsPaintingProvider::new);
+		pack.addProvider(RedWoodsAdvancementProvider::new);
 	}
 }

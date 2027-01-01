@@ -1,0 +1,31 @@
+{
+  "parent": "red_woods:trees/put_down_roots",
+  "criteria": {
+    "planted": {
+      "conditions": {
+        "location": {
+          "type": "minecraft:match_block",
+          "blocks": "red_woods:blue_timber_pine_sapling"
+        }
+      },
+      "trigger": "minecraft:placed_block"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.red_woods.blue_timber_pine_sapling.description"
+    },
+    "icon": {
+      "id": "red_woods:blue_timber_pine_sapling"
+    },
+    "title": {
+      "translate": "advancements.red_woods.blue_timber_pine_sapling.title"
+    }
+  },
+  "requirements": [
+    [
+      "planted"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

@@ -1,0 +1,34 @@
+{
+  "parent": "red_woods:birds/watcher",
+  "criteria": {
+    "bred": {
+      "conditions": {
+        "child": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:entity_type": "red_woods:duck"
+          }
+        }
+      },
+      "trigger": "minecraft:bred_animals"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.red_woods.breed_ducks.description"
+    },
+    "icon": {
+      "id": "red_woods:duck_spawn_egg"
+    },
+    "title": {
+      "translate": "advancements.red_woods.breed_ducks.title"
+    }
+  },
+  "requirements": [
+    [
+      "bred"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

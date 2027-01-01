@@ -1,0 +1,25 @@
+{
+  "parent": "red_woods:trees/root",
+  "criteria": {
+    "watched": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.red_woods.watcher.description"
+    },
+    "icon": {
+      "id": "red_woods:crow_feather"
+    },
+    "title": {
+      "translate": "advancements.red_woods.watcher.title"
+    }
+  },
+  "requirements": [
+    [
+      "watched"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

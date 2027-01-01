@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.7.27+26.4 - 2027-01-01
+
+- Added a Red Woods advancement tab: one advancement for getting a mod sapling, and one for planting each of the willow, fever, pink jacaranda, blue timber pine, palo verde and wisteria saplings.
+- Added challenge advancements for collecting every Red Woods chest, barrel, crafting table, bookshelf, chiseled bookshelf, lectern and beehive.
+- Added advancements for planting your first mod sapling, collecting all six saplings, watching, taming, breeding and eating birds, trading with the Minihead Trader and collecting all six hydrangea colours.
 ## 1.7.26+26.4 - 2026-12-30
 
 - Fixed Pure Leaves showing the missing texture with resource packs that replace the vanilla leaves models, such as Fluffy Leaves.

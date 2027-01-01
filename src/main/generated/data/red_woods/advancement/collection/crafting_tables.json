@@ -1,0 +1,267 @@
+{
+  "parent": "red_woods:trees/root",
+  "criteria": {
+    "acacia_crafting_table": {
+      "conditions": {
+        "items": [
+          {
+            "items": "red_woods:acacia_crafting_table"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "bamboo_crafting_table": {
+      "conditions": {
+        "items": [
+          {
+            "items": "red_woods:bamboo_crafting_table"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "birch_crafting_table": {
+      "conditions": {
+        "items": [
+          {
+            "items": "red_woods:birch_crafting_table"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "black_bamboo_crafting_table": {
+      "conditions": {
+        "items": [
+          {
+            "items": "red_woods:black_bamboo_crafting_table"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "blue_timber_pine_crafting_table": {
+      "conditions": {
+        "items": [
+          {
+            "items": "red_woods:blue_timber_pine_crafting_table"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "cherry_crafting_table": {
+      "conditions": {
+        "items": [
+          {
+            "items": "red_woods:cherry_crafting_table"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "crimson_crafting_table": {
+      "conditions": {
+        "items": [
+          {
+            "items": "red_woods:crimson_crafting_table"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "dark_oak_crafting_table": {
+      "conditions": {
+        "items": [
+          {
+            "items": "red_woods:dark_oak_crafting_table"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "fever_crafting_table": {
+      "conditions": {
+        "items": [
+          {
+            "items": "red_woods:fever_crafting_table"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "jungle_crafting_table": {
+      "conditions": {
+        "items": [
+          {
+            "items": "red_woods:jungle_crafting_table"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "mangrove_crafting_table": {
+      "conditions": {
+        "items": [
+          {
+            "items": "red_woods:mangrove_crafting_table"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "pale_oak_crafting_table": {
+      "conditions": {
+        "items": [
+          {
+            "items": "red_woods:pale_oak_crafting_table"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "palo_verde_crafting_table": {
+      "conditions": {
+        "items": [
+          {
+            "items": "red_woods:palo_verde_crafting_table"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "pink_jacaranda_crafting_table": {
+      "conditions": {
+        "items": [
+          {
+            "items": "red_woods:pink_jacaranda_crafting_table"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "poplar_crafting_table": {
+      "conditions": {
+        "items": [
+          {
+            "items": "red_woods:poplar_crafting_table"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "spruce_crafting_table": {
+      "conditions": {
+        "items": [
+          {
+            "items": "red_woods:spruce_crafting_table"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "warped_crafting_table": {
+      "conditions": {
+        "items": [
+          {
+            "items": "red_woods:warped_crafting_table"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "willow_crafting_table": {
+      "conditions": {
+        "items": [
+          {
+            "items": "red_woods:willow_crafting_table"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "wisteria_crafting_table": {
+      "conditions": {
+        "items": [
+          {
+            "items": "red_woods:wisteria_crafting_table"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.red_woods.crafting_tables.description"
+    },
+    "frame": "challenge",
+    "icon": {
+      "id": "red_woods:spruce_crafting_table"
+    },
+    "title": {
+      "translate": "advancements.red_woods.crafting_tables.title"
+    }
+  },
+  "requirements": [
+    [
+      "spruce_crafting_table"
+    ],
+    [
+      "birch_crafting_table"
+    ],
+    [
+      "jungle_crafting_table"
+    ],
+    [
+      "acacia_crafting_table"
+    ],
+    [
+      "dark_oak_crafting_table"
+    ],
+    [
+      "mangrove_crafting_table"
+    ],
+    [
+      "cherry_crafting_table"
+    ],
+    [
+      "bamboo_crafting_table"
+    ],
+    [
+      "crimson_crafting_table"
+    ],
+    [
+      "warped_crafting_table"
+    ],
+    [
+      "pale_oak_crafting_table"
+    ],
+    [
+      "poplar_crafting_table"
+    ],
+    [
+      "willow_crafting_table"
+    ],
+    [
+      "fever_crafting_table"
+    ],
+    [
+      "pink_jacaranda_crafting_table"
+    ],
+    [
+      "blue_timber_pine_crafting_table"
+    ],
+    [
+      "palo_verde_crafting_table"
+    ],
+    [
+      "wisteria_crafting_table"
+    ],
+    [
+      "black_bamboo_crafting_table"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

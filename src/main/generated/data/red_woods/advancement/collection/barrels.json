@@ -1,0 +1,267 @@
+{
+  "parent": "red_woods:trees/root",
+  "criteria": {
+    "acacia_barrel": {
+      "conditions": {
+        "items": [
+          {
+            "items": "red_woods:acacia_barrel"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "bamboo_barrel": {
+      "conditions": {
+        "items": [
+          {
+            "items": "red_woods:bamboo_barrel"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "birch_barrel": {
+      "conditions": {
+        "items": [
+          {
+            "items": "red_woods:birch_barrel"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "black_bamboo_barrel": {
+      "conditions": {
+        "items": [
+          {
+            "items": "red_woods:black_bamboo_barrel"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "blue_timber_pine_barrel": {
+      "conditions": {
+        "items": [
+          {
+            "items": "red_woods:blue_timber_pine_barrel"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "cherry_barrel": {
+      "conditions": {
+        "items": [
+          {
+            "items": "red_woods:cherry_barrel"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "crimson_barrel": {
+      "conditions": {
+        "items": [
+          {
+            "items": "red_woods:crimson_barrel"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "dark_oak_barrel": {
+      "conditions": {
+        "items": [
+          {
+            "items": "red_woods:dark_oak_barrel"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "fever_barrel": {
+      "conditions": {
+        "items": [
+          {
+            "items": "red_woods:fever_barrel"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "jungle_barrel": {
+      "conditions": {
+        "items": [
+          {
+            "items": "red_woods:jungle_barrel"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "mangrove_barrel": {
+      "conditions": {
+        "items": [
+          {
+            "items": "red_woods:mangrove_barrel"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "oak_barrel": {
+      "conditions": {
+        "items": [
+          {
+            "items": "red_woods:oak_barrel"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "pale_oak_barrel": {
+      "conditions": {
+        "items": [
+          {
+            "items": "red_woods:pale_oak_barrel"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "palo_verde_barrel": {
+      "conditions": {
+        "items": [
+          {
+            "items": "red_woods:palo_verde_barrel"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "pink_jacaranda_barrel": {
+      "conditions": {
+        "items": [
+          {
+            "items": "red_woods:pink_jacaranda_barrel"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "poplar_barrel": {
+      "conditions": {
+        "items": [
+          {
+            "items": "red_woods:poplar_barrel"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "warped_barrel": {
+      "conditions": {
+        "items": [
+          {
+            "items": "red_woods:warped_barrel"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "willow_barrel": {
+      "conditions": {
+        "items": [
+          {
+            "items": "red_woods:willow_barrel"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "wisteria_barrel": {
+      "conditions": {
+        "items": [
+          {
+            "items": "red_woods:wisteria_barrel"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.red_woods.barrels.description"
+    },
+    "frame": "challenge",
+    "icon": {
+      "id": "red_woods:oak_barrel"
+    },
+    "title": {
+      "translate": "advancements.red_woods.barrels.title"
+    }
+  },
+  "requirements": [
+    [
+      "oak_barrel"
+    ],
+    [
+      "birch_barrel"
+    ],
+    [
+      "jungle_barrel"
+    ],
+    [
+      "acacia_barrel"
+    ],
+    [
+      "dark_oak_barrel"
+    ],
+    [
+      "mangrove_barrel"
+    ],
+    [
+      "cherry_barrel"
+    ],
+    [
+      "bamboo_barrel"
+    ],
+    [
+      "crimson_barrel"
+    ],
+    [
+      "warped_barrel"
+    ],
+    [
+      "pale_oak_barrel"
+    ],
+    [
+      "poplar_barrel"
+    ],
+    [
+      "willow_barrel"
+    ],
+    [
+      "fever_barrel"
+    ],
+    [
+      "pink_jacaranda_barrel"
+    ],
+    [
+      "blue_timber_pine_barrel"
+    ],
+    [
+      "palo_verde_barrel"
+    ],
+    [
+      "wisteria_barrel"
+    ],
+    [
+      "black_bamboo_barrel"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

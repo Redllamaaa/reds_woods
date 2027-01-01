@@ -1,0 +1,97 @@
+{
+  "parent": "red_woods:trees/root",
+  "criteria": {
+    "blue_hydrangea": {
+      "conditions": {
+        "items": [
+          {
+            "items": "red_woods:blue_hydrangea"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "green_hydrangea": {
+      "conditions": {
+        "items": [
+          {
+            "items": "red_woods:green_hydrangea"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "pink_hydrangea": {
+      "conditions": {
+        "items": [
+          {
+            "items": "red_woods:pink_hydrangea"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "red_hydrangea": {
+      "conditions": {
+        "items": [
+          {
+            "items": "red_woods:red_hydrangea"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "violet_hydrangea": {
+      "conditions": {
+        "items": [
+          {
+            "items": "red_woods:violet_hydrangea"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "white_hydrangea": {
+      "conditions": {
+        "items": [
+          {
+            "items": "red_woods:white_hydrangea"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.red_woods.in_bloom.description"
+    },
+    "icon": {
+      "id": "red_woods:blue_hydrangea"
+    },
+    "title": {
+      "translate": "advancements.red_woods.in_bloom.title"
+    }
+  },
+  "requirements": [
+    [
+      "blue_hydrangea"
+    ],
+    [
+      "green_hydrangea"
+    ],
+    [
+      "pink_hydrangea"
+    ],
+    [
+      "red_hydrangea"
+    ],
+    [
+      "violet_hydrangea"
+    ],
+    [
+      "white_hydrangea"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

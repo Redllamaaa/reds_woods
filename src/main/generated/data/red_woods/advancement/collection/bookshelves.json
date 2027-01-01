@@ -1,0 +1,267 @@
+{
+  "parent": "red_woods:trees/root",
+  "criteria": {
+    "acacia_bookshelf": {
+      "conditions": {
+        "items": [
+          {
+            "items": "red_woods:acacia_bookshelf"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "bamboo_bookshelf": {
+      "conditions": {
+        "items": [
+          {
+            "items": "red_woods:bamboo_bookshelf"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "birch_bookshelf": {
+      "conditions": {
+        "items": [
+          {
+            "items": "red_woods:birch_bookshelf"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "black_bamboo_bookshelf": {
+      "conditions": {
+        "items": [
+          {
+            "items": "red_woods:black_bamboo_bookshelf"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "blue_timber_pine_bookshelf": {
+      "conditions": {
+        "items": [
+          {
+            "items": "red_woods:blue_timber_pine_bookshelf"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "cherry_bookshelf": {
+      "conditions": {
+        "items": [
+          {
+            "items": "red_woods:cherry_bookshelf"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "crimson_bookshelf": {
+      "conditions": {
+        "items": [
+          {
+            "items": "red_woods:crimson_bookshelf"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "dark_oak_bookshelf": {
+      "conditions": {
+        "items": [
+          {
+            "items": "red_woods:dark_oak_bookshelf"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "fever_bookshelf": {
+      "conditions": {
+        "items": [
+          {
+            "items": "red_woods:fever_bookshelf"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "jungle_bookshelf": {
+      "conditions": {
+        "items": [
+          {
+            "items": "red_woods:jungle_bookshelf"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "mangrove_bookshelf": {
+      "conditions": {
+        "items": [
+          {
+            "items": "red_woods:mangrove_bookshelf"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "pale_oak_bookshelf": {
+      "conditions": {
+        "items": [
+          {
+            "items": "red_woods:pale_oak_bookshelf"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "palo_verde_bookshelf": {
+      "conditions": {
+        "items": [
+          {
+            "items": "red_woods:palo_verde_bookshelf"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "pink_jacaranda_bookshelf": {
+      "conditions": {
+        "items": [
+          {
+            "items": "red_woods:pink_jacaranda_bookshelf"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "poplar_bookshelf": {
+      "conditions": {
+        "items": [
+          {
+            "items": "red_woods:poplar_bookshelf"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "spruce_bookshelf": {
+      "conditions": {
+        "items": [
+          {
+            "items": "red_woods:spruce_bookshelf"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "warped_bookshelf": {
+      "conditions": {
+        "items": [
+          {
+            "items": "red_woods:warped_bookshelf"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "willow_bookshelf": {
+      "conditions": {
+        "items": [
+          {
+            "items": "red_woods:willow_bookshelf"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "wisteria_bookshelf": {
+      "conditions": {
+        "items": [
+          {
+            "items": "red_woods:wisteria_bookshelf"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.red_woods.bookshelves.description"
+    },
+    "frame": "challenge",
+    "icon": {
+      "id": "red_woods:willow_bookshelf"
+    },
+    "title": {
+      "translate": "advancements.red_woods.bookshelves.title"
+    }
+  },
+  "requirements": [
+    [
+      "willow_bookshelf"
+    ],
+    [
+      "fever_bookshelf"
+    ],
+    [
+      "pink_jacaranda_bookshelf"
+    ],
+    [
+      "blue_timber_pine_bookshelf"
+    ],
+    [
+      "palo_verde_bookshelf"
+    ],
+    [
+      "wisteria_bookshelf"
+    ],
+    [
+      "black_bamboo_bookshelf"
+    ],
+    [
+      "spruce_bookshelf"
+    ],
+    [
+      "birch_bookshelf"
+    ],
+    [
+      "jungle_bookshelf"
+    ],
+    [
+      "acacia_bookshelf"
+    ],
+    [
+      "dark_oak_bookshelf"
+    ],
+    [
+      "mangrove_bookshelf"
+    ],
+    [
+      "cherry_bookshelf"
+    ],
+    [
+      "bamboo_bookshelf"
+    ],
+    [
+      "crimson_bookshelf"
+    ],
+    [
+      "warped_bookshelf"
+    ],
+    [
+      "pale_oak_bookshelf"
+    ],
+    [
+      "poplar_bookshelf"
+    ]
+  ],
+  "sends_telemetry_event": true
+}
